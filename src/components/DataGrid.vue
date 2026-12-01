@@ -2120,6 +2120,14 @@ const stickyToolbarAdditionalHeight = computed(() => {
   )}px - var(--row-size));`;
 });
 
+const dataState = computed(() =>
+  JSON.stringify({
+    hasSelecting: showSelecting.value,
+    selectionKind: props.selectionKind,
+    layout: isResponsiveLayout.value ? 'list' : 'table',
+  })
+);
+
 useBuilderRegistration('LxDataGrid', props, { texts: textsDefault });
 
 defineExpose({ cancelSelection, selectRows, sortBy });
@@ -2128,6 +2136,8 @@ defineExpose({ cancelSelection, selectRows, sortBy });
   <div
     ref="dataGridWrapperRef"
     :data-id="id"
+    data-component="lx-data-grid"
+    :data-state="dataState"
     class="lx-data-grid-wrapper"
     :style="`${topOutOfBounds} ${fullBleedMargin} ${stickyToolbarAdditionalHeight}`"
     :class="[
@@ -2194,7 +2204,10 @@ defineExpose({ cancelSelection, selectRows, sortBy });
           name="leftToolbar"
         />
 
-        <p v-if="hasSelecting && selectedRows && selectedRows.length !== 0">
+        <p
+          v-if="hasSelecting && selectedRows && selectedRows.length !== 0"
+          class="lx-selection-status"
+        >
           {{ selectedLabel }}
         </p>
       </template>
@@ -2229,6 +2242,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
             v-if="selectionActionsResolved?.length > 0 && !hasSingleSelectionAction"
           >
             <LxDropDownMenu
+              :id="`${id}-selection-actions-menu`"
               :actionDefinitions="selectionActionDefinitions"
               :actionGroupDefinitions="selectionActionGroupDefinitions"
               :disabled="isDisabled"
@@ -2367,6 +2381,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
             <div
               v-for="(col, colIndex) in gridColumnsDisplay"
               :key="col.id"
+              :data-col-id="col.id"
               class="lx-cell-header"
               role="columnheader"
               :aria-sort="getAriaSorting(sortedColumns[col.id])"
@@ -2478,6 +2493,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                 v-for="(col, colIndex) in gridColumnsDisplay"
                 :key="col.id"
                 v-memo="[row, col, gridActiveRow, gridActiveCol, gridActiveItem, isDisabled]"
+                :data-col-id="col.id"
                 class="lx-cell"
                 role="cell"
                 :tabindex="
@@ -2999,6 +3015,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                   />
 
                   <LxDropDownMenu
+                    :id="`${id}-${row[idAttribute]}-actions-menu`"
                     :ref="dropDownMenuRefFor(rowKey)"
                     placement="bottom-end"
                     :disabled="isDisabled"
@@ -3082,6 +3099,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
 
       <LxAppendableList
         v-if="isResponsiveLayout"
+        :id="`${id}-list`"
         :modelValue="rows"
         :hasVirtualization="hasVirtualization"
         :expandable="true"
@@ -3436,7 +3454,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
           v-if="hasPaging && showItemsCountSelector && !loading"
         >
           <span> {{ displayTexts.itemsPerPage }}</span>
-          <LxDropDownMenu :disabled="isDisabled">
+          <LxDropDownMenu :id="`${id}-items-per-page-menu`" :disabled="isDisabled">
             <LxButton
               :id="`${id}-items-per-page-button`"
               :label="itemsPerPage.toString()"
