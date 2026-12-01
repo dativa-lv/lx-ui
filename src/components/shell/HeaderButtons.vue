@@ -1145,6 +1145,7 @@ const loginButtonKind = computed(() => {
             :tabindex="-1"
           />
         </div>
+        <template #clickSafePanel />
       </LxDropDownMenu>
     </div>
 
@@ -1463,6 +1464,7 @@ const loginButtonKind = computed(() => {
                 :tabindex="-1"
               />
             </div>
+            <template #clickSafePanel />
           </LxDropDownMenu>
         </div>
       </li>

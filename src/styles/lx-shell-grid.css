@@ -1085,6 +1085,10 @@
   fill: var(--color-data);
 }
 
+.lx.lx-theme-contrast .lx-header .lx-global-search-opened .lx-button.lx-header-button svg {
+  fill: var(--contrast-background);
+}
+
 .lx-global-search-input {
   --input-height: var(--row-size);
   --input-button-width: var(--row-size);
