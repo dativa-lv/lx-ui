@@ -47,7 +47,7 @@ const textsDefault = {
   helperTextLabel: 'Papildinformācija',
 };
 
-const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault));
+const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxTextArea'));
 
 const hasHelperText = computed(() => Boolean(props.helperText));
 const helperTextClamped = computed(() => clampText(props.helperText));
