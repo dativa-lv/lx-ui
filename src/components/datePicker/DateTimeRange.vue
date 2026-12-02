@@ -96,6 +96,9 @@ const textsDefault = {
   clear: 'Attīrīt',
   clearButton: 'Attīrīt vērtību',
   todayButton: 'Atgriezties uz šodienu',
+  specialDatesButton: 'Atvērt notikumus',
+  closeSpecialDatesButton: 'Aizvērt notikumus',
+  noSpecialDates: 'Šajā mēnesī nav ieplānotu notikumu',
   clearStart: 'Notīrīt sākuma vērtību',
   clearEnd: 'Notīrīt beigu vērtību',
   next: 'Nākamais',
@@ -115,6 +118,8 @@ const textsDefault = {
   dateFormatMessage: 'Datuma formāts ir diena, mēnesis, gads, atdalīts ar punktu',
   selectedStartDate: 'Izvēlēts sākuma datums',
   scrollUpDown: 'Ritināt uz augšu vai leju',
+  bottomSheetClose: 'Paslēpt paneli',
+  inputManual: 'Ievadīt manuāli',
   helperTextLabel: 'Papildinformācija',
 };
 

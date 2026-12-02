@@ -27,7 +27,7 @@ const textsDefault = {
   emptyValue: 'Nav norādīts',
 };
 
-const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault));
+const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxStateDisplay'));
 
 const outlineTypes = new Set([
   'draft',

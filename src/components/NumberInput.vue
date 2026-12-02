@@ -84,7 +84,7 @@ const textsDefault = {
   emptyValue: 'Nav norādīts',
 };
 
-const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault));
+const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxNumberInput'));
 
 const dataState = computed(() =>
   JSON.stringify({
