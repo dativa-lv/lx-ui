@@ -97,7 +97,7 @@ Here you may find tokens for LxCheckbox and LxRadioButton as well as LxValuePick
 | `--color-indicator-background`          | `--color-region`                  |
 | `--color-indicator-icon`                | `--color-data`                    |
 | `--color-indicator-background-hover`    | `--color-region-hover-background` |
-| `--color-indicator-border-hover`        | `--color-brand`                   |
+| `--color-indicator-border-hover`        | `--color-chrome`                  |
 | `--color-indicator-icon-hover`          | `--color-data`                    |
 | `--color-indicator-background-selected` | `--color-data`                    |
 | `--color-indicator-border-selected`     | `--color-data`                    |

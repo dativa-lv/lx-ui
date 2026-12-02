@@ -597,7 +597,6 @@
 .lx-value-picker-indicators .lx-indicator:hover {
   background: var(--color-indicator-background-hover);
   border-color: var(--color-indicator-border-hover);
-  box-shadow: var(--shadow-1);
 }
 
 .lx-value-picker-indicators .lx-indicator:hover svg {
@@ -634,7 +633,6 @@
   background: var(--color-region);
   cursor: not-allowed;
   outline: none;
-  box-shadow: none;
 }
 
 .lx-value-picker-indicators.lx-disabled .lx-indicator svg {
@@ -646,7 +644,6 @@
 .lx-value-picker-indicators.lx-read-only .lx-indicator {
   background: var(--color-region);
   border-color: var(--color-chrome);
-  box-shadow: none;
   cursor: help;
   outline: none;
 }
@@ -776,7 +773,6 @@
   opacity: 1;
   cursor: not-allowed;
   outline: none;
-  box-shadow: none;
 }
 
 .lx-value-picker-tags .lx-tag.lx-tags-tile-selected {
@@ -855,7 +851,6 @@
 .lx-value-picker-tile:focus-visible,
 .lx-value-picker-description[tabindex='0']:focus,
 .lx-value-picker-description[tabindex='0']:focus-visible {
-  box-shadow: var(--shadow-1);
   outline: 2px solid var(--color-focus-background);
 }
 
@@ -884,7 +879,6 @@
   background: var(--color-region);
   border-color: var(--color-disabled-foreground);
   color: var(--color-disabled-foreground);
-  box-shadow: none;
   cursor: not-allowed;
   outline: none;
 }

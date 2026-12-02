@@ -864,7 +864,7 @@
   --color-indicator-background: var(--color-region);
   --color-indicator-icon: var(--color-data);
   --color-indicator-background-hover: var(--color-region-hover-background);
-  --color-indicator-border-hover: var(--color-brand);
+  --color-indicator-border-hover: var(--color-chrome);
   --color-indicator-icon-hover: var(--color-data);
   --color-indicator-background-selected: var(--color-data);
   --color-indicator-border-selected: var(--color-data);
