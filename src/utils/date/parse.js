@@ -5,6 +5,10 @@ export function parseDate(date) {
   if (date.length === 10) {
     return parse(date, 'yyyy-MM-dd', new Date());
   }
+  // parseJSON needs seconds; the date-time model value has none
+  if (date.length === 16) {
+    return parse(date, "yyyy-MM-dd'T'HH:mm", new Date());
+  }
 
   return isDate(date) ? date : parseJSON(date);
 }

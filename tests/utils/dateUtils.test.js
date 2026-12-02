@@ -42,6 +42,14 @@ describe('Date Utils', () => {
       expect(d?.getDate()).toBe(24);
     });
 
+    it('parses yyyy-MM-ddTHH:mm string (length 16) as local time', () => {
+      const d = parseDate('2025-12-18T13:20');
+      expect(d).toBeInstanceOf(Date);
+      expect(d?.getDate()).toBe(18);
+      expect(d?.getHours()).toBe(13);
+      expect(d?.getMinutes()).toBe(20);
+    });
+
     it('parses full ISO strings with parseJSON', () => {
       const d = parseDate('2025-11-24T12:00:00.000Z');
       expect(d?.toISOString()).toBe('2025-11-24T12:00:00.000Z');

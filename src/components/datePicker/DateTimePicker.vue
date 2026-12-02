@@ -2,13 +2,14 @@
 import { computed, inject, ref } from 'vue';
 import { lxDateUtils } from '@/utils';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import { getKindConfig } from '@/components/datePicker/kindConfig';
 import { generateUUID } from '@/utils/stringUtils';
 import { DATE_VALIDATION_RESULT } from '@/constants';
 import LxDatePicker from '@/components/datePicker/DatePicker.vue';
 import LxDayMonthPicker from '@/components/datePicker/DayMonthPicker.vue';
 import LxEmptyValue from '@/components/EmptyValue.vue';
-import { getDisplayTexts } from '@/utils/generalUtils';
+import { clampText, getDisplayTexts } from '@/utils/generalUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 
 const props = defineProps({
@@ -187,7 +188,9 @@ const modelValueIso = computed(() => {
       props.modelValue?.length !== 5) ||
     (props.modelValue?.length !== 5 && props.kind === 'time')
   ) {
-    res = lxDateUtils.formatJSON(lxDateUtils.parseDate(props.modelValue));
+    const parsed = lxDateUtils.parseDate(props.modelValue);
+    // Values without seconds don't parse as JSON dates; the raw value is still a valid `datetime`
+    res = Number.isNaN(parsed?.getTime?.()) ? props.modelValue : lxDateUtils.formatJSON(parsed);
   } else if (props.kind === 'time') {
     res = lxDateUtils.formatJSON(props.modelValue);
   }
@@ -242,6 +245,9 @@ const mode = computed(() => cfg.value.mode);
 // the calendar-based LxDatePicker.
 const isComposite = computed(() => cfg.value.panel === 'composite');
 
+const printMode = usePrintMode();
+const innerReadOnly = computed(() => props.readOnly || printMode.value);
+
 const rowId = inject('rowId', ref(null));
 const labelledBy = computed(() => props.labelId || rowId.value);
 
@@ -250,7 +256,7 @@ useBuilderRegistration('LxDateTimePicker', props, { texts: textsDefault });
 
 <template>
   <div class="lx-field-wrapper" :data-id="id" data-component="lx-date-time-picker">
-    <template v-if="readOnly">
+    <template v-if="innerReadOnly">
       <p class="lx-data" :aria-labelledby="labelledBy">
         <time class="date-time-readonly" :datetime="modelValueIso">
           {{ getName() }}
@@ -260,6 +266,9 @@ useBuilderRegistration('LxDateTimePicker', props, { texts: textsDefault });
           />
         </time>
       </p>
+      <div v-if="printMode && !readOnly && !invalid && helperText" class="lx-helper-text">
+        {{ clampText(helperText) }}
+      </div>
     </template>
 
     <template v-else>

@@ -6,6 +6,7 @@ import { generateUUID, textSearch } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined, isNil } from '@/utils/generalUtils';
 import { logError } from '@/utils/devUtils';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import LxPopper from '@/components/Popper.vue';
 import LxButton from '@/components/Button.vue';
 import LxIcon from '@/components/Icon.vue';
@@ -175,6 +176,10 @@ const modelEntries = computed(() => {
 const selectedKeys = computed(() => new Set(modelEntries.value.map((entry) => entry.key)));
 const selectedEntry = computed(() => (isMultiple.value ? null : modelEntries.value[0] || null));
 const hasValue = computed(() => modelEntries.value.length > 0);
+
+// On paper selections are listed like LxValuePicker's; a search keeps its text
+const printMode = usePrintMode();
+const printsNameList = computed(() => printMode.value && !isSearchKind.value && hasValue.value);
 
 let typedCommitTimeout = null;
 
@@ -914,6 +919,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
           </template>
         </div>
       </template>
+      <ul v-else-if="printsNameList" class="lx-column-read-only-data">
+        <li v-for="entry in modelEntries" :key="entry.key">{{ getName(entry) }}</li>
+      </ul>
       <p v-else class="lx-input-text">{{ selectedNames }}</p>
     </div>
 
@@ -1047,7 +1055,13 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                     </div>
 
                     <div v-if="shouldShowValue" class="lx-value lx-input-area">
-                      <div>
+                      <ul
+                        v-if="printsNameList && !$slots.customItem"
+                        class="lx-column-read-only-data"
+                      >
+                        <li v-for="entry in modelEntries" :key="entry.key">{{ getName(entry) }}</li>
+                      </ul>
+                      <div v-else>
                         <slot
                           v-if="$slots.customItem && selectedEntry"
                           name="customItem"
@@ -1065,6 +1079,12 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                         </span>
                         <template v-else>{{ selectedNames }}</template>
                       </div>
+                    </div>
+                    <div
+                      v-else-if="printMode && isSearchKind && query"
+                      class="lx-value lx-input-area"
+                    >
+                      <div>{{ query }}</div>
                     </div>
 
                     <div v-if="shouldShowPlaceholder" class="lx-placeholder lx-input-area">

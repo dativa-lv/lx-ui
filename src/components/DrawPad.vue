@@ -5,6 +5,7 @@ import { useThrottleFn } from '@vueuse/core';
 import { logError, logWarn } from '@/utils/devUtils';
 import useLx from '@/hooks/useLx';
 import { useLayoutInfo } from '@/hooks/useLayoutInfo';
+import usePrintMode from '@/hooks/usePrintMode';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
 import LxToolbar from '@/components/Toolbar.vue';
 import LxIcon from '@/components/Icon.vue';
@@ -120,8 +121,13 @@ const wrapperRef = ref();
 let observer = null;
 
 const { theme } = useLayoutInfo();
+const printMode = usePrintMode();
 
+// Paper uses the palette's light colours, also for strokes drawn in dark mode
 const resolveColorValue = (variable, fallback) => {
+  if (printMode.value) {
+    return colorsList.value.find((color) => color.variable === variable)?.value ?? fallback;
+  }
   if (!variable || !canvas.value || !globalThis.getComputedStyle) return fallback;
   const resolved = globalThis.getComputedStyle(canvas.value).getPropertyValue(variable).trim();
   return resolved || fallback;
@@ -210,6 +216,8 @@ watch(theme, () => {
   redrawPaths();
   if (paths.value.length > 0) emitSVG();
 });
+
+watch(printMode, redrawPaths, { flush: 'sync' });
 
 const startDrawing = (event) => {
   // Left mouse button only

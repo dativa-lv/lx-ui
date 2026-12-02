@@ -13,6 +13,7 @@ import { loadLibrary } from '@/utils/libLoader';
 import { logWarn } from '@/utils/devUtils';
 import { formatCurrency, formatDecimal, formatInteger } from '@/utils/format/number';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 
 import LxIcon from '@/components/Icon.vue';
 import LxButton from '@/components/Button.vue';
@@ -174,6 +175,20 @@ const radixAliases = [...new Set([decimalSeparator, ',', '.'])].filter(
 // The United States (+1) shares its code with Canada and many Caribbean nations.
 
 const flags = flagMap;
+
+function getCountryPrefixes() {
+  // Inverts the flag mapping; Assumes that each country has at most 1 prefix
+  return Object.fromEntries(
+    Object.entries(flagMap)
+      .filter(([prefix]) => prefix.startsWith('+'))
+      .flatMap(([prefix, countries]) =>
+        Array.isArray(countries)
+          ? countries.map((country) => [country, prefix])
+          : [[countries, prefix]]
+      )
+  );
+}
+const phonePrefixMap = getCountryPrefixes();
 
 const input = ref();
 const searchInput = ref();
@@ -536,6 +551,23 @@ const matchedFlags = computed(() => {
   return result;
 });
 
+// A flag matched from the value means the code is already part of the printed value
+const printPhonePrefix = computed(() => {
+  if (
+    props.kind !== 'phone' ||
+    matchedFlags.value?.length ||
+    isNil(model.value) ||
+    model.value === ''
+  ) {
+    return null;
+  }
+  return phonePrefixMap[props.options?.phone?.toUpperCase()];
+});
+
+const printMode = usePrintMode();
+// An input box can't grow on paper, so print shows the value as text (passwords keep their dots)
+const printAsText = computed(() => printMode.value && props.kind !== 'password');
+
 const rowId = inject('rowId', ref(null));
 const labelledBy = computed(() => props.labelId || rowId.value);
 const rowRequired = inject('rowRequired', ref(null));
@@ -857,7 +889,7 @@ defineExpose({ focus });
     />
     <template v-else>
       <p
-        v-if="readOnly && props.kind !== 'password'"
+        v-if="(readOnly || printAsText) && props.kind !== 'password'"
         class="lx-data"
         :class="{ 'lx-uppercase': uppercase }"
         :aria-labelledby="labelledBy"
@@ -866,6 +898,7 @@ defineExpose({ focus });
           model
         }}</a>
         <template v-else>
+          <template v-if="printAsText && printPhonePrefix">{{ printPhonePrefix }}&nbsp;</template>
           {{ forcedMaskedValue }}
           <LxEmptyValue
             v-if="
@@ -885,7 +918,7 @@ defineExpose({ focus });
           { 'lx-disabled': disabled },
         ]"
         :data-invalid="invalid ? '' : null"
-        v-if="!readOnly"
+        v-if="!readOnly && !printAsText"
       >
         <div v-if="invalid" class="lx-invalidation-icon-wrapper">
           <LxIcon customClass="lx-invalidation-icon" value="invalid" />

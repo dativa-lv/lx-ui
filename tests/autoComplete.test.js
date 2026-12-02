@@ -6,6 +6,12 @@ import LxValuePicker from '@/components/ValuePicker.vue';
 import useAutoCompleteSearch from '@/hooks/useAutoCompleteSearch';
 import { textSearch } from '@/utils/stringUtils';
 
+const printing = await vi.hoisted(async () => {
+  const { ref } = await import('vue');
+  return ref(false);
+});
+vi.mock('@/hooks/usePrintMode', () => ({ default: () => printing }));
+
 config.global.stubs = { ...config.global.stubs, 'router-link': true };
 
 const games = [
@@ -836,5 +842,43 @@ describe('LxAutoComplete mode="new" while loading', () => {
     await vi.advanceTimersByTimeAsync(300);
     expect(input.element.value).toBe('pā');
     expect(wrapper.emitted('update:searchString').at(-1)).toEqual(['pā']);
+  });
+});
+
+describe('LxAutoComplete mode="new" print list', () => {
+  const printedNames = () =>
+    wrapper.findAll('ul.lx-column-read-only-data li').map((li) => li.text());
+
+  beforeEach(() => {
+    printing.value = true;
+  });
+
+  afterEach(() => {
+    printing.value = false;
+  });
+
+  test('several selections are listed one per item', async () => {
+    mountNew({ selectionKind: 'multiple', modelValue: ['mt', 'de'] });
+    await flushPromises();
+    expect(printedNames()).toEqual(['Dishonored', 'Crysis']);
+  });
+
+  test('read-only lists them too', async () => {
+    mountNew({ selectionKind: 'multiple', modelValue: ['mt', 'de'], readOnly: true });
+    await flushPromises();
+    expect(printedNames()).toEqual(['Dishonored', 'Crysis']);
+  });
+
+  test('a single selection is listed too', async () => {
+    mountNew({ modelValue: 'mt' });
+    await flushPromises();
+    expect(printedNames()).toEqual(['Dishonored']);
+  });
+
+  test('on screen the names stay joined', async () => {
+    printing.value = false;
+    mountNew({ selectionKind: 'multiple', modelValue: ['mt', 'de'], readOnly: true });
+    await flushPromises();
+    expect(wrapper.find('ul.lx-column-read-only-data').exists()).toBe(false);
   });
 });

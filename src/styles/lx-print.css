@@ -1,0 +1,2079 @@
+/* Probably would be worth inverting display: none / contents conditions to reduce :has uses */
+
+@media screen {
+  .lx-print {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 64px;
+  }
+
+  body {
+    --print-color-data: #000000;
+    --print-color-gray: #808080;
+    --print-color-gray-light: #d9d9d9;
+    --print-color-white: #ffffff;
+
+    --print-font-weight: 400;
+    --print-font-weight-medium: 500;
+    --print-font-weight-bold: 700;
+
+    --print-font-size: 16px;
+    --print-font-size-h1: 32px;
+    --print-font-size-h2: 24px;
+    --print-font-size-h3: 18px;
+    --print-font-size-h5: 14px;
+    --print-font-size-h6: 14px;
+    --print-font-size-small: 14px;
+
+    --print-gap-before-h1: var(--space-2000);
+    --print-gap-after-h1: var(--space-1000);
+    --print-gap-before-h2: var(--space-2000);
+    --print-gap-after-h2: var(--space-1000);
+    --print-gap-before-h3: var(--space-1500);
+    --print-gap-after-h3: var(--space-1000);
+    --print-gap-before-h5: var(--space-1000);
+    --print-gap-after-h5: var(--space-0750);
+    --print-gap-before-h6: var(--space-1000);
+    --print-gap-after-h6: var(--space-0750);
+    --print-gap-before-p: var(--space-1000);
+    --print-gap-after-p: var(--space-1000);
+    --print-gap-content-switcher-before: var(--space-2000);
+    --print-gap-content-switcher-after: var(--space-1500);
+    --print-gap-between-primary-and-secondary: var(--space-0500);
+    --print-gap-block: var(--space-1500);
+
+    --print-block-indent: var(--space-2000);
+    --print-marker-gap: var(--space-2000);
+
+    --print-border: var(--border-width-1) solid var(--print-color-data);
+
+    --print-form-padding: var(--space-0500);
+    --print-form-section-gap: var(--space-1000);
+    --print-form-row-gap: var(--space-1000);
+    --print-form-column-gap: var(--space-1500);
+    --print-gap-container-title: var(--space-0500);
+    --print-gap-container-item: var(--space-1000);
+    --print-gap-container-card: var(--space-1000);
+    --print-container-row-gap: var(--space-0500);
+    --print-container-column-gap: var(--space-1000);
+    --print-list-row-gap: var(--space-1000);
+    --print-list-column-gap: var(--space-1500);
+  }
+
+  /* For sketching without specificity concerns */
+  .lx #app {
+    /** sizes */
+    label {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+    }
+    /* Ievadlaku saturs – vai .lx-field-wrapper? */
+    input {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight-medium);
+    }
+    h1,
+    .heading-1 {
+      font-size: var(--print-font-size-h1);
+      font-weight: var(--print-font-weight-medium);
+      margin: var(--print-gap-before-h1) var(--space-0) var(--print-gap-after-h1) var(--space-0);
+    }
+    h2,
+    .heading-2 {
+      font-size: var(--print-font-size-h2);
+      font-weight: var(--print-font-weight-medium);
+      margin: var(--print-gap-before-h2) var(--space-0) var(--print-gap-after-h2) var(--space-0);
+    }
+    h3,
+    .heading-3 {
+      font-size: var(--print-font-size-h3);
+      font-weight: var(--print-font-weight-bold);
+      margin: var(--print-gap-before-h3) var(--space-0) var(--print-gap-after-h3) var(--space-0);
+    }
+    h5,
+    .heading-5 {
+      font-size: var(--print-font-size-h5);
+      font-weight: var(--print-font-weight-bold);
+      margin: var(--print-gap-before-h5) var(--space-0) var(--print-gap-after-h5) var(--space-0);
+    }
+    h6,
+    .heading-6 {
+      font-size: var(--print-font-size-h6);
+      font-weight: var(--print-font-weight-bold);
+      margin: var(--print-gap-before-h6) var(--space-0) var(--print-gap-after-h6) var(--space-0);
+    }
+    p {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+      margin: var(--print-gap-before-p) var(--space-0) var(--print-gap-after-p) var(--space-0);
+    }
+    .lx-primary {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight-medium);
+    }
+    .lx-description {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+    }
+    .lx-primary.lx-title {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight-bold);
+    }
+    .lx-primary + .lx-secondary {
+      margin-top: var(--print-gap-between-primary-and-secondary);
+    }
+
+    :is(
+        .lx-list-item-wrapper,
+        .lx-card-wrapper,
+        .lx-expander,
+        .lx-data-block-wrapper,
+        .lx-appendable-list-wrapper
+      )
+      + :is(
+        .lx-list-item-wrapper,
+        .lx-card-wrapper,
+        .lx-expander,
+        .lx-data-block-wrapper,
+        .lx-appendable-list-wrapper
+      ) {
+      margin-top: var(--print-gap-block);
+    }
+
+    a {
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight-medium);
+      overflow-wrap: anywhere;
+      /* Links print with a solid underline whatever the theme sets */
+      -webkit-text-decoration: underline solid;
+      text-decoration: underline solid;
+      /* The font's own offset is under a pixel, so viewers round it to touching on some lines and not others */
+      text-underline-offset: 0.2em;
+    }
+    /* A link that wraps a whole item underlines only its label */
+    a:has(.lx-primary) {
+      -webkit-text-decoration: none;
+      text-decoration: none;
+    }
+    a .lx-primary {
+      -webkit-text-decoration: underline solid;
+      text-decoration: underline solid;
+      text-underline-offset: 0.2em;
+    }
+
+    /* Bullets sit as close as LxValuePicker's printed list */
+    .lx-article :is(ul, ol) li {
+      margin-top: var(--space-0);
+      margin-bottom: var(--space-0);
+    }
+
+    /* readOnly values sit right under the label */
+    .lx-field-wrapper p.lx-data,
+    .lx-row p.lx-data,
+    .lx-toggle-read-only p {
+      margin: var(--space-0);
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight-medium);
+    }
+    /** */
+
+    /** colours */
+    /* Frames aren't printed; components that need one (cards, tables, dividers) set it explicitly */
+    * {
+      color: var(--print-color-data);
+      border: none;
+      background-color: transparent;
+    }
+    *:not(.visual-select-picture *, .lx-qr-wrapper *, .lx-logo-display *, .leaflet-container *, .lx-data-visualizer *) {
+      fill: var(--print-color-data);
+    }
+    /* Component inline colours and the !important disabled text print black; author-coloured text keeps its colour */
+    [style*='color']:not(.leaflet-container *, .lx-data-visualizer *, .lx-markdown-text-area *, .lx-rich-text-wrapper *),
+    .lx-input-wrapper.lx-disabled :is(.lx-markdown-text-area p, .lx-markdown-text-area a, .lx-input-text, .lx-input-area) {
+      color: var(--print-color-data) !important;
+    }
+    /* Without frames, rounded corners (as in the Material theme) only clip the content's edge */
+    *:not(.visual-select-picture *, .lx-qr-wrapper *, .leaflet-container *, .lx-data-visualizer *) {
+      border-radius: 0;
+    }
+    hr {
+      border-top: var(--print-border);
+    }
+    :is(.lx-rich-text-wrapper, .lx-markdown-text-area) :is(table, th, td) {
+      border: var(--print-border);
+    }
+    /* Paper can't scroll, so a wide table wraps its text to fit the page */
+    .lx-rich-text-wrapper .lx-rich-text-table-wrapper {
+      overflow: visible;
+    }
+    .lx-article table {
+      width: auto;
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .lx-shade {
+      fill: none;
+    }
+    /** */
+
+    /** general overrides */
+    input {
+      padding: var(--space-0);
+    }
+
+    :is(input, textarea)::placeholder {
+      color: transparent;
+    }
+
+    * {
+      box-shadow: none;
+      outline: none;
+      transition: none;
+    }
+
+    /* Screen spacers and article margins would add to the spec's heading, paragraph and block spacing */
+    .lx-divider {
+      display: none;
+    }
+    .lx-layout .lx-article {
+      margin-top: var(--space-0);
+      margin-bottom: var(--space-0);
+    }
+
+    a[href]:not([href^='#'], [href^='/'])::after {
+      content: ' (' attr(href) ')';
+    }
+
+    /* Paper can't expand a clamped or ellipsized text */
+    :is(p, label, .lx-primary, .lx-secondary, .lx-description, .lx-title) {
+      max-height: none;
+      overflow: visible;
+      white-space: normal;
+      text-overflow: clip;
+      -webkit-line-clamp: none;
+      line-clamp: none;
+    }
+
+    /* Anything wider than the page makes Chrome shrink the whole page to fit */
+    img,
+    .lx-qr-wrapper svg {
+      max-width: 100%;
+      min-height: unset;
+    }
+
+    pre {
+      /** `white-space: pre` can overflow the page and get clipped or scale down the rest of the page */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    button,
+    nav,
+    .pseudo-input,
+    .additional-buttons,
+    .compact-actions,
+    .lx-selecting-block,
+    .lx-input-icon-wrapper,
+    .lx-radio-button-appearance,
+    .lx-checkbox-appearance,
+    .lx-notification-list,
+    .lx-illustration,
+    .lx-icons,
+    .lx-indications,
+    .lx-category-displayer,
+    .lx-invalidation-message,
+    .lx-chat-invalid-message,
+    .lx-invalidation-icon-wrapper,
+    .lx-invisible,
+    .lx-selection-toolbar,
+    .lx-text-length,
+    #poppers {
+      display: none;
+    }
+
+    /* Paper can't open the info icon, so the icon kind prints its text like the label kind does */
+    .lx-helper-info-row,
+    .lx-input-helper-wrapper,
+    .lx-number-input-helper-wrapper,
+    .lx-toggle-helper-wrapper {
+      display: none;
+    }
+    /* LxDurationInput's icon text repeats the printed value */
+    .lx-duration-input-wrapper .lx-invisible[id$='-helper'] {
+      display: none;
+    }
+    .lx-helper-text,
+    .lx-invisible[id$='-helper'] {
+      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: var(--space-0250) var(--space-0) var(--space-0);
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      color: var(--print-color-gray);
+      font-size: var(--print-font-size-small);
+      font-weight: var(--print-font-weight);
+    }
+
+    p,
+    ul,
+    ol,
+    blockquote,
+    table,
+    hr {
+      max-width: unset;
+      min-height: unset;
+    }
+
+    .lx-vertical,
+    .lx-aligned-row,
+    .lx-info-wrapper-content {
+      display: contents;
+    }
+
+    /* As contents, the stack's children would be placed by the parent's grid */
+    .lx-stack {
+      display: block;
+      height: auto;
+    }
+
+    input {
+      height: auto;
+      border: none;
+    }
+
+    .lx-sticky {
+      position: initial;
+    }
+
+    /** Hidden components */
+    .leaflet-control-container,
+    .lx-markdown-text-area .lx-component-toolbar,
+    .lx-button,
+    .lx-qr-scanner-wrapper,
+    .lx-file-viewer,
+    .lx-camera,
+    .lx-info-box-button,
+    .lx-context-container,
+    .lx-component-toolbar,
+    .lx-loader-wrapper,
+    .lx-loader {
+      display: none;
+    }
+
+    .lx-loader-view-loader-wrapper,
+    .lx-field-wrapper:has(> .lx-qr-scanner-wrapper) {
+      display: none;
+    }
+
+    /** tl header */
+    .lx-layout > header > .lx-header > * {
+      display: none;
+    }
+
+    .lx-layout,
+    .lx-layout *:has(#lx-header-main-button),
+    .lx-layout *:has(.lx-back-button-group) {
+      display: contents;
+    }
+
+    #lx-header-main-button {
+      display: flex;
+      align-items: center;
+      gap: var(--space-0750);
+      width: auto;
+      height: auto;
+      overflow: visible;
+      border: none;
+      padding: var(--space-0);
+
+      .lx-logo {
+        height: calc(var(--nav-row-size) - 4px);
+        display: block;
+      }
+
+      .lx-badge {
+        display: none;
+      }
+
+      /* Header collapses the main button when the print width is narrow */
+      .lx-project-name {
+        display: block;
+      }
+    }
+
+    .lx-back-button-group button {
+      display: contents;
+      /* Themes such as Material centre button text */
+      text-align: left;
+
+      > div {
+        display: contents;
+      }
+    }
+    .lx-main:has(.lx-breadcrumbs) .lx-toolbar {
+      grid-template-columns: 1fr;
+
+      .lx-back-button-group {
+        display: none;
+      }
+    }
+
+    .lx-breadcrumbs {
+      margin: var(--space-0);
+
+      a:after {
+        content: none;
+      }
+
+      .lx-breadcrumb:last-child:after {
+        content: none;
+      }
+    }
+    /** */
+
+    /** Layout */
+    /* The screen-high minimum and bottom margin could push an empty last page */
+    .lx-layout > .lx-main {
+      min-height: auto;
+      margin-bottom: var(--space-0);
+    }
+    /** */
+
+    /** LxEmptyState */
+    /* Reads as a value: on the left, without the screen's centred block */
+    .lx-empty-state-wrapper {
+      display: block;
+      min-height: auto;
+      padding: var(--space-0);
+
+      .lx-empty-state-data {
+        display: block;
+        justify-self: start;
+        margin: var(--space-0);
+      }
+      p {
+        margin: var(--space-0);
+        text-align: left;
+      }
+    }
+    /** */
+
+    /** Cover layout */
+    /* A screen-high cover is a page high on paper; with the space above it, it spilled onto a second page */
+    .lx-layout .lx-main .lx-cover {
+      min-height: auto;
+      padding: var(--space-0);
+      background-image: none;
+
+      > .lx-content {
+        align-self: start;
+      }
+
+      .lx-logo svg {
+        display: block;
+      }
+    }
+    /** */
+
+    /** LxTextInput */
+    *:is(.lx-field-wrapper, .lx-field-wrapper *):has(.lx-text-input) {
+      display: contents;
+    }
+
+    .lx-input-wrapper {
+      height: auto;
+      min-height: auto;
+      padding: var(--space-0);
+    }
+    /** */
+
+    /** LxTextArea */
+    *:where(.lx-field-wrapper, .lx-field-wrapper *):has(.lx-text-area) {
+      display: contents;
+    }
+
+    .lx-text-area {
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+      line-height: 1.5rem;
+      font-weight: var(--print-font-weight-medium);
+    }
+    /** */
+
+    /** LxMarkdownTextArea */
+    .lx-markdown-text-area [data-placeholder]::before,
+    .lx-markdown-text-area .is-editor-empty::before {
+      content: none;
+    }
+    /* The editor reserves room for its rows, which only leaves a gap on paper */
+    .lx-markdown-text-area,
+    .lx-markdown-text-area .ProseMirror {
+      min-height: auto !important; /* overrides the inline rows height */
+      height: auto;
+      padding: var(--space-0);
+    }
+    /** */
+
+    /** LxValuePicker etc */
+    :is(.lx-value-picker-wrapper, .lx-value-picker-print-wrapper, [data-component='lx-auto-complete']) .lx-column-read-only-data {
+      list-style-type: disc;
+      margin: var(--space-0) var(--space-0) var(--space-0) var(--print-marker-gap);
+      padding: var(--space-0);
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+      line-height: 1.5rem;
+
+      li {
+        font-weight: inherit;
+      }
+
+      /* Same as a list item's secondary text */
+      .lx-description {
+        margin: var(--print-gap-between-primary-and-secondary) var(--space-0) var(--space-0);
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight);
+      }
+    }
+
+    .lx-dropdown-default,
+    .lx-dropdown-default *:has(.lx-input-text, .lx-data) {
+      display: contents;
+    }
+    .lx-dropdown-default .lx-placeholder {
+      display: none;
+    }
+
+    /* Selected-count chip of multi-select autocompletes and dropdowns */
+    .lx-input-wrapper > .lx-tag {
+      display: none;
+    }
+
+    .lx-autocomplete-default {
+      display: contents;
+
+      *:has(.lx-input-area),
+      .lx-input-area {
+        display: contents;
+      }
+
+      input,
+      .lx-placeholder {
+        display: none;
+      }
+
+      .lx-value > div:first-child {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font-weight: var(--print-font-weight-medium);
+      }
+
+      /* Like other empty inputs; emptyModel alone also marks every single selection */
+      .lx-autocomplete-default-data.emptyModel:not(:has(.lx-value))::after {
+        content: '—';
+        display: block;
+        font-weight: var(--print-font-weight-medium);
+      }
+    }
+    /** */
+
+    /** LxRadioButton, LxCheckbox */
+    .lx-checkbox,
+    .lx-radio-button,
+    :is(.lx-checkbox-wrapper, .lx-radio-button-wrapper):not(.lx-checked) {
+      display: none;
+    }
+    .lx-radio-button-label,
+    .lx-checkbox-label {
+      display: list-item;
+      margin-left: var(--print-marker-gap);
+    }
+    /** */
+
+    /** LxDateTimePicker, LxDateTimeRange */
+    .lx-date-time-range-separator {
+      display: inline;
+    }
+    /** */
+
+    /** LxContentSwitcher */
+    .lx-content-switcher-wrapper {
+      display: block;
+      height: auto;
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+    }
+    .lx-content-switcher-print-name {
+      margin: var(--print-gap-content-switcher-before) var(--space-0) var(--print-gap-content-switcher-after);
+      font-size: var(--print-font-size-h3);
+      font-weight: var(--print-font-weight-bold);
+    }
+    /** */
+
+    /** LxExpander */
+    .lx-expander {
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+    }
+    /* Column kind prints like row: title above, body below */
+    .lx-expander.lx-expander-column {
+      display: block;
+      height: auto;
+
+      > .lx-body {
+        width: auto;
+      }
+    }
+    .lx-expander-head {
+      display: block;
+      padding: var(--space-0);
+      border: none;
+      break-after: avoid;
+    }
+    .lx-expander-head-actions,
+    .lx-expander .lx-icon-wrapper,
+    .lx-expander-additional-info,
+    .lx-chevron-icon {
+      display: none;
+    }
+    .lx-expander .lx-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      height: auto;
+      min-height: auto;
+      padding: var(--space-0);
+      border: none;
+      writing-mode: horizontal-tb;
+      transform: none;
+
+      > .lx-group,
+      .lx-header-data {
+        display: contents;
+      }
+
+      .heading-4 {
+        grid-row: 1;
+        grid-column: 1;
+        margin: var(--space-0);
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight-bold);
+        writing-mode: horizontal-tb;
+        transform: none;
+      }
+
+      /* Placement only applies to a real box, not to the badge's default display: contents */
+      > .lx-badge {
+        display: block;
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .lx-description {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+    }
+    .lx-expander > .lx-body {
+      margin: var(--print-gap-container-title) var(--space-0) var(--space-0) var(--print-block-indent);
+      padding: var(--space-0);
+      border: none;
+    }
+    .lx-expander + .lx-expander {
+      margin-top: var(--print-gap-container-item);
+    }
+    /* Form sections in expanders keep the form layout */
+    .lx-form-grid .lx-main > .lx-expander > .lx-body {
+      margin-left: var(--space-0);
+    }
+    /* The section line goes above the expander title, so collapsed sections keep it */
+    .lx-form-grid .lx-main > .lx-expander {
+      padding-top: var(--print-form-padding);
+      border-top: var(--print-border);
+
+      /* Under the form title, like section titles of the other index types */
+      > .lx-expander-head .heading-4 {
+        font-weight: var(--print-font-weight-medium);
+      }
+
+      > .lx-body > .lx-form-section {
+        padding-top: var(--space-0);
+        border-top: none;
+      }
+    }
+    /** */
+
+
+    /** LxAppendableList, LxDataBlock */
+    .lx-data-block-wrapper,
+    .lx-data-block {
+      height: auto;
+      min-height: auto;
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+    }
+    .lx-data-block-header {
+      display: block;
+      height: auto;
+      min-height: auto;
+      padding: var(--space-0);
+      border: none;
+      break-after: avoid;
+
+      .lx-icons,
+      .lx-indications,
+      .additional-buttons {
+        display: none;
+      }
+
+      .lx-content {
+        display: block;
+        height: auto;
+        min-height: auto;
+        padding: var(--space-0);
+      }
+
+      .lx-primary.lx-title {
+        margin: var(--space-0);
+        white-space: normal;
+        overflow: visible;
+      }
+
+      .lx-secondary {
+        margin: var(--space-0);
+        white-space: normal;
+        overflow: visible;
+      }
+    }
+    .lx-data-block-content {
+      margin: var(--print-gap-container-title) var(--space-0) var(--space-0) var(--print-block-indent);
+      padding: var(--space-0);
+      border: none;
+    }
+    .lx-data-block-content > .lx-main {
+      padding: var(--space-0);
+    }
+    /* Collapsed blocks print only their header, as on screen */
+    .lx-data-block-content:has(> .lx-main[style*='display: none']) {
+      display: none;
+    }
+    .lx-data-block-wrapper + .lx-data-block-wrapper,
+    .lx-appendable-list-item + .lx-appendable-list-item {
+      margin-top: var(--print-gap-container-item);
+    }
+
+    .lx-appendable-list-item {
+      position: static;
+      transform: none;
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+    }
+    /* Without a header per item, a line like between form sections tells where the next one starts */
+    .lx-appendable-list.lx-region-component > .lx-appendable-list-item + .lx-appendable-list-item {
+      padding-top: var(--print-gap-container-item);
+      border-top: var(--print-border);
+    }
+    .lx-appendable-list:has(> .lx-appendable-list-item > .lx-data-block-selected) {
+      > .lx-appendable-list-item {
+        display: none;
+      }
+
+      > .lx-appendable-list-item:has(> .lx-data-block-selected) {
+        display: block;
+      }
+    }
+    /** */
+
+    /** LxBadge */
+    .lx-badge {
+      display: contents;
+      width: auto;
+      margin: var(--space-0);
+      padding: var(--space-0);
+      border: none;
+      background: none;
+
+      > * {
+        display: none;
+      }
+
+      .lx-badge-text {
+        display: block;
+        text-align: start;
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight);
+
+        &::before {
+          content: '(';
+          margin-left: 1ch;
+        }
+        &::after {
+          content: ')';
+        }
+      }
+
+      &.lx-badge-empty {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxStateDisplay */
+    .lx-state {
+      display: inline;
+      padding: var(--space-0);
+      border: none;
+      border-radius: 0;
+      background: none;
+    }
+    .lx-state-icon {
+      display: none;
+    }
+    .lx-state-text {
+      display: inline;
+      padding: var(--space-0);
+      border: none;
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+
+      &::before {
+        content: '(';
+      }
+      &::after {
+        content: ')';
+      }
+    }
+    /** */
+
+    /** LxSteps */
+    .lx-steps-container-wrapper > :not(.lx-steps-print) {
+      display: none;
+    }
+    .lx-steps-container-wrapper {
+      padding: var(--space-0);
+    }
+    .lx-steps-print {
+      margin: var(--space-0);
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+    }
+    /** */
+
+    /** LxToggle */
+    .lx-field-wrapper:has(.lx-toggle-wrapper) {
+      display: flex;
+      flex-direction: column;
+    }
+    .lx-toggle-wrapper *:is(.lx-toggle-appearance, svg) {
+      display: none;
+    }
+    .lx-toggle-wrapper,
+    .lx-toggle-wrapper *:has(.lx-toggle-text) {
+      display: contents;
+    }
+    .lx-toggle-text {
+      margin: var(--space-0);
+      padding: var(--space-0);
+      min-height: auto;
+      height: auto;
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+    }
+    .lx-toggle {
+      display: none;
+    }
+
+    .lx-toggle-text p.lx-data,
+    .lx-toggle-read-only {
+      font-weight: var(--print-font-weight-medium) !important; /* Is set as !important in lx-inputs */
+    }
+    /** */
+
+    /** LxIcon */
+    /** Only meaningful icons*/
+    .lx-icon[aria-hidden='true'],
+    svg[aria-hidden='true'] {
+      display: none;
+    }
+    /** */
+
+    /** LxFileUploader */
+    /* Only the uploaded files print, as a list of names; previews are for picking on screen */
+    .lx-file-upload-wrapper :is(.lx-draggable-wrapper, .lx-uploaded-file-preview-wrapper, .lx-file-indicators, .lx-list-item-actions) {
+      display: none;
+    }
+    /* Rows are sized for the hidden remove button */
+    .lx-file-upload-wrapper .lx-file-main-part {
+      min-height: auto;
+    }
+    /* A single uploader has no empty list, only the drop zone; like other empty inputs */
+    .lx-file-upload-wrapper.single:not(:has(.lx-file-wrapper))::after {
+      content: '—';
+      font-weight: var(--print-font-weight-medium);
+    }
+    /** */
+
+    /** LxInfoBox */
+    /* Its frame and icon keep the message apart from the content around it */
+    .lx-info-box {
+      padding: var(--print-form-padding);
+      border: var(--print-border);
+      break-inside: avoid;
+
+      > .lx-info-box-icon svg {
+        display: block;
+        fill: var(--print-color-data);
+      }
+
+      .lx-primary,
+      .lx-secondary {
+        overflow: visible;
+        white-space: normal;
+      }
+
+      .lx-primary {
+        font-weight: var(--print-font-weight-medium);
+      }
+
+      .lx-info-box-action-icon {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxFlag */
+    .lx-flag {
+      display: inline;
+      width: auto;
+      height: auto;
+
+      > * {
+        display: none;
+      }
+
+      &::after {
+        content: attr(aria-label);
+      }
+
+      /* Its name is already written next to it */
+      &[aria-hidden='true'],
+      &:has(+ .lx-data) {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxQr */
+    .lx-qr-wrapper svg {
+      rect {
+        fill: var(--print-color-white);
+      }
+      path {
+        fill: var(--print-color-data);
+      }
+    }
+    .lx-qr-wrapper > svg {
+      margin: var(--space-0500);
+      max-width: calc(100% - var(--space-1000));
+    }
+    /** */
+
+    /** LxCard */
+    .lx-card-wrapper {
+      break-inside: avoid;
+      height: auto;
+      min-height: auto;
+    }
+    .lx-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--print-gap-between-primary-and-secondary);
+      height: auto;
+      min-height: auto;
+      max-width: 100%;
+      padding: var(--print-gap-container-card);
+      border: var(--print-border);
+      transform: none;
+
+      .lx-card-face {
+        display: contents;
+        transform: none;
+        backface-visibility: visible;
+      }
+
+      p {
+        margin: var(--space-0);
+      }
+    }
+    /** */
+
+    /** LxRating */
+    .lx-ratings-wrapper div {
+      display: none;
+    }
+    /* A value like other inputs' */
+    .lx-ratings-wrapper > .lx-print {
+      font-weight: var(--print-font-weight-medium);
+    }
+    /* Table cells print regular */
+    .lx-data-grid .lx-grid-table .lx-ratings-wrapper > .lx-print {
+      font-weight: inherit;
+    }
+    /** */
+
+    /** LxDrawPad */
+    .lx-field-wrapper:has(.lx-drawpad-wrapper) {
+      width: fit-content;
+      max-width: 100%;
+    }
+    .lx-drawpad-wrapper .lx-embedded-toolbar {
+      display: none;
+    }
+    /* Frame keeps a drawing in one corner readable */
+    .lx-drawpad-wrapper .lx-canvas-element {
+      max-width: 100%;
+      border: var(--print-border);
+      print-color-adjust: exact;
+    }
+    /** */
+
+    /** LxVisualPicker */
+    /* A fixed palette, so the selection reads the same whatever the screen theme: light regions, black selection */
+    .lx-visual-picker-wrapper .visual-select-picture > svg {
+      fill: var(--print-color-gray-light);
+    }
+    .lx-visual-picker-wrapper svg .selected-visual,
+    .lx-visual-picker-wrapper svg #LV_Region > g.selected-visual path:not([id$='-safearea']) {
+      fill: var(--print-color-data);
+    }
+
+    .lx-visual-picker-wrapper {
+      .lx-content-switcher-wrapper {
+        display: none;
+      }
+
+      /* Sized for the screen's map; the printed map is smaller and the helper text would drift away from it */
+      .lx-visual-view-content {
+        min-height: auto;
+      }
+
+      .visual-select-picture svg {
+        max-width: 100%;
+        height: auto;
+        print-color-adjust: exact;
+      }
+
+      .lx-tag-set {
+        display: flex;
+        flex-direction: column;
+        margin-left: var(--print-marker-gap);
+
+        > .lx-tag {
+          display: list-item;
+          list-style: disc;
+          padding: var(--space-0);
+          height: auto;
+        }
+      }
+
+      .lx-flag {
+        /* Check if necessary */
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxPersonDisplay */
+    .lx-person-display-wrapper > div {
+      display: none;
+    }
+    .lx-person-display-wrapper > .lx-print {
+      display: block;
+    }
+    .lx-person-display-wrapper p {
+      margin: var(--space-0);
+    }
+    /** */
+
+    /** LxMap */
+    .lx-main:has(.lx-map-fullscreen) *,
+    .lx-main .lx-map-fullscreen .lx-component-toolbar {
+      display: none;
+    }
+    .lx-main *:has(.lx-map-fullscreen) {
+      display: contents;
+    }
+    .lx-main .lx-map-fullscreen,
+    .lx-main .lx-map-fullscreen * {
+      display: revert-layer;
+    }
+    /* As without full screen */
+    .lx-main .lx-map-fullscreen .leaflet-control-container {
+      display: none;
+    }
+    .leaflet-container {
+      max-width: 100%;
+      break-inside: avoid;
+      print-color-adjust: exact;
+    }
+    .lx-map.lx-map-fullscreen {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+    .lx-map[style*='--map-print-width'] .map-component {
+      width: var(--map-print-width) !important;
+      max-width: none;
+      height: var(--map-print-height) !important;
+      zoom: var(--map-print-zoom);
+    }
+    /** */
+
+    /** LxDayInput */
+    .lx-day-input-readonly-wrapper p {
+      margin: var(--space-0);
+    }
+    /** */
+
+    /** Virtualized rows (LxList, LxDataGrid, LxAppendableList) */
+    /* A real print lays out right after beforeprint, often before the component drops its virtualizer,
+       so the rows must flow even while they still carry the virtualizer's inline positions */
+    .lx-list-default:has(> li[data-index]),
+    .lx-grid-content-virtualized,
+    .lx-appendable-list-virtualized {
+      height: auto !important;
+    }
+    .lx-list-default > li[data-index],
+    .lx-grid-content-virtualized > .lx-grid-row,
+    .lx-appendable-list-virtualized > .lx-appendable-list-item {
+      position: static !important;
+      transform: none !important;
+    }
+    /** */
+
+    /** LxList */
+    .tree-list-wrapper,
+    .lx-list,
+    .list-draggable-area {
+      gap: var(--print-list-row-gap) var(--print-list-column-gap);
+
+      * {
+        margin: var(--space-0);
+        padding: var(--space-0);
+      }
+      .lx-list-item-container {
+        border: none;
+        break-inside: avoid;
+      }
+    }
+
+    /* The screen drops to one column below 800px, which a page always is; keep the list's own count */
+    .lx-list-default:is(.lx-list-2, .lx-list-3),
+    .lx-list:is(.lx-list-2, .lx-list-3) > .list-draggable-area {
+      display: grid;
+      align-items: start;
+
+      > * {
+        width: auto;
+        max-width: none;
+      }
+    }
+    .lx-list-default.lx-list-2,
+    .lx-list.lx-list-2 > .list-draggable-area {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lx-list-default.lx-list-3,
+    .lx-list.lx-list-3 > .list-draggable-area {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* The screen's row height is for the toggle and checkbox */
+    .lx-list-item-container,
+    .lx-list-item header {
+      min-height: auto;
+    }
+
+    /* A checked control would repeat the name in its narrow column */
+    .lx-list-item-container > :is(.lx-checkbox-wrapper, .lx-radio-button-wrapper, .lx-checkbox-placeholder) {
+      display: none;
+    }
+
+    /* A selection in any group means only the selected items print, so groups without one go too */
+    .lx-list-wrapper:has(.lx-list-item.lx-selected) {
+      .lx-list-item-container,
+      .lx-expander:not(:has(.lx-list-item.lx-selected)) {
+        display: none;
+      }
+
+      .lx-list-item-container:has(.lx-list-item.lx-selected) {
+        display: grid;
+      }
+    }
+
+    article:has(> .tree-list-wrapper) {
+      margin-left: var(--space-0);
+    }
+
+    .tree-list-wrapper {
+      .tree-list,
+      .tree-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--print-gap-block);
+      }
+
+      .tree-item {
+        margin-left: var(--print-block-indent);
+      }
+
+      .tree-item-body {
+        min-height: auto;
+      }
+
+      /* Only the selected items, under the parents that show where they are */
+      .tree-list:has(.lx-list-item.lx-selected) .tree-item:not(:has(.lx-list-item.lx-selected)) {
+        display: none;
+      }
+
+      .tree-list-small {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxErrorPage */
+    /* Under the page's own title the error is a section of it */
+    .lx-main:has(> .lx-page-header h1) .lx-error-landing .heading-1 {
+      font-size: var(--print-font-size-h2);
+      margin: var(--print-gap-before-h2) var(--space-0) var(--print-gap-after-h2) var(--space-0);
+    }
+    /** */
+
+    /** LxDashboard, LxTile */
+    /* Tiles print like list items, in the dashboard's columns */
+    .lx-dashboard:has(> .lx-tile-wrapper) {
+      grid-template-rows: none;
+      gap: var(--print-list-row-gap) var(--print-list-column-gap);
+    }
+    .lx-tile-wrapper {
+      grid-row: auto;
+      min-height: auto;
+    }
+    .lx-tile {
+      min-height: auto;
+      padding: var(--space-0);
+      border: none;
+      break-inside: avoid;
+
+      > header {
+        display: block;
+      }
+
+      .lx-primary {
+        margin: var(--space-0);
+      }
+
+      .lx-secondary {
+        margin: var(--print-gap-between-primary-and-secondary) var(--space-0) var(--space-0);
+      }
+
+      .lx-tile-icon {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxMasterDetail */
+    .lx-master-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--print-gap-block);
+
+      * {
+        margin: var(--space-0);
+        padding: var(--space-0);
+      }
+
+      .lx-master,
+      .lx-master *:has(header),
+      .lx-master header {
+        display: contents;
+      }
+
+      .lx-master {
+        li {
+          order: 1;
+          display: flex;
+          flex-direction: column;
+
+          .lx-primary {
+            font-size: var(--print-font-size);
+            font-weight: var(--print-font-weight-bold);
+          }
+        }
+
+        li:has(.lx-selected) ~ li {
+          order: 3;
+        }
+      }
+
+      > .lx-detail {
+        order: 2;
+        margin-top: calc(var(--space-0500) * -1);
+        margin-left: var(--print-block-indent);
+        border: none;
+
+        .lx-form-section {
+          display: flex;
+          flex-direction: column;
+          gap: var(--print-gap-block);
+        }
+
+        > .lx-empty-state-wrapper {
+          display: none;
+        }
+      }
+    }
+    /** */
+
+    /** LxDataGrid */
+    /* Hidden on screen too, unless all columns are shown */
+    .lx-data-grid-wrapper:not(:has(.lx-data-grid-full)) .lx-appendable-list .lx-row.lx-cell-extra {
+      display: none;
+    }
+    /* Values stand out from their labels, as in forms; on screen only some column kinds are bold */
+    .lx-data-grid-wrapper .lx-appendable-list .lx-row > .lx-content-aligned,
+    .lx-data-grid-wrapper .lx-appendable-list .lx-row > .lx-content-aligned * {
+      font-weight: var(--print-font-weight-medium);
+    }
+    .lx-data-grid-wrapper {
+      .lx-grid-header-wrapper {
+        position: initial;
+      }
+      p {
+        margin: var(--space-0);
+      }
+    }
+    .lx-data-grid-table-wrapper {
+      border: none;
+    }
+
+    /* The narrow print width hits the screen rules that hide the table; the component picks the layout instead */
+    .lx-data-grid-wrapper:not(:has(.lx-appendable-list-wrapper)) {
+      .lx-data-grid {
+        display: block;
+        overflow: visible;
+      }
+
+      /* Chrome doesn't grow a grid for rows pushed to the next page; a table does, and repeats its header */
+      .lx-data-grid .lx-grid-table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .lx-data-grid .lx-grid-header-row {
+        display: table-header-group;
+      }
+      .lx-data-grid .lx-grid-content {
+        display: table-row-group;
+      }
+      .lx-data-grid div.lx-grid-row {
+        display: table-row;
+      }
+      .lx-data-grid :is(.lx-cell, .lx-cell-header):not(.lx-cell-action, .lx-cell-selector) {
+        display: table-cell;
+      }
+
+      /* A clipped cell lets its column shrink below the content; paper can't scroll to the rest */
+      .lx-data-grid .lx-cell,
+      .lx-data-grid .lx-cell .lx-data,
+      .lx-data-grid .lx-cell-header .lx-primary {
+        overflow: visible;
+        text-overflow: clip;
+      }
+    }
+
+    .lx-grid-header-wrapper {
+      display: none;
+    }
+    /* On screen the grid is pulled up under the sticky header; without it, its own header row must sit in place */
+    .lx-data-grid-wrapper.lx-grid-has-sticky-header .lx-data-grid {
+      margin-top: var(--space-0);
+    }
+
+    .lx-data-grid-wrapper footer * {
+      display: none;
+    }
+    .lx-data-grid-wrapper footer *:has(.count-display) {
+      display: contents;
+    }
+    .lx-data-grid-wrapper footer .count-display {
+      display: contents;
+
+      > span {
+        display: block;
+        margin-top: var(--print-gap-container-title);
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight);
+        break-before: avoid;
+      }
+    }
+
+    .lx-cell-action,
+    .lx-cell-selector {
+      display: none;
+    }
+    .lx-data-grid :is(.lx-grid-table, .lx-grid-content, .lx-grid-row, .lx-grid-header-row) {
+      gap: var(--space-0);
+      border: none;
+    }
+    .lx-data-grid :is(.lx-grid-row, .lx-grid-header-row) {
+      margin: var(--space-0);
+      break-inside: avoid;
+    }
+    .lx-data-grid .lx-grid-header-row {
+      break-after: avoid;
+    }
+    /* The header keeps the first row with it; the last row is never left alone on a page */
+    .lx-data-grid .lx-grid-content > .lx-grid-row:last-child {
+      break-before: avoid;
+    }
+    .lx-data-grid-wrapper .lx-data-block-header {
+      break-after: avoid;
+    }
+    /* The title and description start at the table's edge */
+    .lx-data-grid-wrapper > header {
+      padding-left: var(--space-0);
+      padding-right: var(--space-0);
+    }
+    .lx-data-grid :is(.lx-cell, .lx-cell-header) {
+      width: auto;
+      /* Scrollable grids' screen minimums would push columns off the paper */
+      min-width: 0;
+      max-width: none;
+      justify-self: stretch;
+      padding: var(--print-form-padding);
+      height: auto;
+      min-height: auto;
+      border: none;
+      border-right: var(--print-border);
+      border-bottom: var(--print-border);
+      font-size: var(--print-font-size);
+      font-weight: var(--print-font-weight);
+    }
+    .lx-data-grid :is(.lx-cell, .lx-cell-header):is(:first-child, .lx-category-displayer:first-child + *, .lx-cell-selector + *) {
+      border-left: var(--print-border);
+    }
+    /* Stronger than the first cell's left border */
+    .lx-data-grid .lx-grid-table .lx-grid-header-row > .lx-cell-header {
+      border: none;
+      font-weight: var(--print-font-weight-bold);
+      /* A long title wraps upwards, so short ones stay on the line above the table */
+      vertical-align: bottom;
+      align-self: end;
+    }
+    .lx-data-grid .lx-grid-content > .lx-grid-row:first-child > .lx-cell {
+      border-top: var(--print-border);
+    }
+    .lx-data-grid .lx-cell-header-sort-button {
+      padding: var(--space-0);
+    }
+    /* The narrow paper width hits the screen rule that left-aligns numbers; headers follow their column */
+    .lx-data-grid :is(.lx-cell, .lx-cell-header).lx-cell-number:not(.lx-cell-number-left) {
+      text-align: right;
+
+      .lx-cell-header-sort-button {
+        justify-content: flex-end;
+      }
+    }
+
+    .lx-data-grid .lx-grid-content:has(> .lx-grid-row.lx-selected) > .lx-grid-row:not(.lx-selected) {
+      display: none;
+    }
+    /** */
+
+    /** LxDataVisualizer */
+    .lx-data-visualizer {
+      .lx-legend {
+        display: none;
+      }
+
+      :is(.bar, .lx-target, .lx-target-header) {
+        print-color-adjust: exact;
+      }
+
+      .lx-target-header {
+        background-color: var(--print-color-data);
+
+        .target-value {
+          color: var(--print-color-white);
+        }
+      }
+      .lx-target-wrapper-multiple > .lx-target-header {
+        border: var(--border-width-2) solid var(--print-color-data);
+        background-color: var(--print-color-white);
+      }
+
+      .lx-target {
+        background-color: var(--print-color-data);
+      }
+
+      .bar {
+        background-color: var(--print-color-gray);
+
+        p {
+          margin: var(--space-0);
+          color: var(--print-color-white);
+        }
+
+        &.text-outside p {
+          color: var(--print-color-data);
+        }
+      }
+      /* The screen's offset is its own bar width; paper bars are narrower */
+      .lx-bars-horizontal :is(.bar, .sub-bar).text-outside > p {
+        padding-left: calc(100% + var(--space-0500));
+      }
+
+      .lx-data-grid-wrapper {
+        p {
+          margin: var(--space-0);
+        }
+
+        svg {
+          display: none;
+        }
+
+        /* The colour icon column; stronger than the printed table's cell rule */
+        .lx-data-grid .lx-grid-table :is(.lx-cell, .lx-cell-header).lx-cell-xs {
+          display: none;
+        }
+
+        .lx-data-grid .lx-grid-table > .lx-grid-content {
+          border: var(--print-border);
+        }
+        .lx-data-grid :is(.lx-cell, .lx-cell-header) {
+          border-left: none;
+          border-right: none;
+        }
+        .lx-data-grid .lx-cell-header,
+        .lx-data-grid .lx-cell-header .lx-primary {
+          font-weight: var(--print-font-weight);
+        }
+        .lx-data-grid .lx-cell-clickable {
+          font-weight: var(--print-font-weight);
+          text-decoration: none;
+        }
+      }
+
+      .lx-appendable-list-wrapper {
+        display: none;
+      }
+
+      /* No colours on paper: the map like LxVisualPicker, charts in black and gray */
+      svg {
+        print-color-adjust: exact;
+      }
+      .lx-latvia-visualizer > svg {
+        fill: var(--print-color-gray-light);
+      }
+      /* Regions with data are coloured inline */
+      .lx-latvia-visualizer #LV_Region [style*='fill']:not([style*='inherit']) {
+        fill: var(--print-color-data) !important;
+      }
+      .lx-line-grid {
+        stroke: var(--print-color-gray-light);
+      }
+      .lx-line-path {
+        stroke: var(--print-color-data);
+      }
+      .lx-line-point-ring {
+        fill: var(--print-color-data);
+      }
+      .lx-line-point-center {
+        fill: var(--print-color-white);
+      }
+      .lx-gauge-value {
+        fill: var(--print-color-data);
+      }
+      .lx-gauge-end-marker {
+        display: none;
+      }
+      .lx-gauge-chart .is-progress .lx-ring-path {
+        stroke: var(--print-color-gray);
+      }
+      .lx-gauge-chart .is-goal .lx-ring-path {
+        stroke: var(--print-color-gray-light);
+      }
+      .lx-donut-visualizer .lx-ring-path {
+        fill: var(--print-color-gray);
+      }
+
+      .targets-list {
+        display: none;
+      }
+
+      .lx-statusbar {
+        display: none;
+      }
+    }
+    /* ... */
+    /** */
+
+    /** LxTabControl */
+    .lx-tab-control > .lx-tab-wizard-toolbar .lx-tab {
+      display: none;
+    }
+    .lx-tab-control > .lx-tab-wizard-toolbar .lx-tab.lx-selected {
+      display: block;
+      border-bottom: none;
+    }
+    /* The toolbar's bottom line and shadow are pseudo-elements, which the frame reset doesn't reach */
+    .lx-tab-wizard-toolbar::before,
+    .lx-tab-wizard-toolbar::after,
+    .lx-tab-wizard-toolbar *::before,
+    .lx-tab-wizard-toolbar *::after {
+      content: none;
+    }
+    /** */
+
+    /** LxForm */
+    /* Grid containers ignore break-after, so the header could be left alone at a page end */
+    .lx-form-grid {
+      display: block;
+      border: none;
+      padding: var(--space-0);
+      overflow: visible;
+    }
+
+    .lx-form-grid > .lx-index,
+    .lx-form-grid-footer,
+    .lx-form-grid-header > :not(.lx-group),
+    .lx-form-grid-header > .lx-group:not(.lx-primary, .pre-header-group, .post-header-group),
+    .lx-form-section > header > div:has(.lx-button, .lx-dropdown-menu) {
+      display: none;
+    }
+
+    /* The title, then the pre- and post-header on one line under it */
+    .lx-form-grid-header {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-0250);
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      > .lx-group {
+        display: block;
+        height: auto;
+        min-height: auto;
+        padding: var(--space-0);
+      }
+
+      position: static;
+      height: auto;
+      min-height: auto;
+      padding: var(--space-0);
+      margin: var(--space-0) var(--space-0) var(--print-gap-after-h3);
+      border: none;
+      break-after: avoid;
+
+      > .lx-primary {
+        order: -1;
+        flex-basis: 100%;
+      }
+
+      .lx-toolbar-chip {
+        margin: var(--space-0);
+        padding: var(--space-0);
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight);
+      }
+
+      > .lx-primary .lx-toolbar-chip {
+        font-weight: var(--print-font-weight-bold);
+      }
+    }
+
+    .lx-form-section {
+      display: grid;
+      min-height: auto;
+      gap: var(--print-form-row-gap) var(--print-form-column-gap);
+      align-items: start;
+      margin: var(--space-0) var(--space-0) var(--print-form-section-gap);
+      padding: var(--print-form-padding) var(--space-0) var(--space-0);
+      border: none;
+      border-top: var(--print-border);
+
+      &:last-child {
+        margin-bottom: var(--space-0);
+      }
+
+      &::before {
+        content: none;
+      }
+
+      > header {
+        display: block;
+        grid-column: 1 / -1;
+        padding: var(--space-0);
+        break-after: avoid;
+
+        /* Below the form title, as in the spec; like the selected tab's name */
+        .heading-3 {
+          margin: var(--space-0);
+          font-size: var(--print-font-size);
+          font-weight: var(--print-font-weight-medium);
+        }
+      }
+    }
+
+    .lx-form-section-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lx-form-section-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lx-form-section-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lx-form-section-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lx-form-section-8 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .lx-form-section {
+      .lx-row-column-2 {
+        grid-column: span 2 / auto;
+      }
+      .lx-row-column-3 {
+        grid-column: span 3 / auto;
+      }
+      .lx-row-column-4 {
+        grid-column: span 4 / auto;
+      }
+      .lx-row-column-6 {
+        grid-column: span 6 / auto;
+      }
+      .lx-row-column-8 {
+        grid-column: span 8 / auto;
+      }
+    }
+
+    .lx-form-section > .lx-row {
+      display: block;
+      min-height: auto;
+      padding: var(--space-0);
+      border: none;
+      break-inside: avoid;
+    }
+    /* A row taller than a page would be pushed whole to the next one, leaving this one empty; a row without a label has nothing to keep together */
+    .lx-form-section > .lx-row:not(:has(> .lx-row-header)),
+    .lx-form-section > .lx-row:has(
+        .lx-list-wrapper,
+        .tree-list-wrapper,
+        .lx-data-grid-wrapper,
+        .lx-appendable-list-wrapper,
+        .lx-value-picker-print-wrapper
+      ) {
+      break-inside: auto;
+
+      > .lx-row-header {
+        break-after: avoid;
+      }
+    }
+
+    .lx-row-header {
+      min-height: auto;
+      padding: var(--space-0);
+
+      svg {
+        display: none;
+      }
+    }
+
+    /* Nested forms follow their container's spacing, not the page-level form layout */
+    :is(.lx-data-block-content, .lx-appendable-list, .lx-master-detail, :not(.lx-main) > .lx-expander > .lx-body) .lx-form-section {
+      gap: var(--print-container-row-gap) var(--print-container-column-gap);
+      padding: var(--space-0);
+      border-top: none;
+    }
+
+    .lx-form-grid > .lx-tab-wizard {
+      > .lx-tab-wizard-toolbar {
+        display: block;
+        position: static;
+        height: auto;
+        min-height: auto;
+        margin: var(--space-0) var(--space-0) var(--print-form-section-gap);
+        padding: var(--space-0);
+        border: none;
+
+        * {
+          height: auto;
+          min-height: auto;
+          margin: var(--space-0);
+          padding: var(--space-0);
+        }
+
+        svg,
+        .lx-tab,
+        .lx-group,
+        .lx-dropdown-container {
+          display: none;
+        }
+
+        *:has(.lx-tab.lx-selected) {
+          display: contents;
+        }
+
+        .lx-tab.lx-selected {
+          display: block;
+          border: none;
+          font-size: var(--print-font-size);
+          font-weight: var(--print-font-weight-medium);
+        }
+      }
+
+      > .lx-tab-wizard-body {
+        padding: var(--space-0);
+        border: none;
+      }
+
+      /* The selected tab or the step line above already names the section */
+      .lx-form-section > header {
+        display: none;
+      }
+    }
+
+    .lx-form-grid > .lx-main > .lx-expander > .lx-body,
+    .lx-form-grid > .lx-tab-wizard .lx-expander > .lx-body {
+      padding: var(--space-0);
+    }
+    /**  */
+
+    /** LxFilters */
+    .lx-filter .lx-filter-form {
+      display: block;
+      margin: var(--space-0);
+      padding: var(--space-0);
+
+      > .lx-button-set {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxChat */
+    /* A transcript, like a data block: each person above their messages, which sit indented under them */
+    .lx-chat-wrapper {
+      height: auto;
+
+      /* Scroll shadows */
+      &::before,
+      .lx-chat-footer::before {
+        display: none;
+      }
+      .lx-chat-bubble .lx-article {
+        > :first-child {
+          margin-top: var(--space-0);
+        }
+        > :last-child {
+          margin-bottom: var(--space-0);
+        }
+      }
+
+      .lx-chat-message-list {
+        display: block;
+        overflow: visible;
+        padding: var(--space-0);
+      }
+      .lx-chat-message-list-items {
+        gap: var(--print-gap-block);
+      }
+      .lx-chat-user-messages-group {
+        gap: var(--print-container-row-gap);
+      }
+      .lx-chat-bubble-wrapper {
+        max-width: none;
+        margin: var(--space-0);
+        gap: var(--print-container-row-gap);
+      }
+      :is(.lx-chat-bubble-content, .lx-chat-bubble-time) {
+        margin-left: var(--print-block-indent);
+        text-align: left;
+      }
+      .lx-chat-bubble {
+        min-height: auto;
+      }
+      .lx-chat-bubble .lx-list-item > header {
+        padding: var(--space-0);
+      }
+      :is(.lx-chat-footer, .lx-chat-scroll-down, .lx-chat-message-list-items > li:has(.lx-chat-status)) {
+        display: none;
+      }
+    }
+    /** */
+
+    /** LxModal */
+    .lx-layout:has(.lx-modal) > * {
+      display: none;
+    }
+    .lx-layout:has(.lx-modal) > .lx-main {
+      display: contents;
+    }
+    .lx-layout:has(.lx-modal) > .lx-main > :is(div, .lx-page-header) {
+      display: none;
+    }
+    #modals {
+      &:has(.lx-modal) {
+        display: block;
+      }
+      /*** Each open modal is its own child; only the topmost one prints */
+      > div {
+        display: none;
+      }
+      > div:has(.lx-modal) {
+        display: block;
+      }
+      > div:has(~ div .lx-modal) {
+        display: none;
+      }
+      /*** */
+      .lx-curtain {
+        display: contents;
+      }
+      /* The native kind is reopened as a non-modal dialog for print, so it can sit in the page */
+      dialog.lx-modal {
+        position: static;
+        max-width: none;
+        padding: var(--space-0);
+        border: none;
+        box-shadow: none;
+        background: none;
+        color: inherit;
+      }
+
+      :is(.lx-curtain > .lx-modal, dialog.lx-modal) {
+        width: 100%;
+        /* The screen's mobile modal fills the viewport, which would push an empty page after it */
+        height: auto;
+        min-height: auto;
+        max-height: none;
+        margin: var(--space-0);
+
+        > header {
+          display: block;
+          height: auto;
+          min-height: auto;
+          padding: var(--space-0);
+          margin: var(--space-0) var(--space-0) var(--print-gap-after-h2);
+
+          /* LxDialog keeps its title next to the illustration, inside the screen's padding */
+          > .lx-dialog-header-content {
+            display: block;
+            padding: var(--space-0);
+          }
+
+          > .lx-primary,
+          > .lx-dialog-header-content > .lx-primary {
+            display: block;
+            margin: var(--space-0);
+            padding: var(--space-0);
+            font-size: var(--print-font-size-h2);
+            font-weight: var(--print-font-weight-medium);
+            white-space: normal;
+            overflow: visible;
+          }
+        }
+
+        > article {
+          padding: var(--space-0);
+        }
+
+        > footer {
+          display: none;
+        }
+      }
+    }
+    /** */
+  }
+
+  .lx.no-scroll-mobile-pickers,
+  .lx.no-scroll-modal {
+    overflow: auto;
+  }
+  .lx {
+    background-color: transparent;
+  }
+}
+
+/* Opt-in for app layouts: Chrome moves a whole grid to the next page instead of splitting it between rows */
+@media print {
+  .lx #app .lx-print-block {
+    display: block;
+
+    > * + * {
+      margin-top: var(--print-gap-block);
+    }
+  }
+}
+
+/* Check if required */
+@media print {
+  #app {
+    .lx-search-wrapper {
+      display: none;
+    }
+
+    .lx-field-wrapper:has(.lx-search-input) {
+      display: none;
+    }
+
+    .lx-layout > footer {
+      display: none;
+    }
+
+    .lx-form-grid > footer {
+      display: none;
+    }
+  }
+}
+
+/* LxPortal specific */
+@media print {
+  .demo-menu {
+    display: none;
+  }
+
+  .lx #app .illustration {
+    * {
+      fill: revert-layer;
+    }
+
+    .component-svg svg {
+      width: 100%;
+      height: auto;
+    }
+  }
+}

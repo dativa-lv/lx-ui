@@ -17,6 +17,13 @@ describe('MyComponent', () => {
   });
 
   describe('Props', () => {
+    test('readOnly shows only the value, without the editor', () => {
+      wrapper = mount(LxTextArea, { props: { readOnly: true, modelValue: 'Text' } });
+
+      expect(wrapper.find('p.lx-data').text()).toBe('Text');
+      expect(wrapper.find('textarea').exists()).toBe(false);
+    });
+
     test('should have the correct default props', () => {
       wrapper = mount(LxTextArea);
 

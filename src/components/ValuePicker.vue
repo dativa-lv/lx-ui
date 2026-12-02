@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref, inject, watch } from 'vue';
 import { generateUUID, stringifyItemsByIdAttribute } from '@/utils/stringUtils';
-import { getDisplayTexts, isNil } from '@/utils/generalUtils';
+import { clampText, getDisplayTexts, isNil } from '@/utils/generalUtils';
+import LxEmptyValue from '@/components/EmptyValue.vue';
 
 import LxValuePickerDefault from '@/components/valuePickers/Default.vue';
 import LxValuePickerDropDown from '@/components/valuePickers/DropDown.vue';
@@ -9,6 +10,7 @@ import LxValuePickerTileTag from '@/components/valuePickers/TileTag.vue';
 import LxValuePickerRotator from '@/components/valuePickers/Rotator.vue';
 import LxValuePickerIndicator from '@/components/valuePickers/Indicator.vue';
 import LxValuePickerHorizontal from '@/components/valuePickers/Horizontal.vue';
+import usePrintMode from '@/hooks/usePrintMode';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 
 const props = defineProps({
@@ -188,6 +190,36 @@ const model = computed({
   },
 });
 
+const printMode = usePrintMode();
+
+const DROPDOWN_VARIANTS = new Set(['dropdown', 'dropdown-custom']);
+
+// Variants that show item descriptions on screen
+const DESCRIBED_VARIANTS = new Set(['default', 'default-custom', 'tiles', 'tiles-custom']);
+
+// Read-only and dropdown items aren't seen on screen, so nothing selected prints as an empty value
+const printsEmpty = computed(() => props.readOnly || DROPDOWN_VARIANTS.has(props.variant));
+
+// Reads the model directly, since the variants can write it
+const printItems = computed(() => {
+  const selectedIds = new Set(
+    [model.value]
+      .flat()
+      .filter((id) => !isNil(id) && id !== '')
+      .map(String)
+  );
+  const items = stringifiedItems.value || [];
+  if (!selectedIds.size && printsEmpty.value) return [];
+  const selectedItems = selectedIds.size
+    ? items.filter((item) => selectedIds.has(String(item[props.idAttribute])))
+    : items;
+  const described = DESCRIBED_VARIANTS.has(props.variant);
+  return selectedItems.map((item) => ({
+    name: item[props.nameAttribute],
+    description: described ? item[props.descriptionAttribute] : null,
+  }));
+});
+
 const rowId = inject('rowId', ref(null));
 const labelledBy = computed(() => props.labelId || rowId.value);
 
@@ -227,227 +259,243 @@ useBuilderRegistration('LxValuePicker', props, { texts: textsDefault });
       :data-id="id"
       :data-state="dataState"
     >
-      <LxValuePickerDefault
-        v-if="variant === 'default' || variant === 'default-custom'"
-        :role="selectionKind === 'single' ? 'radiogroup' : 'group'"
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :has-search="hasSearch"
-        v-model:searchString="reactiveSearchString"
-        :always-as-array="alwaysAsArray"
-        :nullable="nullable"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :variant="variant"
-        :search-attributes="searchAttributes"
-        :hasSelectAll="hasSelectAll"
-        :labelId="labelledBy"
-        :stickyToolbar="stickyToolbar"
-      >
-        <template v-slot:customItem="slotData" v-if="$slots.customItem">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerDefault>
+      <div v-if="printMode" class="lx-value-picker-print-wrapper">
+        <ul class="lx-column-read-only-data">
+          <li v-for="(item, index) in printItems" :key="index">
+            {{ item.name }}
+            <p v-if="item.description" class="lx-description">{{ item.description }}</p>
+          </li>
+        </ul>
+        <p v-if="!printItems.length && printsEmpty" class="lx-data">
+          <LxEmptyValue :texts="{ emptyValue: displayTexts.emptyValue }" />
+        </p>
+        <div v-if="printMode && !readOnly && !invalid && helperText" class="lx-helper-text">
+          {{ clampText(helperText) }}
+        </div>
+      </div>
+      <template v-else>
+        <LxValuePickerDefault
+          v-if="variant === 'default' || variant === 'default-custom'"
+          :role="selectionKind === 'single' ? 'radiogroup' : 'group'"
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :has-search="hasSearch"
+          v-model:searchString="reactiveSearchString"
+          :always-as-array="alwaysAsArray"
+          :nullable="nullable"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :variant="variant"
+          :search-attributes="searchAttributes"
+          :hasSelectAll="hasSelectAll"
+          :labelId="labelledBy"
+          :stickyToolbar="stickyToolbar"
+        >
+          <template v-slot:customItem="slotData" v-if="$slots.customItem">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerDefault>
 
-      <LxValuePickerDropDown
-        v-if="variant === 'dropdown' || variant === 'dropdown-custom'"
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :has-search="hasSearch"
-        v-model:searchString="reactiveSearchString"
-        :always-as-array="alwaysAsArray"
-        :nullable="nullable"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :variant="variant"
-        :search-attributes="searchAttributes"
-        :hasSelectAll="hasSelectAll"
-        :labelId="labelledBy"
-      >
-        <template v-slot:customItemDropdown="slotData">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerDropDown>
+        <LxValuePickerDropDown
+          v-if="variant === 'dropdown' || variant === 'dropdown-custom'"
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :has-search="hasSearch"
+          v-model:searchString="reactiveSearchString"
+          :always-as-array="alwaysAsArray"
+          :nullable="nullable"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :variant="variant"
+          :search-attributes="searchAttributes"
+          :hasSelectAll="hasSelectAll"
+          :labelId="labelledBy"
+        >
+          <template v-slot:customItemDropdown="slotData">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerDropDown>
 
-      <LxValuePickerTileTag
-        v-if="
-          variant === 'tiles' ||
-          variant === 'tags' ||
-          variant === 'tiles-custom' ||
-          variant === 'tags-custom'
-        "
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :variant="variant"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :always-as-array="alwaysAsArray"
-        :has-search="hasSearch"
-        v-model:searchString="reactiveSearchString"
-        :nullable="nullable"
-        :standalone="standalone"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :search-attributes="searchAttributes"
-        :hasSelectAll="hasSelectAll"
-        :labelId="labelledBy"
-        :stickyToolbar="stickyToolbar"
-      >
-        <template v-slot:customItem="slotData" v-if="$slots.customItem">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerTileTag>
+        <LxValuePickerTileTag
+          v-if="
+            variant === 'tiles' ||
+            variant === 'tags' ||
+            variant === 'tiles-custom' ||
+            variant === 'tags-custom'
+          "
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :variant="variant"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :always-as-array="alwaysAsArray"
+          :has-search="hasSearch"
+          v-model:searchString="reactiveSearchString"
+          :nullable="nullable"
+          :standalone="standalone"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :search-attributes="searchAttributes"
+          :hasSelectAll="hasSelectAll"
+          :labelId="labelledBy"
+          :stickyToolbar="stickyToolbar"
+        >
+          <template v-slot:customItem="slotData" v-if="$slots.customItem">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerTileTag>
 
-      <LxValuePickerRotator
-        v-if="variant === 'rotator' || variant === 'rotator-custom'"
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :variant="variant"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :always-as-array="alwaysAsArray"
-        :has-search="hasSearch"
-        :nullable="nullable"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :search-attributes="searchAttributes"
-        :labelId="labelledBy"
-      >
-        <template v-slot:customItem="slotData" v-if="$slots.customItem">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerRotator>
+        <LxValuePickerRotator
+          v-if="variant === 'rotator' || variant === 'rotator-custom'"
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :variant="variant"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :always-as-array="alwaysAsArray"
+          :has-search="hasSearch"
+          :nullable="nullable"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :search-attributes="searchAttributes"
+          :labelId="labelledBy"
+        >
+          <template v-slot:customItem="slotData" v-if="$slots.customItem">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerRotator>
 
-      <LxValuePickerIndicator
-        v-if="variant === 'indicator'"
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :iconAttribute="iconAttribute"
-        :iconSetAttribute="iconSetAttribute"
-        :categoryAttribute="categoryAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :variant="variant"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :always-as-array="alwaysAsArray"
-        :has-search="hasSearch"
-        v-model:searchString="reactiveSearchString"
-        :nullable="nullable"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :search-attributes="searchAttributes"
-        :hasSelectAll="hasSelectAll"
-        :labelId="labelledBy"
-        :stickyToolbar="stickyToolbar"
-      >
-        <template v-slot:customItem="slotData" v-if="$slots.customItem">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerIndicator>
+        <LxValuePickerIndicator
+          v-if="variant === 'indicator'"
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :iconAttribute="iconAttribute"
+          :iconSetAttribute="iconSetAttribute"
+          :categoryAttribute="categoryAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :variant="variant"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :always-as-array="alwaysAsArray"
+          :has-search="hasSearch"
+          v-model:searchString="reactiveSearchString"
+          :nullable="nullable"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :search-attributes="searchAttributes"
+          :hasSelectAll="hasSelectAll"
+          :labelId="labelledBy"
+          :stickyToolbar="stickyToolbar"
+        >
+          <template v-slot:customItem="slotData" v-if="$slots.customItem">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerIndicator>
 
-      <LxValuePickerHorizontal
-        v-if="variant === 'horizontal' || variant === 'horizontal-custom'"
-        :id="id"
-        v-model="model"
-        :items="stringifiedItems"
-        :idAttribute="idAttribute"
-        :nameAttribute="nameAttribute"
-        :descriptionAttribute="descriptionAttribute"
-        :groupId="groupId"
-        :selectionKind="selectionKind"
-        :disabled="disabled"
-        :required="isRequired"
-        :invalid="invalid"
-        :invalidation-message="invalidationMessage"
-        :helperText="helperText"
-        :helperTextKind="helperTextKind"
-        :texts="displayTexts"
-        :placeholder="placeholder"
-        :tooltip="tooltip"
-        :has-search="hasSearch"
-        v-model:searchString="reactiveSearchString"
-        :always-as-array="alwaysAsArray"
-        :nullable="nullable"
-        :readOnly="readOnly"
-        :readOnlyRenderType="readOnlyRenderType"
-        :variant="variant"
-        :search-attributes="searchAttributes"
-        :hasSelectAll="hasSelectAll"
-        :labelId="labelledBy"
-        :stickyToolbar="stickyToolbar"
-      >
-        <template v-slot:customItem="slotData" v-if="$slots.customItem">
-          <slot name="customItem" v-bind="slotData" />
-        </template>
-      </LxValuePickerHorizontal>
+        <LxValuePickerHorizontal
+          v-if="variant === 'horizontal' || variant === 'horizontal-custom'"
+          :id="id"
+          v-model="model"
+          :items="stringifiedItems"
+          :idAttribute="idAttribute"
+          :nameAttribute="nameAttribute"
+          :descriptionAttribute="descriptionAttribute"
+          :groupId="groupId"
+          :selectionKind="selectionKind"
+          :disabled="disabled"
+          :required="isRequired"
+          :invalid="invalid"
+          :invalidation-message="invalidationMessage"
+          :helperText="helperText"
+          :helperTextKind="helperTextKind"
+          :texts="displayTexts"
+          :placeholder="placeholder"
+          :tooltip="tooltip"
+          :has-search="hasSearch"
+          v-model:searchString="reactiveSearchString"
+          :always-as-array="alwaysAsArray"
+          :nullable="nullable"
+          :readOnly="readOnly"
+          :readOnlyRenderType="readOnlyRenderType"
+          :variant="variant"
+          :search-attributes="searchAttributes"
+          :hasSelectAll="hasSelectAll"
+          :labelId="labelledBy"
+          :stickyToolbar="stickyToolbar"
+        >
+          <template v-slot:customItem="slotData" v-if="$slots.customItem">
+            <slot name="customItem" v-bind="slotData" />
+          </template>
+        </LxValuePickerHorizontal>
+      </template>
     </div>
   </div>
 </template>

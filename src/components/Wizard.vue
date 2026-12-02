@@ -9,6 +9,7 @@ const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   modelValue: { type: String, default: null },
   items: { type: Array, default: () => [] },
+  texts: { type: Object, default: () => ({}) },
 });
 
 const emits = defineEmits(['update:modelValue']);
@@ -56,7 +57,13 @@ const modifiedItems = computed(() =>
   <div :id="id" class="lx-wizard lx-tab-wizard" :style="`${topOutOfBounds}`" ref="wizard">
     <header ref="wizardHeader" class="lx-tab-wizard-toolbar lx-shadow-bottom">
       <div class="lx-wizard-container lx-tab-wizard-container">
-        <LxSteps :id="`${id}-steps`" v-model="model" :items="modifiedItems" kind="compact" />
+        <LxSteps
+          :id="`${id}-steps`"
+          v-model="model"
+          :items="modifiedItems"
+          kind="compact"
+          :texts="texts"
+        />
       </div>
     </header>
 

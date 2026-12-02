@@ -4,6 +4,7 @@ import LxIcon from '@/components/Icon.vue';
 import LxLoader from '@/components/Loader.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import { generateUUID } from '@/utils/stringUtils';
+import { getDisplayTexts } from '@/utils/generalUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -17,7 +18,14 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
   busy: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
+  texts: { type: Object, default: () => ({}) },
 });
+
+const textsDefault = {
+  printStepLabel: 'Procesa posms:',
+};
+
+const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxSteps'));
 
 const emits = defineEmits(['update:modelValue']);
 const model = computed({
@@ -42,6 +50,18 @@ const isDisabledLoadingBusy = computed(() => {
   return ret;
 });
 
+const printStep = computed(() => {
+  const index = props.items?.findIndex((item) =>
+    model.value ? item[props.idAttribute] === model.value : item[props.stateAttribute] === 'current'
+  );
+  if (index === undefined || index < 0) return null;
+  const item = props.items[index];
+  return {
+    name: [item[props.nameAttribute], item[props.descriptionAttribute]].filter(Boolean).join('; '),
+    position: `${index + 1}/${props.items.length}`,
+  };
+});
+
 const fillingUp = computed(() => (myElement.value / props.items?.length) * 100);
 const color = ref('--color-brand');
 </script>
@@ -54,6 +74,10 @@ const color = ref('--color-brand');
     class="lx-steps-container-wrapper"
     :class="{ 'lx-steps-compact': kind === 'compact' }"
   >
+    <p v-if="printStep" class="lx-print lx-steps-print">
+      {{ displayTexts.printStepLabel }} <span class="lx-primary">{{ printStep.name }}</span>
+      {{ printStep.position }}
+    </p>
     <div v-if="kind === 'default'" class="lx-steps-slider">
       <div
         class="lx-steps-filled-slider"

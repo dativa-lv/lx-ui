@@ -1407,6 +1407,15 @@ describe('LxDateTimePicker', () => {
     readOnlyTest(wrapper);
   });
 
+  it('readOnly date-time without seconds', () => {
+    wrapper = mount(LxDateTimePicker, {
+      props: { readOnly: true, kind: 'date-time', modelValue: '2025-12-18T13:20' },
+      global: { stubs: ['router-link'], directives: { ClickAway: dummyClickAway } },
+    });
+
+    expect(wrapper.find('p.lx-data').text()).toContain('18.12.2025. 13:20');
+  });
+
   it('disabled', () => {
     expect(LxDateTimePicker).toBeTruthy();
 

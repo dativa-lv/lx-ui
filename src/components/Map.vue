@@ -3,7 +3,8 @@ import { computed, ref, shallowRef, watch, nextTick, onMounted, onUnmounted, pro
 import { useStorage } from '@vueuse/core';
 
 import { generateUUID } from '@/utils/stringUtils';
-import { getDisplayTexts } from '@/utils/generalUtils';
+import { getDisplayTexts, remToPx } from '@/utils/generalUtils';
+import usePrintMode, { PRINT_AREA_WIDTH_REM } from '@/hooks/usePrintMode';
 import { loadLibrary } from '@/utils/libLoader';
 
 import LxButton from '@/components/Button.vue';
@@ -264,9 +265,36 @@ const iconAnchor = [14, 30];
 const shadowAnchor = [10, 32];
 const popupAnchor = [2, -24];
 
+const wrapperRef = ref();
+const printMode = usePrintMode();
+const printSize = ref(null);
+
+// Leaflet keeps its tiles laid out for the screen size, so paper gets the screen view scaled down, not a cut-out of it
+watch(
+  printMode,
+  (printing) => {
+    const map = wrapperRef.value?.querySelector('.map-component');
+    const width = map?.offsetWidth;
+    printSize.value =
+      printing && width
+        ? {
+            width,
+            height: map.offsetHeight,
+            zoom: Math.min(1, remToPx(PRINT_AREA_WIDTH_REM) / width),
+          }
+        : null;
+  },
+  { flush: 'sync' }
+);
+
 const mapStyle = computed(() => ({
   '--map-grayscale': grayscaleRef.value / 100,
   colorScheme: props.ignoreThemeChange ? 'light' : null,
+  ...(printSize.value && {
+    '--map-print-width': `${printSize.value.width}px`,
+    '--map-print-height': `${printSize.value.height}px`,
+    '--map-print-zoom': printSize.value.zoom,
+  }),
 }));
 
 const location = ref();
@@ -471,8 +499,6 @@ const additionalOptionsGroups = computed(() => [
     label: displayTexts.value.grayscale,
   },
 ]);
-
-const wrapperRef = ref();
 </script>
 <template>
   <div

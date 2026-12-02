@@ -54,6 +54,8 @@ export const commonStyles = [
   'lx-chats',
   'lx-value-pickers',
   // add new style file names here (without .css extension)
+  // must stay last - print overrides
+  'lx-print',
 ];
 
 // Bundle-specific styles (combined with commonStyles)

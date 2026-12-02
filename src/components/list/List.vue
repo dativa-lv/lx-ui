@@ -16,6 +16,7 @@ import LxSkipLink from '@/components/SkipLink.vue';
 import LxToolbar from '@/components/Toolbar.vue';
 import TransitionGroupWrapper from '@/components/TransitionGroupWrapper.vue';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import { generateUUID, foldToAscii, stringifyItemsByIdAttribute } from '@/utils/stringUtils';
 import { lxDevUtils } from '@/utils';
 import { focusNextFocusableElement, getDisplayTexts } from '@/utils/generalUtils';
@@ -321,9 +322,13 @@ const normalizedListType = computed(() => {
   return '1';
 });
 
+const printMode = usePrintMode();
+
+// Print needs every row in the document, not only the ones in view
 const wantsDefaultListVirtualization = computed(
   () =>
     props.hasVirtualization &&
+    !printMode.value &&
     props.kind === 'default' &&
     !props.groupDefinitions &&
     normalizedListType.value === '1'

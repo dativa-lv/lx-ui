@@ -14,6 +14,7 @@ import { logWarn } from '@/utils/devUtils';
 import { pluralize } from '@/utils/format/plural';
 import { hasOverflow } from '@/utils/overflowUtils';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import { DURATION_CONVERSION } from '@/constants';
 
 const props = defineProps({
@@ -111,6 +112,9 @@ const SEGMENTED_FIELDS_CONFIG = {
 };
 
 const durationInputWrapper = ref(null);
+
+const printMode = usePrintMode();
+const innerReadOnly = computed(() => props.readOnly || printMode.value);
 
 const isResponsive = ref(false);
 
@@ -597,11 +601,16 @@ const dataState = computed(() =>
         `lx-duration-kind-${kind}`,
         `lx-duration-variant-${variant}`,
         { 'lx-duration-responsive': isResponsive },
-        { 'lx-read-only': readOnly },
+        { 'lx-read-only': innerReadOnly },
       ]"
     >
       <div class="lx-duration-container">
-        <p v-if="readOnly" class="lx-data" v-tooltip="computedTitle" :aria-labelledby="labelledBy">
+        <p
+          v-if="innerReadOnly"
+          class="lx-data"
+          v-tooltip="computedTitle"
+          :aria-labelledby="labelledBy"
+        >
           <LxEmptyValue v-if="!result" :texts="{ emptyValue: displayTexts.emptyValue }" />
           <span v-else>{{ result }}</span>
         </p>
@@ -691,7 +700,7 @@ const dataState = computed(() =>
           {{ infoText }}
         </div>
 
-        <div v-if="result && !readOnly && kind === 'label'" class="lx-duration-result-label">
+        <div v-if="result && !innerReadOnly && kind === 'label'" class="lx-duration-result-label">
           {{ result }}
         </div>
       </div>

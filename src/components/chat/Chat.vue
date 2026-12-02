@@ -5,6 +5,7 @@ import { getDisplayTexts } from '@/utils/generalUtils';
 import MessageList from '@/components/chat/MessageList.vue';
 import MessageComposer from '@/components/chat/MessageComposer.vue';
 import LxButton from '@/components/Button.vue';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -111,15 +112,19 @@ onBeforeUnmount(() => {
   observer?.disconnect();
 });
 
+// The page is as wide as a large screen, so the chat keeps the large layout whatever screen it prints from
+const printMode = usePrintMode();
+const layoutSize = computed(() => (printMode.value ? 'l' : size.value));
+
 const dataState = computed(() =>
   JSON.stringify({
     kind: props.kind,
     mode: props.mode,
-    size: size.value,
+    size: layoutSize.value,
   })
 );
 
-const sizeClass = computed(() => `lx-chat-${size.value}`);
+const sizeClass = computed(() => `lx-chat-${layoutSize.value}`);
 const kindClass = computed(() => `lx-chat-${props.kind}`);
 const modeClass = computed(() => `lx-chat-mode-${props.mode}`);
 
@@ -202,7 +207,7 @@ provide('lxChatTypingActionClick', (id) => emits('typing-action-click', { id }))
       :items="items"
       :userDefinitions="userDefinitions"
       :avatarKind="avatarKind"
-      :size="size"
+      :size="layoutSize"
       :kind="kind"
       :messageGrouping="messageGrouping"
       :messageGroupingInterval="messageGroupingInterval"

@@ -3,6 +3,7 @@ import { ref, computed, provide } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 import { generateUUID } from '@/utils/stringUtils';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import LxListItem from '@/components/list/ListItem.vue';
 import LxButton from '@/components/Button.vue';
 import LxRadioButton from '@/components/RadioButton.vue';
@@ -194,7 +195,10 @@ const isItemSelected = computed(() => (itemId) => !!selected.value[itemId]);
 
 // Render only the layout that is shown, so every item id is in the DOM once. Matches the
 // `@media (max-width: 800px)` breakpoint in lx-treelist.css.
-const isNarrow = useMediaQuery('(max-width: 800px)');
+// Paper is always narrower than that, but prints the whole tree
+const printMode = usePrintMode();
+const narrowScreen = useMediaQuery('(max-width: 800px)');
+const isNarrow = computed(() => narrowScreen.value && !printMode.value);
 </script>
 <template>
   <div class="tree-list-wrapper">

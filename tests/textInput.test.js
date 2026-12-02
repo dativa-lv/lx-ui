@@ -529,6 +529,20 @@ describe('LxTextInput', () => {
         expect(readOnly({ modelValue: '-0.5' })).toBe('-0,50');
       });
 
+      test('decimal - readOnly follows scale and keeps a stored minus', () => {
+        [
+          [0, '-4'],
+          [2, '-4,32'],
+          [5, '-4,32109'],
+        ].forEach(([scale, expected]) => {
+          wrapper = mount(LxTextInput, {
+            props: { mask: 'decimal', scale, readOnly: true, modelValue: -4.32109 },
+          });
+          expect(wrapper.find('.lx-data').text()).toBe(expected);
+          wrapper.unmount();
+        });
+      });
+
       test('currency - custom currency code', () => {
         wrapper = mount(LxTextInput, {
           props: { mask: 'currency', options: { currency: 'USD' }, modelValue: 1234.5 },

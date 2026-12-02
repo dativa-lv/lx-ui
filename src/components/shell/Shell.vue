@@ -16,6 +16,7 @@ import {
 } from '@vueuse/core';
 
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import LxModal from '@/components/Modal.vue';
 import { lxDevUtils } from '@/utils';
 import { getDisplayTexts, focusFirstElementInContainer } from '@/utils/generalUtils';
@@ -72,6 +73,28 @@ const themeModel = useColorMode({
   },
 });
 provide('theme', themeModel);
+
+const PRINT_REPLACED_THEMES = ['lx-theme-dark', 'lx-theme-contrast'];
+let printReplacedThemes = [];
+// Paper is light whatever the screen theme; the stored theme stays untouched
+watch(
+  usePrintMode(),
+  (printing) => {
+    const root = document.querySelector('.lx');
+    if (!root) return;
+    if (printing) {
+      printReplacedThemes = PRINT_REPLACED_THEMES.filter((name) => root.classList.contains(name));
+      if (!printReplacedThemes.length) return;
+      root.classList.remove(...printReplacedThemes);
+      root.classList.add('lx-theme-light');
+    } else if (printReplacedThemes.length) {
+      root.classList.remove('lx-theme-light');
+      root.classList.add(...printReplacedThemes);
+      printReplacedThemes = [];
+    }
+  },
+  { flush: 'sync' }
+);
 
 const headerButtonsVisibility = ref({});
 

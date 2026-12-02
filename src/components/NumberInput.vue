@@ -7,6 +7,7 @@ import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import LxEmptyValue from '@/components/EmptyValue.vue';
 import { clampText, getDisplayTexts, isDefined, isNil } from '@/utils/generalUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 import { makeIntegerValidator } from '@/utils/numberInputUtils';
 import { generateUUID } from '@/utils/stringUtils';
 import { ARIA_LIVE_ANNOUNCEMENT_CONSTANTS } from '@/constants';
@@ -110,6 +111,8 @@ function toWholeNumberOrNull(value) {
   const numeric = Number(value);
   return Number.isNaN(numeric) ? null : Math.round(numeric);
 }
+
+const printMode = usePrintMode();
 
 const model = computed({
   get() {
@@ -265,7 +268,12 @@ useBuilderRegistration('LxNumberInput', props, { texts: textsDefault });
     :data-id="id"
     :data-state="dataState"
   >
-    <p v-if="readOnly" class="lx-data" :aria-labelledby="labelledBy">
+    <p
+      v-if="readOnly || printMode"
+      class="lx-data"
+      :class="{ 'lx-number-slider': printMode }"
+      :aria-labelledby="labelledBy"
+    >
       <LxEmptyValue v-if="!hasValue" :texts="{ emptyValue: displayTexts.emptyValue }" />
       <template v-else>{{ model }}</template>
     </p>

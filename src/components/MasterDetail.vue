@@ -6,6 +6,7 @@ import LxListItem from '@/components/list/ListItem.vue';
 import { useWindowSize, useElementSize } from '@vueuse/core';
 import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -59,6 +60,8 @@ const model = computed({
   },
 });
 
+const printMode = usePrintMode();
+
 async function selectItem(id) {
   lastSelectedId.value = id;
   model.value = id;
@@ -92,7 +95,7 @@ watch([navSize.height, detailSize.height], ([navHeight, detailHeight]) => {
 <template>
   <div class="lx-master-detail" :class="[{ 'nav-border': isNavBigger }]">
     <Transition :name="windowWidth < 1200 ? 'master-detail-slide-right' : ''">
-      <nav class="lx-master" v-if="windowWidth >= 1200 || !model" ref="navRef">
+      <nav class="lx-master" v-if="windowWidth >= 1200 || !model || printMode" ref="navRef">
         <LxButton
           v-if="!readOnly"
           :id="`${id}-action-add-item`"

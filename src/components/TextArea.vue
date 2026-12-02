@@ -7,6 +7,7 @@ import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import { getDisplayTexts, clampText, isNil } from '@/utils/generalUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 import { generateUUID } from '@/utils/stringUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -71,6 +72,9 @@ const describedBy = computed(() => {
 });
 
 const emits = defineEmits(['update:modelValue']);
+
+const printMode = usePrintMode();
+const innerReadOnly = computed(() => props.readOnly || printMode.value);
 
 const model = computed({
   get() {
@@ -155,10 +159,18 @@ const dataState = computed(() =>
     data-component="lx-text-area"
     :data-state="dataState"
   >
-    <p v-if="props.readOnly" class="lx-data" :aria-labelledby="labelledBy">
-      {{ model }}
-      <LxEmptyValue v-if="!model" :texts="{ emptyValue: displayTexts.emptyValue }" />
-    </p>
+    <template v-if="innerReadOnly">
+      <p class="lx-data" :class="{ 'lx-text-area': printMode }" :aria-labelledby="labelledBy">
+        {{ model }}
+        <LxEmptyValue v-if="!model" :texts="{ emptyValue: displayTexts.emptyValue }" />
+      </p>
+      <div
+        v-if="printMode && !readOnly && (showInlineHelper || showInfoHelper)"
+        class="lx-helper-text"
+      >
+        {{ helperTextClamped }}
+      </div>
+    </template>
     <template v-else>
       <div class="lx-text-area-wrapper" :data-invalid="invalid ? '' : null">
         <div

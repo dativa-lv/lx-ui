@@ -292,6 +292,7 @@ const textsDefault = {
   additionalActions: 'Papildu darbības',
   tableOfContents: 'Satura rādītājs',
   tabSelected: 'Tika izvēlēta cilne',
+  printStepLabel: 'Procesa posms:',
 };
 
 // Merge texts prop with defaults
@@ -1329,6 +1330,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
       :id="`${id}-wizard`"
       v-model="wizardModel"
       :items="itemsCopy"
+      :texts="{ printStepLabel: displayTexts.printStepLabel }"
       @update:modelValue="hideAll"
       v-else-if="props.indexType === 'wizard' && index?.length > 0"
     >

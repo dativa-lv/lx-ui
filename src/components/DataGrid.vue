@@ -20,6 +20,7 @@ import {
 import { logError } from '@/utils/devUtils';
 import { getCategoryClass } from '@/utils/decorationUtils';
 import useLx from '@/hooks/useLx';
+import usePrintMode, { PRINT_AREA_WIDTH_REM } from '@/hooks/usePrintMode';
 import useScrollVirtualizer, {
   extractVirtualRangeWithPinned,
   resolveVirtualizerScrollParent,
@@ -42,6 +43,7 @@ import LxEmptyValue from '@/components/EmptyValue.vue';
 import LxRating from '@/components/Rating.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import LxFlag from '@/components/Flag.vue';
+import { loadCountryFormatter } from '@/utils/countryNameLoader';
 import LxFlagItemDisplay from '@/components/itemDisplay/FlagItemDisplay.vue';
 import LxEmptyState from '@/components/EmptyState.vue';
 import LxAppendableList from '@/components/forms/AppendableList.vue';
@@ -314,7 +316,7 @@ let scrollCompensationRaf = null;
 
 const { width, height } = useWindowSize();
 
-const isResponsiveLayout = computed(() => width.value <= 800);
+const printMode = usePrintMode();
 
 function getRowCategoryClass(row) {
   const category = row?.[props.categoryAttribute];
@@ -484,6 +486,39 @@ const columnsComputed = computed(() => {
   });
   return ret;
 });
+
+// Paper isn't interactive, so columns can be narrower than on screen
+const PRINT_COLUMN_MIN_WIDTHS_REM = { xs: 3, s: 5, m: 8, l: 12, xl: 18 };
+const PRINT_COLUMN_DEFAULT_MIN_WIDTH_REM = 8;
+
+const printFitsTable = computed(() => {
+  const minWidth = (columnsComputed.value || [])
+    .filter((col) => props.showAllColumns || col.kind !== 'extra')
+    .reduce(
+      (sum, col) =>
+        sum + (PRINT_COLUMN_MIN_WIDTHS_REM[col.size] ?? PRINT_COLUMN_DEFAULT_MIN_WIDTH_REM),
+      0
+    );
+  return minWidth <= PRINT_AREA_WIDTH_REM;
+});
+
+const isResponsiveLayout = computed(
+  () => width.value <= 800 || (printMode.value && !printFitsTable.value)
+);
+
+// Expanders standing in for a printed table print open; a narrow screen's keep their state
+const printFallsBackFromTable = computed(
+  () => printMode.value && !printFitsTable.value && width.value > 800
+);
+
+// Printed expanders create their flags at print time, too late for a lazy load
+watch(
+  () => columnsComputed.value?.some((col) => col?.type === 'flag' || col?.type === 'country'),
+  (hasFlags) => {
+    if (hasFlags) loadCountryFormatter();
+  },
+  { immediate: true }
+);
 
 function isValueEmpty(value) {
   return value === null || value === undefined || value === '';
@@ -1348,9 +1383,11 @@ const rowsWithVirtualKey = computed(() => {
 });
 
 // Off in responsive layout, where hidden zero-height rows would mount every row.
+// Print needs every row in the document, not only the ones in view
 const wantsDataGridVirtualization = computed(
   () =>
     props.hasVirtualization &&
+    !printMode.value &&
     !props.loading &&
     rows.value.length > 0 &&
     isDataGridLayoutVisible.value &&
@@ -1429,7 +1466,7 @@ const displayedRows = computed(() => {
 
   // Virtualization opted in but not yet initialized: render nothing instead of
   // mounting every item just to discard it once the virtualizer activates.
-  if (props.hasVirtualization) {
+  if (props.hasVirtualization && !printMode.value) {
     return [];
   }
 
@@ -1502,6 +1539,12 @@ const itemsLabel = computed(() => {
     label = displayTexts.value.items.endingWith1;
   }
   return `${numDisplay} ${label}`;
+});
+
+const responsiveRows = computed(() => {
+  if (!printMode.value || !selectedRows.value.length) return rows.value;
+  const selectedIds = new Set(selectedRows.value.map(String));
+  return rows.value.filter((row) => selectedIds.has(String(row[props.idAttribute])));
 });
 
 const selectedLabel = computed(() => {
@@ -1671,8 +1714,9 @@ function updateGridTemplateColumns() {
   let actionColumnWidth = '0px';
   let selectingColumnWidth = '0px';
 
-  const needsActionColumn = hasActionButtons.value;
-  const needsSelectingColumn = showSelecting.value;
+  // Action and selection cells aren't printed, so their tracks would shift the other cells
+  const needsActionColumn = hasActionButtons.value && !printMode.value;
+  const needsSelectingColumn = showSelecting.value && !printMode.value;
 
   if (lxElement && (needsActionColumn || needsSelectingColumn)) {
     const { actionWidthRem, horizontalPaddingRem, gapRem } = getActionColumnVars();
@@ -1825,7 +1869,13 @@ watch(showSelecting, (isSelecting) => {
 });
 
 watch(
-  [columnsComputed, () => hasActionButtons.value, () => props.showAllColumns, showSelecting],
+  [
+    columnsComputed,
+    () => hasActionButtons.value,
+    () => props.showAllColumns,
+    showSelecting,
+    printMode,
+  ],
   () => {
     updateGridTemplateColumns();
     nextTick(() => {
@@ -1869,7 +1919,7 @@ watch([rows, () => props.loading], async () => {
   scheduleFrame(() => remeasureRenderedDataGridRows());
 });
 
-watch([width, height, containerSize.width], async () => {
+watch([width, height, containerSize.width, printMode], async () => {
   await nextTick();
   syncDataGridLayoutVisibility();
   syncColumnWidths();
@@ -3100,7 +3150,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
       <LxAppendableList
         v-if="isResponsiveLayout"
         :id="`${id}-list`"
-        :modelValue="rows"
+        :modelValue="responsiveRows"
         :hasVirtualization="hasVirtualization"
         :expandable="true"
         :nameAttribute="primaryColumnDisplayAttribute()"
@@ -3113,7 +3163,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
         :actionGroupDefinitions="actionGroupDefinitions"
         :uppercase="false"
         :columnCount="2"
-        :defaultExpanded="false"
+        :defaultExpanded="printFallsBackFromTable"
         :idAttribute="idAttribute"
         v-model:selectedValues="selectedRowsRaw"
         @actionClick="(val, item) => handleActionClick(val, item, actionAdditionalParameter)"

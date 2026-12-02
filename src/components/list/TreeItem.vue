@@ -5,6 +5,7 @@ import { generateUUID } from '@/utils/stringUtils';
 import LxButton from '@/components/Button.vue';
 import LxListItem from '@/components/list/ListItem.vue';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import LxRadioButton from '@/components/RadioButton.vue';
 import LxCheckbox from '@/components/Checkbox.vue';
 import LxIcon from '@/components/Icon.vue';
@@ -110,7 +111,17 @@ function isExpandable(item) {
   return item[props.hasChildrenAttribute];
 }
 
+const printMode = usePrintMode();
+
+function hasSelectedDescendant(item) {
+  return (item[props.childrenAttribute] || []).some(
+    (child) => selected.value?.[child[props.idAttribute]] || hasSelectedDescendant(child)
+  );
+}
+
 function hasChildren(item) {
+  // Paper prints branches as they are open, except a collapsed one that holds a selection
+  if (printMode.value && hasSelectedDescendant(item)) return true;
   if (props.mode === 'client')
     return item[props.childrenAttribute] && isExpanded(item[props.idAttribute]);
   return item[props.hasChildrenAttribute] && isExpanded(item[props.idAttribute]);

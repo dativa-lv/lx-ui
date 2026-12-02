@@ -4,7 +4,7 @@ import { lxDefineAsyncComponent, importWithRetry } from '@/utils/dynamicImportUt
 import { useElementSize, useResizeObserver } from '@vueuse/core';
 import { generateUUID } from '@/utils/stringUtils';
 import { getTexts } from '@/utils/visualPickerUtils';
-import { getDisplayTexts } from '@/utils/generalUtils';
+import { getDisplayTexts, remToPx } from '@/utils/generalUtils';
 import LxContentSwitcher from '@/components/ContentSwitcher.vue';
 import LxDataGrid from '@/components/DataGrid.vue';
 import LxLoader from '@/components/Loader.vue';
@@ -15,6 +15,7 @@ import LxListItem from '@/components/list/ListItem.vue';
 import LxBadge from '@/components/Badge.vue';
 import { logWarn } from '@/utils/devUtils';
 import useLx from '@/hooks/useLx';
+import usePrintMode, { PRINT_AREA_WIDTH_REM } from '@/hooks/usePrintMode';
 import { vTooltip } from '@/directives/tooltip';
 
 const props = defineProps({
@@ -57,6 +58,9 @@ const latviaTexts = computed(() =>
 );
 
 const globalEnvironment = useLx().getGlobals()?.environment;
+
+const printMode = usePrintMode();
+const innerShowValues = computed(() => (printMode.value ? 'always' : props.showValues));
 
 const maxValue = computed(() => {
   const flattenedItems = props.items.flatMap((item) =>
@@ -193,7 +197,7 @@ function getBackTextColor(item) {
 
 function getValueTooltip(name, value) {
   const label = name ?? '';
-  if (props.showValues === 'never' || value == null) return label;
+  if (innerShowValues.value === 'never' || value == null) return label;
   return `${label} \n${formatDecimal(value)}`;
 }
 
@@ -224,7 +228,7 @@ function colorSvg() {
     const color = getBarColor(item);
     if (country) {
       if (color) country.style.fill = color;
-      if (props.showValues !== 'never') {
+      if (innerShowValues.value !== 'never') {
         tooltips.set(
           country,
           getValueTooltip(item[props.nameAttribute], item[props.valueAttribute])
@@ -466,7 +470,7 @@ function getLineTooltip(item) {
     return getValueTooltip(item[props.nameAttribute], item[props.valueAttribute]);
   }
   const lines = item[props.valueAttribute].map((entry) =>
-    props.showValues === 'never'
+    innerShowValues.value === 'never'
       ? entry[props.nameAttribute]
       : `${entry[props.nameAttribute]} ${formatDecimal(entry[props.valueAttribute] ?? 0)}`
   );
@@ -519,7 +523,24 @@ const lineScale = computed(() => {
 });
 
 const linePlot = ref();
-const { width: linePlotWidth } = useElementSize(linePlot);
+const lineChartEl = ref();
+const { width: linePlotScreenWidth } = useElementSize(linePlot);
+const { width: lineChartScreenWidth } = useElementSize(lineChartEl, undefined, {
+  box: 'border-box',
+});
+// Paper lays the chart out for its own width
+const linePrintSize = ref(null);
+watch(
+  printMode,
+  (printing) => {
+    const chart = remToPx(PRINT_AREA_WIDTH_REM);
+    const plot = chart - (lineChartScreenWidth.value - linePlotScreenWidth.value);
+    linePrintSize.value = printing ? { chart, plot } : null;
+  },
+  { flush: 'sync' }
+);
+const lineChartWidth = computed(() => linePrintSize.value?.chart ?? lineChartScreenWidth.value);
+const linePlotWidth = computed(() => linePrintSize.value?.plot ?? linePlotScreenWidth.value);
 const lineLabelWidths = ref([]);
 const lineXAxis = ref();
 const lineLabelTexts = ref([]);
@@ -602,9 +623,7 @@ const lineYLongestLabel = computed(() =>
 
 const lineYAxisStyle = computed(() => `--line-y-width: ${lineYLongestLabel.value.length}ch`);
 
-const lineChartEl = ref();
 const lineYAxisEl = ref();
-const { width: lineChartWidth } = useElementSize(lineChartEl, undefined, { box: 'border-box' });
 const { width: lineYAxisWidth } = useElementSize(lineYAxisEl);
 
 const getPx = (element, property) =>
@@ -691,6 +710,9 @@ const verticalTextSubElemDimensions = computed(() =>
   calculateDimensions(verticalSubTextRefs.value)
 );
 
+// A value that fit in its screen bar can be clipped in the narrower paper bar
+const barPrintScale = ref(1);
+
 function isTextOutside(index) {
   return (
     (props.kind === 'bars-horizontal' &&
@@ -698,7 +720,7 @@ function isTextOutside(index) {
       horizontalTextElemDimensions.value?.[index]?.width?.value > 0 &&
       // eslint-disable-next-line no-unsafe-optional-chaining
       horizontalTextElemDimensions.value?.[index]?.width?.value + 12 >=
-        horizontalElemDimensions.value?.[index]?.width?.value) ||
+        (horizontalElemDimensions.value?.[index]?.width?.value ?? 0) * barPrintScale.value) ||
     (props.kind === 'bars-vertical' &&
       verticalElemDimensions.value?.[index]?.height?.value > 0 &&
       verticalTextElemDimensions.value?.[index]?.width?.value > 0 &&
@@ -768,7 +790,7 @@ const columnDef = computed(() => {
     }
   );
 
-  if (props.showValues === 'never') {
+  if (innerShowValues.value === 'never') {
     res.splice(1, 1);
   }
   return res;
@@ -866,7 +888,7 @@ function loadImage() {
 }
 
 watch(
-  () => [props.items, props.thresholds, props.showValues, contentModel.value],
+  () => [props.items, props.thresholds, innerShowValues.value, contentModel.value],
   () => {
     if (
       (props.kind === 'latvia' || props.kind === 'latvia2024') &&
@@ -897,6 +919,17 @@ async function getImage() {
 const horizontalBarsOnly = ref();
 const verticalBarsOnly = ref();
 
+watch(
+  printMode,
+  (printing) => {
+    const bars = horizontalBarsOnly.value?.offsetWidth;
+    const chart = horizontalBarsOnly.value?.parentElement?.offsetWidth;
+    barPrintScale.value =
+      printing && bars ? (remToPx(PRINT_AREA_WIDTH_REM) - (chart - bars)) / bars : 1;
+  },
+  { flush: 'sync' }
+);
+
 const barsOnlyWidth = computed(() => useElementSize(horizontalBarsOnly).width);
 const barsOnlyHeight = computed(() => useElementSize(verticalBarsOnly).height);
 
@@ -911,7 +944,8 @@ const targetsComputed = computed(() => {
     let location;
     if (props.kind === 'bars-horizontal') {
       // item location in px
-      location = (objArray[i].value / maxValue.value) * barsOnlyWidth.value.value;
+      location =
+        (objArray[i].value / maxValue.value) * barsOnlyWidth.value.value * barPrintScale.value;
     }
     if (props.kind === 'bars-vertical') {
       // item location in px
@@ -1109,7 +1143,7 @@ watch(
           v-tooltip="
             Array.isArray(item?.[valueAttribute])
               ? null
-              : showValues === 'never'
+              : innerShowValues === 'never'
                 ? `${item?.[nameAttribute]}`
                 : `${item?.[nameAttribute]} \n${formatDecimal(item?.[valueAttribute] ?? 0)}`
           "
@@ -1138,7 +1172,7 @@ watch(
                   subItem
                 )}`"
                 v-tooltip="
-                  showValues === 'never'
+                  innerShowValues === 'never'
                     ? `${subItem?.[nameAttribute]}`
                     : `${subItem?.[nameAttribute]} \n${formatDecimal(
                         subItem?.[valueAttribute] ?? 0
@@ -1149,7 +1183,7 @@ watch(
                 @keydown.space="$emit('click', subItem?.[idAttribute])"
               >
                 <p
-                  v-if="showValues === 'always'"
+                  v-if="innerShowValues === 'always'"
                   :ref="(el) => (horizontalSubTextRefs[`${index}-${subIndex}`] = el)"
                   :style="`--outside-padding: ${
                     horizontalSubElemDimensions?.[`${index}-${subIndex}`]?.width?.value
@@ -1164,7 +1198,7 @@ watch(
           <!-- If it's a regular value, render it normally -->
           <template v-else>
             <p
-              v-if="showValues === 'always'"
+              v-if="innerShowValues === 'always'"
               :ref="(el) => (horizontalTextRefs[index] = el)"
               :style="`--outside-padding: ${horizontalElemDimensions?.[index]?.width?.value}px`"
             >
@@ -1180,7 +1214,10 @@ watch(
           :style="`${getTargetPosition(target.absoluteValue)}`"
           :class="[{ 'lx-target-wrapper-multiple': target.list?.length > 1 }]"
         >
-          <div class="lx-target-header" v-if="showValues !== 'never' || target.list?.length > 1">
+          <div
+            class="lx-target-header"
+            v-if="innerShowValues !== 'never' || target.list?.length > 1"
+          >
             <div
               class="target-value"
               v-if="target.list?.length === 1"
@@ -1241,7 +1278,7 @@ watch(
             v-tooltip="
               Array.isArray(item?.[valueAttribute])
                 ? null
-                : showValues === 'never'
+                : innerShowValues === 'never'
                   ? `${item?.[nameAttribute]}`
                   : `${item?.[nameAttribute]} \n${formatDecimal(item?.[valueAttribute] ?? 0)}`
             "
@@ -1270,7 +1307,7 @@ watch(
                     subItem
                   )}`"
                   v-tooltip="
-                    showValues === 'never'
+                    innerShowValues === 'never'
                       ? `${subItem?.[nameAttribute]}`
                       : `${subItem?.[nameAttribute]} \n${formatDecimal(
                           subItem?.[valueAttribute] ?? 0
@@ -1281,7 +1318,7 @@ watch(
                   @keydown.space="$emit('click', subItem?.[idAttribute])"
                 >
                   <p
-                    v-if="showValues === 'always'"
+                    v-if="innerShowValues === 'always'"
                     :ref="(el) => (verticalSubTextRefs[`${index}-${subIndex}`] = el)"
                     :style="`--outside-padding: ${
                       verticalSubElemDimensions?.[`${index}-${subIndex}`]?.height?.value
@@ -1296,7 +1333,7 @@ watch(
             <!-- If it's a regular value, render it normally -->
             <template v-else>
               <p
-                v-if="showValues === 'always'"
+                v-if="innerShowValues === 'always'"
                 :ref="(el) => (verticalTextRefs[index] = el)"
                 :style="`--outside-padding: ${verticalElemDimensions?.[index]?.height?.value}px`"
               >
@@ -1312,7 +1349,10 @@ watch(
             :style="`${getTargetPosition(target.absoluteValue)}`"
             :class="[{ 'lx-target-wrapper-multiple': target.list?.length > 1 }]"
           >
-            <div class="lx-target-header" v-if="showValues !== 'never' || target.list?.length > 1">
+            <div
+              class="lx-target-header"
+              v-if="innerShowValues !== 'never' || target.list?.length > 1"
+            >
               <div
                 class="target-value"
                 v-if="target.list?.length === 1"
@@ -1465,7 +1505,7 @@ watch(
       :class="[{ 'show-legend': showLegend }]"
     >
       <div class="lx-line-chart" ref="lineChartEl" :style="`--line-x-overhang: ${lineXOverhang}`">
-        <div v-if="showValues !== 'never'" class="lx-line-y-axis" :style="lineYAxisStyle">
+        <div v-if="innerShowValues !== 'never'" class="lx-line-y-axis" :style="lineYAxisStyle">
           <span
             v-for="tick in lineChart.yTicks"
             :key="tick.value"
@@ -1604,7 +1644,7 @@ watch(
       v-if="
         contentModel === 'table' &&
         targets?.length > 0 &&
-        showValues !== 'never' &&
+        innerShowValues !== 'never' &&
         (kind === 'bars-horizontal' || kind === 'bars-vertical')
       "
     >

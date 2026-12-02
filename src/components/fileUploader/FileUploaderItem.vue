@@ -7,6 +7,7 @@ import LxButton from '@/components/Button.vue';
 import LxLoader from '@/components/Loader.vue';
 import LxIcon from '@/components/Icon.vue';
 import LxBadge from '@/components/Badge.vue';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   customItem: { type: Object, default: () => ({}) },
@@ -61,6 +62,8 @@ const invalidationMessageId = computed(() =>
     ? `${props.customItem.id}-invalidation-message`
     : null
 );
+const printMode = usePrintMode();
+
 const compactMetaText = computed(() =>
   [
     fileUploaderUtils.convertBytesToFormattedString(props.customItem.meta?.size),
@@ -189,7 +192,9 @@ const additionalInfoTitle = computed(() => {
               />
             </template>
           </div>
-          <p v-if="isCompact" class="lx-secondary">{{ compactMetaText }}</p>
+          <p v-if="isCompact || (printMode && compactMetaText)" class="lx-secondary">
+            {{ compactMetaText }}
+          </p>
         </header>
         <div class="lx-invalidation-icon-wrapper" v-if="isInvalid">
           <LxIcon value="invalid" customClass="lx-invalidation-icon" />

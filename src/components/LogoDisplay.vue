@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject, ref, watch } from 'vue';
 import { getLogo, getAltText } from '@/utils/logoUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   value: { type: String, default: 'dativa' },
@@ -10,6 +11,7 @@ const props = defineProps({
 });
 
 const systemTheme = inject('theme', { state: { value: null } });
+const printMode = usePrintMode();
 
 const resolvedTheme = computed(() => {
   if (props.theme === 'auto') {
@@ -23,27 +25,37 @@ const colorScheme = computed(() => (props.theme === 'auto' ? null : props.theme)
 
 const altText = computed(() => getAltText(props.value));
 
+async function resolveSources(value, kind, size, theme) {
+  const sizes = size === 'auto' ? ['s', 'm', 'l'] : [size];
+  const urls = await Promise.all(sizes.map((logoSize) => getLogo(value, kind, logoSize, theme)));
+  return Object.fromEntries(sizes.map((logoSize, index) => [logoSize, urls[index]]));
+}
+
 // Logos are loaded lazily, so getLogo is async — resolve URLs into refs.
-const srcS = ref('');
-const srcM = ref('');
-const srcL = ref('');
-const srcFixed = ref('');
+const screenSources = ref({});
+const lightSources = ref({});
 
 watch(
   [() => props.value, () => props.kind, () => props.size, resolvedTheme],
   async ([value, kind, size, theme]) => {
-    if (size === 'auto') {
-      [srcS.value, srcM.value, srcL.value] = await Promise.all([
-        getLogo(value, kind, 's', theme),
-        getLogo(value, kind, 'm', theme),
-        getLogo(value, kind, 'l', theme),
-      ]);
-    } else {
-      srcFixed.value = await getLogo(value, kind, size, theme);
+    screenSources.value = await resolveSources(value, kind, size, theme);
+    // Paper is light; printing gives no time to fetch, so the light logos are loaded up front
+    lightSources.value =
+      theme === 'light' ? screenSources.value : await resolveSources(value, kind, size, 'light');
+    if (theme !== 'light') {
+      Object.values(lightSources.value).forEach((url) => {
+        if (url) new Image().src = url;
+      });
     }
   },
   { immediate: true }
 );
+
+const sources = computed(() => (printMode.value ? lightSources.value : screenSources.value));
+const srcS = computed(() => sources.value.s ?? '');
+const srcM = computed(() => sources.value.m ?? '');
+const srcL = computed(() => sources.value.l ?? '');
+const srcFixed = computed(() => sources.value[props.size] ?? '');
 </script>
 
 <template>

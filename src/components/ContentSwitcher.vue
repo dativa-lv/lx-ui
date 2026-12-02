@@ -2,6 +2,7 @@
 import { computed, ref, onMounted, inject } from 'vue';
 import LxIcon from '@/components/Icon.vue';
 import useLx from '@/hooks/useLx';
+import usePrintMode from '@/hooks/usePrintMode';
 import { useWindowSize } from '@vueuse/core';
 import { lxDevUtils, lxStringUtils } from '@/utils';
 import LxBadge from '@/components/Badge.vue';
@@ -47,6 +48,7 @@ const emits = defineEmits(['update:modelValue']);
 const globalEnvironment = useLx().getGlobals()?.environment;
 const windowSize = useWindowSize();
 const isWideScreen = computed(() => windowSize.width.value > 800);
+const printMode = usePrintMode();
 
 const model = computed({
   get() {
@@ -131,8 +133,18 @@ const dataState = computed(() =>
 </script>
 
 <template>
+  <!-- The tabs can't be used on paper, and their names are only rendered on wide screens; read-only prints the same -->
   <div
-    v-if="readOnly"
+    v-if="printMode"
+    :id="id"
+    class="lx-content-switcher-wrapper"
+    :data-id="id"
+    data-component="lx-content-switcher"
+  >
+    <p v-if="getName()" class="lx-content-switcher-print-name">{{ getName() }}</p>
+  </div>
+  <div
+    v-else-if="readOnly"
     :id="id"
     class="lx-field-wrapper"
     :data-id="id"

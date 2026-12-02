@@ -4,6 +4,7 @@ import CountryFlag from 'vue-country-flag-next';
 import useLx from '@/hooks/useLx';
 import { generateUUID } from '@/utils/stringUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import { getLoadedCountryFormatter, loadCountryFormatter } from '@/utils/countryNameLoader';
 
 const props = defineProps({
   id: {
@@ -62,8 +63,9 @@ watch(
       countryName.value = '';
       return;
     }
-    const { formatCountryCode } = await import('@/utils/format/country');
-    countryName.value = formatCountryCode(value, locale) ?? '';
+    // A flag created while printing needs its name before the page is captured
+    const format = getLoadedCountryFormatter() ?? (await loadCountryFormatter());
+    countryName.value = format(value, locale) ?? '';
   },
   { immediate: true }
 );

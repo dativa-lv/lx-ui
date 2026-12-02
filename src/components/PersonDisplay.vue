@@ -485,5 +485,25 @@ defineExpose({ focus, scrollIntoView });
         </template>
       </template>
     </LxInfoWrapper>
+
+    <div class="lx-print">
+      <template v-if="showMultiple">
+        <p v-for="i in tooltipItems.slice(0, 10)" :key="i" class="lx-data">
+          <span v-if="(i.firstName && i.lastName) || i.name" class="lx-person-display-name">
+            {{ formatName(i) }}
+          </span>
+          <span v-if="((i.firstName && i.lastName) || i.name) && i.description">; </span>
+          <span v-if="i.description" class="lx-description">{{ i.description }}</span>
+        </p>
+        <p v-if="filteredValues.length > 10" class="lx-data">+ {{ filteredValues.length - 10 }}</p>
+      </template>
+      <p v-else class="lx-data">
+        <span v-if="name" class="lx-data lx-person-display-name">
+          {{ name }}
+        </span>
+        <span v-if="name && description">; </span>
+        <span v-if="description" class="lx-description">{{ description }}</span>
+      </p>
+    </div>
   </div>
 </template>

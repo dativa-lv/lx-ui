@@ -1,14 +1,5 @@
 <script setup>
-import {
-  ref,
-  computed,
-  watch,
-  onMounted,
-  onBeforeMount,
-  nextTick,
-  inject,
-  onUnmounted,
-} from 'vue';
+import { ref, computed, watch, onMounted, onBeforeMount, nextTick, inject, onUnmounted } from 'vue';
 import { lxDefineAsyncComponent, importWithRetry } from '@/utils/dynamicImportUtils';
 import { generateUUID, kebabToCamel } from '@/utils/stringUtils';
 import LxFlag from '@/components/Flag.vue';
@@ -23,7 +14,13 @@ import { lxDevUtils } from '@/utils';
 import useLx from '@/hooks/useLx';
 import { useElementSize } from '@vueuse/core';
 import { getTexts } from '@/utils/visualPickerUtils';
-import { clampText, getDisplayTexts, findFocusableElements, isDefined } from '@/utils/generalUtils';
+import {
+  clampText,
+  getDisplayTexts,
+  findFocusableElements,
+  isDefined,
+  isNil,
+} from '@/utils/generalUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 import { vTooltip } from '@/directives/tooltip';
 
@@ -357,19 +354,30 @@ function removeItem(id, event) {
   });
 }
 
+function markSelectedVisuals(elem, selectedValue) {
+  elem.querySelectorAll('.selected-visual').forEach((element) => {
+    element.classList.remove('selected-visual');
+  });
+  selectedValue?.forEach((element) => {
+    if (props.kind === 'spine') {
+      elem.querySelector(`#lx-${element}-side`)?.classList.add('selected-visual');
+      elem.querySelector(`#lx-${element}-front`)?.classList.add('selected-visual');
+    } else elem.querySelector(`#lx-${element}`)?.classList.add('selected-visual');
+  });
+}
+
+// The picture loads on its own, possibly after the list reported the selection
+function handleImageMounted() {
+  addTooltips();
+  const elem = document.getElementById(props.id);
+  if (!elem || isNil(model.value)) return;
+  markSelectedVisuals(elem, [model.value].flat());
+}
+
 function handleSelectionChange(selectedValue) {
   const elem = document.getElementById(props.id);
   if (elem) {
-    const elements = Array.from(elem.querySelectorAll('.selected-visual'));
-    elements.forEach((element) => {
-      element.classList.remove('selected-visual');
-    });
-    selectedValue?.forEach((element) => {
-      if (props.kind === 'spine') {
-        elem.querySelector(`#lx-${element}-side`)?.classList.add('selected-visual');
-        elem.querySelector(`#lx-${element}-front`)?.classList.add('selected-visual');
-      } else elem.querySelector(`#lx-${element}`)?.classList.add('selected-visual');
-    });
+    markSelectedVisuals(elem, selectedValue);
     if (JSON.stringify(model.value) !== JSON.stringify(selectedValue)) {
       if (props.selectionKind === 'single') {
         [model.value] = selectedValue;
@@ -437,7 +445,7 @@ useBuilderRegistration('LxVisualPicker', props, { texts: textsDefault });
         <div class="visual-select-picture">
           <imagePath
             @click="imageClick($event)"
-            @vue:mounted="addTooltips"
+            @vue:mounted="handleImageMounted"
             @vue:updated="addTooltips"
           />
         </div>
