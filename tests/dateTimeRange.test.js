@@ -688,3 +688,18 @@ describe('"Do not indicate start/end" with both dates selected', () => {
     expect(wrapper.emitted('update:startDate')?.at(-1)?.[0] ?? '2026-09-10').toBe('2026-09-10');
   });
 });
+
+test.each(['date', 'month', 'year', 'month-year', 'quarters', 'legacy'])(
+  'LxDateTimeRange kind %s calendar panel does not reuse the input id',
+  async (kind) => {
+    wrapper = mount(LxDateTimeRange, {
+      props: { id: 'dtr', kind },
+      global: { stubs: ['router-link'], directives: { ClickAway: dummyClickAway } },
+      attachTo: document.body,
+    });
+    await wrapper.find('.lx-date-time-picker.lx-input-area').trigger('keyup', { key: 'ArrowDown' });
+
+    expect(document.querySelector('.lx-calendar-container')).toBeTruthy();
+    expect(document.querySelectorAll('#from-dtr')).toHaveLength(1);
+  }
+);

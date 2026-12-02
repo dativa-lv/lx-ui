@@ -4519,7 +4519,7 @@ if (typeof globalThis !== 'undefined') {
 <template>
   <div
     ref="containerRef"
-    :id="id"
+    :id="`${id}-calendar`"
     class="lx-calendar-container"
     :class="[`mode-${props.mode}`]"
     tabindex="-1"

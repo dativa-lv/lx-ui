@@ -2900,3 +2900,18 @@ describe('LxDateTimePicker outOfRange', () => {
     expect(wrapper.emitted('outOfRange')).toBeUndefined();
   });
 });
+
+test.each(['date', 'time', 'date-time', 'month', 'year', 'month-year', 'quarters'])(
+  'LxDateTimePicker kind %s calendar panel does not reuse the input id',
+  async (kind) => {
+    wrapper = mount(LxDateTimePicker, {
+      props: { id: 'dtp', kind },
+      global: { stubs: ['router-link'], directives: { ClickAway: dummyClickAway } },
+      attachTo: document.body,
+    });
+    await wrapper.find('.lx-date-time-picker.lx-input-area').trigger('keyup', { key: 'ArrowDown' });
+
+    expect(document.querySelector('.lx-calendar-container')).toBeTruthy();
+    expect(document.querySelectorAll('#dtp')).toHaveLength(1);
+  }
+);
