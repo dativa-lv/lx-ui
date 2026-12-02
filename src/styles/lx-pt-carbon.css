@@ -103,7 +103,7 @@
   --data-grid-action-border-radius: var(--button-border-radius);
   --data-grid-action-height: var(--row-size);
   --data-grid-action-width: var(--row-size);
-  --data-grid-action-outline-offset: -2px;
+  --data-grid-action-outline-offset: var(--button-outline-offset);
   --data-grid-footer-divider-border: var(--border-width-1) solid var(--color-chrome);
   --data-grid-footer-divider-height: stretch;
   --data-grid-footer-button-icon-size: var(--button-icon-size);
@@ -114,7 +114,7 @@
   --data-grid-footer-button-min-width: 5.5rem;
   --data-grid-footer-button-icon-only-width: var(--button-icon-only-width);
   --data-grid-footer-button-icon-only-min-width: var(--button-icon-only-min-width);
-  --data-grid-footer-button-outline-offset: -2px;
+  --data-grid-footer-button-outline-offset: var(--button-outline-offset);
   --data-grid-footer-grid-template-columns: auto 1fr auto;
   --data-grid-footer-grid-areas: 'count-selector count-display paging-buttons';
   --data-grid-column-header-icon-size: var(--icon-size-s);
@@ -197,7 +197,7 @@
   --card-padding: var(--space-1000);
   --card-width: auto;
 
-  --list-button-outline-offset: -2px;
+  --list-button-outline-offset: var(--button-outline-offset);
   --list-button-icon-size: var(--button-icon-size);
   --list-button-border: var(--button-ghost-border);
   --list-button-border-radius: var(--button-border-radius);
@@ -409,7 +409,7 @@
   --input-text-font-weight: var(--font-weight);
   --input-text-line-height: 1.5;
   --input-button-border: var(--button-ghost-border);
-  --input-button-outline-offset: -2px;
+  --input-button-outline-offset: var(--button-outline-offset);
   --input-button-border-radius: var(--border-radius-0);
   --input-button-height: 2.5rem;
   --input-button-indent-left: var(--space-0);
@@ -506,7 +506,7 @@
   --button-height: var(--row-size);
   --button-icon-size: var(--icon-size-m);
   --button-min-width: var(--row-size);
-  --button-outline-offset: 0;
+  --button-outline-offset: -2px; /* must include a unit (e.g. 0px, not 0) - outline offsets are used in calc() to size the inset focus border. Same rule applies to other button outline-offset tokens */
   --button-padding: var(--space-0) calc(var(--space-1000) - var(--button-border-width)); /* padding - border so that icon is centered */
   --button-width: auto;
   --button-icon-only-height: var(--button-height);
@@ -644,7 +644,7 @@
   --popover-item-button-grid-template-rows: var(--popover-item-grid-template-rows);
   --popover-item-height: var(--row-size-dynamic);
   --popover-item-icon-size: var(--icon-size-s);
-  --popover-item-outline-offset: 0;
+  --popover-item-outline-offset: 0px;
   --popover-item-padding-s: var(--space-0375) var(--space-0750);
   --popover-item-padding-l: var(--space-0875) var(--space-0750);
   --popover-label-padding: var(--space-0500) var(--space-0750);
@@ -885,7 +885,7 @@
   --toolbar-selection-button-height: var(--button-height);
   --toolbar-selection-button-icon-size: var(--button-icon-size);
   --toolbar-selection-button-min-width: var(--button-min-width);
-  --toolbar-selection-button-outline-offset: -2px;
+  --toolbar-selection-button-outline-offset: var(--button-outline-offset);
   --toolbar-selection-button-padding: var(--button-padding);
   --toolbar-selection-button-width: var(--button-width);
   --toolbar-selection-button-icon-only-height: var(--button-icon-only-height);
@@ -893,7 +893,8 @@
   --toolbar-selection-button-icon-only-padding: var(--button-icon-only-padding);
   --toolbar-selection-button-icon-only-width: var(--button-icon-only-width);
 
-  --nav-item-border: var(--border-width-2) solid transparent;
+  --nav-item-border: var(--nav-item-border-width) solid transparent;
+  --nav-item-border-width: var(--border-width-2);
   --nav-item-border-radius: var(--border-radius-0);
   --nav-item-text-font-size: inherit;
   --nav-item-text-font-weight: var(--font-weight-interactive);
@@ -908,10 +909,11 @@
   --nav-item-icon-size: var(--icon-size-m);
   --nav-item-min-width: var(--row-size);
   --nav-item-outline-offset: -2px;
-  --nav-item-padding: var(--space-0) calc(var(--space-0750) - var(--border-width-2)); /* padding - border so that icon is centered */
+  --nav-item-padding: var(--space-0) calc(var(--space-0750) - var(--nav-item-border-width)); /* padding - border so that icon is centered */
   --nav-item-width: 100%;
 
-  --nav-public-item-border: var(--border-width-0);
+  --nav-public-item-border: var(--nav-public-item-border-width);
+  --nav-public-item-border-width: var(--border-width-0);
   --nav-public-item-border-radius: var(--border-radius-0);
   --nav-public-item-text-font-size: inherit;
   --nav-public-item-text-font-weight: var(--font-weight-interactive);
@@ -931,7 +933,51 @@
 
   --nav-header-divider-border: var(--border-width-1) solid var(--color-nav-foreground);
   --nav-header-divider-height: 2rem;
-  --nav-header-button-outline-offset: -2px;
+  --nav-header-button-border: var(--nav-header-button-border-width) solid transparent;
+  --nav-header-button-border-width: var(--button-border-width);
+  --nav-header-button-border-radius: var(--button-border-radius);
+  --nav-header-button-text-font-size: var(--button-text-font-size);
+  --nav-header-button-text-font-weight: var(--button-text-font-weight);
+  --nav-header-button-text-alignment: var(--button-text-alignment);
+  --nav-header-button-text-decoration: var(--button-text-decoration);
+  --nav-header-button-alignment: var(--button-alignment);
+  --nav-header-button-gap: var(--button-gap);
+  --nav-header-button-grid-areas: var(--button-grid-areas);
+  --nav-header-button-grid-template-columns: var(--button-grid-template-columns);
+  --nav-header-button-grid-template-rows: var(--button-grid-template-rows);
+  --nav-header-button-height: var(--button-height);
+  --nav-header-button-icon-size: var(--button-icon-size);
+  --nav-header-button-min-width: var(--button-min-width);
+  --nav-header-button-outline-offset: var(--button-outline-offset);
+  --nav-header-button-padding: var(--button-padding);
+  --nav-header-button-width: var(--button-width);
+  --nav-header-button-icon-only-height: var(--button-icon-only-height);
+  --nav-header-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --nav-header-button-icon-only-padding: var(--button-icon-only-padding);
+  --nav-header-button-icon-only-width: var(--button-icon-only-width);
+
+  --nav-public-header-button-border: var(--nav-public-header-button-border-width) solid transparent;
+  --nav-public-header-button-border-width: var(--button-border-width);
+  --nav-public-header-button-border-radius: var(--button-border-radius);
+  --nav-public-header-button-text-font-size: var(--button-text-font-size);
+  --nav-public-header-button-text-font-weight: var(--button-text-font-weight);
+  --nav-public-header-button-text-alignment: var(--button-text-alignment);
+  --nav-public-header-button-text-decoration: var(--button-text-decoration);
+  --nav-public-header-button-alignment: var(--button-alignment);
+  --nav-public-header-button-gap: var(--button-gap);
+  --nav-public-header-button-grid-areas: var(--button-grid-areas);
+  --nav-public-header-button-grid-template-columns: var(--button-grid-template-columns);
+  --nav-public-header-button-grid-template-rows: var(--button-grid-template-rows);
+  --nav-public-header-button-height: var(--button-height);
+  --nav-public-header-button-icon-size: var(--button-icon-size);
+  --nav-public-header-button-min-width: var(--button-min-width);
+  --nav-public-header-button-outline-offset: var(--button-outline-offset);
+  --nav-public-header-button-padding: var(--button-padding);
+  --nav-public-header-button-width: var(--button-width);
+  --nav-public-header-button-icon-only-height: var(--button-icon-only-height);
+  --nav-public-header-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --nav-public-header-button-icon-only-padding: var(--button-icon-only-padding);
+  --nav-public-header-button-icon-only-width: var(--button-icon-only-width);
 
   --modal-header-grid-areas: 'content button';
   --modal-header-grid-template-columns: 1fr auto;
@@ -1050,12 +1096,12 @@
   --info-box-text-secondary-font-size: var(--notification-text-secondary-font-size);
   --info-box-text-secondary-font-weight: var(--notification-text-secondary-font-weight);
   --info-box-text-secondary-line-height: var(--notification-text-secondary-line-height);
-  --info-box-outline-offset: var(--space-0);
+  --info-box-outline-offset: 0px;
   --info-box-button-height: var(--button-ghost-icon-only-height);
   --info-box-button-width: var(--button-ghost-icon-only-width);
   --info-box-button-border: var(--button-ghost-border);
   --info-box-button-border-radius: var(--border-radius-0);
-  --info-box-button-outline-offset: -2px;
+  --info-box-button-outline-offset: var(--button-outline-offset);
   --info-box-button-icon-size: var(--button-ghost-icon-size);
 
   --notification-width: 28rem;
@@ -1103,7 +1149,7 @@
   --sheet-button-min-width: var(--space-3000);
   --sheet-button-border: var(--button-ghost-border);
   --sheet-button-border-radius: var(--button-ghost-border-radius);
-  --sheet-button-outline-offset: -2px;
+  --sheet-button-outline-offset: var(--button-outline-offset);
   --sheet-button-icon-size: var(--button-ghost-icon-size);
 
   --tooltip-padding: var(--space-0250) var(--space-0500);

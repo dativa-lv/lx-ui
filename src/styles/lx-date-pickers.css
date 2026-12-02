@@ -12,6 +12,15 @@
   background-color: var(--color-region);
 }
 
+.lx-calendar-container .lx-calendar-header,
+.lx-calendar-container .lx-calendar-main,
+.lx-calendar-container .lx-mobile-time-selection-button-wrapper {
+  --color-button-ghost-text: var(--color-data);
+  --color-button-ghost-text-focus: var(--color-data);
+  --color-button-ghost-icon: var(--color-data);
+  --color-button-ghost-icon-focus: var(--color-data);
+}
+
 .lx .lx-layout .lx-calendar-container .lx-dropdown-panel .lx-button {
   width: unset;
 }
@@ -82,48 +91,15 @@
   border-bottom: var(--border-width-2) solid var(--color-chrome);
 }
 
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button {
-  outline-offset: -2px;
-}
-
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-return-to-today-button {
   position: absolute;
   right: var(--space-0);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-return-to-today-button:disabled {
-  background-color: transparent;
-  color: var(--color-disabled-foreground);
-  border-color: transparent;
-  cursor: not-allowed;
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button:not(.lx-active) svg,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button:not(.lx-active) svg {
-  fill: var(--color-data);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button:not(.lx-active):disabled svg,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button:not(.lx-active):disabled svg {
-  fill: var(--color-disabled-foreground);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button:not(.lx-active):not(.lx-disabled):hover svg,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button:not(.lx-active):not(.lx-disabled):hover svg {
-  fill: var(--color-interactive-hover-foreground);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button svg,
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button svg {
   width: var(--icon-size-s);
   height: var(--icon-size-s);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button:not(.lx-active):not(:disabled):hover svg,
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active):not(:disabled):hover svg,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button.lx-mobile-time-selection-button:not(.lx-active):not(:disabled):hover svg,
-.lx .lx-layout .lx-calendar-container .lx-calendar-main .lx-calendar-layouts-wrapper .lx-button:not(.lx-active):not(:disabled):hover svg {
-  fill: var(--color-interactive-hover-foreground);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button {
@@ -187,27 +163,8 @@
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button:not(.lx-active),
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active),
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button.lx-mobile-time-selection-button:not(.lx-active) {
-  color: var(--color-data);
+.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active) {
   font-weight: var(--font-weight);
-  outline-offset: -2px;
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button:not(.lx-active):disabled,
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active):disabled,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button.lx-mobile-time-selection-button:not(.lx-active):disabled {
-  background-color: transparent;
-  color: var(--color-disabled-foreground);
-  border-color: transparent;
-  cursor: not-allowed;
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button:not(.lx-active):not(:disabled):hover,
-.lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active):not(:disabled):hover,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button.lx-mobile-time-selection-button:not(.lx-active):not(:disabled):hover,
-.lx .lx-layout .lx-calendar-container .lx-calendar-main .lx-button:not(:disabled):hover {
-  color: var(--color-interactive-hover-foreground);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-main {
@@ -219,10 +176,6 @@
   justify-content: center;
   gap: var(--space-0500);
   border-top: var(--border-width-2) solid var(--color-chrome);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-footer .lx-button {
-  outline-offset: -2px;
 }
 
 .lx .lx-layout .lx-dropdown-panel .lx-calendar-container .lx-calendar-footer.range-buttons {
@@ -301,10 +254,6 @@
   height: 24rem;
 }
 
-.lx .lx-layout .lx-calendar-container .lx-calendar-layouts-wrapper > .lx-button {
-  outline-offset: -2px;
-}
-
 .lx .lx-layout .lx-calendar-container .lx-calendar-layouts.range-month {
   width: 21.5rem;
   gap: var(--space-2000);
@@ -347,15 +296,6 @@
   justify-content: center;
   margin-top: var(--space-0750);
   margin-bottom: var(--space-0250);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-main .lx-calendar-layouts-wrapper .lx-button:not(:disabled) svg {
-  fill: var(--color-data);
-}
-
-.lx .lx-layout .lx-calendar-container .lx-calendar-main .lx-calendar-layouts-wrapper .lx-button:disabled svg,
-.lx .lx-layout .lx-calendar-container .lx-mobile-time-selection-button-wrapper .lx-button:disabled svg {
-  fill: var(--color-disabled-foreground);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-weekday {
@@ -1010,20 +950,6 @@
   width: 15rem;
 }
 
-.lx .lx-info-wrapper-responsive-toolbar.dropdown-handle-toolbar .lx-button.lx-button-ghost svg {
-  fill: var(--color-data);
-}
-
-.lx-info-wrapper-responsive-toolbar.dropdown-handle-toolbar .lx-button.lx-button-ghost:hover svg {
-  fill: var(--color-interactive-hover-foreground);
-}
-
-.lx-info-wrapper-responsive-toolbar.dropdown-handle-toolbar .lx-button.lx-button-ghost:hover {
-  background-color: var(--color-button-ghost-background-hover);
-  color: var(--color-button-ghost-text-hover);
-  border-color: var(--color-button-ghost-border-hover);
-}
-
 .lx-calendar-special-dates-wrapper {
   display: grid;
   gap: var(--space-0500);
@@ -1138,12 +1064,7 @@
 .lx .lx-layout .lx-calendar-container .lx-time-column button.lx-button {
   height: 2rem;
 }
-.lx .lx-layout .lx-calendar-container .lx-time-column button.lx-button:hover svg {
-  fill: var(--color-interactive-hover-foreground);
-}
-
 .lx .lx-layout .lx-calendar-container .lx-time-column button.lx-button svg {
-  fill: var(--color-data);
   height: 1rem;
   width: 1rem;
 }

@@ -1048,7 +1048,7 @@ const loginButtonKind = computed(() => {
     >
       <LxButton
         id="lx-shell-spotlight-button"
-        customClass="lx-header-button"
+        customClass="lx-header-button lx-nav-header-button"
         kind="ghost"
         icon="information"
         :label="displayTexts.spotlight.label"
@@ -1061,7 +1061,7 @@ const loginButtonKind = computed(() => {
     <div v-if="buttonsEligibility.help" ref="helpButtonRef" class="lx-help-button">
       <LxButton
         id="lx-shell-help-button"
-        customClass="lx-header-button"
+        customClass="lx-header-button lx-nav-header-button"
         kind="ghost"
         icon="help"
         :label="helpLabel || displayTexts.helpTitle"
@@ -1093,7 +1093,7 @@ const loginButtonKind = computed(() => {
         :badge="customButtonBadge"
         :badgeType="customButtonBadgeType"
         :badgeIcon="customButtonBadgeIcon"
-        customClass="lx-header-button"
+        customClass="lx-header-button lx-nav-header-button"
         :disabled="headerNavDisable"
         @click="emits('customButtonClick')"
       />
@@ -1109,7 +1109,7 @@ const loginButtonKind = computed(() => {
           :badgeType="customButtonBadgeType"
           :badgeIcon="customButtonBadgeIcon"
           :disabled="headerNavDisable"
-          customClass="lx-header-button"
+          customClass="lx-header-button lx-nav-header-button"
         />
         <template #panel v-if="$slots.customButtonPanel">
           <slot name="customButtonPanel" />
@@ -1135,7 +1135,7 @@ const loginButtonKind = computed(() => {
         <div class="lx-toolbar">
           <LxButton
             id="lx-shell-theme-button"
-            customClass="lx-header-button"
+            customClass="lx-header-button lx-nav-header-button"
             :variant="buttonVariant"
             kind="ghost"
             :icon="themeIcon"
@@ -1157,7 +1157,7 @@ const loginButtonKind = computed(() => {
       >
         <LxButton
           id="lx-shell-alerts-button"
-          customClass="lx-header-button"
+          customClass="lx-header-button lx-nav-header-button"
           :variant="buttonVariant"
           kind="ghost"
           icon="notifications"
@@ -1240,7 +1240,7 @@ const loginButtonKind = computed(() => {
       <LxButton
         v-if="alertsKind === 'button'"
         id="lx-shell-alerts-button"
-        customClass="lx-header-button"
+        customClass="lx-header-button lx-nav-header-button"
         :variant="buttonVariant"
         kind="ghost"
         icon="notifications"
@@ -1268,7 +1268,7 @@ const loginButtonKind = computed(() => {
       >
         <LxButton
           id="lx-shell-language-button"
-          customClass="lx-header-button"
+          customClass="lx-header-button lx-nav-header-button"
           :variant="buttonVariant"
           kind="ghost"
           icon="language"
@@ -1305,7 +1305,9 @@ const loginButtonKind = computed(() => {
     >
       <LxButton
         id="lx-shell-login-button"
-        customClass="lx-header-button"
+        :customClass="
+          loginButtonKind === 'ghost' ? 'lx-header-button lx-nav-header-button' : 'lx-header-button'
+        "
         :kind="loginButtonKind"
         :icon="mode === 'latvijalv' ? 'user' : 'login'"
         :label="displayTexts.loginButtonLabel"
@@ -1320,7 +1322,8 @@ const loginButtonKind = computed(() => {
         <div
           id="lx-shell-user-button"
           :aria-label="displayTexts.userMenuTitle"
-          class="lx-user-button"
+          class="lx-user-button lx-nav-header-button"
+          :class="{ 'lx-disabled': headerNavDisable }"
           role="button"
           tabindex="-1"
         >
@@ -1431,7 +1434,7 @@ const loginButtonKind = computed(() => {
             <div class="lx-toolbar">
               <LxButton
                 id="lx-shell-language-button"
-                customClass="lx-header-button"
+                customClass="lx-header-button lx-nav-header-button"
                 kind="ghost"
                 icon="language"
                 tabindex="-1"
@@ -1455,7 +1458,7 @@ const loginButtonKind = computed(() => {
             <div class="lx-toolbar">
               <LxButton
                 id="lx-shell-theme-button"
-                customClass="lx-header-button"
+                customClass="lx-header-button lx-nav-header-button"
                 kind="ghost"
                 :icon="themeIcon"
                 :disabled="headerNavDisable"
@@ -1475,7 +1478,7 @@ const loginButtonKind = computed(() => {
         <div>
           <LxButton
             id="lx-shell-spotlight-button"
-            customClass="lx-header-button"
+            customClass="lx-header-button lx-nav-header-button"
             kind="ghost"
             icon="information"
             :label="displayTexts.spotlight.label"

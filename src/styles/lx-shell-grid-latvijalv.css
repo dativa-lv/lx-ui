@@ -508,7 +508,8 @@
   display: none;
 }
 
-.lx .lx-layout-latvijalv nav .lx-nav-panel .lx-nav-group .lx-mega-menu-nav-item .popper-wrapper {
+.lx .lx-layout-latvijalv nav .lx-nav-panel .lx-nav-group .lx-mega-menu-nav-item .popper-wrapper,
+.lx .lx-layout-latvijalv nav .lx-nav-panel .lx-nav-group .lx-mega-menu-nav-item .popper-wrapper .lx-toolbar > .lx-button {
   width: 100%;
 }
 

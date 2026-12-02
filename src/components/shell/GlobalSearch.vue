@@ -131,7 +131,7 @@ defineExpose({ open, close });
   >
     <LxButton
       id="lx-shell-global-search-button"
-      customClass="lx-header-button"
+      customClass="lx-header-button lx-nav-header-button"
       kind="ghost"
       :icon="isOpen ? 'close' : 'search'"
       :label="isOpen ? texts.close : texts.open"

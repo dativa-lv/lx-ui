@@ -29,6 +29,7 @@ LX uses some custom properties (variables) to promote and improve consistency, a
 - [LxLoader](tokens/LoaderTokens.md)
 - [LxModal](tokens/ModalTokens.md)
 - [LxNavBar](tokens/NavBarTokens.md)
+- [Nav header](tokens/NavHeader.md)
 - [LxNotification](tokens/NotificationTokens.md)
 - [Popovers](tokens/PopoverTokens.md)
 - [LxStateDisplay](tokens/StateDisplayTokens.md)

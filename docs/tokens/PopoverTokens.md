@@ -29,7 +29,7 @@
 | `--popover-item-toggle-grid-template-rows`    | `--popover-item-grid-template-rows`     |
 | `--popover-item-height`                       | `--row-size-dynamic`                    |
 | `--popover-item-icon-size`                    | `--icon-size-s`                         |
-| `--popover-item-outline-offset`               | 0                                       |
+| `--popover-item-outline-offset`               | 0px                                     |
 | `--popover-item-padding-s`                    | `--space-0375` `--space-0750`           |
 | `--popover-item-padding-l`                    | `--space-0875` `--space-0750`           |
 | `--popover-item-set-gap`                      | `--space-0125`                          |
@@ -70,20 +70,21 @@
 | `--color-popover-item-text`                | `--color-data`                                                |
 | `--color-popover-item-background`          | transparent                                                   |
 | `--color-popover-item-border`              | `--color-popover-item-background`                             |
-| `--color-popover-item-text-active`         | `--color-interactive-active-foreground`                       |
-| `--color-popover-item-background-active`   | `--color-interactive-active-background`                       |
-| `--color-popover-item-border-active`       | `--color-interactive-active-background`                       |
+| `--color-popover-item-text-active`         | `--color-data`                                                |
+| `--color-popover-item-background-active`   | `--color-region-hover`                                        |
+| `--color-popover-item-border-active`       | `--color-region-hover`                                        |
 | `--color-popover-item-text-disabled`       | `--color-disabled-foreground`                                 |
 | `--color-popover-item-background-disabled` | transparent                                                   |
 | `--color-popover-item-border-disabled`     | transparent                                                   |
 | `--color-popover-item-text-focus`          | `--color-data`                                                |
 | `--color-popover-item-background-focus`    | transparent                                                   |
 | `--color-popover-item-border-focus`        | transparent                                                   |
+| `--color-popover-item-border-focus-hover`  | transparent                                                   |
 | `--color-popover-item-text-hover`          | `--color-data`                                                |
 | `--color-popover-item-background-hover`    | `--color-region-hover`                                        |
 | `--color-popover-item-border-hover`        | `--color-region-hover`                                        |
 | `--color-popover-item-icon`                | `--color-data`                                                |
-| `--color-popover-item-icon-active`         | `--color-interactive-active-foreground`                       |
+| `--color-popover-item-icon-active`         | `--color-data`                                                |
 | `--color-popover-item-icon-disabled`       | `--color-disabled-foreground`                                 |
 | `--color-popover-item-icon-focus`          | `--color-data`                                                |
 | `--color-popover-item-icon-hover`          | `--color-data`                                                |
@@ -104,11 +105,13 @@ Customized values for contrast mode:
 <br />
 <br />
 
-| Variable name                     | Contrast mode value      |
-|-----------------------------------|--------------------------|
-| `--popover-border-width`          | `--border-width-2`       |
-| `--color-popover-checkmark`       | `--contrast-background`  |
-| `--color-popover-item-text`       | `--contrast-interactive` |
-| `--color-popover-item-background` | `--contrast-background`  |
-| `--color-popover-item-text-hover` | `--contrast-background`  |
-| `--color-popover-item-icon-hover` | `--contrast-background`  |
+| Variable name                      | Contrast mode value      |
+|------------------------------------|--------------------------|
+| `--popover-border-width`           | `--border-width-2`       |
+| `--color-popover-checkmark`        | `--contrast-background`  |
+| `--color-popover-item-text`        | `--contrast-interactive` |
+| `--color-popover-item-background`  | `--contrast-background`  |
+| `--color-popover-item-text-hover`  | `--contrast-background`  |
+| `--color-popover-item-icon-hover`  | `--contrast-background`  |
+| `--color-popover-item-text-active` | `--contrast-background`  |
+| `--color-popover-item-icon-active` | `--contrast-background`  |

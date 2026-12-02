@@ -236,7 +236,18 @@
   transition:
     background-color 0.1s ease-in,
     color 0.1s ease-in,
-    border-color 0.1s ease-in;
+    border-color 0.1s ease-in,
+    box-shadow 0.1s ease-in;
+}
+
+.lx:not(.lx-no-animations) .lx-header .lx-main-button,
+.lx:not(.lx-no-animations) .lx-user-button {
+  transition:
+    width 0.1s ease-out,
+    background-color 0.1s ease-in,
+    color 0.1s ease-in,
+    border-color 0.1s ease-in,
+    box-shadow 0.1s ease-in;
 }
 
 .lx:not(.lx-no-animations) .lx-number-slider-container .lx-number-slider-track-filled,
@@ -269,6 +280,7 @@
 }
 
 .lx:not(.lx-no-animations) .lx-button svg,
+.lx:not(.lx-no-animations) .lx-user-button svg,
 .lx-layout-latvijalv .lx-latvijalv-alert-list .lx-alert-clickable svg {
   transition: fill 0.1s ease-in;
 }

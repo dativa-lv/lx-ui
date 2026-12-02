@@ -79,7 +79,7 @@
 /******/
 
 .lx .lx-override.lx-layout input:where(:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='file']):not([type='range']):not([type='color']):not([type='image']):not(.lx-input-area)),
-.lx .lx-override.lx-layout textarea:where(:not(.lx-input-area)) {
+.lx-override.lx-layout textarea:not(.lx-input-area) {
   display: grid;
   align-items: center;
   height: var(--input-height);
@@ -2027,6 +2027,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx .lx-input-wrapper > .lx-button:active {
   background: var(--color-input-button-background-active);
   border-color: var(--color-input-button-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--input-button-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-input-button-border-active);
 }
 
 .lx .lx-input-wrapper > .lx-button:active svg {
@@ -2038,6 +2039,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx .lx-input-wrapper > .lx-button.lx-disabled {
   background: var(--color-input-button-background-disabled);
   border-color: var(--color-input-button-border-disabled);
+  box-shadow: none;
 }
 
 .lx .lx-input-wrapper > .lx-button.lx-disabled svg {
@@ -2525,7 +2527,6 @@ h2.lx-section-header + p.lx-invalidation-message,
 
 .lx .lx-file-info-button > .lx-button.lx-button-ghost {
   width: 100%;
-  outline-offset: -2px;
 }
 
 .lx .lx-icon-only-button.lx-icon-only-button > .lx-button {
@@ -2590,6 +2591,10 @@ h2.lx-section-header + p.lx-invalidation-message,
 
 .lx-uploaded-file-preview-wrapper.small-preview .lx-file-preview .lx-button:hover {
   background-color: var(--color-interactive-hover-background);
+}
+
+.lx-uploaded-file-preview-wrapper.small-preview .lx-file-preview .lx-button:active {
+  background-color: var(--color-button-ghost-background-active);
 }
 
 .lx-uploaded-file-preview-wrapper.small-preview > .lx-file-addition-data-wrapper {

@@ -621,11 +621,13 @@
   fill: var(--color-list-button-icon-active);
 }
 
-.lx .lx-list-item-actions .lx-button.lx-button-ghost.lx-disabled {
+.lx .lx-list-item-actions .lx-button.lx-button-ghost.lx-disabled,
+.lx .lx-list-item-actions .lx-dropdown-toggler .lx-button.lx-button-ghost.lx-disabled {
   background: var(--color-list-button-background-disabled);
 }
 
-.lx .lx-list-item-actions .lx-button.lx-button-ghost.lx-disabled svg {
+.lx .lx-list-item-actions .lx-button.lx-button-ghost.lx-disabled svg,
+.lx .lx-list-item-actions .lx-dropdown-toggler .lx-button.lx-button-ghost.lx-disabled svg {
   fill: var(--color-list-button-icon-disabled);
 }
 
@@ -727,6 +729,31 @@
   grid-area: icon;
 }
 
+.lx .lx-list-item .lx-list-icon {
+  fill: var(--color-list-icon);
+}
+
+.lx-list-item.lx-selected .lx-list-icon {
+  fill: var(--color-selected);
+}
+
+.lx-list-item-interactive:hover .lx-list-icon {
+  fill: var(--color-list-icon-hover);
+}
+
+.lx-handle.handle-disabled .lx-icon,
+.lx-list-item.lx-list-item-disabled .lx-list-icon {
+  fill: var(--color-disabled);
+}
+
+.lx .lx-list-item .lx-invalidation-icon {
+  fill: var(--color-bad);
+}
+
+.lx-theme-contrast .lx-list-item-interactive:hover .lx-invalidation-icon {
+  fill: var(--contrast-background);
+}
+
 .lx .lx-list-item .lx-invalidation-icon,
 .lx .lx-list-item .lx-list-icon,
 .lx-list-item svg,
@@ -744,49 +771,6 @@
   width: var(--list-icon-wrapper-width);
   max-height: var(--list-icon-wrapper-max-height);
   height: 100%;
-}
-
-.lx-list-item-container:has(.lx-list-item-disabled) .lx-handle .lx-icon,
-.lx-list-item-disabled svg {
-  fill: var(--color-disabled);
-}
-
-.lx.lx-theme-contrast .lx-list-item-wrapper:has(.lx-list-item-disabled) .lx-list-item-actions svg,
-.lx-theme-contrast .lx-list-item-disabled svg {
-  fill: transparent;
-}
-
-.lx-list-item-wrapper .lx-list-item:not(.lx-list-item-disabled) .lx-list-icon,
-.lx-list-item:not(.lx-list-item-disabled) .lx-list-item-actions > .lx-button:not(:hover):not(:active):not(:disabled) .lx-button-icon {
-  fill: var(--color-list-icon);
-}
-
-.lx .lx-layout .lx-list-item-interactive:hover:not(.lx-list-item-disabled) .lx-list-icon,
-.lx .lx-layout .lx-list-item-interactive:hover:not(.lx-list-item-disabled) .lx-list-item-actions .lx-dropdown-toggler .lx-button:not(:hover):not(:active):not(:disabled) svg,
-.lx .lx-layout .lx-list-item-interactive:hover:not(.lx-list-item-disabled) .lx-list-item-actions > .lx-button:not(:hover):not(:active):not(:disabled) svg {
-  fill: var(--color-list-icon-hover);
-}
-
-.lx-list-item-wrapper .lx-list-item.lx-selected:not(.lx-list-item-disabled) .lx-list-icon,
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions .lx-dropdown-toggler .lx-button svg,
-.lx .lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions > .lx-button svg {
-  fill: var(--color-selected);
-}
-
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions .lx-dropdown-toggler .lx-button:hover svg,
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions > .lx-button:hover svg {
-  fill: var(--color-focus-foreground);
-}
-
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions .lx-dropdown-toggler:active .lx-button svg,
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions .lx-dropdown-toggler .lx-button:active svg,
-.lx-list-item-wrapper:has(.lx-list-item.lx-selected:not(.lx-list-item-disabled)) .lx-list-item-actions > .lx-button:active svg {
-  fill: var(--color-list-button-icon-active);
-}
-
-.lx.lx-theme-contrast .lx-list-item.lx-invalid.lx-selected .lx-invalidation-icon,
-.lx.lx-theme-contrast .lx-list-item.lx-list-item-interactive.lx-invalid:hover .lx-invalidation-icon {
-  fill: var(--color-selected);
 }
 
 /*** Header + category styles ***/
@@ -949,6 +933,11 @@
 .lx-theme-contrast .lx-list-item-wrapper .lx-list-item.lx-selected p.lx-primary .lx-highlight,
 .lx-theme-contrast .lx-list-item-wrapper .lx-list-item.lx-selected p.lx-secondary .lx-highlight {
   color: var(--color-highlight);
+}
+
+.lx-theme-contrast .lx-list-item-wrapper:has(.lx-list-item.lx-selected) .lx-list-item-actions {
+  --color-list-button-icon: var(--contrast-background);
+  --color-list-button-icon-focus: var(--contrast-background);
 }
 
 .lx-list-item-interactive:hover .lx-primary,

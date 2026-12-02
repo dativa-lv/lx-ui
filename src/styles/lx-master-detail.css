@@ -22,8 +22,6 @@
 
 .lx-master-detail .lx-master .lx-button {
   width: 100%;
-  margin: var(--space-0);
-  --button-tertiary-outline-offset: -4px;
 }
 
 .lx-master-detail .lx-master li:last-of-type {
@@ -88,16 +86,7 @@
 .lx .lx-master-detail .lx-master .lx-list-item.lx-invalid .lx-invalidation-icon {
   height: var(--icon-size-m);
   width: var(--icon-size-m);
-  fill: var(--color-bad);
   grid-area: invalid-icon;
-}
-
-.lx.lx-theme-contrast .lx-list-item.lx-selected.lx-invalid .lx-invalidation-icon {
-  fill: var(--color-selected);
-}
-
-.lx-master-detail li:hover .lx-list-item .lx-invalidation-icon {
-  fill: var(--color-region-hover-foreground);
 }
 
 .lx-master-detail li:focus-visible:has(.lx-list-item.lx-active) {

@@ -125,7 +125,6 @@ dialog {
   border-radius: var(--modal-button-header-border-radius);
   align-self: start;
   padding: var(--space-0);
-  outline-offset: -2px;
 }
 
 .lx dialog.lx-modal > header > .lx-button svg,
@@ -250,12 +249,14 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   background: var(--color-modal-button-primary-background-focus);
   color: var(--color-modal-button-primary-text-focus);
   border-color: var(--color-modal-button-primary-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-modal-button-primary-border-focus);
 }
 
 .lx-modal > footer.lx-button-set .lx-button.lx-button-secondary:focus {
   background: var(--color-modal-button-secondary-background-focus);
   color: var(--color-modal-button-secondary-text-focus);
   border-color: var(--color-modal-button-secondary-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-modal-button-secondary-border-focus);
 }
 
 /* Footer button hover */
@@ -274,10 +275,20 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 /* Footer button destructive */
 
-.lx-modal > footer.lx-button-set .lx-button.lx-destructive:not(.lx-disabled):hover {
+.lx-modal > footer .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active) {
   background: var(--color-button-destructive-background);
   border-color: var(--color-button-destructive-border);
   color: var(--color-button-destructive);
+}
+
+.lx-modal > footer .lx-button:focus:hover {
+  border-color: var(--color-modal-button-primary-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-modal-button-primary-border-focus-hover);
+}
+
+.lx-modal > footer .lx-button.lx-button-secondary:focus:hover {
+  border-color: var(--color-modal-button-secondary-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-modal-button-secondary-border-focus-hover);
 }
 
 /* Footer button active */
@@ -286,12 +297,14 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   background: var(--color-modal-button-primary-background-active);
   color: var(--color-modal-button-primary-text-active);
   border-color: var(--color-modal-button-primary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-modal-button-primary-border-active);
 }
 
 .lx-modal > footer.lx-button-set .lx-button.lx-button-secondary:active {
   background: var(--color-modal-button-secondary-background-active);
   color: var(--color-modal-button-secondary-text-active);
   border-color: var(--color-modal-button-secondary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--modal-button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-modal-button-secondary-border-active);
 }
 
 /* Footer button disabled */
@@ -300,12 +313,14 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   background: var(--color-modal-button-primary-background-disabled);
   color: var(--color-modal-button-primary-text-disabled);
   border-color: var(--color-modal-button-primary-border-disabled);
+  box-shadow: none;
 }
 
 .lx-modal > footer.lx-button-set .lx-button.lx-button-secondary.lx-disabled {
   background: var(--color-modal-button-secondary-background-disabled);
   color: var(--color-modal-button-secondary-text-disabled);
   border-color: var(--color-modal-button-secondary-border-disabled);
+  box-shadow: none;
 }
 
 /* Footer button badge styles */

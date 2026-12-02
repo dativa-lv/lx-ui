@@ -34,19 +34,6 @@
   --color-header-hover-foreground: var(--color-interactive-hover-foreground);
 }
 
-.lx:not(.lx-theme-contrast) .lx-layout.lx-layout-public > header > .lx-header .lx-group .lx-button:not(.lx-context-container .popper .lx-button):hover,
-.lx:not(.lx-theme-contrast) .lx-layout.lx-layout-public > header > .lx-header .lx-group .lx-button:not(.lx-context-container .popper .lx-button):active,
-.lx:not(.lx-theme-contrast) .lx-layout.lx-layout-public > header > .lx-header .lx-group .lx-dropdown-toggler:active .lx-button:not(.lx-context-container .popper .lx-button),
-.lx:not(.lx-theme-contrast) .lx-layout.lx-layout-public > header > .lx-header .lx-right-group #nav-toggle:hover {
-  background-color: var(--color-header-hover-background);
-  border-color: var(--color-header-hover-background);
-}
-
-.lx.lx-theme-contrast .lx-layout.lx-layout-public > header > .lx-header .lx-group .lx-button:not(.lx-context-container .popper .lx-button):active {
-  background: var(--color-button-ghost-background-active);
-  border-color: var(--color-button-ghost-border-active);
-}
-
 .lx-layout.lx-layout-public > header > .lx-header .lx-button:hover > .lx-badge {
   border-color: var(--color-header-hover-background);
 }
@@ -85,32 +72,14 @@
   padding: var(--space-0250);
   height: var(--nav-row-size);
   padding-right: var(--space-0500);
-  border-radius: var(--button-ghost-border-radius);
-  outline: 2px solid transparent;
-  outline-offset: -2px;
 }
 
 .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:not(.lx-main-button-collapsed) {
   min-width: calc(var(--aside-size) - var(--row-size));
 }
 
-.lx-layout.lx-layout-public > header > .lx-header .lx-main-button:focus {
-  outline-color: var(--color-focus-background);
-}
-
 .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover {
-  background-color: var(--color-header-hover-background) !important;
-  color: var(--color-header-hover-foreground) !important;
   cursor: pointer;
-}
-
-.lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover svg {
-  fill: var(--color-header-hover-foreground) !important;
-}
-
-.lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover .lx-primary,
-.lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover .lx-description {
-  color: var(---color-header-hover-foreground) !important;
 }
 
 .lx-layout.lx-layout-public > header .lx-header .lx-main-button .lx-badge.lx-badge-loc {
@@ -118,11 +87,12 @@
 }
 
 .lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button svg {
-  fill: var(--color-brand);
   height: calc(var(--icon-size-l) * 1.5);
   padding-left: var(--space-0);
   padding-right: var(--space-0);
-  transition: height 0.2s ease-in-out;
+  transition:
+    height 0.2s ease-in-out,
+    fill 0.1s ease-in;
 }
 
 .lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button > div {
@@ -139,7 +109,9 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: font-size 0.2s ease-in-out;
+  transition:
+    font-size 0.2s ease-in-out,
+    color 0.1s ease-in;
 }
 
 .lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button .lx-badge-text {
@@ -164,6 +136,18 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  transition: color 0.1s ease-in;
+}
+
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover .lx-primary,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:hover .lx-description,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-user-button:hover .lx-user-info > div,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:active .lx-primary,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button:active .lx-description,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-user-button:active .lx-user-info > div,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-selected .lx-user-button .lx-user-info > div,
+.lx .lx-layout.lx-layout-public > header > .lx-header .lx-user-button.lx-disabled .lx-user-info > div {
+  color: inherit;
 }
 
 .lx .lx-layout.lx-layout-public > header > .lx-header .lx-main-button.lx-main-button-collapsed .lx-project-name,
@@ -212,16 +196,11 @@
   min-height: var(--row-size);
   align-items: center;
   outline: none;
-  border: var(--border-width-2) solid transparent;
+  cursor: pointer;
 }
 
 .lx-layout.lx-layout-public > header > .lx-header .lx-user-menu:not(.lx-user-button-collapsed) .lx-user-button {
   min-width: 8rem;
-}
-
-.lx-layout.lx-layout-public > header > .lx-header .lx-user-button:hover {
-  background-color: var(--color-data-grid-background-hover);
-  cursor: pointer;
 }
 
 .lx-layout.lx-layout-public > header > .lx-header .lx-user-button .lx-user-info {
@@ -240,9 +219,12 @@
   outline-offset: -2px;
 }
 
+.lx-layout.lx-layout-public > header > .lx-header .lx-user-button .lx-user-info > div {
+  transition: color 0.1s ease-in;
+}
+
 .lx-layout.lx-layout-public > header > .lx-header .lx-user-button .lx-user-info .lx-primary {
   font-weight: var(--font-weight-bold);
-  color: var(--color-data);
   line-height: 1.1em;
   overflow: hidden;
   white-space: nowrap;
@@ -279,6 +261,144 @@
 .lx-layout.lx-layout-public .lx-header .lx-user-menu {
   display: flex;
   align-items: center;
+}
+
+/*** Public nav header button styles ***/
+.lx-layout-public .lx-header .lx-main-button {
+  --nav-public-header-button-border: none;
+  --color-nav-public-header-button-background: transparent;
+  --color-nav-public-header-button-text: var(--color-nav-foreground);
+  --color-nav-public-header-button-text-focus: var(--color-nav-foreground);
+  --color-nav-public-header-button-icon: var(--color-brand);
+  --color-nav-public-header-button-icon-focus: var(--color-brand);
+}
+
+.lx-layout-public .lx-header .lx-user-button {
+  --color-nav-public-header-button-text: var(--color-data);
+  --color-nav-public-header-button-text-focus: var(--color-data);
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button {
+  border: var(--nav-public-header-button-border);
+  border-radius: var(--nav-public-header-button-border-radius);
+  background: var(--color-nav-public-header-button-background);
+  color: var(--color-nav-public-header-button-text);
+  outline-offset: var(--nav-public-header-button-outline-offset);
+}
+
+.lx-layout-public .lx-header .lx-button.lx-nav-header-button {
+  padding: var(--nav-public-header-button-padding);
+  text-decoration: var(--nav-public-header-button-text-decoration);
+  height: var(--nav-public-header-button-height);
+  min-width: var(--nav-public-header-button-min-width);
+  width: var(--nav-public-header-button-width);
+  font-size: var(--nav-public-header-button-text-font-size);
+  font-weight: var(--nav-public-header-button-text-font-weight);
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button.lx-button-icon-only {
+  padding: var(--nav-public-header-button-icon-only-padding);
+  height: var(--nav-public-header-button-icon-only-height);
+  width: var(--nav-public-header-button-icon-only-width);
+  min-width: var(--nav-public-header-button-icon-only-min-width);
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button .lx-button-content-wrapper {
+  grid-template-areas: var(--nav-public-header-button-grid-areas);
+  grid-template-columns: var(--nav-public-header-button-grid-template-columns);
+  grid-template-rows: var(--nav-public-header-button-grid-template-rows);
+  gap: var(--nav-public-header-button-gap);
+  justify-content: var(--nav-public-header-button-alignment);
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button.lx-button-icon-only .lx-button-content-wrapper {
+  --nav-public-header-button-grid-areas: 'icon';
+  --nav-public-header-button-grid-template-columns: 1fr;
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button .lx-button-content {
+  text-align: var(--nav-public-header-button-text-alignment);
+}
+
+.lx-layout-public .lx-header .lx-button.lx-nav-header-button svg {
+  height: var(--nav-public-header-button-icon-size);
+  width: var(--nav-public-header-button-icon-size);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button svg {
+  fill: var(--color-nav-public-header-button-icon);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:hover,
+.lx .lx-layout-public .lx-header .lx-selected .lx-nav-header-button {
+  background: var(--color-nav-public-header-button-background-hover);
+  border-color: var(--color-nav-public-header-button-border-hover);
+  color: var(--color-nav-public-header-button-text-hover);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:focus,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler:focus .lx-nav-header-button {
+  outline: 2px solid var(--color-focus-background);
+  background: var(--color-nav-public-header-button-background-focus);
+  border-color: var(--color-nav-public-header-button-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-header-button-outline-offset) * -1), var(--nav-public-header-button-border-width)) var(--color-nav-public-header-button-border-focus);
+  color: var(--color-nav-public-header-button-text-focus);
+  z-index: 1;
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button:focus:hover,
+.lx-layout-public .lx-header .lx-dropdown-toggler:focus:hover .lx-nav-header-button,
+.lx-layout-public .lx-header .lx-selected .lx-dropdown-toggler:focus .lx-nav-header-button {
+  background: var(--color-nav-public-header-button-background-hover);
+  border-color: var(--color-nav-public-header-button-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-header-button-outline-offset) * -1), var(--nav-public-header-button-border-width)) var(--color-nav-public-header-button-border-focus-hover);
+  color: var(--color-nav-public-header-button-text-hover);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:active,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler:active .lx-nav-header-button {
+  background: var(--color-nav-public-header-button-background-active);
+  border-color: var(--color-nav-public-header-button-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-header-button-outline-offset) * -1), var(--nav-public-header-button-border-width)) var(--color-nav-public-header-button-border-active);
+  color: var(--color-nav-public-header-button-text-active);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button.lx-disabled,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler .lx-nav-header-button.lx-disabled {
+  background: var(--color-nav-public-header-button-background-disabled);
+  border-color: var(--color-nav-public-header-button-border-disabled);
+  color: var(--color-nav-public-header-button-text-disabled);
+  box-shadow: none;
+  outline: none;
+  cursor: not-allowed;
+}
+
+/* Public nav header button icon styles */
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:hover svg,
+.lx .lx-layout-public .lx-header .lx-selected .lx-nav-header-button svg {
+  fill: var(--color-nav-public-header-button-icon-hover);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:focus svg,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler:focus .lx-nav-header-button svg {
+  fill: var(--color-nav-public-header-button-icon-focus);
+}
+
+.lx-layout-public .lx-header .lx-nav-header-button:focus:hover svg,
+.lx-layout-public .lx-header .lx-dropdown-toggler:focus:hover .lx-nav-header-button svg,
+.lx-layout-public .lx-header .lx-selected .lx-dropdown-toggler:focus .lx-nav-header-button svg {
+  fill: var(--color-nav-public-header-button-icon-hover);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button:active svg,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler:active .lx-nav-header-button svg {
+  fill: var(--color-nav-public-header-button-icon-active);
+}
+
+.lx .lx-layout-public .lx-header .lx-nav-header-button.lx-disabled svg,
+.lx .lx-layout-public .lx-header .lx-dropdown-toggler .lx-nav-header-button.lx-disabled svg {
+  fill: var(--color-nav-public-header-button-icon-disabled);
 }
 
 .lx-layout.lx-layout-public .lx-page-header {
@@ -355,11 +475,10 @@
 /* Opened LxDDM toggler btn */
 .lx-layout.lx-layout-public .lx-nav-panel ul li.lx-nested-nav-open .lx-nav-item-wrapper .lx-dropdown-toggler .lx-button {
   --color-nav-public-item-background: var(--color-region);
-  --color-nav-public-item-text-focus-background: var(--color-region);
   --color-nav-public-item-background-hover: var(--color-header-hover-background);
-  --color-nav-public-item-text-active-background: var(--color-header-hover-background);
+  --color-nav-public-item-background-active: var(--color-header-hover-background);
+  --color-nav-public-item-text-active: var(--color-header-hover-foreground);
   --color-nav-public-item-icon: var(--color-data);
-  --color-nav-public-item-icon-focus: var(--color-data);
   --color-nav-public-item-icon-hover: var(--color-header-hover-foreground);
   --color-nav-public-item-icon-active: var(--color-header-hover-foreground);
   --color-nav-item-text-selected: var(--color-data);

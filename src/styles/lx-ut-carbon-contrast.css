@@ -143,12 +143,27 @@
   --color-popover-item-background: var(--contrast-background);
   --color-popover-item-text-hover: var(--contrast-background);
   --color-popover-item-icon-hover: var(--contrast-background);
+  --color-popover-item-text-active: var(--contrast-background);
+  --color-popover-item-icon-active: var(--contrast-background);
 
   --color-nav-item-text: var(--contrast-foreground);
   --color-nav-item-icon: var(--contrast-foreground);
+  --color-nav-item-text-focus: var(--contrast-foreground);
+  --color-nav-item-icon-focus: var(--contrast-foreground);
   --color-nav-item-background-selected: var(--contrast-foreground);
   --color-nav-public-item-text-hover: var(--contrast-background);
   --color-nav-public-item-icon-hover: var(--contrast-background);
+
+  --color-nav-public-header-button-text-active: var(--contrast-background);
+  --color-nav-public-header-button-background-active: var(--contrast-hover);
+  --color-nav-public-header-button-border-active: var(--color-button-ghost-border-active);
+  --color-nav-public-header-button-text-hover: var(--contrast-background);
+  --color-nav-public-header-button-background-hover: var(--contrast-hover);
+  --color-nav-public-header-button-border-hover: var(--contrast-hover);
+  --color-nav-public-header-button-icon: var(--contrast-interactive);
+  --color-nav-public-header-button-icon-active: var(--contrast-background);
+  --color-nav-public-header-button-icon-focus: var(--contrast-interactive);
+  --color-nav-public-header-button-icon-hover: var(--contrast-background);
 
   --color-indicator-icon-hover: var(--contrast-background);
 

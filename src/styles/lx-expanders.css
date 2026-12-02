@@ -753,60 +753,70 @@
   fill: var(--color-data-block-button-icon);
 }
 
-/* Focus */
-
-.lx-data-block .additional-buttons > .lx-button:focus,
-.lx-data-block .additional-buttons .lx-dropdown-toggler:focus > .lx-button {
-  background: var(--color-data-block-button-background-focus);
-  outline-offset: var(--data-block-button-outline-offset);
-}
-
-.lx-data-block .additional-buttons > .lx-button:focus svg,
-.lx-data-block .additional-buttons .lx-dropdown-toggler:focus > .lx-button svg {
-  fill: var(--color-data-block-button-icon-focus);
-}
-
-/* Hover */
-
-.lx-data-block .additional-buttons > .lx-button:hover,
-.lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button:hover {
-  background: var(--color-data-block-button-background-hover);
-}
-
-.lx-data-block .additional-buttons > .lx-button:hover svg,
-.lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button:hover svg {
-  fill: var(--color-data-block-button-icon-hover);
-}
-
-/* Active */
-
-.lx-data-block .additional-buttons > .lx-button:active,
-.lx-data-block .additional-buttons .lx-dropdown-toggler:active > .lx-button {
-  background: var(--color-data-block-button-background-active);
-}
-
-.lx-data-block .additional-buttons > .lx-button:active svg,
-.lx-data-block .additional-buttons .lx-dropdown-toggler:active > .lx-button svg {
-  fill: var(--color-data-block-button-icon-active);
-}
-
-/* Disabled */
-
-.lx-data-block .additional-buttons > .lx-button.lx-disabled,
-.lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button.lx-disabled {
-  background: var(--color-data-block-button-background-disabled);
-}
-
-.lx-data-block .additional-buttons > .lx-button.lx-disabled svg,
-.lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button.lx-disabled svg {
-  fill: var(--color-data-block-button-icon-disabled);
-}
-
 /* Selected */
 
 .lx-data-block-selected .additional-buttons > .lx-button svg,
 .lx-data-block-selected .additional-buttons .lx-dropdown-toggler > .lx-button svg {
   fill: var(--color-selected);
+}
+
+/* Hover */
+
+.lx .lx-data-block .additional-buttons > .lx-button:hover,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button:hover {
+  background: var(--color-data-block-button-background-hover);
+}
+
+.lx .lx-data-block .additional-buttons > .lx-button:hover svg,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button:hover svg {
+  fill: var(--color-data-block-button-icon-hover);
+}
+
+/* Focus */
+
+.lx .lx-data-block .additional-buttons > .lx-button:focus,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler:focus > .lx-button {
+  background: var(--color-data-block-button-background-focus);
+  outline-offset: var(--data-block-button-outline-offset);
+}
+
+.lx .lx-data-block .additional-buttons > .lx-button:focus svg,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler:focus > .lx-button svg {
+  fill: var(--color-data-block-button-icon-focus);
+}
+
+.lx-data-block .additional-buttons > .lx-button:focus:hover,
+.lx-data-block .additional-buttons .lx-dropdown-toggler:focus:hover > .lx-button {
+  background: var(--color-data-block-button-background-hover);
+}
+
+.lx-data-block .additional-buttons > .lx-button:focus:hover svg,
+.lx-data-block .additional-buttons .lx-dropdown-toggler:focus:hover > .lx-button svg {
+  fill: var(--color-data-block-button-icon-hover);
+}
+
+/* Active */
+
+.lx .lx-data-block .additional-buttons > .lx-button:active,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler:active > .lx-button {
+  background: var(--color-data-block-button-background-active);
+}
+
+.lx .lx-data-block .additional-buttons > .lx-button:active svg,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler:active > .lx-button svg {
+  fill: var(--color-data-block-button-icon-active);
+}
+
+/* Disabled */
+
+.lx .lx-data-block .additional-buttons > .lx-button.lx-disabled,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button.lx-disabled {
+  background: var(--color-data-block-button-background-disabled);
+}
+
+.lx .lx-data-block .additional-buttons > .lx-button.lx-disabled svg,
+.lx .lx-data-block .additional-buttons .lx-dropdown-toggler > .lx-button.lx-disabled svg {
+  fill: var(--color-data-block-button-icon-disabled);
 }
 
 /*** LxDataBlock custom header styles ***/

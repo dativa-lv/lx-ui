@@ -123,7 +123,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--toolbar-selection-button-height`                | `--button-height`                                                           |
 | `--toolbar-selection-button-icon-size`             | `--button-icon-size`                                                        |
 | `--toolbar-selection-button-min-width`             | `--button-min-width`                                                        |
-| `--toolbar-selection-button-outline-offset`        | -2px                                                                        |
+| `--toolbar-selection-button-outline-offset`        | `--button-outline-offset`                                                   |
 | `--toolbar-selection-button-padding`               | `--button-padding`                                                          |
 | `--toolbar-selection-button-width`                 | `--button-width`                                                            |
 | `--toolbar-selection-button-icon-only-height`      | `--button-icon-only-height`                                                 |
@@ -242,6 +242,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-button-primary-text-focus`            | `--color-button-primary-text-focus`            |
 | `--color-toolbar-button-primary-background-focus`      | `--color-button-primary-background-focus`      |
 | `--color-toolbar-button-primary-border-focus`          | `--color-button-primary-border-focus`          |
+| `--color-toolbar-button-primary-border-focus-hover`    | `--color-background`                           |
 | `--color-toolbar-button-primary-text-active`           | `--color-button-primary-text-active`           |
 | `--color-toolbar-button-primary-background-active`     | `--color-button-primary-background-active`     |
 | `--color-toolbar-button-primary-border-active`         | `--color-button-primary-border-active`         |
@@ -261,6 +262,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-button-secondary-text-focus`          | `--color-button-secondary-text-focus`          |
 | `--color-toolbar-button-secondary-background-focus`    | `--color-button-secondary-background-focus`    |
 | `--color-toolbar-button-secondary-border-focus`        | `--color-button-secondary-border-focus`        |
+| `--color-toolbar-button-secondary-border-focus-hover`  | `--color-background`                           |
 | `--color-toolbar-button-secondary-text-active`         | `--color-button-secondary-text-active`         |
 | `--color-toolbar-button-secondary-background-active`   | `--color-button-secondary-background-active`   |
 | `--color-toolbar-button-secondary-border-active`       | `--color-button-secondary-border-active`       |
@@ -280,6 +282,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-button-tertiary-text-focus`           | `--color-button-tertiary-text-focus`           |
 | `--color-toolbar-button-tertiary-background-focus`     | `--color-button-tertiary-background-focus`     |
 | `--color-toolbar-button-tertiary-border-focus`         | `--color-button-tertiary-border-focus`         |
+| `--color-toolbar-button-tertiary-border-focus-hover`   | `--color-background`                           |
 | `--color-toolbar-button-tertiary-text-active`          | `--color-button-tertiary-text-active`          |
 | `--color-toolbar-button-tertiary-background-active`    | `--color-button-tertiary-background-active`    |
 | `--color-toolbar-button-tertiary-border-active`        | `--color-button-tertiary-border-active`        |
@@ -299,6 +302,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-button-ghost-text-focus`              | `--color-data`                                 |
 | `--color-toolbar-button-ghost-background-focus`        | `--color-button-ghost-background-focus`        |
 | `--color-toolbar-button-ghost-border-focus`            | `--color-button-ghost-border-focus`            |
+| `--color-toolbar-button-ghost-border-focus-hover`      | `--color-background`                           |
 | `--color-toolbar-button-ghost-text-active`             | `--color-button-ghost-text-active`             |
 | `--color-toolbar-button-ghost-background-active`       | `--color-button-ghost-background-active`       |
 | `--color-toolbar-button-ghost-border-active`           | `--color-button-ghost-border-active`           |
@@ -318,9 +322,10 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-selection-button-text-focus`          | `--color-interactive-foreground`               |
 | `--color-toolbar-selection-button-background-focus`    | transparent                                    |
 | `--color-toolbar-selection-button-border-focus`        | transparent                                    |
+| `--color-toolbar-selection-button-border-focus-hover`  | `--color-interactive-hover-background`         |
 | `--color-toolbar-selection-button-text-active`         | `--color-interactive-active-foreground`        |
 | `--color-toolbar-selection-button-background-active`   | `--color-interactive-active-background`        |
-| `--color-toolbar-selection-button-border-active`       | transparent                                    |
+| `--color-toolbar-selection-button-border-active`       | `--color-interactive-active-background`        |
 | `--color-toolbar-selection-button-text-disabled`       | `--color-disabled-foreground`                  |
 | `--color-toolbar-selection-button-background-disabled` | `--color-disabled-background`                  |
 | `--color-toolbar-selection-button-border-disabled`     | `--color-disabled-background`                  |
@@ -345,6 +350,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-embedded-button-primary-text-focus`            | `--color-button-primary-text-focus`            |
 | `--color-toolbar-embedded-button-primary-background-focus`      | `--color-button-primary-background-focus`      |
 | `--color-toolbar-embedded-button-primary-border-focus`          | `--color-button-primary-border-focus`          |
+| `--color-toolbar-embedded-button-primary-border-focus-hover`    | `--color-background`                           |
 | `--color-toolbar-embedded-button-primary-text-active`           | `--color-button-primary-text-active`           |
 | `--color-toolbar-embedded-button-primary-background-active`     | `--color-button-primary-background-active`     |
 | `--color-toolbar-embedded-button-primary-border-active`         | `--color-button-primary-border-active`         |
@@ -364,6 +370,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-embedded-button-secondary-text-focus`          | `--color-button-secondary-text-focus`          |
 | `--color-toolbar-embedded-button-secondary-background-focus`    | `--color-button-secondary-background-focus`    |
 | `--color-toolbar-embedded-button-secondary-border-focus`        | `--color-button-secondary-border-focus`        |
+| `--color-toolbar-embedded-button-secondary-border-focus-hover`  | `--color-background`                           |
 | `--color-toolbar-embedded-button-secondary-text-active`         | `--color-button-secondary-text-active`         |
 | `--color-toolbar-embedded-button-secondary-background-active`   | `--color-button-secondary-background-active`   |
 | `--color-toolbar-embedded-button-secondary-border-active`       | `--color-button-secondary-border-active`       |
@@ -383,6 +390,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-embedded-button-tertiary-text-focus`           | `--color-button-tertiary-text-focus`           |
 | `--color-toolbar-embedded-button-tertiary-background-focus`     | `--color-button-tertiary-background-focus`     |
 | `--color-toolbar-embedded-button-tertiary-border-focus`         | `--color-button-tertiary-border-focus`         |
+| `--color-toolbar-embedded-button-tertiary-border-focus-hover`   | `--color-background`                           |
 | `--color-toolbar-embedded-button-tertiary-text-active`          | `--color-button-tertiary-text-active`          |
 | `--color-toolbar-embedded-button-tertiary-background-active`    | `--color-button-tertiary-background-active`    |
 | `--color-toolbar-embedded-button-tertiary-border-active`        | `--color-button-tertiary-border-active`        |
@@ -402,6 +410,7 @@ LxToolbar has two contexts - floating (LxList, LxDataGrid, LxAppendableList) and
 | `--color-toolbar-embedded-button-ghost-text-focus`              | `--color-data`                                 |
 | `--color-toolbar-embedded-button-ghost-background-focus`        | `--color-button-ghost-background-focus`        |
 | `--color-toolbar-embedded-button-ghost-border-focus`            | `--color-button-ghost-border-focus`            |
+| `--color-toolbar-embedded-button-ghost-border-focus-hover`      | `--color-background`                           |
 | `--color-toolbar-embedded-button-ghost-text-active`             | `--color-button-ghost-text-active`             |
 | `--color-toolbar-embedded-button-ghost-background-active`       | `--color-button-ghost-background-active`       |
 | `--color-toolbar-embedded-button-ghost-border-active`           | `--color-button-ghost-border-active`           |

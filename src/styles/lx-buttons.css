@@ -88,7 +88,7 @@
 
 .lx .lx-button.lx-button-secondary,
 .lx-override button.lx-button-secondary,
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-secondary) {
+.lx-layout.lx-override input[type='button'].lx-button-secondary {
   padding: var(--button-secondary-padding);
   text-decoration: var(--button-secondary-text-decoration);
   height: var(--button-secondary-height);
@@ -121,7 +121,7 @@
 
 .lx .lx-button.lx-button-tertiary,
 .lx-override button.lx-button-tertiary,
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-tertiary) {
+.lx-layout.lx-override input[type='button'].lx-button-tertiary {
   padding: var(--button-tertiary-padding);
   text-decoration: var(--button-tertiary-text-decoration);
   height: var(--button-tertiary-height);
@@ -237,6 +237,26 @@ a.lx-button.lx-button-ghost svg {
   fill: var(--color-nav-item-icon-hover);
 }
 
+.lx-layout-default .lx-nav-panel ul li .lx-button:focus svg,
+.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:focus .lx-button svg {
+  fill: var(--color-nav-item-icon-focus);
+}
+
+.lx-layout-default .lx-nav-panel ul li .lx-button:focus:hover svg,
+.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:focus:hover .lx-button svg {
+  fill: var(--color-nav-item-icon-hover);
+}
+
+.lx-layout.lx-layout-default .lx-nav-panel ul li .lx-button:active svg,
+.lx-layout.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:active .lx-button svg {
+  fill: var(--color-nav-item-icon-active);
+}
+
+.lx-layout.lx-layout-default .lx-nav-panel ul li .lx-button.lx-disabled svg,
+.lx-layout.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler .lx-button.lx-disabled svg {
+  fill: var(--color-nav-item-icon-disabled);
+}
+
 /* Public + latvijalv nav icon styles */
 
 .lx-layout-public-shell .lx-nav-panel ul li:first-of-type .lx-button svg {
@@ -260,6 +280,46 @@ a.lx-button.lx-button-ghost svg {
 .lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:hover svg,
 .lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:hover svg {
   fill: var(--color-nav-public-item-icon-hover);
+}
+
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:focus svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:focus svg,
+.lx-layout-public .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler:focus .lx-button svg,
+.lx-layout-public .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler:focus .lx-button svg,
+.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:focus svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:focus svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:focus .lx-toolbar > .lx-button svg {
+  fill: var(--color-nav-public-item-icon-focus);
+}
+
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:focus:hover svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:focus:hover svg,
+.lx-layout-public .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler:focus:hover .lx-button svg,
+.lx-layout-public .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler:focus:hover .lx-button svg,
+.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:focus:hover svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:focus:hover svg,
+.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:focus:hover .lx-toolbar > .lx-button svg {
+  fill: var(--color-nav-public-item-icon-hover);
+}
+
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:active svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:active svg,
+.lx-layout.lx-layout-public .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler .lx-button:active svg,
+.lx-layout.lx-layout-public .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler .lx-button:active svg,
+.lx-layout.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:active svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:active svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:active .lx-toolbar > .lx-button svg {
+  fill: var(--color-nav-public-item-icon-active);
+}
+
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button.lx-disabled svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button.lx-disabled svg,
+.lx-layout.lx-layout-public .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler .lx-button.lx-disabled svg,
+.lx-layout.lx-layout-public .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler .lx-button.lx-disabled svg,
+.lx-layout.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button.lx-disabled svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button.lx-disabled svg,
+.lx-layout.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler .lx-toolbar > .lx-button.lx-disabled svg {
+  fill: var(--color-nav-public-item-icon-disabled);
 }
 
 .lx-dropdown-panel.lx-region-component > .lx-button.lx-active:not(.lx-disabled) svg,
@@ -377,9 +437,9 @@ a.lx-button.lx-button-ghost svg {
 
 /* Destructive icon styles */
 
-.lx .lx-layout .lx-button.lx-destructive:not(.lx-disabled):hover svg,
-.lx .lx-layout .lx-component-toolbar .selection-action-button-toolbar .lx-button.lx-destructive:not(.lx-disabled):hover svg,
-.lx .lx-layout .lx-dropdown-panel .lx-button.lx-destructive:not(.lx-disabled):hover svg {
+.lx-layout .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active) svg,
+.lx-layout .lx-component-toolbar .selection-action-button-toolbar .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active) svg,
+.lx-layout .lx-dropdown-panel .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active) svg {
   fill: var(--color-button-destructive-icon);
 }
 
@@ -432,6 +492,9 @@ a.lx-button.lx-button-ghost svg {
 }
 
 .lx-layout-default .lx-nav-panel ul li.lx-selected .lx-button {
+  --color-nav-item-background-focus: var(--color-nav-item-background-selected);
+  --color-nav-item-text-focus: var(--color-nav-item-text-selected);
+  --color-nav-item-icon-focus: var(--color-nav-item-icon-selected);
   color: var(--color-nav-item-text-selected);
   background: var(--color-nav-item-background-selected);
   border-color: var(--color-nav-item-border-selected);
@@ -442,6 +505,38 @@ a.lx-button.lx-button-ghost svg {
   background: var(--color-nav-item-background-hover);
   border-color: var(--color-nav-item-border-hover);
   color: var(--color-nav-item-text-hover);
+}
+
+.lx-layout-default .lx-nav-panel ul li .lx-button:focus,
+.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:focus .lx-button {
+  background: var(--color-nav-item-background-focus);
+  border-color: var(--color-nav-item-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-item-outline-offset) * -1), var(--nav-item-border-width)) var(--color-nav-item-border-focus);
+  color: var(--color-nav-item-text-focus);
+}
+
+.lx-layout-default .lx-nav-panel ul li .lx-button:focus:hover,
+.lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:focus:hover .lx-button {
+  background: var(--color-nav-item-background-hover);
+  border-color: var(--color-nav-item-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-item-outline-offset) * -1), var(--nav-item-border-width)) var(--color-nav-item-border-focus-hover);
+  color: var(--color-nav-item-text-hover);
+}
+
+.lx .lx-layout-default .lx-nav-panel ul li .lx-button:active,
+.lx .lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler:active .lx-button {
+  background: var(--color-nav-item-background-active);
+  border-color: var(--color-nav-item-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-item-outline-offset) * -1), var(--nav-item-border-width)) var(--color-nav-item-border-active);
+  color: var(--color-nav-item-text-active);
+}
+
+.lx .lx-layout-default .lx-nav-panel ul li .lx-button.lx-disabled,
+.lx .lx-layout-default .lx-nav-panel ul li .lx-dropdown-toggler .lx-button.lx-disabled {
+  background: var(--color-nav-item-background-disabled);
+  border-color: var(--color-nav-item-border-disabled);
+  box-shadow: none;
+  color: var(--color-nav-item-text-disabled);
 }
 
 .lx-layout-default .lx-nav-panel ul li.lx-selected .lx-button-icon-only {
@@ -549,6 +644,58 @@ a.lx-button.lx-button-ghost svg {
   color: var(--color-nav-public-item-text-hover);
 }
 
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:focus,
+.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:focus,
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler:focus .lx-button,
+.lx-layout-public-shell .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler:focus .lx-button,
+.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:focus,
+.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:focus,
+.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:focus .lx-toolbar > .lx-button {
+  background: var(--color-nav-public-item-background-focus);
+  border-color: var(--color-nav-public-item-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-item-outline-offset) * -1), var(--nav-public-item-border-width)) var(--color-nav-public-item-border-focus);
+  color: var(--color-nav-public-item-text-focus);
+}
+
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:focus:hover,
+.lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:focus:hover,
+.lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler:focus:hover .lx-button,
+.lx-layout-public-shell .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler:focus:hover .lx-button,
+.lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:focus:hover,
+.lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:focus:hover,
+.lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:focus:hover .lx-toolbar > .lx-button {
+  background: var(--color-nav-public-item-background-hover);
+  border-color: var(--color-nav-public-item-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-item-outline-offset) * -1), var(--nav-public-item-border-width)) var(--color-nav-public-item-border-focus-hover);
+  color: var(--color-nav-public-item-text-hover);
+}
+
+.lx .lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button:active,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button:active,
+.lx .lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler:active .lx-button,
+.lx .lx-layout-public-shell .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler:active .lx-button,
+.lx .lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button:active,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button:active,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler:active .lx-toolbar > .lx-button {
+  background: var(--color-nav-public-item-background-active);
+  border-color: var(--color-nav-public-item-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--nav-public-item-outline-offset) * -1), var(--nav-public-item-border-width)) var(--color-nav-public-item-border-active);
+  color: var(--color-nav-public-item-text-active);
+}
+
+.lx .lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-button.lx-disabled,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-toolbar > .lx-button.lx-disabled,
+.lx .lx-layout-public-shell .lx-nav-panel ul li .lx-nav-item-wrapper > .lx-context-container .lx-dropdown-toggler .lx-button.lx-disabled,
+.lx .lx-layout-public-shell .lx-nav-panel ul li > .lx-context-container .lx-dropdown-toggler .lx-button.lx-disabled,
+.lx .lx-layout.lx-layout-public > nav > .lx-button.scroll-up-button.lx-disabled,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-spotlight-button .lx-button.lx-disabled,
+.lx .lx-layout-public-shell .lx-nav-panel ul .lx-dropdown-toggler .lx-toolbar > .lx-button.lx-disabled {
+  background: var(--color-nav-public-item-background-disabled);
+  border-color: var(--color-nav-public-item-border-disabled);
+  box-shadow: none;
+  color: var(--color-nav-public-item-text-disabled);
+}
+
 /*** Icon-only styles ***/
 
 .lx .lx-button.lx-button-icon-only {
@@ -644,10 +791,10 @@ a.lx-button.lx-button-ghost svg {
 
 .lx .lx-button:hover,
 .lx-override button:hover,
-.lx .lx-layout.lx-override input[type='button']:where(:hover),
-.lx .lx-layout.lx-override input[type='submit']:where(:hover),
-.lx .lx-layout.lx-override input[type='reset']:where(:hover),
-.lx .lx-layout.lx-override input[type='file']:where(:hover)::file-selector-button {
+.lx-layout.lx-override input[type='button']:hover,
+.lx-layout.lx-override input[type='submit']:hover,
+.lx-layout.lx-override input[type='reset']:hover,
+.lx-layout.lx-override input[type='file']:hover::file-selector-button {
   background: var(--color-button-primary-background-hover);
   color: var(--color-button-primary-text-hover);
   border-color: var(--color-button-primary-border-hover);
@@ -655,7 +802,7 @@ a.lx-button.lx-button-ghost svg {
 
 .lx-button.lx-button-secondary:hover,
 .lx-override button.lx-button-secondary:hover,
-.lx .lx-layout.lx-override input[type='button'].lx-button-secondary:where(:hover) {
+.lx-layout.lx-override input[type='button'].lx-button-secondary:hover {
   background: var(--color-button-secondary-background-hover);
   color: var(--color-button-secondary-text-hover);
   border-color: var(--color-button-secondary-border-hover);
@@ -663,7 +810,7 @@ a.lx-button.lx-button-ghost svg {
 
 .lx-button.lx-button-tertiary:hover,
 .lx-override button.lx-button-tertiary:hover,
-.lx .lx-layout.lx-override input[type='button'].lx-button-tertiary:where(:hover) {
+.lx-layout.lx-override input[type='button'].lx-button-tertiary:hover {
   background: var(--color-button-tertiary-background-hover);
   color: var(--color-button-tertiary-text-hover);
   border-color: var(--color-button-tertiary-border-hover);
@@ -671,7 +818,7 @@ a.lx-button.lx-button-ghost svg {
 
 .lx-button.lx-button-ghost:hover,
 .lx-override button.lx-button-ghost:hover,
-.lx .lx-layout.lx-override input[type='button'].lx-button-ghost:where(:hover) {
+.lx-layout.lx-override input[type='button'].lx-button-ghost:hover {
   background: var(--color-button-ghost-background-hover);
   color: var(--color-button-ghost-text-hover);
   border-color: var(--color-button-ghost-border-hover);
@@ -682,48 +829,56 @@ a.lx-button.lx-button-ghost svg {
 .lx .lx-button:focus,
 .lx-override button:focus,
 .lx-dropdown-toggler:focus .lx-button,
-.lx .lx-layout.lx-override input[type='button']:where(:focus),
-.lx .lx-layout.lx-override input[type='submit']:where(:focus),
-.lx .lx-layout.lx-override input[type='reset']:where(:focus),
-.lx .lx-layout.lx-override input[type='file']:where(:focus)::file-selector-button {
+.lx-layout.lx-override input[type='button']:focus,
+.lx-layout.lx-override input[type='submit']:focus,
+.lx-layout.lx-override input[type='reset']:focus,
+.lx-layout.lx-override input[type='file']:focus::file-selector-button {
   background: var(--color-button-primary-background-focus);
-  border-color: var(--color-button-primary-border-focus);
   outline: 2px solid var(--color-focus-background);
+  border-color: var(--color-button-primary-border-focus);
+  /* The focus gap remains equal to the border width. A negative outline-offset
+  hides part of the border, which an inset shadow redraws. The shadow width
+  is clamped between 0 and the border width:
+  -2px offset = 2px shadow; -1px = 1px; 0px = 0px.
+  Use units (0px, not 0) for calc() */
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-button-primary-border-focus);
   color: var(--color-button-primary-text-focus);
   z-index: 1;
 }
 
 .lx .lx-user-menu .lx-dropdown-toggler:focus .lx-user-button {
   outline: 2px solid var(--color-focus-background);
-  outline-offset: -2px;
 }
 
 .lx-button.lx-button-secondary:focus,
 .lx-override button.lx-button-secondary:focus,
 .lx-dropdown-toggler:focus .lx-button.lx-button-secondary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-secondary:where(:focus) {
+.lx-layout.lx-override input[type='button'].lx-button-secondary:focus {
   background: var(--color-button-secondary-background-focus);
+  color: var(--color-button-secondary-text-focus);
   border-color: var(--color-button-secondary-border-focus);
-  color: var(--color-button-secondary-text);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-button-secondary-border-focus);
 }
 
 .lx-button.lx-button-tertiary:focus,
 .lx-override button.lx-button-tertiary:focus,
 .lx-dropdown-toggler:focus .lx-button.lx-button-tertiary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-tertiary:where(:focus) {
+.lx-layout.lx-override input[type='button'].lx-button-tertiary:focus {
   background: var(--color-button-tertiary-background-focus);
+  color: var(--color-button-tertiary-text-focus);
   border-color: var(--color-button-tertiary-border-focus);
-  color: var(--color-button-tertiary-text);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-tertiary-outline-offset) * -1), var(--button-tertiary-border-width)) var(--color-button-tertiary-border-focus);
 }
 
 .lx-button.lx-button-ghost:focus,
 .lx-override button.lx-button-ghost:focus,
 .lx-dropdown-toggler:focus .lx-button.lx-button-ghost,
 .lx-header .popper-wrapper > .lx-dropdown-toggler:focus .lx-button,
-.lx .lx-layout.lx-override input[type='button'].lx-button-ghost:where(:focus) {
+.lx-layout.lx-override input[type='button'].lx-button-ghost:focus {
   background: var(--color-button-ghost-background-focus);
+  color: var(--color-button-ghost-text-focus);
   border-color: var(--color-button-ghost-border-focus);
-  color: var(--color-button-ghost-text);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-focus);
   outline-offset: var(--button-ghost-outline-offset);
 }
 
@@ -746,138 +901,114 @@ a.lx-button.lx-button-ghost svg {
 .lx-button:focus:hover,
 .lx-override button:focus:where(:hover),
 .lx-dropdown-toggler:focus:where(:hover) .lx-button,
-.lx .lx-layout.lx-override input[type='button']:where(:focus:hover),
-.lx .lx-layout.lx-override input[type='submit']:where(:focus:hover),
-.lx .lx-layout.lx-override input[type='reset']:where(:focus:hover),
-.lx .lx-layout.lx-override input[type='file']:where(:focus:hover)::file-selector-button {
+.lx-override input[type='button']:focus:hover,
+.lx-override input[type='submit']:focus:hover,
+.lx-override input[type='reset']:focus:hover,
+.lx-override input[type='file']:focus:hover::file-selector-button {
   background: var(--color-button-primary-background-hover);
   color: var(--color-button-primary-text-hover);
-  border-color: var(--color-button-primary-border-focus);
-}
-
-.lx .lx-layout .lx-component-toolbar .lx-button:focus:where(:hover),
-.lx .lx-layout .lx-component-toolbar .lx-dropdown-toggler:focus:where(:hover) .lx-button,
-.lx .lx-layout .lx-embedded-toolbar .lx-button:focus:where(:hover),
-.lx .lx-layout .lx-embedded-toolbar .lx-dropdown-toggler:focus:where(:hover) .lx-button {
-  --color-toolbar-button-primary-border-hover: var(--color-button-primary-border-focus);
-  --color-toolbar-button-secondary-border-hover: var(--color-button-primary-border-focus);
-  --color-toolbar-button-tertiary-border-hover: var(--color-button-primary-border-focus);
-  --color-toolbar-embedded-button-primary-border-hover: var(--color-button-primary-border-focus);
-  --color-toolbar-embedded-button-secondary-border-hover: var(--color-button-primary-border-focus);
-  --color-toolbar-embedded-button-tertiary-border-hover: var(--color-button-primary-border-focus);
+  border-color: var(--color-button-primary-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-button-primary-border-focus-hover);
 }
 
 .lx-button.lx-button-secondary:focus:hover,
 .lx-override button.lx-button-secondary:focus:where(:hover),
 .lx-dropdown-toggler:focus:where(:hover) .lx-button.lx-button-secondary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-secondary:where(:focus:hover) {
+.lx-override input[type='button'].lx-button-secondary:focus:hover {
   background: var(--color-button-secondary-background-hover);
   color: var(--color-button-secondary-text-hover);
-  border-color: var(--color-button-primary-border-focus);
+  border-color: var(--color-button-secondary-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-button-secondary-border-focus-hover);
 }
 
 .lx-button.lx-button-tertiary:focus:hover,
 .lx-override button.lx-button-tertiary:focus:where(:hover),
 .lx-dropdown-toggler:focus:where(:hover) .lx-button.lx-button-tertiary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-tertiary:where(:focus:hover) {
+.lx-override input[type='button'].lx-button-tertiary:focus:hover {
   background: var(--color-button-tertiary-background-hover);
   color: var(--color-button-tertiary-text-hover);
-  border-color: var(--color-button-primary-border-focus);
+  border-color: var(--color-button-tertiary-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-tertiary-outline-offset) * -1), var(--button-tertiary-border-width)) var(--color-button-tertiary-border-focus-hover);
 }
 
 .lx-button.lx-button-ghost:focus:hover,
 .lx-override button.lx-button-ghost:focus:where(:hover),
 .lx-dropdown-toggler:focus:where(:hover) .lx-button.lx-button-ghost,
-.lx .lx-layout.lx-override input[type='button'].lx-button-ghost:where(:focus:hover) {
+.lx-override input[type='button'].lx-button-ghost:focus:hover {
   background: var(--color-button-ghost-background-hover);
   color: var(--color-button-ghost-text-hover);
-  border-color: var(--color-button-primary-border-focus);
-}
-
-/* Inset outline covers the border, so draw the focus-hover ring inside it */
-.lx-list-item-actions .lx-button:focus:hover,
-.lx-list-item-actions .lx-dropdown-toggler:focus:hover .lx-button,
-.lx-data-block .additional-buttons > .lx-button:focus:hover,
-.lx-data-block .additional-buttons .lx-dropdown-toggler:focus:hover > .lx-button,
-.lx-info-box .lx-info-box-action-icon .lx-button:focus:hover,
-.lx-info-box .lx-info-box-action-icon .lx-dropdown-toggler:focus:hover .lx-button,
-.lx-input-wrapper > .lx-button:focus:hover,
-.lx-info-wrapper-responsive-toolbar .lx-button.lx-button-ghost:focus:hover,
-.lx-data-grid .lx-cell-action .lx-button:focus:hover,
-.lx-data-grid .grid-actions-menu:focus:hover .lx-button,
-.lx-statusbar .lx-button:focus:hover,
-.lx-statusbar .lx-dropdown-toggler:focus:hover .lx-button,
-.lx-widget > header .lx-widget-toolbar-button .lx-button:focus:hover,
-.lx-widget > header .lx-dropdown-toggler:focus:hover .lx-widget-toolbar-button .lx-button,
-.tree-list .tree-item .tree-item-body > .lx-button:focus:hover,
-.tree-list-small .tree-item-small > .lx-button:focus:hover {
-  box-shadow: inset 0 0 0 var(--button-border-width) var(--color-button-primary-border-focus);
+  border-color: var(--color-button-ghost-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-focus-hover);
 }
 
 /* Active styles */
 .lx .lx-button:active,
 .lx-dropdown-toggler:active .lx-button,
 .lx-override button:active,
-.lx .lx-layout.lx-override input[type='button']:where(:active),
-.lx .lx-layout.lx-override input[type='submit']:where(:active),
-.lx .lx-layout.lx-override input[type='reset']:where(:active),
-.lx .lx-layout.lx-override input[type='file']:where(:active)::file-selector-button {
+.lx-layout.lx-override input[type='button']:active,
+.lx-layout.lx-override input[type='submit']:active,
+.lx-layout.lx-override input[type='reset']:active,
+.lx-layout.lx-override input[type='file']:active::file-selector-button {
   background: var(--color-button-primary-background-active);
   color: var(--color-button-primary-text-active);
   border-color: var(--color-button-primary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-button-primary-border-active);
 }
 
 .lx .lx-button.lx-button-secondary:active,
 .lx-override button.lx-button-secondary:active,
 .lx-dropdown-toggler:active .lx-button.lx-button-secondary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-secondary:where(:active) {
+.lx-layout.lx-override input[type='button'].lx-button-secondary:active {
   background: var(--color-button-secondary-background-active);
   color: var(--color-button-secondary-text-active);
   border-color: var(--color-button-secondary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-button-secondary-border-active);
 }
 
 .lx .lx-button.lx-button-tertiary:active,
 .lx-override button.lx-button-tertiary:active,
 .lx-dropdown-toggler:active .lx-button.lx-button-tertiary,
-.lx .lx-layout.lx-override input[type='button'].lx-button-tertiary:where(:active) {
+.lx-layout.lx-override input[type='button'].lx-button-tertiary:active {
   background: var(--color-button-tertiary-background-active);
   color: var(--color-button-tertiary-text-active);
   border-color: var(--color-button-tertiary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-tertiary-outline-offset) * -1), var(--button-tertiary-border-width)) var(--color-button-tertiary-border-active);
 }
 
 .lx .lx-button.lx-button-ghost:active,
 .lx-override button.lx-button-ghost:active,
 .lx-dropdown-toggler:active .lx-button.lx-button-ghost,
-.lx .lx-layout.lx-override input[type='button'].lx-button-ghost:where(:active) {
+.lx-layout.lx-override input[type='button'].lx-button-ghost:active {
   background: var(--color-button-ghost-background-active);
   color: var(--color-button-ghost-text-active);
   border-color: var(--color-button-ghost-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-active);
 }
 
 /*** Destructive styles ***/
 
-.lx .lx-layout .lx-button.lx-destructive:not(.lx-disabled):hover,
-.lx .lx-layout .lx-component-toolbar .lx-button.lx-destructive:not(.lx-disabled):hover,
-.lx-layout.lx-override button.lx-destructive:not(.lx-disabled):hover,
-.lx-layout.lx-override button.lx-destructive:not([disabled]):hover,
-.lx .lx-layout.lx-override input[type='button'].lx-destructive:not(.lx-disabled):hover,
-.lx .lx-layout.lx-override input[type='button'].lx-destructive:not([disabled]):hover {
+.lx-layout .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active),
+.lx-layout .lx-component-toolbar .lx-button.lx-destructive:not(.lx-disabled):hover:not(:active),
+.lx-override button.lx-destructive:not(.lx-disabled):hover:not(:active),
+.lx-override button.lx-destructive:not([disabled]):hover:not(:active),
+.lx-layout.lx-override input[type='button'].lx-destructive:not(.lx-disabled):hover:not(:active),
+.lx-layout.lx-override input[type='button'].lx-destructive:not([disabled]):hover:not(:active) {
   background: var(--color-button-destructive-background);
   border-color: var(--color-button-destructive-border);
   color: var(--color-button-destructive);
 }
 
-.lx .lx-layout .lx-button.lx-destructive:not(.lx-disabled):focus:hover,
-.lx .lx-layout .lx-component-toolbar .lx-button.lx-destructive:not(.lx-disabled):focus:hover,
-.lx .lx-layout .lx-dropdown-toggler:focus:hover .lx-button.lx-destructive:not(.lx-disabled),
-.lx-layout.lx-override button.lx-destructive:not(.lx-disabled):focus:hover,
-.lx-layout.lx-override button.lx-destructive:not([disabled]):focus:hover,
-.lx .lx-layout.lx-override input[type='button'].lx-destructive:not(.lx-disabled):focus:hover,
-.lx .lx-layout.lx-override input[type='button'].lx-destructive:not([disabled]):focus:hover {
-  border-color: var(--color-button-primary-border-focus);
+.lx-layout .lx-button.lx-destructive:not(.lx-disabled):focus:hover:not(:active),
+.lx-layout .lx-component-toolbar .lx-button.lx-destructive:not(.lx-disabled):focus:hover:not(:active),
+.lx-layout .lx-dropdown-toggler:focus:hover .lx-button.lx-destructive:not(.lx-disabled):not(:active),
+.lx-override button.lx-destructive:not(.lx-disabled):focus:hover:not(:active),
+.lx-override button.lx-destructive:not([disabled]):focus:hover:not(:active),
+.lx-layout.lx-override input[type='button'].lx-destructive:not(.lx-disabled):focus:hover:not(:active),
+.lx-layout.lx-override input[type='button'].lx-destructive:not([disabled]):focus:hover:not(:active) {
+  border-color: var(--color-button-primary-border-focus-hover);
 }
 
-.lx .lx-layout .lx-dropdown-panel .lx-button.lx-destructive:not(.lx-disabled):focus:hover {
+.lx-layout .lx-dropdown-panel .lx-button.lx-destructive:not(.lx-disabled):focus:hover:not(:active) {
   border-color: var(--color-button-destructive-border);
 }
 
@@ -899,26 +1030,29 @@ a.lx-button.lx-button-ghost svg {
   border-color: var(--color-button-primary-border-disabled);
   outline: none;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .lx .lx-button.lx-button-secondary.lx-disabled,
 .lx-override button.lx-button-secondary.lx-disabled,
 .lx-override button.lx-button-secondary[disabled],
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-secondary.lx-disabled),
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-secondary[disabled]) {
+.lx-override input[type='button'].lx-button-secondary.lx-disabled,
+.lx-override input[type='button'].lx-button-secondary[disabled] {
   background: var(--color-button-secondary-background-disabled);
   color: var(--color-button-secondary-text-disabled);
   border-color: var(--color-button-secondary-border-disabled);
+  box-shadow: none;
 }
 
 .lx .lx-button.lx-button-tertiary.lx-disabled,
 .lx-override button.lx-button-tertiary.lx-disabled,
 .lx-override button.lx-button-tertiary[disabled],
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-tertiary.lx-disabled),
-.lx .lx-layout.lx-override input[type='button']:where(.lx-button-tertiary[disabled]) {
+.lx-override input[type='button'].lx-button-tertiary.lx-disabled,
+.lx-override input[type='button'].lx-button-tertiary[disabled] {
   background: var(--color-button-tertiary-background-disabled);
   color: var(--color-button-tertiary-text-disabled);
   border-color: var(--color-button-tertiary-border-disabled);
+  box-shadow: none;
 }
 
 .lx .lx-button.lx-button-ghost.lx-disabled,
@@ -929,6 +1063,7 @@ a.lx-button.lx-button-ghost svg {
   background: var(--color-button-ghost-background-disabled);
   color: var(--color-button-ghost-text-disabled);
   border-color: var(--color-button-ghost-border-disabled);
+  box-shadow: none;
 }
 
 .lx-list-wrapper .lx-component-toolbar.lx-disabled .left-area,
@@ -937,6 +1072,7 @@ a.lx-button.lx-button-ghost svg {
   background: var(--color-toolbar-button-ghost-background-disabled);
   color: var(--color-toolbar-button-ghost-text-disabled);
   border-color: var(--color-toolbar-button-ghost-border-disabled);
+  box-shadow: none;
 }
 
 .lx .lx-layout .lx-selection-toolbar .first-row .lx-button-ghost:not(.is-expanded .lx-button).lx-disabled,
@@ -947,17 +1083,52 @@ a.lx-button.lx-button-ghost svg {
   background: var(--color-toolbar-selection-button-background-disabled);
   color: var(--color-toolbar-selection-button-text-disabled);
   border-color: var(--color-toolbar-selection-button-border-disabled);
+  box-shadow: none;
 }
 
 /*** User button styles ***/
 
-.lx .lx-layout.lx-layout-cover .lx-header .lx-user-button:hover,
-.lx .lx-layout.lx-layout-cover .lx-header .lx-selected .lx-user-button,
-.lx .lx-layout.lx-layout-cover-digives-lite .lx-header .lx-user-button:hover,
-.lx .lx-layout.lx-layout-cover-digives-lite .lx-header .lx-selected .lx-user-button {
-  background: var(--color-interactive-hover-background);
-  color: var(--color-interactive-hover-foreground);
-  border-color: var(--color-interactive-hover-background);
+.lx .lx-layout-cover .lx-header .lx-user-button:hover,
+.lx .lx-layout-cover .lx-header .lx-selected .lx-user-button,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-user-button:hover,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-selected .lx-user-button {
+  background: var(--color-button-ghost-background-hover);
+  color: var(--color-button-ghost-text-hover);
+  border-color: var(--color-button-ghost-border-hover);
+}
+
+.lx .lx-layout-cover .lx-header .lx-user-button:focus,
+.lx .lx-layout-cover .lx-header .lx-dropdown-toggler:focus .lx-user-button,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-user-button:focus,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-dropdown-toggler:focus .lx-user-button {
+  outline: 2px solid var(--color-focus-background);
+  outline-offset: var(--button-ghost-outline-offset);
+  background: var(--color-button-ghost-background-focus);
+  color: var(--color-button-ghost-text-focus);
+  border-color: var(--color-button-ghost-border-focus);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-focus);
+}
+
+.lx-layout-cover .lx-header .lx-user-button:focus:hover,
+.lx-layout-cover .lx-header .lx-dropdown-toggler:focus:hover .lx-user-button,
+.lx-layout-cover .lx-header .lx-selected .lx-dropdown-toggler:focus .lx-user-button,
+.lx-layout-cover-digives-lite .lx-header .lx-user-button:focus:hover,
+.lx-layout-cover-digives-lite .lx-header .lx-dropdown-toggler:focus:hover .lx-user-button,
+.lx-layout-cover-digives-lite .lx-header .lx-selected .lx-dropdown-toggler:focus .lx-user-button {
+  background: var(--color-button-ghost-background-hover);
+  color: var(--color-button-ghost-text-hover);
+  border-color: var(--color-button-ghost-border-focus-hover);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-focus-hover);
+}
+
+.lx .lx-layout-cover .lx-header .lx-user-button:active,
+.lx .lx-layout-cover .lx-header .lx-dropdown-toggler:active .lx-user-button,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-user-button:active,
+.lx .lx-layout-cover-digives-lite .lx-header .lx-dropdown-toggler:active .lx-user-button {
+  background: var(--color-button-ghost-background-active);
+  color: var(--color-button-ghost-text-active);
+  border-color: var(--color-button-ghost-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-active);
 }
 
 .lx-user-button .lx-avatar .lx-icon {
@@ -1262,13 +1433,8 @@ a.lx-sitemap-link {
   visibility: visible;
   clip: rect(0, 0, 0, 0);
   block-size: 1px;
-  border: var(--border-width-0);
   inline-size: 1px;
   position: absolute;
-}
-
-.lx .lx-layout > .lx-skip-link-wrapper .lx-button {
-  border: var(--border-width-0);
 }
 
 .lx .lx-skip-link-wrapper .lx-button div {
@@ -1376,6 +1542,7 @@ a.lx-sitemap-link {
   background: var(--color-button-primary-background-active);
   color: var(--color-button-primary-text-active);
   border-color: var(--color-button-primary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-primary-outline-offset) * -1), var(--button-primary-border-width)) var(--color-button-primary-border-active);
 }
 
 .lx-button.lx-button-secondary.lx-confirm-button-holding:not(.lx-disabled),
@@ -1383,6 +1550,7 @@ a.lx-sitemap-link {
   background: var(--color-button-secondary-background-active);
   color: var(--color-button-secondary-text-active);
   border-color: var(--color-button-secondary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-secondary-outline-offset) * -1), var(--button-secondary-border-width)) var(--color-button-secondary-border-active);
 }
 
 .lx-button.lx-button-tertiary.lx-confirm-button-holding:not(.lx-disabled),
@@ -1390,6 +1558,7 @@ a.lx-sitemap-link {
   background: var(--color-button-tertiary-background-active);
   color: var(--color-button-tertiary-text-active);
   border-color: var(--color-button-tertiary-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-tertiary-outline-offset) * -1), var(--button-tertiary-border-width)) var(--color-button-tertiary-border-active);
 }
 
 .lx-button.lx-button-ghost.lx-confirm-button-holding:not(.lx-disabled),
@@ -1397,6 +1566,7 @@ a.lx-sitemap-link {
   background: var(--color-button-ghost-background-active);
   color: var(--color-button-ghost-text-active);
   border-color: var(--color-button-ghost-border-active);
+  box-shadow: inset 0 0 0 clamp(0px, calc(var(--button-ghost-outline-offset) * -1), var(--button-ghost-border-width)) var(--color-button-ghost-border-active);
 }
 
 .lx-button.lx-confirm-button-hold-done:not(.lx-disabled) svg {

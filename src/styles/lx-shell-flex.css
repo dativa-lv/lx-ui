@@ -580,6 +580,7 @@ code {
   --color-button-ghost-background-disabled: var(--color-toolbar-button-ghost-background-disabled);
   --color-button-ghost-border-hover: var(--color-toolbar-button-ghost-border-hover);
   --color-button-ghost-border-focus: var(--color-toolbar-button-ghost-border-focus);
+  --color-button-ghost-border-focus-hover: var(--color-toolbar-button-ghost-border-focus-hover);
   --color-button-ghost-border-active: var(--color-toolbar-button-ghost-border-active);
   --color-button-ghost-border-disabled: var(--color-toolbar-button-ghost-border-disabled);
   --color-button-ghost-text: var(--color-toolbar-button-ghost-text);

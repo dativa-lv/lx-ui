@@ -62,7 +62,7 @@ markup. That is why the sheet has its own `--sheet-*` namespace, with defaults p
 | `--sheet-button-min-width`              | `--space-3000`                                              |
 | `--sheet-button-border`                 | `--button-ghost-border`                                     |
 | `--sheet-button-border-radius`          | `--button-ghost-border-radius`                              |
-| `--sheet-button-outline-offset`         | -2px                                                        |
+| `--sheet-button-outline-offset`         | `--button-outline-offset`                                   |
 | `--sheet-button-icon-size`              | `--button-ghost-icon-size`                                  |
 
 ### Color
@@ -75,14 +75,15 @@ markup. That is why the sheet has its own `--sheet-*` namespace, with defaults p
 | `--color-sheet-header-border`              | `--color-chrome`                           |
 | `--color-sheet-handle-icon`                | `--color-label`                            |
 | `--color-sheet-button-icon`                | `--color-nav-foreground`                   |
-| `--color-sheet-button-icon-focus`          | `--color-sheet-button-icon`                |
-| `--color-sheet-button-icon-hover`          | `--color-sheet-button-icon`                |
+| `--color-sheet-button-icon-focus`          | `--color-nav-foreground`                   |
+| `--color-sheet-button-icon-hover`          | `--color-nav-foreground`                   |
 | `--color-sheet-button-icon-active`         | `--color-button-ghost-icon-active`         |
 | `--color-sheet-button-background`          | `--color-button-ghost-background`          |
 | `--color-sheet-button-background-focus`    | `--color-button-ghost-background-focus`    |
 | `--color-sheet-button-background-hover`    | `--color-button-ghost-background-hover`    |
 | `--color-sheet-button-background-active`   | `--color-button-ghost-background-active`   |
 | `--color-sheet-button-border-focus`        | `--color-button-ghost-border-focus`        |
+| `--color-sheet-button-border-focus-hover`  | `--color-background`                       |
 | `--color-sheet-button-border-hover`        | `--color-button-ghost-border-hover`        |
 | `--color-sheet-button-border-active`       | `--color-button-ghost-border-active`       |
 

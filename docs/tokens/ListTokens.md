@@ -6,7 +6,7 @@
 
 | Variable name                                     | Default value                                                 |
 |---------------------------------------------------|---------------------------------------------------------------|
-| `--list-button-outline-offset`                    | -2px                                                          |
+| `--list-button-outline-offset`                    | `--button-outline-offset`                                     |
 | `--list-button-icon-size`                         | `--button-icon-size`                                          |
 | `--list-button-border`                            | `--button-ghost-border`                                       |
 | `--list-button-border-radius`                     | `--button-border-radius`                                      |

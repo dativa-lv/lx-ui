@@ -74,7 +74,7 @@
 | `--color-modal-button-header-icon-hover`             | `--color-button-ghost-icon-hover`              |
 | `--color-modal-button-header-icon-active`            | `--color-button-ghost-icon-active`             |
 | `--color-modal-button-header-background`             | `--color-button-ghost-background`              |
-| `--color-modal-button-header-background-focus`       | transparent                                    |
+| `--color-modal-button-header-background-focus`       | `--color-button-ghost-background-focus`        |
 | `--color-modal-button-header-background-hover`       | `--color-button-ghost-background-hover`        |
 | `--color-modal-button-header-background-active`      | `--color-button-ghost-background-active`       |
 | `--color-modal-button-primary-text`                  | `--color-button-primary-text`                  |
@@ -82,6 +82,7 @@
 | `--color-modal-button-primary-text-focus`            | `--color-button-primary-text-focus`            |
 | `--color-modal-button-primary-background-focus`      | `--color-button-primary-background-focus`      |
 | `--color-modal-button-primary-border-focus`          | `--color-button-primary-border-focus`          |
+| `--color-modal-button-primary-border-focus-hover`    | `--color-background`                           |
 | `--color-modal-button-primary-text-active`           | `--color-button-primary-text-active`           |
 | `--color-modal-button-primary-background-active`     | `--color-button-primary-background-active`     |
 | `--color-modal-button-primary-border-active`         | `--color-button-primary-border-active`         |
@@ -96,6 +97,7 @@
 | `--color-modal-button-secondary-text-focus`          | `--color-button-secondary-text-focus`          |
 | `--color-modal-button-secondary-background-focus`    | `--color-button-secondary-background-focus`    |
 | `--color-modal-button-secondary-border-focus`        | `--color-button-secondary-border-focus`        |
+| `--color-modal-button-secondary-border-focus-hover`  | `--color-background`                           |
 | `--color-modal-button-secondary-text-active`         | `--color-button-secondary-text-active`         |
 | `--color-modal-button-secondary-background-active`   | `--color-button-secondary-background-active`   |
 | `--color-modal-button-secondary-border-active`       | `--color-button-secondary-border-active`       |

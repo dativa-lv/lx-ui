@@ -38,7 +38,7 @@
 | `--button-height`                | `--row-size`                                                  |
 | `--button-icon-size`             | `--icon-size-m`                                               |
 | `--button-min-width`             | `--row-size`                                                  |
-| `--button-outline-offset`        | 0                                                             |
+| `--button-outline-offset`        | -2px                                                          |
 | `--button-padding`               | `--space-0` calc(`--space-1000` - `--button-border-width`)    |
 | `--button-width`                 | auto                                                          |
 | `--button-icon-only-height`      | `--button-height`                                             |
@@ -164,6 +164,7 @@
 | `--color-button-primary-text-focus`            | `--color-button-primary-text`              |
 | `--color-button-primary-background-focus`      | `--color-button-primary-background`        |
 | `--color-button-primary-border-focus`          | `--color-background`                       |
+| `--color-button-primary-border-focus-hover`    | `--color-background`                       |
 | `--color-button-primary-text-active`           | `--color-interactive-active-foreground`    |
 | `--color-button-primary-background-active`     | `--color-interactive-active-background`    |
 | `--color-button-primary-border-active`         | `--color-background`                       |
@@ -183,6 +184,7 @@
 | `--color-button-secondary-text-focus`          | `--color-button-secondary-text`            |
 | `--color-button-secondary-background-focus`    | `--color-button-secondary-background`      |
 | `--color-button-secondary-border-focus`        | `--color-background`                       |
+| `--color-button-secondary-border-focus-hover`  | `--color-background`                       |
 | `--color-button-secondary-text-active`         | `--color-interactive-active-foreground`    |
 | `--color-button-secondary-background-active`   | `--color-interactive-active-background`    |
 | `--color-button-secondary-border-active`       | `--color-background`                       |
@@ -199,12 +201,13 @@
 | `--color-button-secondary-icon-hover`          | `--color-interactive-hover-foreground`     |
 | `--color-button-tertiary-text`                 | `--color-interactive-background`           |
 | `--color-button-tertiary-background`           | transparent                                |
-| `--color-button-tertiary-text-focus`           | `--color-button-tertiary-text`             |
-| `--color-button-tertiary-background-focus`     | `--color-button-tertiary-background`       |
-| `--color-button-tertiary-border-focus`         | `--color-interactive-background`           |
+| `--color-button-tertiary-text-focus`           | `--color-interactive-foreground`           |
+| `--color-button-tertiary-background-focus`     | `--color-interactive-background`           |
+| `--color-button-tertiary-border-focus`         | `--color-background`                       |
+| `--color-button-tertiary-border-focus-hover`   | `--color-background`                       |
 | `--color-button-tertiary-text-active`          | `--color-interactive-active-foreground`    |
 | `--color-button-tertiary-background-active`    | `--color-interactive-active-background`    |
-| `--color-button-tertiary-border-active`        | `--color-interactive-active-background`    |
+| `--color-button-tertiary-border-active`        | `--color-background`                       |
 | `--color-button-tertiary-text-disabled`        | `--color-disabled-foreground`              |
 | `--color-button-tertiary-background-disabled`  | transparent                                |
 | `--color-button-tertiary-border-disabled`      | `--color-disabled-foreground`              |
@@ -214,16 +217,17 @@
 | `--color-button-tertiary-icon`                 | `--color-interactive-background`           |
 | `--color-button-tertiary-icon-active`          | `--color-interactive-active-foreground`    |
 | `--color-button-tertiary-icon-disabled`        | `--color-disabled-foreground`              |
-| `--color-button-tertiary-icon-focus`           | `--color-interactive-background`           |
+| `--color-button-tertiary-icon-focus`           | `--color-interactive-foreground`           |
 | `--color-button-tertiary-icon-hover`           | `--color-interactive-hover-foreground`     |
 | `--color-button-ghost-text`                    | `--color-interactive-background`           |
 | `--color-button-ghost-background`              | transparent                                |
 | `--color-button-ghost-text-focus`              | `--color-button-ghost-text`                |
 | `--color-button-ghost-background-focus`        | `--color-button-ghost-background`          |
 | `--color-button-ghost-border-focus`            | transparent                                |
+| `--color-button-ghost-border-focus-hover`      | `--color-background`                       |
 | `--color-button-ghost-text-active`             | `--color-interactive-active-foreground`    |
 | `--color-button-ghost-background-active`       | `--color-interactive-active-background`    |
-| `--color-button-ghost-border-active`           | `--color-interactive-active-background`    |
+| `--color-button-ghost-border-active`           | `--color-background`                       |
 | `--color-button-ghost-text-disabled`           | `--color-disabled-foreground`              |
 | `--color-button-ghost-background-disabled`     | transparent                                |
 | `--color-button-ghost-border-disabled`         | transparent                                |
