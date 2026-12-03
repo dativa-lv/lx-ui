@@ -1755,7 +1755,11 @@ defineExpose({ spotlightStart, spotlightEnd, closeEverything });
     @showMore="emits('spotlightShowMore', spotlightItemCurrentModel)"
   />
 
-  <LxNotification v-if="notificationMounted" v-model="notificationModel" />
+  <LxNotification
+    v-if="notificationMounted"
+    id="lx-shell-notification-list"
+    v-model="notificationModel"
+  />
 
   <LxModal
     ref="settingsModal"

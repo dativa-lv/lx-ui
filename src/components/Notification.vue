@@ -1,8 +1,10 @@
 <script setup>
 import { computed, watch } from 'vue';
 import LxIcon from '@/components/Icon.vue';
+import { generateUUID } from '@/utils/stringUtils';
 
 const props = defineProps({
+  id: { type: String, default: () => generateUUID() },
   modelValue: {
     type: Array,
     default: () => [],
@@ -64,7 +66,7 @@ watch(
 </script>
 
 <template>
-  <ul class="lx-notification-list">
+  <ul :id="id" class="lx-notification-list" data-component="lx-notification">
     <transition-group name="slide-left">
       <li
         :role="getRole(notification.type)"
