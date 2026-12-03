@@ -226,7 +226,7 @@ function getOptionItems(id) {
   if (preferenceModels[id]) {
     items.unshift({
       id: 'auto',
-      icon: 'theme-auto',
+      icon: 'mode-auto',
       name: displayTexts.value.themeAuto,
     });
   }
