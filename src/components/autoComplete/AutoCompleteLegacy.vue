@@ -1521,9 +1521,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, clearFilteredItems });
                   >
                     <template v-if="props.enableAdditionalText">
                       <div class="lx-empty additional-text lx-aligned-row">
-                        <LxIcon value="info" />
+                        <LxIcon class="lx-first-line-icon" value="info" />
                         <div class="lx-invisible" aria-hidden="true"></div>
-                        <div>
+                        <div class="lx-first-line-text">
                           {{ displayTexts.additionalText }}
                         </div>
                       </div>
@@ -1661,9 +1661,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, clearFilteredItems });
                       "
                     >
                       <div class="lx-empty lx-aligned-row">
-                        <LxIcon value="info" />
+                        <LxIcon class="lx-first-line-icon" value="info" />
                         <div class="lx-invisible" aria-hidden="true"></div>
-                        <div>
+                        <div class="lx-first-line-text">
                           {{ displayTexts.empty }} "<span class="lx-highlighted-item">{{
                             query.toLowerCase()
                           }}</span
@@ -1681,9 +1681,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, clearFilteredItems });
                       "
                     >
                       <div class="lx-empty lx-aligned-row">
-                        <LxIcon value="info" />
+                        <LxIcon class="lx-first-line-icon" value="info" />
                         <div class="lx-invisible" aria-hidden="true"></div>
-                        <div>
+                        <div class="lx-first-line-text">
                           {{
                             queryMinLength % 10 === 1 && queryMinLength !== 11
                               ? displayTexts.tryEndingWith1?.replace('{0}', queryMinLength)

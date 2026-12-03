@@ -84,7 +84,11 @@ const loaderAriaHidden = computed(() => {
       :aria-valuemax="kind === 'progress' ? 1 : undefined"
     >
       <template v-if="variant === 'default'">
-        <div class="lx-loader" v-if="state === 'default'">
+        <div
+          class="lx-loader"
+          :class="{ 'lx-first-line-icon': size === 's' && props.label }"
+          v-if="state === 'default'"
+        >
           <svg viewBox="0 0 100 100">
             <circle
               class="lx-loader-track"
@@ -114,7 +118,11 @@ const loaderAriaHidden = computed(() => {
             />
           </svg>
         </div>
-        <div class="lx-loader-state" v-else>
+        <div
+          class="lx-loader-state"
+          :class="{ 'lx-first-line-icon': size === 's' && props.label }"
+          v-else
+        >
           <LxIcon v-if="state === 'error'" customClass="lx-invalidation-icon" value="invalid" />
           <LxIcon
             v-if="state === 'success'"
@@ -122,7 +130,11 @@ const loaderAriaHidden = computed(() => {
             value="notification-success"
           />
         </div>
-        <div class="lx-loader-data" v-if="props.label || (props.description && size !== 's')">
+        <div
+          class="lx-loader-data"
+          :class="{ 'lx-first-line-text': size === 's' }"
+          v-if="props.label || (props.description && size !== 's')"
+        >
           <div class="lx-primary">{{ props.label }}</div>
           <div class="lx-secondary" v-if="size !== 's'">{{ props.description }}</div>
         </div>

@@ -132,7 +132,6 @@
   --data-grid-category-border-radius: var(--border-radius-0);
 
   --selecting-block-margin: var(--space-0500) var(--space-0);
-  --selecting-block-text-padding: var(--space-0125) var(--space-0);
   --selecting-block-text-primary-font-size: var(--font-size);
   --selecting-block-text-primary-font-weight: var(--font-weight);
   --selecting-block-text-primary-line-height: 1.25;
@@ -1044,13 +1043,13 @@
   --stack-gap-compact: var(--space-0);
 
   --badge-border-width-s: var(--border-width-2);
-  --badge-text-line-height: 1;
+  --badge-text-line-height: 1.25;
   --badge-text-font-size: var(--font-size);
   --badge-text-font-weight: var(--font-weight);
   --badge-border-s: var(--badge-border-width-s) solid transparent;
   --badge-border-radius-s: var(--border-radius-1000);
-  --badge-padding-s: var(--space-0125) var(--space-0375);
-  --badge-padding-icon-only-s: var(--space-0125);
+  --badge-padding-s: var(--space-0) var(--space-0375);
+  --badge-padding-icon-only-s: var(--space-0) var(--space-0125);
   --badge-width-s: fit-content;
   --badge-height-s: auto;
   --badge-height-empty: 1rem;
@@ -1079,6 +1078,19 @@
   --state-display-text-font-weight: var(--badge-text-font-weight);
   --state-display-text-line-height: var(--badge-text-line-height);
 
+  --flag-height-s: 0.75rem;
+  --flag-height-m: 1.25rem;
+  --flag-height-l: 2.5rem;
+  --flag-padding-s: var(--space-0125) var(--space-0);
+  --flag-padding-m: var(--space-0);
+  --flag-padding-l: var(--space-0);
+  --flag-gap: var(--space-0500);
+  --flag-grid-template-columns: auto 1fr;
+  --flag-grid-areas: 'flag text';
+  --flag-text-font-size: var(--font-size);
+  --flag-text-font-weight: var(--font-weight);
+  --flag-text-line-height: 1.25;
+
   --info-box-grid-areas: var(--notification-grid-areas);
   --info-box-grid-template-columns: var(--notification-grid-template-columns);
   --info-box-grid-template-rows: var(--notification-grid-template-rows);
@@ -1089,7 +1101,6 @@
   --info-box-icon-size: var(--notification-icon-size);
   --info-box-gap: var(--notification-gap);
   --info-box-row-gap: var(--notification-row-gap);
-  --info-box-content-padding: var(--notification-content-padding);
   --info-box-text-primary-font-size: var(--notification-text-primary-font-size);
   --info-box-text-primary-font-weight: var(--notification-text-primary-font-weight);
   --info-box-text-primary-line-height: var(--notification-text-primary-line-height);
@@ -1115,7 +1126,6 @@
   --notification-border-style: solid;
   --notification-border-radius: var(--border-radius-0);
   --notification-row-gap: var(--space-0250);
-  --notification-content-padding: var(--space-0125) var(--space-0) var(--space-0) var(--space-0);
   --notification-text-primary-font-size: var(--font-size);
   --notification-text-primary-font-weight: var(--font-weight-bold);
   --notification-text-primary-line-height: 1.25;
@@ -1161,10 +1171,8 @@
   --tooltip-min-width: 2.5rem;
   --tooltip-text-font-size: var(--font-size-label);
 
-  --loader-height-l: 5.5rem;
-  --loader-width-l: 5.5rem;
-  --loader-height-s: 1.25rem;
-  --loader-width-s: 1.25rem;
+  --loader-size-l: 5.5rem;
+  --loader-size-s: 1.25rem;
   --loader-active-cap: butt;
   --loader-active-width-s: 16;
   --loader-active-width-l: 10;
@@ -1188,9 +1196,7 @@
   --loader-text-secondary-font-weight: var(--font-weight);
   --loader-text-secondary-line-height: 1.1em;
   --loader-state-indicator-size-l: 4rem;
-  --loader-state-indicator-margin-l: var(--space-0) var(--space-0) var(--space-1500) var(--space-0);
   --loader-state-indicator-size-s: var(--icon-size-s);
-  --loader-state-indicator-margin-s: var(--space-0);
   --loader-row-gap: var(--space-0500);
   --loader-column-gap: var(--space-1000);
 
@@ -1220,8 +1226,7 @@
   --toggle-padding-left-s: 0.1875rem;
   --toggle-text-font-weight: var(--font-weight);
   --toggle-text-font-size: var(--font-size);
-  --toggle-text-line-height: 1.5;
-  --toggle-text-padding: var(--space-0);
+  --toggle-text-line-height: 1.25;
   --toggle-gap: var(--space-0500);
 
   --content-switcher-container-border-width: var(--border-width-1);

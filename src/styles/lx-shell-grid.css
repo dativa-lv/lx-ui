@@ -36,6 +36,17 @@
   border: var(--border-width-0);
 }
 
+/* First-line alignment: the component sets --first-line-icon-size to its icon's size.
+   An icon shorter than the text's line is centered on the first line */
+.lx-first-line-icon {
+  margin-block: max(0px, calc((1lh - var(--first-line-icon-size)) / 2));
+}
+
+/* Next to a taller icon, the text's first line moves down to the icon's center */
+.lx-first-line-text {
+  margin-top: max(0px, calc((var(--first-line-icon-size) - 1lh) / 2));
+}
+
 /* DEFAULT */
 
 .lx-layout.lx-layout-default {

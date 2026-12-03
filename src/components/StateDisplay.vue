@@ -151,12 +151,14 @@ useBuilderRegistration('LxStateDisplay', props);
     :id="id"
   >
     <LxIcon
-      class="lx-state-icon"
+      class="lx-state-icon lx-first-line-icon"
       :value="stateIcon"
       :title="definition?.title"
       :iconSet="definition?.iconSet"
     />
-    <div v-if="!isIconOnly" class="lx-state-text">{{ definition?.displayName }}</div>
+    <div v-if="!isIconOnly" class="lx-state-text lx-first-line-text">
+      {{ definition?.displayName }}
+    </div>
   </div>
   <LxEmptyValue v-else :id="id" :texts="{ emptyValue: displayTexts.emptyValue }" />
 </template>

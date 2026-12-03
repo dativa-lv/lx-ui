@@ -128,20 +128,7 @@
       margin-top: var(--print-gap-between-primary-and-secondary);
     }
 
-    :is(
-        .lx-list-item-wrapper,
-        .lx-card-wrapper,
-        .lx-expander,
-        .lx-data-block-wrapper,
-        .lx-appendable-list-wrapper
-      )
-      + :is(
-        .lx-list-item-wrapper,
-        .lx-card-wrapper,
-        .lx-expander,
-        .lx-data-block-wrapper,
-        .lx-appendable-list-wrapper
-      ) {
+    :is(.lx-list-item-wrapper, .lx-card-wrapper, .lx-expander, .lx-data-block-wrapper, .lx-appendable-list-wrapper) + :is(.lx-list-item-wrapper, .lx-card-wrapper, .lx-expander, .lx-data-block-wrapper, .lx-appendable-list-wrapper) {
       margin-top: var(--print-gap-block);
     }
 
@@ -718,7 +705,6 @@
     }
     /** */
 
-
     /** LxAppendableList, LxDataBlock */
     .lx-data-block-wrapper,
     .lx-data-block {
@@ -961,19 +947,36 @@
     /** LxFlag */
     .lx-flag {
       display: inline;
-      width: auto;
-      height: auto;
 
-      > * {
+      .lx-flag-image {
         display: none;
       }
 
-      &::after {
-        content: attr(aria-label);
+      .lx-flag-text {
+        display: inline;
+      }
+    }
+
+    .lx-flag.lx-flag-image-only {
+      .lx-flag-image {
+        display: inline;
+        height: auto;
+        aspect-ratio: auto;
+        margin: var(--space-0);
+        border: var(--border-width-0);
+        overflow: visible;
+
+        > * {
+          display: none;
+        }
+
+        &::after {
+          content: attr(aria-label);
+        }
       }
 
-      /* Its name is already written next to it */
-      &[aria-hidden='true'],
+      /* Decorative, or its name is already written next to it */
+      &:has(> [aria-hidden='true']),
       &:has(+ .lx-data) {
         display: none;
       }
@@ -1093,8 +1096,7 @@
         }
       }
 
-      .lx-flag {
-        /* Check if necessary */
+      .lx-flag .lx-flag-image {
         display: none;
       }
     }
@@ -1789,13 +1791,7 @@
     }
     /* A row taller than a page would be pushed whole to the next one, leaving this one empty; a row without a label has nothing to keep together */
     .lx-form-section > .lx-row:not(:has(> .lx-row-header)),
-    .lx-form-section > .lx-row:has(
-        .lx-list-wrapper,
-        .tree-list-wrapper,
-        .lx-data-grid-wrapper,
-        .lx-appendable-list-wrapper,
-        .lx-value-picker-print-wrapper
-      ) {
+    .lx-form-section > .lx-row:has(.lx-list-wrapper, .tree-list-wrapper, .lx-data-grid-wrapper, .lx-appendable-list-wrapper, .lx-value-picker-print-wrapper) {
       break-inside: auto;
 
       > .lx-row-header {

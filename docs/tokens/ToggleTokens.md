@@ -32,8 +32,7 @@
 | `--toggle-padding-left-s`        | 0.1875rem                                                   |
 | `--toggle-text-font-weight`      | `--font-weight`                                             |
 | `--toggle-text-font-size`        | `--font-size-small`                                         |
-| `--toggle-text-line-height`      | 1.5                                                         |
-| `--toggle-text-padding`          | `--space-0`                                                 |
+| `--toggle-text-line-height`      | 1.25                                                        |
 | `--toggle-gap`                   | `--space-0500`                                              |
 
 ### Color

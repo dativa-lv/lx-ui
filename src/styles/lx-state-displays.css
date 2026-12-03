@@ -2,9 +2,11 @@
   --color-state-foreground: var(--color-state-default-foreground);
   --color-state-background: var(--color-state-default-background);
   --color-state-text: var(--color-state-foreground);
+  --first-line-icon-size: var(--state-display-icon-size);
 
   display: grid;
   align-items: start;
+  align-content: center;
   justify-content: center;
   width: var(--state-display-width);
   height: var(--state-display-height);
@@ -48,13 +50,8 @@
 
 .lx-state .lx-state-text {
   grid-area: text;
-  /* The 24px pill leaves a 16px row, but the label's descenders need 18px.
-     Padding gives the clip box room; the negative margin keeps the pill's size. */
-  padding-block: var(--space-0125);
-  margin-block: calc(var(--space-0125) * -1);
   overflow: hidden;
   text-overflow: ellipsis;
-  align-self: center;
 }
 
 /*** State colors ***/

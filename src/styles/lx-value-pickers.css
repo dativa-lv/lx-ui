@@ -130,6 +130,7 @@
   line-height: var(--selecting-block-text-primary-line-height);
   color: var(--color-selecting-block-text-primary);
   column-gap: var(--selecting-block-gap);
+  --first-line-icon-size: var(--selecting-block-height);
 }
 
 .lx-embedded-selecting-block {
@@ -138,7 +139,6 @@
 
 .lx-radio-button-wrapper .lx-radio-button-text-wrapper,
 .lx-checkbox-wrapper .lx-checkbox-text-wrapper {
-  padding: var(--selecting-block-text-padding);
   cursor: pointer;
 }
 

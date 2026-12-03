@@ -100,12 +100,14 @@
   overflow: hidden;
   --selecting-block-width: var(--popover-selecting-block-width);
   --selecting-block-height: var(--popover-selecting-block-height);
-  --selecting-block-text-padding: var(--space-0);
   --selecting-block-text-primary-font-size: var(--popover-item-text-font-size);
   --selecting-block-text-primary-font-weight: var(--popover-item-text-font-weight);
   --selecting-block-text-primary-line-height: var(--popover-item-text-line-height);
   --selecting-block-gap: var(--popover-item-gap);
   --color-selecting-block-text-primary: var(--color-popover-item-text);
+  --flag-padding-s: var(--space-0);
+  --flag-padding-m: var(--space-0);
+  --flag-padding-l: var(--space-0);
 }
 
 .lx-dropdown-default-content .lx-value-picker-item .lx-checkbox-wrapper {
@@ -635,6 +637,8 @@
 
 /* LxAutoComplete item content (list items and the selected value) */
 .lx-autocomplete-item-content {
+  --first-line-icon-size: var(--input-icon-size);
+
   display: flex;
   align-items: flex-start;
   gap: var(--popover-item-gap);
@@ -652,10 +656,14 @@
   text-overflow: ellipsis;
 }
 
+.lx-dropdown-panel .lx-autocomplete-item-content {
+  --first-line-icon-size: var(--popover-item-icon-size);
+}
+
 .lx-autocomplete-item-content > svg {
   flex-shrink: 0;
-  width: var(--input-icon-size);
-  height: var(--input-icon-size);
+  width: var(--popover-item-icon-size);
+  height: var(--popover-item-icon-size);
   fill: var(--color-popover-item-icon);
 }
 

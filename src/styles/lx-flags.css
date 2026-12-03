@@ -1,0 +1,59 @@
+.lx-flag {
+  display: grid;
+  align-items: start;
+  justify-content: start;
+  color: var(--color-flag-text);
+  column-gap: var(--flag-gap);
+  line-height: var(--flag-text-line-height);
+  font-weight: var(--flag-text-font-weight);
+  font-size: var(--flag-text-font-size);
+  grid-template-columns: var(--flag-grid-template-columns);
+  grid-template-areas: var(--flag-grid-areas);
+  padding: var(--flag-padding-m);
+
+  --flag-height: var(--flag-height-m);
+  --first-line-icon-size: calc(var(--flag-height) + 2 * var(--border-width-1));
+}
+
+.lx-flag.lx-flag-s {
+  --flag-height: var(--flag-height-s);
+  padding: var(--flag-padding-s);
+}
+
+.lx-flag.lx-flag-l {
+  --flag-height: var(--flag-height-l);
+  padding: var(--flag-padding-l);
+}
+
+.lx-flag.lx-flag-image-only {
+  --flag-grid-template-columns: auto;
+  --flag-grid-areas: 'flag';
+  --flag-gap: var(--space-0);
+}
+
+.lx-flag .lx-flag-image {
+  grid-area: flag;
+  position: relative;
+  /* The border goes around the flag, so the flag itself stays --flag-height tall */
+  box-sizing: content-box;
+  height: var(--flag-height);
+  aspect-ratio: 4 / 3;
+  border: var(--border-width-1) solid var(--color-chrome);
+  overflow: hidden;
+  cursor: help;
+}
+
+.lx-flag-image .flag {
+  position: absolute;
+  top: var(--space-0);
+  left: var(--space-0);
+  margin: var(--space-0);
+  scale: tan(atan2(var(--flag-height), 39px));
+  transform-origin: 0 0;
+}
+
+.lx-flag .lx-flag-text {
+  grid-area: text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1216,9 +1216,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                       v-if="enableAdditionalText"
                       class="lx-empty additional-text lx-aligned-row"
                     >
-                      <LxIcon value="info" />
+                      <LxIcon class="lx-first-line-icon" value="info" />
                       <div class="lx-invisible" aria-hidden="true"></div>
-                      <div>{{ displayTexts.additionalText }}</div>
+                      <div class="lx-first-line-text">{{ displayTexts.additionalText }}</div>
                     </div>
 
                     <div v-if="showSelectAll" class="select-all-wrapper">
@@ -1292,8 +1292,16 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                           :search-string="query"
                         />
                         <span v-else class="lx-autocomplete-item-content">
-                          <LxIcon v-if="getIcon(entry)" :value="getIcon(entry)" />
-                          <LxSearchableText :value="getName(entry)" :search-string="query" />
+                          <LxIcon
+                            v-if="getIcon(entry)"
+                            class="lx-first-line-icon"
+                            :value="getIcon(entry)"
+                          />
+                          <LxSearchableText
+                            :class="{ 'lx-first-line-text': getIcon(entry) }"
+                            :value="getName(entry)"
+                            :search-string="query"
+                          />
                         </span>
                       </LxCheckbox>
 
@@ -1314,8 +1322,8 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                           :search-string="query"
                         />
                         <span v-else-if="getIcon(entry)" class="lx-autocomplete-item-content">
-                          <LxIcon :value="getIcon(entry)" />
-                          <span>{{ getName(entry) }}</span>
+                          <LxIcon class="lx-first-line-icon" :value="getIcon(entry)" />
+                          <span class="lx-first-line-text">{{ getName(entry) }}</span>
                         </span>
                         <template v-else>{{ getName(entry) }}</template>
                       </div>
@@ -1346,17 +1354,17 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                       >
                         <div>
                           <span class="lx-autocomplete-item-content">
-                            <LxIcon value="search" />
-                            <span>{{ searchForText }}</span>
+                            <LxIcon class="lx-first-line-icon" value="search" />
+                            <span class="lx-first-line-text">{{ searchForText }}</span>
                           </span>
                         </div>
                       </div>
                     </div>
 
                     <div v-if="showEmptyMessage" class="lx-empty lx-aligned-row">
-                      <LxIcon value="info" />
+                      <LxIcon class="lx-first-line-icon" value="info" />
                       <div class="lx-invisible" aria-hidden="true"></div>
-                      <div>
+                      <div class="lx-first-line-text">
                         {{ displayTexts.empty }} "<span class="lx-highlighted-item">{{
                           query.toLowerCase()
                         }}</span
@@ -1365,9 +1373,9 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                     </div>
 
                     <div v-if="showMinLengthMessage" class="lx-empty lx-aligned-row">
-                      <LxIcon value="info" />
+                      <LxIcon class="lx-first-line-icon" value="info" />
                       <div class="lx-invisible" aria-hidden="true"></div>
-                      <div>{{ minLengthText }}</div>
+                      <div class="lx-first-line-text">{{ minLengthText }}</div>
                     </div>
                   </div>
                 </transition>

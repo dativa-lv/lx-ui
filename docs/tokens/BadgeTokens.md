@@ -9,7 +9,7 @@
 | `--badge-border-width-s`        | `--border-width-2`                         |
 | `--badge-border-s`              | `--badge-border-width-s` solid transparent |
 | `--badge-border-radius-s`       | `--border-radius-1000`                     |
-| `--badge-padding-s`             | `--space-0125` `--space-0375`              |
+| `--badge-padding-s`             | `--space-0` `--space-0375`                 |
 | `--badge-padding-icon-only-s`   | `--space-0125`                             |
 | `--badge-width-s`               | fit-content                                |
 | `--badge-height-s`              | auto                                       |
@@ -23,7 +23,7 @@
 | `--badge-grid-template-columns` | auto 1fr                                   |
 | `--badge-text-font-size`        | `--font-size`                              |
 | `--badge-text-font-weight`      | `--font-weight`                            |
-| `--badge-text-line-height`      | 1                                          |
+| `--badge-text-line-height`      | 1.25                                       |
 
 ## Color
 

@@ -578,9 +578,9 @@ const getSelectedItem = computed(
                 >
                   <template v-if="isItemsEmpty">
                     <div class="lx-empty lx-aligned-row">
-                      <LxIcon value="info" />
+                      <LxIcon class="lx-first-line-icon" value="info" />
                       <div class="lx-invisible" aria-hidden="true" tabindex="0"></div>
-                      <div>{{ noItemsMessage }}</div>
+                      <div class="lx-first-line-text">{{ noItemsMessage }}</div>
                     </div>
                   </template>
 

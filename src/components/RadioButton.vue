@@ -80,12 +80,21 @@ defineExpose({ focus, scrollIntoView });
       :aria-required="ariaRequired"
       @click="click"
     />
-    <label :for="id" class="lx-selecting-block" aria-hidden="true">
+    <label
+      :for="id"
+      class="lx-selecting-block"
+      :class="{ 'lx-first-line-icon': label || $slots.default }"
+      aria-hidden="true"
+    >
       <span class="lx-radio-button-container">
         <span class="lx-radio-button-thumb" />
       </span>
     </label>
-    <label v-if="label || $slots.default" :for="id" class="lx-radio-button-text-wrapper">
+    <label
+      v-if="label || $slots.default"
+      :for="id"
+      class="lx-radio-button-text-wrapper lx-first-line-text"
+    >
       <span class="lx-radio-button-label" v-if="label">{{ label }}</span>
       <template v-else><slot /></template>
     </label>

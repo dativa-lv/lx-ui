@@ -4,32 +4,31 @@
 
 ## Layout
 
-| Variable name                           | Default value                               |
-|-----------------------------------------|---------------------------------------------|
-| `--info-box-grid-areas`                 | `--notification-grid-areas`                 |
-| `--info-box-grid-template-columns`      | `--notification-grid-template-columns`      |
-| `--info-box-grid-template-rows`         | `--notification-grid-template-rows`         |
-| `--info-box-padding`                    | `--notification-padding`                    |
-| `--info-box-border-width`               | `--border-width-2`                          |
-| `--info-box-border-style`               | `--notification-border-style`               |
-| `--info-box-border-radius`              | `--notification-border-radius`              |
-| `--info-box-icon-size`                  | `--notification-icon-size`                  |
-| `--info-box-gap`                        | `--notification-gap`                        |
-| `--info-box-row-gap`                    | `--notification-row-gap`                    |
-| `--info-box-content-padding`            | `--notification-content-padding`            |
-| `--info-box-text-primary-font-size`     | `--notification-text-primary-font-size`     |
-| `--info-box-text-primary-font-weight`   | `--notification-text-primary-font-weight`   |
-| `--info-box-text-primary-line-height`   | `--notification-text-primary-line-height`   |
-| `--info-box-text-secondary-font-size`   | `--notification-text-secondary-font-size`   |
-| `--info-box-text-secondary-font-weight` | `--notification-text-secondary-font-weight` |
-| `--info-box-text-secondary-line-height` | `--notification-text-secondary-line-height` |
-| `--info-box-outline-offset`             | 0px                                         |
-| `--info-box-button-height`              | `--button-ghost-icon-only-height`           |
-| `--info-box-button-width`               | `--button-ghost-icon-only-width`            |
-| `--info-box-button-border`              | `--button-ghost-border`                     |
-| `--info-box-button-border-radius`       | `--border-radius-0`                         |
-| `--info-box-button-outline-offset`      | `--button-outline-offset`                   |
-| `--info-box-button-icon-size`           | `--button-ghost-icon-size`                  |
+| Variable name                           | Default value                                             |
+|-----------------------------------------|-----------------------------------------------------------|
+| `--info-box-grid-areas`                 | `--notification-grid-areas`                               |
+| `--info-box-grid-template-columns`      | `--notification-grid-template-columns`                    |
+| `--info-box-grid-template-rows`         | `--notification-grid-template-rows`                       |
+| `--info-box-padding`                    | `--notification-padding`                                  |
+| `--info-box-border-width`               | `--border-width-2`                                        |
+| `--info-box-border-style`               | `--notification-border-style`                             |
+| `--info-box-border-radius`              | `--notification-border-radius`                            |
+| `--info-box-icon-size`                  | `--notification-icon-size`                                |
+| `--info-box-gap`                        | `--notification-gap`                                      |
+| `--info-box-row-gap`                    | `--notification-row-gap`                                  |
+| `--info-box-text-primary-font-size`     | `--notification-text-primary-font-size`                   |
+| `--info-box-text-primary-font-weight`   | `--notification-text-primary-font-weight`                 |
+| `--info-box-text-primary-line-height`   | `--notification-text-primary-line-height`                 |
+| `--info-box-text-secondary-font-size`   | `--notification-text-secondary-font-size`                 |
+| `--info-box-text-secondary-font-weight` | `--notification-text-secondary-font-weight`               |
+| `--info-box-text-secondary-line-height` | `--notification-text-secondary-line-height`               |
+| `--info-box-outline-offset`             | 0px                                                       |
+| `--info-box-button-height`              | `--button-ghost-icon-only-height`                         |
+| `--info-box-button-width`               | `--button-ghost-icon-only-width`                          |
+| `--info-box-button-border`              | `--button-ghost-border`                                   |
+| `--info-box-button-border-radius`       | `--border-radius-0`                                       |
+| `--info-box-button-outline-offset`      | `--button-outline-offset`                                 |
+| `--info-box-button-icon-size`           | `--button-ghost-icon-size`                                |
 
 ## Color
 

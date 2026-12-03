@@ -286,12 +286,19 @@ svg .lx-shade {
 
 .lx-form-grid > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary {
   display: flex;
-  line-height: 1.2em;
-  height: 0.9rem;
 }
 
-.lx-form-grid > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary .lx-flag .small-flag {
-  border: var(--border-width-0);
+.lx-form-grid > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary .lx-flag {
+  --flag-text-font-size: var(--font-size-small);
+  --flag-text-line-height: 1.1em;
+  --flag-padding-s: var(--space-0);
+  --color-flag-text: var(--color-label);
+  --flag-gap: var(--space-0125);
+  flex-shrink: 0;
+}
+
+.lx-form-grid > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary .lx-flag .lx-flag-image {
+  border-color: transparent;
 }
 
 .lx-form-grid > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-primary .lx-edoc-description-code {
@@ -906,16 +913,15 @@ svg .lx-shade {
   display: flex;
 }
 
-.lx-person-display-wrapper > .lx-aligned-row {
-  grid-template-columns: auto;
-  column-gap: var(--space-0);
-}
-
 .lx-person-display {
+  --first-line-icon-size: 2rem;
+
   gap: 0 1ch;
 }
 
 .lx-person-display.lx-person-display-s {
+  --first-line-icon-size: 1.5rem;
+
   gap: 0 0.75ch;
 }
 

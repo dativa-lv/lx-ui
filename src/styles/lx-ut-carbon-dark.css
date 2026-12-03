@@ -868,6 +868,8 @@
   --color-badge-text: var(--color-data);
   --color-badge-icon: var(--color-data);
 
+  --color-flag-text: var(--color-data);
+
   --color-info-box-background: var(--color-notification-background);
   --color-info-box-border: var(--color-notification-border);
   --color-info-box-text-primary: var(--color-notification-text-primary);

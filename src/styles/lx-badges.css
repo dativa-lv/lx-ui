@@ -1,6 +1,9 @@
 .lx .lx-badge {
+  --first-line-icon-size: var(--badge-icon-size-s);
+
   display: grid;
   align-items: start;
+  align-content: center;
   justify-content: center;
   width: var(--badge-width-s);
   height: var(--badge-height-s);
@@ -53,11 +56,8 @@
 
 .lx-badge .lx-badge-text {
   grid-area: text;
-  padding-block: var(--space-0125);
-  margin-block: calc(var(--space-0125) * -1);
   overflow: hidden;
   text-overflow: ellipsis;
-  align-self: center;
 }
 
 .lx-region .lx-badge,

@@ -120,8 +120,13 @@ defineExpose({ isInSearch, getDetailsButton });
           class="lx-autocomplete-item-content lx-global-search-result"
           :class="{ 'lx-global-search-result-with-icon': resultsHaveIcons }"
         >
-          <LxIcon v-if="item.icon" :value="item.icon" :iconSet="item.iconSet" />
-          <span>{{ item.name }}</span>
+          <LxIcon
+            v-if="item.icon"
+            class="lx-first-line-icon"
+            :value="item.icon"
+            :iconSet="item.iconSet"
+          />
+          <span :class="{ 'lx-first-line-text': item.icon }">{{ item.name }}</span>
         </span>
       </template>
     </LxAutoComplete>

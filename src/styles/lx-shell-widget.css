@@ -1144,9 +1144,15 @@ header.lx-header-wrapper .lx-header .lx-additional-nav-menu.lx-active {
   border-color: var(--color-info-box-border);
   border-radius: var(--info-box-border-radius);
   background-color: var(--color-info-box-background);
+  --first-line-icon-size: var(--info-box-icon-size);
+  font-size: var(--info-box-text-primary-font-size);
+  line-height: var(--info-box-text-primary-line-height);
 }
 
 .lx-info-box > .lx-info-box-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   fill: var(--color-info-box-icon);
 }
 
@@ -1159,8 +1165,6 @@ header.lx-header-wrapper .lx-header .lx-additional-nav-menu.lx-active {
 .lx-info-box .lx-primary {
   font-weight: var(--info-box-text-primary-font-weight);
   color: var(--color-info-box-text-primary);
-  font-size: var(--info-box-text-primary-font-size);
-  line-height: var(--info-box-text-primary-line-height);
 }
 
 .lx-info-box .lx-secondary {
@@ -1274,7 +1278,6 @@ header.lx-header-wrapper .lx-header .lx-additional-nav-menu.lx-active {
   display: flex;
   flex-direction: column;
   row-gap: var(--info-box-row-gap);
-  padding: var(--info-box-content-padding);
   overflow: hidden;
 }
 
@@ -2440,6 +2443,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 /* LxAutoComplete item content (list items and the selected value) */
 .lx-autocomplete-item-content {
+  --first-line-icon-size: var(--input-icon-size);
+
   display: flex;
   align-items: flex-start;
   gap: var(--popover-item-gap);
@@ -2459,9 +2464,13 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 .lx-autocomplete-item-content > svg {
   flex-shrink: 0;
-  width: var(--input-icon-size);
-  height: var(--input-icon-size);
+  width: var(--popover-item-icon-size);
+  height: var(--popover-item-icon-size);
   fill: var(--color-popover-item-icon);
+}
+
+.lx-dropdown-panel .lx-autocomplete-item-content {
+  --first-line-icon-size: var(--popover-item-icon-size);
 }
 
 .lx-dropdown-panel .lx-popover-item-text-only:has(> div > .lx-autocomplete-item-content) {
@@ -2991,6 +3000,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx-empty {
+  --first-line-icon-size: var(--popover-item-icon-size);
+
   padding: var(--popover-item-padding-s);
   min-height: var(--row-size-dynamic);
   line-height: var(--popover-item-text-line-height);
@@ -3114,7 +3125,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx-text-input.lx-search-input::placeholder,
 .lx-dropdown-default-data.dropdown-multiple,
 .lx-autocomplete-default-panel .lx-placeholder,
-.lx-autocomplete-default-panel .lx-value .lx-item-display > p,
 .lx-autocomplete-default-panel .lx-value .lx-state > .lx-state-text {
   white-space: nowrap;
   overflow: hidden;
@@ -3419,8 +3429,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx-loader-small .lx-loader {
-  width: var(--loader-width-s);
-  height: var(--loader-height-s);
+  width: var(--loader-size-s);
+  height: var(--loader-size-s);
 }
 
 .lx-loader-small .lx-loader circle {
@@ -3428,8 +3438,18 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx-loader-default.lx-loader-small {
+  --first-line-icon-size: var(--loader-size-s);
+
   flex-direction: row;
+  align-items: start;
   column-gap: var(--loader-column-gap);
+  font-size: var(--loader-text-primary-font-size);
+  line-height: var(--loader-text-primary-line-height);
+}
+
+.lx-loader-default.lx-loader-small > .lx-loader,
+.lx-loader-default.lx-loader-small > .lx-loader-state {
+  flex-shrink: 0;
 }
 
 .lx-loader-indeterminate {
@@ -3447,6 +3467,10 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 .lx-loader-wrapper svg {
   fill: transparent;
+}
+
+.lx-loader > svg {
+  display: block;
 }
 
 /* Active styles */
@@ -3467,9 +3491,15 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 /* State styles*/
 
 .lx-loader-small .lx-loader-state {
+  --first-line-icon-size: var(--loader-state-indicator-size-s);
+  display: grid;
   width: var(--loader-state-indicator-size-s);
   height: var(--loader-state-indicator-size-s);
-  margin: var(--loader-state-indicator-margin-s);
+}
+
+.lx-loader-small .lx-loader-state > svg {
+  width: var(--loader-state-indicator-size-s);
+  height: var(--loader-state-indicator-size-s);
 }
 
 /***/
@@ -3528,7 +3558,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx-autocomplete .lx-autocomplete-default-panel .lx-text-input-wrapper > .lx-value.lx-input-area > div,
 .lx-autocomplete .lx-autocomplete-default-panel .lx-text-input-wrapper > .lx-placeholder.lx-input-area > div {
   white-space: nowrap;
-  overflow-x: hidden;
+  overflow: hidden;
   text-overflow: ellipsis;
   font-size: var(--input-text-font-size);
 }
@@ -3657,4 +3687,15 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 .lx .lx-input-wrapper > .lx-button.lx-disabled svg {
   fill: var(--color-input-button-icon-disabled);
+}
+
+/* First-line alignment: the component sets --first-line-icon-size to its icon's size.
+   An icon shorter than the text's line is centered on the first line */
+.lx-first-line-icon {
+  margin-block: max(0px, calc((1lh - var(--first-line-icon-size)) / 2));
+}
+
+/* Next to a taller icon, the text's first line moves down to the icon's center */
+.lx-first-line-text {
+  margin-top: max(0px, calc((var(--first-line-icon-size) - 1lh) / 2));
 }

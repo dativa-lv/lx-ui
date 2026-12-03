@@ -78,7 +78,6 @@
   --toggle-thumb-height-on-s: 1rem;
   --toggle-thumb-width-on-s: 1rem;
   --toggle-checkmark-size: 0rem;
-  --toggle-text-padding: var(--space-0125) var(--space-0);
 
   /* LxContentSwitcher */
   --content-switcher-container-border-width: var(--border-width-0);
@@ -100,7 +99,7 @@
   --badge-border-s: var(--badge-border-width-s) solid var(--color-chrome);
   --badge-border-radius-s: var(--border-radius-0250);
   --badge-gap-s: var(--space-0375);
-  --badge-padding-s: calc(var(--space-0125) + var(--badge-border-width-s)) var(--space-0375);
+  --badge-padding-s: var(--badge-border-width-s) var(--space-0375);
 
   --color-badge-icon: var(--color-brand);
 

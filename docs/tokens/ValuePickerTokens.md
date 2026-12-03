@@ -21,7 +21,6 @@ Here you may find tokens for LxCheckbox and LxRadioButton as well as LxValuePick
 | Variable name                                | Default value              |
 |----------------------------------------------|----------------------------|
 | `--selecting-block-margin`                   | `--space-0500` `--space-0` |
-| `--selecting-block-text-padding`             | `--space-0125` `--space-0` |
 | `--selecting-block-text-primary-font-size`   | `--font-size`              |
 | `--selecting-block-text-primary-font-weight` | `--font-weight`            |
 | `--selecting-block-text-primary-line-height` | 1.25                       |

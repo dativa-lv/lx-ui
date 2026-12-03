@@ -98,14 +98,23 @@ useBuilderRegistration('LxCheckbox', props, { skipInnerComponent: true });
       :aria-label="label"
       @click="click"
     />
-    <label :for="id" class="lx-selecting-block" aria-hidden="true">
+    <label
+      :for="id"
+      class="lx-selecting-block"
+      :class="{ 'lx-first-line-icon': label || $slots.default }"
+      aria-hidden="true"
+    >
       <span class="lx-checkbox-container">
         <span class="lx-checkbox-thumb">
           <LxIcon value="check" icon-set="cds" />
         </span>
       </span>
     </label>
-    <label v-if="label || $slots.default" :for="id" class="lx-checkbox-text-wrapper">
+    <label
+      v-if="label || $slots.default"
+      :for="id"
+      class="lx-checkbox-text-wrapper lx-first-line-text"
+    >
       <span class="lx-checkbox-label" v-if="label">{{ label }}</span>
       <template v-else><slot /></template>
     </label>

@@ -1,4 +1,6 @@
 .lx-toggle-wrapper {
+  --first-line-icon-size: var(--toggle-height-m);
+
   display: flex;
   width: fit-content;
   margin: var(--space-0);
@@ -7,6 +9,8 @@
 }
 
 .lx-toggle-wrapper.lx-small {
+  --first-line-icon-size: var(--toggle-height-s);
+
   align-items: center;
 }
 
@@ -288,6 +292,7 @@
 
 .lx-toggle-label-wrapper {
   display: flex;
+  align-items: start;
   column-gap: var(--toggle-gap);
   font-weight: var(--toggle-text-font-weight);
   font-size: var(--toggle-text-font-size);
@@ -297,7 +302,6 @@
 }
 
 .lx-toggle-appearance ~ .lx-toggle-text {
-  padding: var(--toggle-text-padding);
   cursor: pointer;
 }
 

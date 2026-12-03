@@ -16,7 +16,7 @@ beforeAll(() => import('@/components/autoComplete/AutoCompleteNew.vue'), 30000);
 // separate chunk), so poll for the label instead of asserting straight after mount.
 function expectFlagLabels(...expected) {
   return vi.waitFor(() => {
-    const flags = wrapper.find('.lx-input-flag-wrapper').findAll('.lx-flag');
+    const flags = wrapper.find('.lx-input-flag-wrapper').findAll('.lx-flag-image');
     expect(flags.length).toBe(expected.length);
     expected.forEach((name, i) => {
       expect(flags[i].attributes('aria-label')).toContain(name);

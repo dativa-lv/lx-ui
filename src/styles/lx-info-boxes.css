@@ -21,9 +21,15 @@
   border-color: var(--color-info-box-border);
   border-radius: var(--info-box-border-radius);
   background-color: var(--color-info-box-background);
+  --first-line-icon-size: var(--info-box-icon-size);
+  font-size: var(--info-box-text-primary-font-size);
+  line-height: var(--info-box-text-primary-line-height);
 }
 
 .lx-info-box > .lx-info-box-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   fill: var(--color-info-box-icon);
 }
 
@@ -36,8 +42,6 @@
 .lx-info-box .lx-primary {
   font-weight: var(--info-box-text-primary-font-weight);
   color: var(--color-info-box-text-primary);
-  font-size: var(--info-box-text-primary-font-size);
-  line-height: var(--info-box-text-primary-line-height);
 }
 
 .lx-info-box .lx-secondary {
@@ -151,7 +155,6 @@
   display: flex;
   flex-direction: column;
   row-gap: var(--info-box-row-gap);
-  padding: var(--info-box-content-padding);
   overflow: hidden;
 }
 

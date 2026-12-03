@@ -87,10 +87,10 @@ watch(
             { 'lx-notification-error': notification.type === 'error' },
           ]"
         >
-          <div class="lx-notification-icon">
+          <div class="lx-notification-icon lx-first-line-icon">
             <LxIcon :value="getIcon(notification.type)" />
           </div>
-          <div class="lx-notification-content-wrapper">
+          <div class="lx-notification-content-wrapper lx-first-line-text">
             <div class="lx-primary">{{ notification.title }}</div>
             <div class="lx-secondary" v-if="notification.subtitle">{{ notification.subtitle }}</div>
           </div>

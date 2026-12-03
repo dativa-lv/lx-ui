@@ -1025,18 +1025,8 @@
 }
 
 .lx-layout-digives-lite .lx-data-with-flag .lx-flag {
-  padding: var(--space-0);
-  margin: var(--space-0);
-  width: 2rem;
-  height: 2rem;
-  display: block;
-}
-
-.lx-layout-digives-lite .lx-data-with-flag .lx-flag .flag.normal-flag {
-  padding: var(--space-0);
-  margin: var(--space-0);
-  margin-top: calc(var(--space-0250) * -1);
-  margin-left: calc(var(--space-1000) * -1);
+  display: grid;
+  align-items: start;
 }
 
 .lx-layout-digives-lite .no-patient-icon {

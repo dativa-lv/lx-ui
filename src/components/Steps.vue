@@ -88,14 +88,14 @@ const color = ref('--color-brand');
 
     <div class="lx-steps-data">
       <div
-        class="lx-steps-data-block lx-aligned-row lx-aligned-row-4"
+        class="lx-steps-data-block lx-aligned-row"
         v-for="item in items"
         :key="item[idAttribute]"
         :id="`${id}-step-${item[idAttribute]}`"
       >
         <LxIcon
           v-if="(busy && item[stateAttribute] !== 'current') || !busy"
-          customClass="lx-steps-icon"
+          customClass="lx-steps-icon lx-first-line-icon"
           :style="{
             fill:
               item[stateAttribute] === 'invalid'
@@ -121,11 +121,14 @@ const color = ref('--color-brand');
             })()
           "
         />
-        <div class="lx-steps-loader" v-if="busy && item[stateAttribute] === 'current'">
+        <div
+          class="lx-steps-loader lx-first-line-icon"
+          v-if="busy && item[stateAttribute] === 'current'"
+        >
           <LxLoader :loading="true" size="s" />
         </div>
 
-        <div>
+        <div class="lx-first-line-text">
           <div
             class="lx-steps-label"
             v-if="kind === 'default' || (kind === 'compact' && item[idAttribute] === model)"
@@ -148,11 +151,13 @@ const color = ref('--color-brand');
         <LxInfoWrapper :id="`${id}-step-small-${item[idAttribute]}-info`">
           <div
             class="lx-steps-data-block-small-content"
-            :class="{ 'lx-aligned-row lx-aligned-row-4': kind === 'compact' }"
+            :class="{ 'lx-aligned-row': kind === 'compact' }"
           >
             <LxIcon
               v-if="(busy && item[stateAttribute] !== 'current') || !busy"
-              customClass="lx-steps-icon"
+              :customClass="
+                kind === 'compact' ? 'lx-steps-icon lx-first-line-icon' : 'lx-steps-icon'
+              "
               :style="{
                 fill:
                   item[stateAttribute] === 'invalid'
@@ -178,11 +183,15 @@ const color = ref('--color-brand');
                 })()
               "
             />
-            <div class="lx-steps-loader" v-if="busy && item[stateAttribute] === 'current'">
+            <div
+              class="lx-steps-loader"
+              :class="{ 'lx-first-line-icon': kind === 'compact' }"
+              v-if="busy && item[stateAttribute] === 'current'"
+            >
               <LxLoader :loading="true" size="s" />
             </div>
 
-            <div>
+            <div :class="{ 'lx-first-line-text': kind === 'compact' }">
               <div class="lx-steps-label">
                 <strong>{{ item?.[nameAttribute] }} </strong>
               </div>

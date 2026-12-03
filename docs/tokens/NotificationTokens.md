@@ -16,7 +16,6 @@
 | `--notification-border-style`               | solid                                                                       |
 | `--notification-border-radius`              | `--border-radius-0`                                                         |
 | `--notification-row-gap`                    | `--space-0250`                                                              |
-| `--notification-content-padding`            | `--space-0125` `--space-0` `--space-0` `--space-0`                          |
 | `--notification-text-primary-font-size`     | `--font-size`                                                               |
 | `--notification-text-primary-font-weight`   | `--font-weight-bold`                                                        |
 | `--notification-text-primary-line-height`   | 1.25                                                                        |

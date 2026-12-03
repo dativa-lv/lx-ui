@@ -457,8 +457,8 @@ useBuilderRegistration('LxVisualPicker', props, { texts: textsDefault });
         >
           <div v-for="item in selectedItems" :key="item?.id" class="lx-tag">
             <div class="tag-text">
-              <LxFlag v-if="kind === 'europe'" :value="item?.id" size="s" :meaningful="false" />
-              {{ item?.name }}
+              <LxFlag v-if="kind === 'europe'" :value="item" size="s" :meaningful="false" />
+              <template v-else>{{ item?.name }}</template>
             </div>
             <LxButton
               v-if="!readOnly"

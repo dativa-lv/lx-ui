@@ -158,6 +158,52 @@ is missing from `items` is now shown as the id instead of an empty field.
 - Don't add new usages of `preloadedItems` or function `items`.
 - Update `customItem` templates to the `{ item, context }` slot props when switching to `mode="new"`.
 
+## 2.3.15 → 2.3.16
+
+### Breaking changes
+
+#### Icon and text alignment
+
+Icons and elements are now automatically vertically aligned with the first line of the text next to them in the following components:
+- `LxBadge`
+- `LxStateDisplay`
+- `LxInfoBox`
+- `LxNotification`
+- `LxFlag`
+- `LxPersonDisplay`
+- `LxToggle`
+- `LxRadioButton` and `LxCheckbox`, including their use in `LxValuePicker` and `LxAutocomplete`
+- `LxSteps`
+- `LxLoader` (size `s` with a label)
+
+The paddings previously used to achieve this alignment are no longer needed and thus the following tokens have been removed:
+- `--selecting-block-text-padding`
+- `--toggle-text-padding`
+- `--notification-content-padding`
+- `--info-box-content-padding`
+
+#### LxLoader
+
+**Token renames**
+
+- `--loader-width-s`, `--loader-height-s` → `--loader-size-s`
+- `--loader-width-l`, `--loader-height-l` → `--loader-size-l`
+
+**Token removals**
+
+The state icon (success or error) is now centered in a box the size of the loader, so its margins are no longer needed:
+- `--loader-state-indicator-margin-l`
+- `--loader-state-indicator-margin-s`
+
+#### LxFlag
+
+LxFlag's styles have moved into their own file, `lx-flags.css`. If you import style files one by one
+instead of a bundle, add it:
+
+```js
+import '@dativa-lv/lx-ui/dist/styles/lx-flags.css';
+```
+
 ## 2.3.13 → 2.3.14
 
 ### Breaking changes

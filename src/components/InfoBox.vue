@@ -108,10 +108,10 @@ function handleClick(event) {
     @keydown.enter="handleClick"
     @keydown.space="handleClick"
   >
-    <div class="lx-info-box-icon">
+    <div class="lx-info-box-icon lx-first-line-icon">
       <LxIcon :value="iconName" />
     </div>
-    <div class="lx-info-box-content-wrapper">
+    <div class="lx-info-box-content-wrapper lx-first-line-text">
       <div class="lx-primary">
         {{ label }}
       </div>

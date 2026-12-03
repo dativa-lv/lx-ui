@@ -39,6 +39,9 @@
   border-radius: var(--notification-border-radius);
   background: var(--color-notification-background);
   width: var(--notification-width);
+  --first-line-icon-size: var(--notification-icon-size);
+  font-size: var(--notification-text-primary-font-size);
+  line-height: var(--notification-text-primary-line-height);
 }
 
 .lx-notification .lx-notification-icon {
@@ -48,6 +51,9 @@
 }
 
 .lx-notification .lx-notification-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   fill: var(--color-notification-icon);
 }
 
@@ -74,7 +80,6 @@
 
 .lx-notification .lx-notification-content-wrapper {
   row-gap: var(--notification-row-gap);
-  padding: var(--notification-content-padding);
   flex-direction: column;
   grid-area: content;
   display: flex;
@@ -90,8 +95,6 @@
 .lx-notification .lx-primary {
   font-weight: var(--notification-text-primary-font-weight);
   color: var(--color-notification-text-primary);
-  font-size: var(--notification-text-primary-font-size);
-  line-height: var(--notification-text-primary-line-height);
 }
 
 .lx-notification .lx-secondary {
@@ -105,6 +108,7 @@
   grid-area: button;
   width: var(--notification-icon-close-size);
   height: var(--notification-icon-close-size);
+  --first-line-icon-size: var(--notification-icon-close-size);
   fill: var(--color-notification-icon-close);
 }
 

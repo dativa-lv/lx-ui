@@ -559,19 +559,29 @@
 
 /*** Cell text styles ***/
 
+.lx-data-grid-wrapper .lx-flag {
+  --flag-padding-s: var(--space-0);
+  --flag-padding-m: var(--space-0);
+  --flag-padding-l: var(--space-0);
+}
+
 .lx-data-grid .lx-cell,
 .lx-data-grid .lx-cell .lx-person-display-name,
-.lx-data-grid .lx-cell .flag-column span {
+.lx-data-grid .lx-cell .lx-flag {
   color: var(--color-data-grid-foreground-default);
   font-weight: var(--data-grid-text-default-font-weight);
 }
 
+.lx-data-grid .lx-cell .lx-flag {
+  --flag-text-line-height: 1.1em;
+}
+
 .lx-data-grid .lx-cell-secondary,
 .lx-data-grid .lx-cell-secondary .lx-person-display-name,
-.lx-data-grid .lx-cell-secondary .flag-column span,
+.lx-data-grid .lx-cell-secondary .lx-flag,
 .lx-data-grid .lx-cell-extra,
 .lx-data-grid .lx-cell-extra .lx-person-display-name,
-.lx-data-grid .lx-cell-extra .flag-column span {
+.lx-data-grid .lx-cell-extra .lx-flag {
   color: var(--color-data-grid-foreground-secondary);
   font-weight: var(--data-grid-text-secondary-font-weight);
 }
@@ -582,7 +592,7 @@
 
 .lx-data-grid .lx-cell-primary,
 .lx-data-grid .lx-cell-primary .lx-person-display-name,
-.lx-data-grid .lx-cell-primary .flag-column span {
+.lx-data-grid .lx-cell-primary .lx-flag {
   color: var(--color-data-grid-foreground-primary);
   font-weight: var(--data-grid-text-primary-font-weight);
 }
@@ -605,9 +615,9 @@
 .lx-grid-row.lx-selected .lx-cell,
 .lx-grid-row.lx-selected .lx-cell > span,
 .lx-grid-row.lx-selected .lx-cell .lx-person-display-name,
-.lx-grid-row.lx-selected .lx-cell .flag-column span,
+.lx-grid-row.lx-selected .lx-cell .lx-flag,
 .lx-theme-contrast .lx-grid-row.lx-selected .lx-cell-clickable > span,
-.lx-theme-contrast .lx-grid-row.lx-selected .lx-cell-clickable .flag-column span,
+.lx-theme-contrast .lx-grid-row.lx-selected .lx-cell-clickable .lx-flag,
 .lx-theme-contrast .lx-grid-row.lx-selected .lx-cell-clickable .lx-person-display-name,
 .lx-theme-contrast .lx-grid-row.lx-selected .lx-cell-clickable .lx-empty-person-value {
   color: var(--color-selected);
@@ -642,8 +652,8 @@
   --color-data-grid-foreground-secondary: var(--color-selected);
 }
 
-.lx-theme-contrast .lx-grid-row.lx-selected .lx-flag .small-flag,
-.lx-theme-contrast .lx-grid-row:hover .lx-flag .small-flag {
+.lx-theme-contrast .lx-grid-row.lx-selected .lx-flag-image,
+.lx-theme-contrast .lx-grid-row:hover .lx-flag-image {
   border-color: var(--contrast-background);
 }
 
@@ -659,7 +669,7 @@
 .lx-theme-contrast .lx-data-grid-wrapper .lx-grid-row:hover .lx-cell-clickable .lx-empty-person-value,
 .lx-theme-contrast .lx-data-grid-wrapper .lx-grid-row:hover .lx-cell-clickable > span,
 .lx-data-grid-wrapper .lx-grid-row:hover .lx-person-display-name,
-.lx-data-grid-wrapper .lx-grid-row:hover .flag-column span,
+.lx-data-grid-wrapper .lx-grid-row:hover .lx-flag,
 .lx-data-grid-wrapper .lx-grid-row:hover .lx-cell {
   color: var(--color-data-grid-foreground-hover);
 }
@@ -732,7 +742,7 @@
 }
 
 .lx-data-grid-wrapper .lx-data-grid .lx-cell-clickable > span,
-.lx-data-grid-wrapper .lx-data-grid .lx-cell-clickable .flag-column span,
+.lx-data-grid-wrapper .lx-data-grid .lx-cell-clickable .lx-flag,
 .lx-data-grid-wrapper .lx-data-grid .lx-cell-clickable .lx-person-display-name,
 .lx-data-grid-wrapper .lx-data-grid .lx-cell-clickable .lx-empty-person-value,
 .lx-data-grid-wrapper .lx-appendable-list .lx-appendable-list-item .lx-row.lx-cell-clickable .lx-vertical,
@@ -908,27 +918,9 @@
   width: fit-content;
 }
 
-.lx-data-grid .flag-column:not(:has(.lx-flag)) p.lx-data,
 .lx-data-grid .empty-icon-value,
 .lx-data-grid .empty-flag-value {
   margin-left: var(--space-0250);
-}
-
-.flag-column {
-  display: flex;
-  overflow: hidden;
-}
-
-.flag-column > p {
-  margin-left: var(--space-0250);
-}
-
-.lx-data-grid-wrapper .lx-data-grid .flag-column span.lx-data {
-  align-self: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-wrap: normal;
-  word-break: normal;
 }
 
 .lx-responsive-grid-icons-row .lx-vertical {
@@ -1404,14 +1396,6 @@
 
 .lx-data-grid-wrapper .lx-appendable-list .lx-data-block-wrapper {
   background: var(--color-data-block-background);
-}
-
-.lx-data-grid-wrapper .lx-data-block-content .flag-column .lx-item-display,
-.lx-data-grid-wrapper .lx-data-block-content .flag-column .lx-item-display .lx-flag {
-  display: flex;
-  gap: var(--space-0500);
-  justify-content: center;
-  align-items: center;
 }
 
 .lx-data-grid-wrapper .lx-appendable-list .lx-row > div.lx-vertical {

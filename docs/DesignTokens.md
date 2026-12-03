@@ -20,6 +20,7 @@ LX uses some custom properties (variables) to promote and improve consistency, a
 - [LxDataBlock](tokens/DataBlockTokens.md)
 - [LxDataGrid](tokens/DataGridTokens.md)
 - [Displayers](tokens/DisplayerTokens.md)
+- [LxFlag](tokens/FlagTokens.md)
 - [LxForm](tokens/FormTokens.md)
 - [LxInfoBox](tokens/InfoBoxTokens.md)
 - [LxInfoWrapper](tokens/InfoWrapperTokens.md)

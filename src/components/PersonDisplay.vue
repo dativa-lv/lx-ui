@@ -321,15 +321,14 @@ defineExpose({ focus, scrollIntoView });
       :id="id"
       :label="ariaLabel"
       :customRole
-      :class="showMultiple ? 'lx-aligned-row lx-aligned-row-4 lx-aligned-row-inverse' : ''"
       :focusable="focusable"
     >
       <div
         v-if="!showMultiple"
         class="lx-person-display lx-aligned-row"
         :class="[
-          { 'lx-person-display-s lx-aligned-row-3 lx-aligned-row-inverse': size === 's' },
-          { 'lx-aligned-row-6 lx-aligned-row-inverse': size === 'm' },
+          { 'lx-person-display-s': size === 's' },
+          { 'lx-person-display-m': size === 'm' },
           { 'lx-person-display-l': size === 'l' },
           { 'lx-icon-only': variant === 'icon-only' },
         ]"
@@ -368,11 +367,14 @@ defineExpose({ focus, scrollIntoView });
         </div>
 
         <template v-if="!name && description && size !== 'l' && variant !== 'icon-only'">
-          <LxEmptyValue :texts="{ emptyValue: displayTexts.emptyValue }" />
+          <LxEmptyValue
+            class="lx-first-line-text"
+            :texts="{ emptyValue: displayTexts.emptyValue }"
+          />
         </template>
 
         <template v-if="variant !== 'icon-only'">
-          <p class="lx-data lx-person-display-name">
+          <p class="lx-data lx-person-display-name" :class="{ 'lx-first-line-text': size !== 'l' }">
             {{ name }}
           </p>
           <p v-if="showDescription" class="lx-description">

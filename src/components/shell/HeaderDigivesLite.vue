@@ -865,10 +865,13 @@ watch(
               <div class="lx-data-with-flag">
                 <LxFlag
                   v-if="selectedContextPersonModel?.flag"
-                  :value="selectedContextPersonModel.flag"
+                  :value="{
+                    id: selectedContextPersonModel.flag,
+                    name: selectedContextPersonModel?.description,
+                  }"
                   :title="selectedContextPersonModel?.flagTitle"
                 />
-                <p class="lx-data">
+                <p v-else class="lx-data">
                   {{ selectedContextPersonModel?.description }}
                 </p>
               </div>

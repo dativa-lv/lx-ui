@@ -44,7 +44,6 @@ import LxRating from '@/components/Rating.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import LxFlag from '@/components/Flag.vue';
 import { loadCountryFormatter } from '@/utils/countryNameLoader';
-import LxFlagItemDisplay from '@/components/itemDisplay/FlagItemDisplay.vue';
 import LxEmptyState from '@/components/EmptyState.vue';
 import LxAppendableList from '@/components/forms/AppendableList.vue';
 import LxRow from '@/components/forms/Row.vue';
@@ -952,6 +951,14 @@ function getLowercaseString(value) {
 
 function isValidString(value) {
   return value && value.trim() !== '';
+}
+
+function hasFlagValue(value) {
+  if (typeof value === 'string') return !!isValidString(value);
+  if (value && typeof value === 'object') {
+    return !!(isValidString(String(value.id ?? '')) || isValidString(String(value.name ?? '')));
+  }
+  return false;
 }
 
 function isNonEmptyString(value) {
@@ -2751,31 +2758,17 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                 </template>
 
                 <template v-if="col.type === 'flag' || col.type === 'country'">
-                  <div
-                    class="flag-column"
-                    v-if="
-                      typeof row[col.attributeName] === 'string' &&
-                      isValidString(row[col.attributeName])
+                  <LxFlag
+                    v-if="hasFlagValue(row[col.attributeName])"
+                    size="s"
+                    :value="row[col.attributeName]"
+                    :locale="locale"
+                    :meaningful="
+                      typeof row[col.attributeName] === 'object'
+                        ? !!row[col.attributeName]?.meaningful
+                        : true
                     "
-                  >
-                    <LxFlag
-                      size="s"
-                      :value="row[col.attributeName]"
-                      :locale="locale"
-                      :meaningful="row[col.attributeName]?.meaningful || true"
-                    />
-                  </div>
-
-                  <div class="flag-column" v-else-if="typeof row[col.attributeName] === 'object'">
-                    <LxFlagItemDisplay
-                      :value="row[col.attributeName]"
-                      nameAttribute="name"
-                      idAttribute="id"
-                      :locale="locale"
-                      :meaningful="row[col.attributeName]?.meaningful || false"
-                      :texts="{ emptyValue: displayTexts.emptyValue }"
-                    />
-                  </div>
+                  />
                   <LxEmptyValue
                     class="empty-flag-value"
                     v-else
@@ -3286,24 +3279,12 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               />
 
               <template v-if="col.type === 'flag' || col.type === 'country'">
-                <div
-                  class="flag-column"
-                  v-if="
-                    typeof item[col.attributeName] === 'string' &&
-                    item[col.attributeName].trim() !== ''
-                  "
-                >
-                  <LxFlag size="s" :value="item[col.attributeName]" :locale="locale" />
-                </div>
-
-                <div class="flag-column" v-else-if="typeof item[col.attributeName] === 'object'">
-                  <LxFlagItemDisplay
-                    :value="item[col.attributeName]"
-                    nameAttribute="name"
-                    idAttribute="id"
-                    :texts="{ emptyValue: displayTexts.emptyValue }"
-                  />
-                </div>
+                <LxFlag
+                  v-if="hasFlagValue(item[col.attributeName])"
+                  size="s"
+                  :value="item[col.attributeName]"
+                  :locale="locale"
+                />
                 <LxEmptyValue
                   class="empty-flag-value"
                   v-else

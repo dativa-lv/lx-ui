@@ -1,11 +1,11 @@
 .lx-loader {
-  width: var(--loader-width-l);
-  height: var(--loader-height-l);
+  width: var(--loader-size-l);
+  height: var(--loader-size-l);
 }
 
 .lx-loader-small .lx-loader {
-  width: var(--loader-width-s);
-  height: var(--loader-height-s);
+  width: var(--loader-size-s);
+  height: var(--loader-size-s);
 }
 
 .lx-loader circle {
@@ -17,8 +17,18 @@
 }
 
 .lx-loader-default.lx-loader-small {
+  --first-line-icon-size: var(--loader-size-s);
+
   flex-direction: row;
+  align-items: start;
   column-gap: var(--loader-column-gap);
+  font-size: var(--loader-text-primary-font-size);
+  line-height: var(--loader-text-primary-line-height);
+}
+
+.lx-loader-default.lx-loader-small > .lx-loader,
+.lx-loader-default.lx-loader-small > .lx-loader-state {
+  flex-shrink: 0;
 }
 
 .lx-loader-wrapper .lx-loader-bar {
@@ -58,6 +68,10 @@
 .lx-loader-wrapper svg {
   fill: transparent;
   overflow: visible;
+}
+
+.lx-loader > svg {
+  display: block;
 }
 
 .lx-loader-progress .lx-loader > svg {
@@ -163,15 +177,26 @@
 /*** State styles***/
 
 .lx-loader-state {
+  display: grid;
+  place-items: center;
+  width: var(--loader-size-l);
+  height: var(--loader-size-l);
+}
+
+.lx-loader-state > svg {
   width: var(--loader-state-indicator-size-l);
   height: var(--loader-state-indicator-size-l);
-  margin: var(--loader-state-indicator-margin-l);
 }
 
 .lx-loader-small .lx-loader-state {
+  --first-line-icon-size: var(--loader-state-indicator-size-s);
   width: var(--loader-state-indicator-size-s);
   height: var(--loader-state-indicator-size-s);
-  margin: var(--loader-state-indicator-margin-s);
+}
+
+.lx-loader-small .lx-loader-state > svg {
+  width: var(--loader-state-indicator-size-s);
+  height: var(--loader-state-indicator-size-s);
 }
 
 .lx-loader-wrapper .lx-success-icon {

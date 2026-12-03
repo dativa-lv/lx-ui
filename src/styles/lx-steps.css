@@ -33,12 +33,14 @@
 
 .lx-steps-data {
   display: flex;
-  align-items: baseline;
+  align-items: start;
   bottom: var(--space-2000);
   width: auto;
 }
 
 .lx-steps-data-block {
+  --first-line-icon-size: var(--icon-size-xs);
+
   display: flex;
   align-items: top;
   width: 100%;
@@ -71,8 +73,7 @@
 .lx-steps-loader {
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);
-  --loader-width-s: var(--icon-size-xs);
-  --loader-height-s: var(--icon-size-xs);
+  --loader-size-s: var(--icon-size-xs);
 }
 
 .lx-steps-description {

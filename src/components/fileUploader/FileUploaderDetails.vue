@@ -281,8 +281,11 @@ const normalizedIconAndType = computed(() => {
                 </p>
                 <p class="lx-secondary">
                   {{ eSignDate ? `${eSignDate}; ` : '' }}{{ eSignIssuer ? `${eSignIssuer}; ` : '' }}
-                  <LxFlag size="s" :value="country.code" :meaningful="false" />
-                  {{ country.name }}
+                  <LxFlag
+                    size="s"
+                    :value="{ id: country.code, name: country.name }"
+                    :meaningful="false"
+                  />
                 </p>
               </div>
             </template>

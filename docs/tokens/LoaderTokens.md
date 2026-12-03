@@ -6,10 +6,8 @@
 
 | Variable name                                | Default value                                      |
 |----------------------------------------------|----------------------------------------------------|
-| `--loader-height-l`                          | 5.5rem                                             |
-| `--loader-width-l`                           | 5.5rem                                             |
-| `--loader-height-s`                          | 1.25rem                                            |
-| `--loader-width-s`                           | 1.25rem                                            |
+| `--loader-size-l`                            | 5.5rem                                             |
+| `--loader-size-s`                            | 1.25rem                                            |
 | `--loader-active-cap`                        | butt                                               |
 | `--loader-active-width-s`                    | 16                                                 |
 | `--loader-active-width-l`                    | 10                                                 |
@@ -33,9 +31,7 @@
 | `--loader-text-secondary-font-weight`        | `--font-weight`                                    |
 | `--loader-text-secondary-line-height`        | 1.1em                                              |
 | `--loader-state-indicator-size-l`            | 4rem                                               |
-| `--loader-state-indicator-margin-l`          | `--space-0` `--space-0` `--space-1500` `--space-0` |
 | `--loader-state-indicator-size-s`            | `--icon-size-s`                                    |
-| `--loader-state-indicator-margin-s`          | `--space-0`                                        |
 | `--loader-row-gap`                           | `--space-0500`                                     |
 | `--loader-column-gap`                        | `--space-1000`                                     |
 

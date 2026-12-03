@@ -85,7 +85,7 @@ useBuilderRegistration('LxBadge', props);
   >
     <LxIcon
       v-if="icon"
-      class="lx-badge-icon"
+      class="lx-badge-icon lx-first-line-icon"
       :value="icon"
       :iconSet="iconSet"
       :title="tooltipDisabled ? '' : tooltip"
@@ -103,7 +103,7 @@ useBuilderRegistration('LxBadge', props);
       <div
         v-if="value"
         class="lx-data lx-badge-text"
-        :class="{ 'lx-badge-type-number': isValueNumber }"
+        :class="{ 'lx-badge-type-number': isValueNumber, 'lx-first-line-text': icon }"
       >
         {{ value }}
       </div>
