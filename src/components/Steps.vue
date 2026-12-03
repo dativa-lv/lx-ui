@@ -5,6 +5,7 @@ import LxLoader from '@/components/Loader.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -64,6 +65,8 @@ const printStep = computed(() => {
 
 const fillingUp = computed(() => (myElement.value / props.items?.length) * 100);
 const color = ref('--color-brand');
+
+const printMode = usePrintMode();
 </script>
 
 <template>
@@ -74,7 +77,7 @@ const color = ref('--color-brand');
     class="lx-steps-container-wrapper"
     :class="{ 'lx-steps-compact': kind === 'compact' }"
   >
-    <p v-if="printStep" class="lx-print lx-steps-print">
+    <p v-if="printMode && printStep" class="lx-print lx-steps-print">
       {{ displayTexts.printStepLabel }} <span class="lx-primary">{{ printStep.name }}</span>
       {{ printStep.position }}
     </p>

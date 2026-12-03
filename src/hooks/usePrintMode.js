@@ -17,11 +17,17 @@ function stopPrintingOnPageUse() {
   isPrinting.value = false;
 }
 
+function hasPrintStyles() {
+  const root = globalThis.document?.documentElement;
+  if (!root || !globalThis.getComputedStyle) return false;
+  return globalThis.getComputedStyle(root).getPropertyValue('--lx-print-styles').trim() === '1';
+}
+
 function startPrinting() {
   PAGE_USE_EVENTS.forEach((type) =>
     globalThis.removeEventListener(type, stopPrintingOnPageUse, true)
   );
-  isPrinting.value = true;
+  isPrinting.value = hasPrintStyles();
 }
 
 function endPrinting() {
@@ -36,7 +42,7 @@ function startObserver() {
   isObserved = true;
 
   const mediaQuery = globalThis.matchMedia('print');
-  isPrinting.value = mediaQuery.matches;
+  isPrinting.value = mediaQuery.matches && hasPrintStyles();
   mediaQuery.addEventListener('change', (e) => (e.matches ? startPrinting() : endPrinting()));
   // Safari does not fire `change` on the print media query
   globalThis.addEventListener('beforeprint', startPrinting);

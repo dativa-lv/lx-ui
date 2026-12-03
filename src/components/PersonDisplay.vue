@@ -9,6 +9,7 @@ import { getDisplayTexts } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
 import useLx from '@/hooks/useLx';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -305,6 +306,8 @@ function scrollIntoView({ behavior, block, container, inline }) {
 useBuilderRegistration('LxPersonDisplay', props);
 
 defineExpose({ focus, scrollIntoView });
+
+const printMode = usePrintMode();
 </script>
 <template>
   <div class="lx-person-display-wrapper" :data-id="id" data-component="lx-person-display">
@@ -488,7 +491,7 @@ defineExpose({ focus, scrollIntoView });
       </template>
     </LxInfoWrapper>
 
-    <div class="lx-print">
+    <div v-if="printMode" class="lx-print">
       <template v-if="showMultiple">
         <p v-for="i in tooltipItems.slice(0, 10)" :key="i" class="lx-data">
           <span v-if="(i.firstName && i.lastName) || i.name" class="lx-person-display-name">

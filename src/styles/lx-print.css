@@ -1,5 +1,10 @@
 /* Probably would be worth inverting display: none / contents conditions to reduce :has uses */
 
+:root {
+  /* Lets usePrintMode know the print styles are loaded */
+  --lx-print-styles: 1;
+}
+
 @media screen {
   .lx-print {
     display: none;

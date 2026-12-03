@@ -12,6 +12,7 @@ describe('usePrintMode', () => {
       addEventListener: () => {},
       removeEventListener: () => {},
     });
+    document.documentElement.style.setProperty('--lx-print-styles', '1');
     vi.resetModules();
     const { default: usePrintMode } = await import('@/hooks/usePrintMode');
     printMode = usePrintMode();
@@ -20,6 +21,7 @@ describe('usePrintMode', () => {
   afterEach(() => {
     window.dispatchEvent(new Event('pointerdown'));
     window.matchMedia = originalMatchMedia;
+    document.documentElement.style.removeProperty('--lx-print-styles');
   });
 
   test('turns on before print', () => {
@@ -46,5 +48,12 @@ describe('usePrintMode', () => {
     window.dispatchEvent(new Event('pointerdown'));
 
     expect(printMode.value).toBe(true);
+  });
+
+  test('stays off when the print styles are not loaded', () => {
+    document.documentElement.style.removeProperty('--lx-print-styles');
+    window.dispatchEvent(new Event('beforeprint'));
+
+    expect(printMode.value).toBe(false);
   });
 });
