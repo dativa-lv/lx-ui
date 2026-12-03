@@ -255,6 +255,7 @@ defineExpose({ open, close });
       >
         <div
           :id="id"
+          data-component="lx-modal"
           class="lx-modal lx-region-component"
           :class="[
             { 'lx-modal-s': size === 's' || size === 'default' },
@@ -317,6 +318,7 @@ defineExpose({ open, close });
         <dialog
           ref="nativeModal"
           :id="id"
+          data-component="lx-modal"
           class="lx-modal lx-region-component"
           :class="[
             { 'lx-modal-s': size === 's' || size === 'default' },

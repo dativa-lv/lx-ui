@@ -1156,7 +1156,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
           (additionalButtons?.length === 1 && props.indexType === 'default' && index?.length > 0)
         "
       >
-        <LxDropDownMenu>
+        <LxDropDownMenu :id="`${id}-header-actions-menu`">
           <LxButton
             :id="`${id}-header-actions-button`"
             icon="overflow-menu"
@@ -1245,7 +1245,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
         </LxDropDownMenu>
       </div>
 
-      <div class="lx-group lx-single-header-button">
+      <div class="lx-group lx-single-header-button" data-container="form-header-additional-slot">
         <slot name="headerAdditional" />
       </div>
 

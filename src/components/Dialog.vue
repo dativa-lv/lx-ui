@@ -168,6 +168,7 @@ defineExpose({ open, close });
       >
         <div
           :id="id"
+          data-component="lx-dialog"
           class="lx-modal lx-dialog lx-modal-s"
           :aria-labelledby="`${id}-label`"
           :aria-describedby="`${id}-description`"
