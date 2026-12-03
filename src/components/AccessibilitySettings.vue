@@ -7,6 +7,8 @@ import LxButton from '@/components/Button.vue';
 import LxStack from '@/components/Stack.vue';
 import LxValuePicker from '@/components/ValuePicker.vue';
 import LxLink from '@/components/Link.vue';
+import LxHotkeyList from '@/components/HotkeyList.vue';
+import useHotkeys from '@/hooks/useHotkeys';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { getInitialProps } from '@/utils/accessibilityUtils';
 import { capitalizeFirstLetter, generateUUID } from '@/utils/stringUtils';
@@ -29,6 +31,7 @@ const textsDefault = {
   animationsTitle: 'Animācijas',
   fontsTitle: 'Iekārtas fonti',
   touchModeTitle: 'Skārienvadība',
+  hotkeysTitle: 'Īsinājumtaustiņi',
   transparencyDescription:
     'Caurspīdīgums ir vizuāls efekts, kas ļauj redzēt daļu no fona zem aktīviem logiem vai paneļiem. Šis iestatījums ļauj samazināt vai izslēgt caurspīdīgumu, lai fons būtu vienkrāsains, tā uzlabojot satura un fona atšķirību, padarot saturu vieglāk uztveramu. Piemērots lietotājiem ar redzes traucējumiem, koncentrēšanās grūtībām vai krāsu uztveres problēmām.',
   animationsDescription:
@@ -37,6 +40,9 @@ const textsDefault = {
     'Iekārtas fonti ir ierīces vai operētājsistēmas noklusējuma fonti. To izmantošana uzlabo teksta salasāmību un atpazīstamību, nodrošinot konsekventu un lietotājam pazīstamu teksta attēlojumu.',
   touchModeDescription:
     'Ieslēdzot skārienjutīgu režīmu, lietotne tiek pielāgota lietošanai ar pirkstu uz skārienekrāna. Tiek palielināti nospiežamie elementi (pogas, izvēlnes u.c. ), lai uzlabotu lietošanas ērtumu.',
+  hotkeysDescription:
+    'Īsinājumtaustiņi ļauj izpildīt biežāk lietotās darbības ar tastatūras taustiņu kombinācijām. Tos var izslēgt, ja tie traucē palīgtehnoloģiju vai pārlūka taustiņu kombinācijām.',
+  hotkeysAvailable: 'Šajā skatā pieejamie īsinājumtaustiņi:',
   themeAuto: 'Automātisks',
   themeLight: 'Gaišs',
   themeDark: 'Tumšs',
@@ -56,6 +62,8 @@ const textsDefault = {
   systemFontsOff: 'Nē',
   touchModeOn: 'Jā',
   touchModeOff: 'Nē',
+  hotkeysOn: 'Jā',
+  hotkeysOff: 'Nē',
 };
 
 const displayTexts = computed(() =>
@@ -103,6 +111,13 @@ const blocks = [
     description: 'touchModeDescription',
     section: 'interactions',
   },
+  {
+    id: 'hotkeys',
+    icon: 'tools',
+    label: 'hotkeysTitle',
+    description: 'hotkeysDescription',
+    section: 'interactions',
+  },
 ];
 
 const toggleTextMap = {
@@ -110,6 +125,7 @@ const toggleTextMap = {
   animations: { yes: 'reduceMotionOn', no: 'reduceMotionOff' },
   fonts: { yes: 'systemFontsOn', no: 'systemFontsOff' },
   touchMode: { yes: 'touchModeOn', no: 'touchModeOff' },
+  hotkeys: { yes: 'hotkeysOn', no: 'hotkeysOff' },
 };
 
 const guidelineLinks = {
@@ -117,12 +133,15 @@ const guidelineLinks = {
   animations: 'https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html',
 };
 
+const hotkeys = useHotkeys();
+
 const shellModels = {
   animations: inject('hasReducedAnimations'),
   transparency: inject('hasReducedTransparency'),
   fonts: inject('hasDeviceFonts'),
   theme: inject('theme'),
   touchMode: inject('isTouchMode'),
+  hotkeys: hotkeys.enabled,
 };
 
 const preferenceModels = {
@@ -240,6 +259,8 @@ function getResetValue(id, initial) {
       return initial.theme;
     case 'fonts':
       return initial.fonts ? 'on' : 'off';
+    case 'hotkeys':
+      return 'on';
     default:
       if (preferenceModels[id]) return 'auto';
       return initial[id] ? 'on' : 'off';
@@ -359,6 +380,12 @@ const headingAttrs = computed(() => {
                 />
                 <div class="lx-data">
                   {{ displayTexts[block.description] }}
+                </div>
+                <div v-if="block.id === 'hotkeys'" class="lx-accessibility-settings-hotkeys">
+                  <div :id="`${id}-hotkeys-available`" class="lx-primary">
+                    {{ displayTexts.hotkeysAvailable }}
+                  </div>
+                  <LxHotkeyList :id="`${id}-hotkeys-list`" />
                 </div>
               </div>
               <LxLink

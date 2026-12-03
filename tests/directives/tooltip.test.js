@@ -517,6 +517,50 @@ describe('v-tooltip updates', () => {
   });
 });
 
+describe('v-tooltip hotkey', () => {
+  function keys() {
+    return [...document.querySelectorAll('.lx-tooltip-key-tip .lx-key-tip-key')].map(
+      (k) => k.textContent
+    );
+  }
+
+  test('renders the key tip after the text', () => {
+    wrapper = mountHost({ value: 'Palīdzība', hotkey: 'help' });
+    open(trigger());
+    expect(tooltipText()).toBe('Palīdzība');
+    expect(keys()).toEqual(['F1']);
+    const area = document.querySelector('.lx-info-wrapper-panel-area');
+    expect(area.classList.contains('lx-tooltip-has-key-tip')).toBe(true);
+    expect(area.lastElementChild.classList.contains('lx-tooltip-key-tip')).toBe(true);
+  });
+
+  test('a hotkey alone is enough to open it', () => {
+    wrapper = mountHost({ hotkey: ['F5'] });
+    expect(trigger().getAttribute('data-lx-tooltip')).toBe('F5');
+    open(trigger());
+    expect(document.querySelector('.lx-tooltip-text')).toBe(null);
+    expect(keys()).toEqual(['F5']);
+  });
+
+  test('the key tip is removed for a trigger without a hotkey', () => {
+    wrapper = mountHost({ value: 'Pirmais', hotkey: 'help' });
+    open(trigger());
+    closeTooltip();
+    wrapper.unmount();
+    wrapper = mountHost('Otrais');
+    open(trigger());
+    expect(tooltipText()).toBe('Otrais');
+    expect(document.querySelector('.lx-tooltip-key-tip')).toBe(null);
+  });
+
+  test('a changed hotkey is swapped in place while visible', async () => {
+    wrapper = mountHost({ value: 'Teksts', hotkey: 'help' });
+    open(trigger());
+    await wrapper.setProps({ tooltip: { value: 'Teksts', hotkey: 'edit' } });
+    expect(keys()).toEqual(['F2']);
+  });
+});
+
 describe('v-tooltip teardown', () => {
   test('unmounting while visible removes the panel and all timers', () => {
     wrapper = mountHost('Tooltip text');

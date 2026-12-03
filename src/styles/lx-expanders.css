@@ -1039,3 +1039,8 @@
     display: none;
   }
 }
+
+.lx-accessibility-settings-block .lx-accessibility-settings-hotkeys {
+  display: grid;
+  gap: var(--space-0500);
+}

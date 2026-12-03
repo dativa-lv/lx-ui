@@ -1,0 +1,276 @@
+// See docs/Hotkeys.md
+import { computed, getCurrentScope, onScopeDispose, reactive, ref } from 'vue';
+import useLx from '@/hooks/useLx';
+import { logWarn } from '@/utils/devUtils';
+import {
+  deleteCustomHotkey,
+  formatHotkey,
+  getCustomHotkeyKeys,
+  getEventSignature,
+  getHotkeySignature,
+  isModifierKey,
+  isStandardHotkey,
+  resolveHotkeyKeys,
+  setCustomHotkey,
+} from '@/utils/hotkeyUtils';
+
+export const HOTKEY_EVENT = 'lxHotkeyActionClick';
+
+const registry = reactive(new Map());
+const enabled = ref(true);
+let listenerBound = false;
+
+const EDITABLE_INPUT_TYPES = new Set([
+  'text',
+  'search',
+  'email',
+  'password',
+  'tel',
+  'url',
+  'number',
+  'date',
+  'datetime-local',
+  'month',
+  'time',
+  'week',
+]);
+
+function warn(message) {
+  logWarn(`useLxHotkeys: ${message}`, useLx().getGlobals()?.environment);
+}
+
+function isEditableTarget(event) {
+  const target = event.composedPath?.()[0] ?? event.target;
+  if (!(target instanceof Element)) return false;
+  if (target.isContentEditable) return true;
+  if (target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return true;
+  return (
+    target.tagName === 'INPUT' && EDITABLE_INPUT_TYPES.has((target.type || 'text').toLowerCase())
+  );
+}
+
+function worksWhileTyping(signature) {
+  const parts = signature.split('+');
+  const main = parts.at(-1);
+  return /^f\d{1,2}$/.test(main) || parts.some((p) => p === 'ctrl' || p === 'meta' || p === 'alt');
+}
+
+/**
+ * @param {Element | null | undefined} el
+ */
+export function isHotkeyTarget(el) {
+  if (!(el instanceof Element) || !el.isConnected) return false;
+  if (el.closest('[inert]')) return false;
+  return typeof el.checkVisibility === 'function'
+    ? el.checkVisibility({ visibilityProperty: true })
+    : true;
+}
+
+const warnedShared = new Set();
+
+// The first registered owner acts, so a second one that is reachable at the same time never runs
+function warnIfShared(entry) {
+  if (warnedShared.has(entry.name)) return;
+  const reachable = entry.owners.filter(({ target }) => !target || isHotkeyTarget(target()));
+  if (reachable.length < 2) return;
+  warnedShared.add(entry.name);
+  warn(
+    `"${entry.name}" is used by ${reachable.length} components at once; only the first registered one acts.`
+  );
+}
+
+function onKeydown(event) {
+  if (!enabled.value || event.defaultPrevented || event.repeat || event.isComposing) return;
+
+  const signature = getEventSignature(event);
+  if (!signature) return;
+
+  const matches = [...registry.values()].filter(
+    (entry) => getHotkeySignature(entry.keys) === signature
+  );
+  if (!matches.length) return;
+  if (isEditableTarget(event) && !worksWhileTyping(signature)) return;
+
+  // Blocks the browser's own Ctrl+S, F1, F3…
+  event.preventDefault();
+  matches.forEach(warnIfShared);
+  matches.forEach((entry) => {
+    globalThis.dispatchEvent(
+      new CustomEvent(HOTKEY_EVENT, {
+        detail: { name: entry.name, keys: [...entry.keys], originalEvent: event, handled: false },
+      })
+    );
+  });
+}
+
+function syncListener() {
+  if (typeof globalThis.addEventListener !== 'function') return;
+  const needed = registry.size > 0;
+  if (needed && !listenerBound) globalThis.addEventListener('keydown', onKeydown);
+  if (!needed && listenerBound) globalThis.removeEventListener('keydown', onKeydown);
+  listenerBound = needed;
+}
+
+function sameKeys(a, b) {
+  return getHotkeySignature(a) === getHotkeySignature(b);
+}
+
+function resolveDefinition(value) {
+  const name = typeof value === 'string' ? value : value?.name;
+  const keys = typeof value === 'object' && Array.isArray(value?.keys) ? value.keys : null;
+  const label = typeof value?.label === 'string' && value.label.trim() ? value.label : null;
+  const target = typeof value?.target === 'function' ? value.target : null;
+
+  if (typeof name !== 'string' || !name) {
+    warn('a hotkey needs a name.');
+    return null;
+  }
+
+  if (isStandardHotkey(name)) {
+    if (keys && !sameKeys(keys, name)) {
+      warn(
+        `"${name}" is a standard hotkey and cannot be redefined. Give the custom one its own name.`
+      );
+    }
+    return { name, keys: resolveHotkeyKeys(name), custom: false, label, target };
+  }
+
+  const existing = getCustomHotkeyKeys(name);
+  if (!keys) {
+    if (existing) return { name, keys: [...existing], custom: true, label, target };
+    warn(`"${name}" is not a standard hotkey. Custom hotkeys need { name, keys }.`);
+    return null;
+  }
+  if (existing && !sameKeys(keys, existing)) {
+    warn(`"${name}" is already registered with other keys. Hotkey names must be unique.`);
+    return null;
+  }
+  const mainKeys = keys.filter((key) => !isModifierKey(key));
+  if (mainKeys.length !== 1 || mainKeys.length === keys.length) {
+    warn(`"${name}" needs at least one modifier and exactly one other key.`);
+    return null;
+  }
+  return { name, keys: [...keys], custom: true, label, target };
+}
+
+function acquire(definition) {
+  const owner = { label: definition.label, target: definition.target };
+  const entry = registry.get(definition.name);
+  if (entry) {
+    entry.owners.push(owner);
+  } else {
+    const signature = getHotkeySignature(definition.keys);
+    const clash = [...registry.values()].find((e) => getHotkeySignature(e.keys) === signature);
+    if (clash) {
+      warn(`"${definition.name}" uses the same keys as "${clash.name}", both will be triggered.`);
+    }
+    if (definition.custom) setCustomHotkey(definition.name, definition.keys);
+    registry.set(definition.name, {
+      name: definition.name,
+      keys: definition.keys,
+      custom: definition.custom,
+      // One per registration, so a label leaves with its owner
+      owners: [owner],
+    });
+    syncListener();
+  }
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    const current = registry.get(definition.name);
+    if (!current) return;
+    current.owners.splice(current.owners.indexOf(owner), 1);
+    if (current.owners.length) return;
+    registry.delete(definition.name);
+    if (current.custom) deleteCustomHotkey(definition.name);
+    syncListener();
+  };
+}
+
+export default function useHotkeys() {
+  // name -> release functions of this caller's registrations
+  const own = new Map();
+  const listeners = new Set();
+
+  function registerOne(value) {
+    const definition = resolveDefinition(value);
+    if (!definition) return () => {};
+    const release = acquire(definition);
+    if (!own.has(definition.name)) own.set(definition.name, new Set());
+    own.get(definition.name).add(release);
+    return () => {
+      release();
+      own.get(definition.name)?.delete(release);
+    };
+  }
+
+  /**
+   * @param {string | { name: string, keys?: string[], label?: string, target?: () => Element | null } | Array<string | { name: string, keys?: string[], label?: string, target?: () => Element | null }>} value
+   * @returns {() => void}
+   */
+  function register(value) {
+    const releases = (Array.isArray(value) ? value : [value]).map(registerOne);
+    return () => releases.forEach((release) => release());
+  }
+
+  function unregister(name) {
+    own.get(name)?.forEach((release) => release());
+    own.delete(name);
+  }
+
+  /**
+   * @param {string} name
+   * @param {(detail: { name: string, keys: string[], originalEvent: KeyboardEvent }) => void} handler
+   * @returns {() => void}
+   */
+  function on(name, handler) {
+    const listener = (event) => {
+      if (event.detail?.name === name) handler(event.detail);
+    };
+    globalThis.addEventListener?.(HOTKEY_EVENT, listener);
+    listeners.add(listener);
+    return () => {
+      globalThis.removeEventListener?.(HOTKEY_EVENT, listener);
+      listeners.delete(listener);
+    };
+  }
+
+  function isRegistered(name) {
+    return registry.has(name);
+  }
+
+  // Not reactive: inert and visibility are read from the DOM at call time
+  function isUsable(name) {
+    const owners = registry.get(name)?.owners ?? [];
+    return owners.some(({ target }) => !target || isHotkeyTarget(target()));
+  }
+
+  function dispose() {
+    [...own.keys()].forEach(unregister);
+    listeners.forEach((listener) => globalThis.removeEventListener?.(HOTKEY_EVENT, listener));
+    listeners.clear();
+  }
+
+  if (getCurrentScope()) onScopeDispose(dispose);
+
+  const available = computed(() =>
+    [...registry.values()].map(({ name, keys, custom, owners }) => ({
+      name,
+      keys: [...keys],
+      custom,
+      label: owners.find((owner) => owner.label)?.label ?? null,
+      keyLabel: formatHotkey(keys),
+    }))
+  );
+
+  const isEnabled = computed({
+    get: () => enabled.value,
+    set: (value) => {
+      enabled.value = Boolean(value);
+    },
+  });
+
+  return { register, unregister, on, isRegistered, isUsable, available, enabled: isEnabled };
+}

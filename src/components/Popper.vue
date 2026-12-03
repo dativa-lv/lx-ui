@@ -31,11 +31,11 @@ const referenceRect = ref(null);
 
 const { shellKind, headerOverallHeight, isHeaderSticky, navWidth } = useLayoutInfo();
 
-const leftSafeZoneBorder = computed(() => Number(navWidth.value) || 0);
-
 // Automatically detect if inside higher context
 const insideHeader = inject('insideHeader', ref(false));
 const insideNavBar = inject('insideNavBar', ref(false));
+// A reference inside the nav cannot slide under it, and a widening nav would close the popper
+const leftSafeZoneBorder = computed(() => (insideNavBar.value ? 0 : Number(navWidth.value) || 0));
 const insideModal = inject('insideModal', ref(false));
 const insideFullscreenOverlay = inject('insideFullscreenOverlay', ref(false));
 

@@ -22,6 +22,7 @@ import {
 } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
 import { resolveActionGroups } from '@/utils/actionDefinitionsUtils';
+import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -180,16 +181,15 @@ const pendingConfirmation = ref(null);
 // The panel unmounts on close, so actions with `requiresConfirmation` open the dialog of the outermost menu
 const parentConfirmationHost = inject('lxActionConfirmation', null);
 
-provide(
-  'lxActionConfirmation',
-  parentConfirmationHost || {
-    request(confirmation, onConfirm) {
-      pendingConfirmation.value = { ...confirmation, onConfirm };
-      closeMenu();
-      nextTick(() => confirmDialogRef.value?.open());
-    },
-  }
-);
+const confirmationHost = parentConfirmationHost || {
+  request(confirmation, onConfirm) {
+    pendingConfirmation.value = { ...confirmation, onConfirm };
+    closeMenu();
+    nextTick(() => confirmDialogRef.value?.open());
+  },
+};
+
+provide('lxActionConfirmation', confirmationHost);
 
 function confirmationConfirm() {
   const onConfirm = pendingConfirmation.value?.onConfirm;
@@ -422,6 +422,72 @@ function handleActionClick(id, { value = undefined, close = false, event = undef
 
   emits('actionClick', id, value);
 }
+
+const hotkeys = useHotkeys();
+
+function hotkeyName(hotkey) {
+  return typeof hotkey === 'string' ? hotkey : hotkey?.name;
+}
+
+// Runs action hotkeys, also while the menu is closed
+const hotkeyActions = computed(() =>
+  actionsResolved.value.filter(
+    (action) =>
+      hotkeyName(action?.hotkey) &&
+      action.kind !== 'main' &&
+      action.kind !== 'toggle' &&
+      !action.href &&
+      !action.to &&
+      groupMap.value[action.groupId]?.kind !== 'tags'
+  )
+);
+
+function runActionHotkey(id, detail) {
+  const action = actionsResolved.value.find((a) => a?.id === id);
+  const isBlocked =
+    detail.handled || props.disabled || !action || action.disabled || action.busy || action.loading;
+  if (isBlocked || !isHotkeyTarget(togglerRef.value)) return;
+  // eslint-disable-next-line no-param-reassign
+  detail.handled = true;
+
+  if (action.requiresConfirmation) {
+    confirmationHost.request(
+      {
+        label: action.name || action.label,
+        destructive: action.destructive,
+        dialogKind: action.dialogKind,
+        texts: action.texts,
+      },
+      () => handleActionClick(id)
+    );
+    return;
+  }
+  handleActionClick(id, { close: menuOpen.value });
+}
+
+watch(
+  hotkeyActions,
+  (actions, _, onCleanup) => {
+    const cleanups = actions.map((action) => {
+      const definition =
+        typeof action.hotkey === 'string' ? { name: action.hotkey } : action.hotkey;
+      const release = hotkeys.register({
+        label: action.name || action.label,
+        ...definition,
+        target: () => togglerRef.value,
+      });
+      const off = hotkeys.on(hotkeyName(action.hotkey), (detail) =>
+        runActionHotkey(action.id, detail)
+      );
+      return () => {
+        off();
+        release();
+      };
+    });
+    onCleanup(() => cleanups.forEach((cleanup) => cleanup()));
+  },
+  { immediate: true }
+);
 
 const isDragging = ref(false);
 const startY = ref(0);

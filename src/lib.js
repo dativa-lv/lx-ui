@@ -135,6 +135,9 @@ export { createLanguageSwitcher as createLxLanguageSwitcher } from '@/utils/lang
 // Async search state for LxAutoComplete mode="new"
 export { default as useLxAutoCompleteSearch } from '@/hooks/useAutoCompleteSearch';
 
+// See docs/Hotkeys.md
+export { default as useLxHotkeys, HOTKEY_EVENT as LX_HOTKEY_EVENT } from '@/hooks/useHotkeys';
+
 // Exports for individual use
 export * from '@/stores';
 export * from '@/components';

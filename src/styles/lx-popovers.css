@@ -743,3 +743,19 @@
 .lx-dropdown-default-content .lx-autocomplete-search-for-wrapper.lx-separated > .lx-value-picker-item {
   margin-top: var(--popover-item-set-gap);
 }
+
+.lx-dropdown-panel .lx-button .lx-button-content:has(> .lx-button-key-tip) {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-0500);
+}
+
+.lx-dropdown-panel .lx-button .lx-button-content > .lx-button-key-tip {
+  margin-inline-start: auto;
+  font-size: var(--font-size-small);
+  color: var(--color-label);
+}
+
+.lx-dropdown-panel .lx-button:is(:hover, :active, :focus, .lx-disabled) .lx-button-key-tip {
+  color: inherit;
+}

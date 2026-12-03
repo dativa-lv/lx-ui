@@ -1,14 +1,17 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, unref, useSlots, watch } from 'vue';
+import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
 import { useResizeObserver } from '@vueuse/core';
 import LxIcon from '@/components/Icon.vue';
 import LxLoader from '@/components/Loader.vue';
 import LxBadge from '@/components/Badge.vue';
+import LxKeyTip from '@/components/KeyTip.vue';
 import useLx from '@/hooks/useLx';
 import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { lxDevUtils } from '@/utils';
 import { vTooltip } from '@/directives/tooltip';
+import { getAriaKeyShortcuts } from '@/utils/hotkeyUtils';
 
 const emits = defineEmits(['click']);
 
@@ -51,6 +54,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
   openInNewTab: { type: Boolean, default: false },
   texts: { type: Object, default: () => ({}) },
+  hotkey: { type: [String, Object], default: null }, // hotkey name or custom { name, keys }
 });
 
 const textsDefault = {
@@ -68,6 +72,7 @@ const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, '
 const labelEl = ref(null);
 const overflowCheckTrigger = ref(0);
 const buttonRef = ref(null);
+const linkRef = ref(null);
 
 const slots = useSlots();
 
@@ -142,6 +147,20 @@ const accessibleTitle = computed(() => {
   return tooltip;
 });
 
+const hotkeys = useHotkeys();
+const shownHotkey = computed(() => (hotkeys.enabled.value ? props.hotkey : null));
+
+const isMenuKeyTip = computed(() => Boolean(shownHotkey.value) && props.kind === 'menuitem');
+
+const tooltipBinding = computed(() => ({
+  value: accessibleTitle.value,
+  hotkey: isDisabled.value || isMenuKeyTip.value ? null : shownHotkey.value,
+}));
+
+const ariaKeyShortcuts = computed(() =>
+  shownHotkey.value ? getAriaKeyShortcuts(shownHotkey.value) : null
+);
+
 const ariaLabelWithBadge = computed(() => {
   if (props.ariaLabel) return props.ariaLabel;
 
@@ -184,8 +203,42 @@ function scrollIntoView({
 }
 
 function getElement() {
-  return buttonRef.value ?? null;
+  return buttonRef.value ?? linkRef.value?.$el ?? null;
 }
+
+// LxDropDownMenu runs menu item hotkeys
+const ownHotkey = computed(() => (props.kind === 'menuitem' ? null : props.hotkey));
+const ownHotkeyName = computed(() =>
+  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name
+);
+
+watch(
+  [ownHotkey, () => props.label],
+  ([hotkey, label], _, onCleanup) => {
+    if (!ownHotkeyName.value) return;
+    const definition = typeof hotkey === 'string' ? { name: hotkey } : hotkey;
+    onCleanup(hotkeys.register({ label, ...definition, target: getElement }));
+  },
+  { immediate: true }
+);
+
+// Separate from the label, so a label change does not move the listener behind later ones
+watch(
+  ownHotkeyName,
+  (name, _, onCleanup) => {
+    if (!name) return;
+    onCleanup(
+      hotkeys.on(name, (detail) => {
+        const el = getElement();
+        if (detail.handled || isDisabled.value || !isHotkeyTarget(el)) return;
+        // eslint-disable-next-line no-param-reassign
+        detail.handled = true;
+        el.click();
+      })
+    );
+  },
+  { immediate: true }
+);
 
 watch([() => props.label, () => props.variant], checkOverflow, { flush: 'post' });
 
@@ -220,11 +273,12 @@ defineExpose({ focus, scrollIntoView, getElement, holdProgress });
       { 'lx-disabled': isDisabled },
       customClass,
     ]"
-    v-tooltip="accessibleTitle"
+    v-tooltip="tooltipBinding"
     :disabled="isDisabled"
     :aria-disabled="isDisabled"
     :aria-pressed="active ? active : null"
     :aria-label="ariaLabelWithBadge"
+    :aria-keyshortcuts="ariaKeyShortcuts"
     :aria-busy="busy || loading"
     :aria-describedby="accessibleTitle ? `${id}-description` : null"
     :tabindex="tabindex"
@@ -260,6 +314,7 @@ defineExpose({ focus, scrollIntoView, getElement, holdProgress });
         v-if="variant !== 'icon-only' && (label?.trim() || $slots.default)"
       >
         <span v-if="label" ref="labelEl" class="lx-button-label">{{ label }}</span>
+        <LxKeyTip v-if="isMenuKeyTip" :value="hotkey" class="lx-button-key-tip" />
       </div>
 
       <LxBadge
@@ -279,6 +334,7 @@ defineExpose({ focus, scrollIntoView, getElement, holdProgress });
 
   <router-link
     :id="id"
+    ref="linkRef"
     v-if="href"
     :to="isDisabled ? {} : href"
     class="lx-button"
@@ -294,10 +350,11 @@ defineExpose({ focus, scrollIntoView, getElement, holdProgress });
       customClass,
     ]"
     @click="click"
-    v-tooltip="accessibleTitle"
+    v-tooltip="tooltipBinding"
     :tabindex="tabindex"
     :aria-busy="busy || loading"
     :aria-label="ariaLabelWithBadge"
+    :aria-keyshortcuts="ariaKeyShortcuts"
     :aria-describedby="accessibleTitle ? `${id}-description` : null"
     :target="openInNewTab ? '_blank' : null"
     v-bind="$attrs"
@@ -324,6 +381,7 @@ defineExpose({ focus, scrollIntoView, getElement, holdProgress });
         v-if="variant !== 'icon-only' && (label?.trim() || $slots.default)"
       >
         <span v-if="label" ref="labelEl" class="lx-button-label">{{ label }}</span>
+        <LxKeyTip v-if="isMenuKeyTip" :value="hotkey" class="lx-button-key-tip" />
       </div>
 
       <LxBadge

@@ -8,7 +8,8 @@ import LxButton from '@/components/Button.vue';
 import LxHeaderButtons from '@/components/shell/HeaderButtons.vue';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
-import { useGlobalSearchPlacement } from '@/components/shell/shellContext';
+import { shellContextKey, useGlobalSearchPlacement } from '@/components/shell/shellContext';
+import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
 import LxDropDownMenu from '@/components/DropDownMenu.vue';
 
 const LxMegaMenu = lxDefineAsyncComponent(() => import('@/components/shell/MegaMenu.vue'));
@@ -76,6 +77,8 @@ const textsDefault = {
   animations: 'Animācijas',
   transparency: 'Caurspīdīgums',
   touchMode: 'Skārienvadība',
+  hotkeys: 'Īsinājumtaustiņi',
+  hotkeysList: 'Īsinājumtaustiņu saraksts',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -84,6 +87,8 @@ const textsDefault = {
   reduceTransparencyOn: 'Jā',
   touchModeOff: 'Nē',
   touchModeOn: 'Jā',
+  hotkeysOff: 'Nē',
+  hotkeysOn: 'Jā',
   showAllLabel: 'Vairāk',
   megaMenuTitle: 'Lietotnes',
   overflowNavItems: 'Atvērt papildu izvēlni',
@@ -166,6 +171,72 @@ const emits = defineEmits([
   'toggleSpotlight',
   'settingsClick',
 ]);
+
+const shellContext = inject(shellContextKey, {});
+const hotkeys = useHotkeys();
+const navPanelRef = ref(null);
+const openSearchOnMount = ref(false);
+
+watch(
+  () => props.navBarHidden,
+  (hidden) => {
+    if (hidden) openSearchOnMount.value = false;
+  }
+);
+
+// A hidden nav is inert, so the hotkey goes through the toggle that opens it
+function getSearchTarget() {
+  if (props.navBarHidden) return document.getElementById('nav-toggle');
+  return navPanelRef.value?.querySelector('.lx-nav-global-search .lx-autocomplete');
+}
+
+// The search panel takes the input's width when it opens, so wait for the nav to widen
+function openSearchAfterNavOpens() {
+  emits('nav-toggle', false);
+  setTimeout(() => {
+    if (!props.navBarHidden) openSearchOnMount.value = true;
+  }, 150);
+}
+
+const NAV_SEARCH_ID = 'lx-shell-nav-global-search-input';
+
+function isSearchOpen() {
+  return !!document.getElementById(`${NAV_SEARCH_ID}-listbox`);
+}
+
+// Goes through the input's own Escape handling
+function closeSearch() {
+  document
+    .getElementById(NAV_SEARCH_ID)
+    ?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    );
+}
+
+// Registered while the nav is hidden too, so the hotkey does not vanish when the nav closes
+watch(
+  [hasGlobalSearch, () => shellContext.displayTexts?.value?.globalSearch?.open],
+  ([inNav, label], _, onCleanup) => {
+    if (!inNav) return;
+    const release = hotkeys.register({ name: 'globalSearch', label, target: getSearchTarget });
+    const off = hotkeys.on('globalSearch', (detail) => {
+      const target = getSearchTarget();
+      if (detail.handled || !isHotkeyTarget(target)) return;
+      // eslint-disable-next-line no-param-reassign
+      detail.handled = true;
+      if (props.navBarHidden) openSearchAfterNavOpens();
+      else if (!isSearchOpen()) target.click();
+      // Closing undoes the opening: the nav too when the hotkey opened it
+      else if (openSearchOnMount.value) emits('nav-toggle', true);
+      else closeSearch();
+    });
+    onCleanup(() => {
+      off();
+      release();
+    });
+  },
+  { immediate: true }
+);
 
 function loginClicked() {
   emits('nav-toggle', true);
@@ -355,6 +426,7 @@ provide('insideNavBar', insideNavBar);
 </script>
 <template>
   <div
+    ref="navPanelRef"
     class="lx-nav-panel"
     v-on-click-outside="navToggle"
     :tabindex="-1"
@@ -362,8 +434,9 @@ provide('insideNavBar', insideNavBar);
   >
     <div v-if="hasGlobalSearch && !navBarHidden" class="lx-nav-global-search">
       <LxGlobalSearchInput
-        id="lx-shell-nav-global-search-input"
+        :id="NAV_SEARCH_ID"
         :tabindex="getTabIndex"
+        :autoOpen="openSearchOnMount"
         @select="emits('nav-toggle', true)"
         @openDetails="emits('nav-toggle', true)"
       />

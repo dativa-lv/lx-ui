@@ -272,11 +272,68 @@
 
 .lx-info-wrapper.lx-tooltip-kind > .lx-info-wrapper-panel {
   font-size: var(--tooltip-text-font-size);
-  color: var(--color-tooltip-text-secondary);
+  color: var(--color-tooltip-text-primary);
 }
 
 .lx-info-wrapper .lx-tooltip-text {
-  color: var(--color-tooltip-text-secondary);
+  color: var(--color-tooltip-text-primary);
   font-size: var(--tooltip-text-font-size);
   white-space: pre-line;
+}
+
+.lx-info-wrapper.lx-tooltip-kind .lx-info-wrapper-panel-area.lx-tooltip-has-key-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-0125);
+}
+
+.lx-info-wrapper .lx-tooltip-key-tip {
+  color: var(--color-tooltip-text-secondary);
+  font-size: var(--tooltip-text-font-size);
+}
+
+/* LxKeyTip */
+
+.lx-key-tip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-0250);
+  font: inherit;
+  white-space: nowrap;
+}
+
+.lx-key-tip .lx-key-tip-key {
+  font: inherit;
+}
+
+/* LxHotkeyList */
+
+.lx-hotkey-list {
+  display: grid;
+  gap: var(--space-0750);
+  /* LxAccessibilitySettings sets 14rem for its pickers */
+  --input-width-m: auto;
+}
+
+.lx-hotkey-list .lx-hotkey-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1000);
+}
+
+.lx-hotkey-list .lx-hotkey-list-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.lx-hotkey-list .lx-key-tip {
+  flex-shrink: 0;
+  padding: var(--space-0) var(--space-0500);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-region);
+}
+
+.lx-hotkey-list.lx-hotkey-list-disabled .lx-hotkey-list-item {
+  color: var(--color-disabled-foreground);
 }

@@ -16,6 +16,7 @@ import {
 } from '@vueuse/core';
 
 import useLx from '@/hooks/useLx';
+import useHotkeys from '@/hooks/useHotkeys';
 import usePrintMode from '@/hooks/usePrintMode';
 import LxModal from '@/components/Modal.vue';
 import { lxDevUtils } from '@/utils';
@@ -58,6 +59,7 @@ const LxNotification = lxDefineAsyncComponent(loadNotification);
 const LxAccessibilitySettings = lxDefineAsyncComponent(
   () => import('@/components/AccessibilitySettings.vue')
 );
+const LxHotkeyList = lxDefineAsyncComponent(() => import('@/components/HotkeyList.vue'));
 
 const themeModel = useColorMode({
   selector: '.lx',
@@ -301,6 +303,8 @@ const textsDefault = {
   transparency: 'Caurspīdīgums',
   fonts: 'Iekārtas fonti',
   touchMode: 'Skārienvadība',
+  hotkeys: 'Īsinājumtaustiņi',
+  hotkeysList: 'Īsinājumtaustiņu saraksts',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -311,6 +315,8 @@ const textsDefault = {
   systemFontsOn: 'Jā',
   touchModeOff: 'Nē',
   touchModeOn: 'Jā',
+  hotkeysOff: 'Nē',
+  hotkeysOn: 'Jā',
   confirmModalSecondaryDefaultLabel: 'Nē',
   confirmModalPrimaryDefaultLabel: 'Jā',
   previousAlertTitle: 'Iepriekšējais paziņojums',
@@ -388,6 +394,7 @@ const textsDefault = {
     animationsTitle: 'Animācijas',
     fontsTitle: 'Iekārtas fonti',
     touchModeTitle: 'Skārienvadība',
+    hotkeysTitle: 'Īsinājumtaustiņi',
     transparencyDescription:
       'Caurspīdīgums ir vizuāls efekts, kas ļauj redzēt daļu no fona zem aktīviem logiem vai paneļiem. Šis iestatījums ļauj samazināt vai izslēgt caurspīdīgumu, lai fons būtu vienkrāsains, tā uzlabojot satura un fona atšķirību, padarot saturu vieglāk uztveramu. Piemērots lietotājiem ar redzes traucējumiem, koncentrēšanās grūtībām vai krāsu uztveres problēmām.',
     animationsDescription:
@@ -415,6 +422,11 @@ const textsDefault = {
     systemFontsOff: 'Nē',
     touchModeOn: 'Jā',
     touchModeOff: 'Nē',
+    hotkeysDescription:
+      'Īsinājumtaustiņi ļauj izpildīt biežāk lietotās darbības ar tastatūras taustiņu kombinācijām. Tos var izslēgt, ja tie traucē palīgtehnoloģiju vai pārlūka taustiņu kombinācijām.',
+    hotkeysAvailable: 'Šajā skatā pieejamie īsinājumtaustiņi:',
+    hotkeysOn: 'Jā',
+    hotkeysOff: 'Nē',
   },
 };
 
@@ -529,6 +541,18 @@ const deviceFontsModel = computed({
 });
 
 provide('hasDeviceFonts', deviceFontsModel);
+
+const hotkeys = useHotkeys();
+const hotkeysStorageKey = `${getSystemId()}-hotkeys`;
+
+function initializeHotkeys() {
+  const stored = localStorage.getItem(hotkeysStorageKey);
+  if (stored !== null) hotkeys.enabled.value = JSON.parse(stored) !== false;
+}
+
+watch(hotkeys.enabled, (value) => {
+  localStorage.setItem(hotkeysStorageKey, JSON.stringify(value));
+});
 
 watch(
   () => deviceFontsModel.value,
@@ -1265,6 +1289,7 @@ onMounted(() => {
   initializeAnimations();
   initializeTransparency();
   initializeDeviceFonts();
+  initializeHotkeys();
   initializeTouchMode();
   defineVars();
   observeModals();
@@ -1582,6 +1607,33 @@ function closeEverything() {
 const settingsModal = ref();
 const settingsModalMounted = ref(false);
 
+const hotkeyListModal = ref();
+const hotkeyListModalMounted = ref(false);
+
+const hotkeyListNames = ref(null);
+const hotkeyListOpen = ref(false);
+
+function openHotkeyList() {
+  // Read before the modal makes the page inert, and not again while it is open
+  if (hotkeyListOpen.value) return;
+  hotkeyListOpen.value = true;
+  hotkeyListNames.value = hotkeys.available.value
+    .filter(({ name }) => hotkeys.isUsable(name))
+    .map(({ name }) => name);
+  hotkeyListModalMounted.value = true;
+  nextTick(() => hotkeyListModal.value?.open());
+}
+
+provide('lxOpenHotkeyList', openHotkeyList);
+
+hotkeys.register('hotkeyList');
+hotkeys.on('hotkeyList', (detail) => {
+  if (detail.handled) return;
+  // eslint-disable-next-line no-param-reassign
+  detail.handled = true;
+  openHotkeyList();
+});
+
 function handleSettingsClick() {
   if (props.mode === 'full-screen') {
     settingsModalMounted.value = true;
@@ -1779,6 +1831,21 @@ defineExpose({ spotlightStart, spotlightEnd, closeEverything });
       v-if="settingsModalMounted"
       id="settings-modal-content"
       :texts="displayTexts.accessibilitySettings"
+    />
+  </LxModal>
+
+  <LxModal
+    ref="hotkeyListModal"
+    id="lx-hotkey-list-modal"
+    :label="displayTexts.hotkeys"
+    size="m"
+    :texts="{ close: displayTexts.close }"
+    @close="hotkeyListOpen = false"
+  >
+    <LxHotkeyList
+      v-if="hotkeyListModalMounted"
+      id="lx-hotkey-list-modal-content"
+      :names="hotkeyListNames"
     />
   </LxModal>
 </template>

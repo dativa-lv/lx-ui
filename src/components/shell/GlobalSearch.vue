@@ -136,6 +136,7 @@ defineExpose({ open, close });
       :icon="isOpen ? 'close' : 'search'"
       :label="isOpen ? texts.close : texts.open"
       variant="icon-only"
+      hotkey="globalSearch"
       :disabled="props.headerNavDisable"
       :aria-expanded="isOpen"
       aria-controls="lx-shell-global-search-panel"

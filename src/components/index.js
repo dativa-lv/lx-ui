@@ -58,6 +58,8 @@ export const LxIcon = lxDefineAsyncComponent(() => import('@/components/Icon.vue
 export const LxIllustration = lxDefineAsyncComponent(() => import('@/components/Illustration.vue'));
 export const LxInfoBox = lxDefineAsyncComponent(() => import('@/components/InfoBox.vue'));
 export const LxInfoWrapper = lxDefineAsyncComponent(() => import('@/components/InfoWrapper.vue'));
+export const LxKeyTip = lxDefineAsyncComponent(() => import('@/components/KeyTip.vue'));
+export const LxHotkeyList = lxDefineAsyncComponent(() => import('@/components/HotkeyList.vue'));
 export const LxLink = lxDefineAsyncComponent(() => import('@/components/Link.vue'));
 export const LxList = lxDefineAsyncComponent(() => import('@/components/list/List.vue'));
 export const LxListItem = lxDefineAsyncComponent(() => import('@/components/list/ListItem.vue'));

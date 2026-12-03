@@ -39,10 +39,9 @@ function search(value) {
   if (value) emits('globalSearch', value);
 }
 
-// LxAutoComplete loads on demand, so open its menu once it actually mounts
-watch(autoCompleteRef, (autoComplete) => {
-  if (autoComplete && componentProps.autoOpen)
-    rootRef.value?.querySelector('.lx-autocomplete')?.click();
+// LxAutoComplete loads on demand, so open its menu once it is mounted and asked to
+watch([autoCompleteRef, () => componentProps.autoOpen], ([autoComplete, autoOpen]) => {
+  if (autoComplete && autoOpen) rootRef.value?.querySelector('.lx-autocomplete')?.click();
 });
 
 const selectedModel = computed({

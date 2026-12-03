@@ -154,6 +154,42 @@ describe('Action definitions', () => {
     checkActionDefinitionsButtonsMultiple(buttonElements, { wrapper });
   });
 
+  test('renders the hotkey of an action as a key tip in the menu item', async () => {
+    const actionDefinitions = [
+      { id: 'help', name: 'Palīdzība', hotkey: 'help' },
+      { id: 'plain', name: 'Bez taustiņa' },
+    ];
+
+    wrapper = mountComponent({ props: { actionDefinitions } });
+
+    const panelElement = await openMenu();
+    const help = panelElement.querySelector('#help');
+    const keyTip = help.querySelector('.lx-button-content > .lx-button-key-tip');
+
+    expect(keyTip.textContent).toBe('F1');
+    expect(help.getAttribute('aria-keyshortcuts')).toBe('F1');
+    expect(panelElement.querySelector('#plain .lx-key-tip')).toBeNull();
+  });
+
+  test('runs an action hotkey while the menu is closed', async () => {
+    const actionDefinitions = [
+      { id: 'help', name: 'Palīdzība', hotkey: 'help' },
+      { id: 'off', name: 'Atslēgts', hotkey: 'edit', disabled: true },
+    ];
+    wrapper = mount(LxDropDownMenu, {
+      props: { actionDefinitions },
+      attachTo: document.body,
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    });
+
+    const press = (key) =>
+      window.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, cancelable: true }));
+    press('F1');
+    press('F2');
+
+    expect(wrapper.emitted('actionClick')).toEqual([['help', undefined]]);
+  });
+
   test('renders action toggles correctly', async () => {
     const {
       actions: { toggles },

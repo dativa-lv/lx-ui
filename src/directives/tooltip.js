@@ -3,6 +3,7 @@
 import useLx from '@/hooks/useLx';
 import { logWarn } from '@/utils/devUtils';
 import { safeMatchMedia } from '@/utils/accessibilityUtils';
+import { formatHotkey, getHotkeyLabels } from '@/utils/hotkeyUtils';
 
 // v-tooltip: hover tooltip that does not wrap its trigger. Single source of the tooltip markup –
 // LxTooltip (src/components/Tooltip.vue) renders through it too.
@@ -51,6 +52,7 @@ function isElementDisabled(el) {
 
 function normalizeValue(value) {
   let text = '';
+  let hotkey = null;
   let suppressed = false;
   let onToggle = null;
 
@@ -59,11 +61,23 @@ function normalizeValue(value) {
   } else if (value && typeof value === 'object') {
     const raw = value.value;
     if (typeof raw === 'string' || typeof raw === 'number') text = String(raw);
+    if (typeof value.hotkey === 'string' || typeof value.hotkey === 'object') hotkey = value.hotkey;
     suppressed = Boolean(value.disabled);
     if (typeof value.onToggle === 'function') onToggle = value.onToggle;
   }
 
-  return { text: text.trim() ? text : '', suppressed, onToggle };
+  const keyLabels = hotkey ? getHotkeyLabels(hotkey) : [];
+  return {
+    text: text.trim() ? text : '',
+    keyLabels,
+    keyText: keyLabels.length ? formatHotkey(hotkey) : '',
+    suppressed,
+    onToggle,
+  };
+}
+
+function hasContent(entry) {
+  return Boolean(entry?.text || entry?.keyLabels?.length);
 }
 
 // A MediaQueryList keeps itself up to date, so the query is built once instead of on every
@@ -83,7 +97,7 @@ function isNested(el) {
 }
 
 function isInert(el, entry) {
-  if (!entry?.text || entry.suppressed) return true;
+  if (!hasContent(entry) || entry.suppressed) return true;
   // Touch devices never get a hover tooltip
   if (isTouchOnly()) return true;
   if (isNested(el)) return true;
@@ -118,6 +132,10 @@ function ensureNodes() {
   const text = document.createElement('p');
   text.className = 'lx-tooltip-text';
 
+  // Same markup as LxKeyTip
+  const keyTip = document.createElement('kbd');
+  keyTip.className = 'lx-key-tip lx-tooltip-key-tip';
+
   // Resulting markup is documented in docs/Directives.md (Styling)
   area.appendChild(text);
   panel.appendChild(area);
@@ -129,7 +147,7 @@ function ensureNodes() {
   wrapper.addEventListener('mouseleave', handleLeave);
   panel.addEventListener('click', onPanelClick);
 
-  state.nodes = { popper, wrapper, panel, text };
+  state.nodes = { popper, wrapper, panel, area, text, keyTip };
   return state.nodes;
 }
 
@@ -157,6 +175,31 @@ function positionPanel(x, y) {
 
   popper.style.left = `${left}px`;
   popper.style.top = `${top}px`;
+}
+
+function renderContent(entry) {
+  const { area, text, keyTip } = state.nodes;
+  text.textContent = entry.text;
+  if (entry.text) {
+    if (text.parentNode !== area) area.prepend(text);
+  } else {
+    text.remove();
+  }
+
+  keyTip.replaceChildren();
+  if (!entry.keyLabels.length) {
+    keyTip.remove();
+    area.classList.remove('lx-tooltip-has-key-tip');
+    return;
+  }
+  entry.keyLabels.forEach((label) => {
+    const key = document.createElement('kbd');
+    key.className = 'lx-key-tip-key';
+    key.textContent = label;
+    keyTip.appendChild(key);
+  });
+  area.appendChild(keyTip);
+  area.classList.add('lx-tooltip-has-key-tip');
 }
 
 function clearOpenTimer() {
@@ -203,14 +246,14 @@ function unbindGlobals() {
 
 function show(el, cursorX, cursorY) {
   const entry = registry.get(el);
-  if (!entry?.text) return;
+  if (!hasContent(entry)) return;
 
   const container = resolveContainer(el);
   if (!container) return;
 
   const nodes = ensureNodes();
 
-  nodes.text.textContent = entry.text;
+  renderContent(entry);
 
   // LxButton already renders its own hidden description, so don't announce the text twice
   const ownsAria = !el.getAttribute('aria-describedby');
@@ -252,6 +295,7 @@ function hide() {
     nodes.popper.remove();
     nodes.panel.setAttribute('aria-hidden', 'true');
     nodes.text.textContent = '';
+    nodes.keyTip.replaceChildren();
   }
 
   state.currentEl = null;
@@ -412,7 +456,7 @@ function syncDisabledTracking(el) {
   const entry = registry.get(el);
   if (!entry) return;
 
-  const tracked = Boolean(entry.text) && !entry.suppressed && isElementDisabled(el);
+  const tracked = hasContent(entry) && !entry.suppressed && isElementDisabled(el);
   if (tracked === entry.tracked) return;
 
   entry.tracked = tracked;
@@ -445,8 +489,8 @@ function applyEntry(el) {
   const entry = registry.get(el);
   if (!entry) return;
 
-  const active = Boolean(entry.text) && !entry.suppressed;
-  if (active) el.setAttribute(MARKER_ATTR, entry.text);
+  const active = hasContent(entry) && !entry.suppressed;
+  if (active) el.setAttribute(MARKER_ATTR, entry.text || entry.keyText);
   else el.removeAttribute(MARKER_ATTR);
   syncTitleGuard(el, active);
   syncDisabledTracking(el);
@@ -484,8 +528,10 @@ function updated(el, binding) {
   }
 
   const next = normalizeValue(binding.value);
-  const textChanged = next.text !== entry.text;
+  const textChanged = next.text !== entry.text || next.keyText !== entry.keyText;
   entry.text = next.text;
+  entry.keyLabels = next.keyLabels;
+  entry.keyText = next.keyText;
   entry.suppressed = next.suppressed;
   entry.onToggle = next.onToggle;
   applyEntry(el);
@@ -498,7 +544,7 @@ function updated(el, binding) {
   }
 
   if (textChanged && state.isOpen) {
-    state.nodes.text.textContent = entry.text;
+    renderContent(entry);
     const saved = state.savedCursorPos;
     // Re-clamp – the new text may have changed the panel's width
     if (saved) positionPanel(saved.x, saved.y + CURSOR_HEIGHT);
@@ -512,6 +558,7 @@ function unmounted(el) {
   const entry = registry.get(el);
   if (entry) {
     entry.text = '';
+    entry.keyLabels = [];
     syncTitleGuard(el, false);
     syncDisabledTracking(el);
   }
@@ -530,7 +577,7 @@ function unmounted(el) {
  */
 export function openTooltip(el) {
   const entry = registry.get(el);
-  if (!entry?.text || entry.suppressed || isNested(el)) return;
+  if (!hasContent(entry) || entry.suppressed || isNested(el)) return;
   if (state.currentEl === el && state.isOpen) return;
 
   hide();
@@ -548,7 +595,7 @@ export function closeTooltip(el) {
   hide();
 }
 
-/** @type {import('vue').ObjectDirective<HTMLElement, string | number | { value?: string, disabled?: boolean, onToggle?: (open: boolean) => void }>} */
+/** @type {import('vue').ObjectDirective<HTMLElement, string | number | { value?: string, hotkey?: string | string[], disabled?: boolean, onToggle?: (open: boolean) => void }>} */
 export const vTooltip = {
   mounted,
   updated,

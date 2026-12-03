@@ -3,6 +3,7 @@ import LxButton from '@/components/Button.vue';
 import { mount, RouterLinkStub } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { closeTooltip, OPEN_DELAY } from '@/directives/tooltip';
+import useHotkeys from '@/hooks/useHotkeys';
 
 let wrapper;
 
@@ -471,5 +472,133 @@ describe('LxButton tooltip', () => {
     await nextTick();
 
     expect(wrapper.find('button').attributes('data-lx-tooltip')).toBeUndefined();
+  });
+});
+
+test('LxButton hotkey', async () => {
+  wrapper = mount(LxButton, {
+    props: { label: 'Palīdzība', icon: 'help', variant: 'icon-only', hotkey: 'help' },
+    global: { stubs: { RouterLink: RouterLinkStub } },
+  });
+  const button = wrapper.find('button');
+  expect(button.attributes('aria-keyshortcuts')).toBe('F1');
+  expect(button.attributes('data-lx-tooltip')).toBe('Palīdzība');
+
+  await wrapper.setProps({ variant: 'default', icon: '' });
+  expect(wrapper.find('button').attributes('data-lx-tooltip')).toBe('F1');
+});
+
+test('LxButton hides its keys while hotkeys are off', async () => {
+  const { enabled } = useHotkeys();
+  enabled.value = false;
+  wrapper = mount(LxButton, {
+    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { name: 'refresh', keys: ['F5'] } },
+    global: { stubs: { RouterLink: RouterLinkStub } },
+  });
+  expect(wrapper.find('.lx-button-key-tip').exists()).toBe(false);
+  expect(wrapper.find('button').attributes('aria-keyshortcuts')).toBeUndefined();
+  enabled.value = true;
+  await nextTick();
+  expect(wrapper.find('.lx-button-key-tip').exists()).toBe(true);
+});
+
+test('LxButton hotkey in a menu item', () => {
+  wrapper = mount(LxButton, {
+    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { name: 'refresh', keys: ['F5'] } },
+    global: { stubs: { RouterLink: RouterLinkStub } },
+  });
+  const button = wrapper.find('button');
+  expect(button.find('.lx-button-content .lx-button-key-tip').text()).toBe('F5');
+  expect(button.attributes('data-lx-tooltip')).toBeUndefined();
+});
+
+describe('LxButton hotkey click', () => {
+  const pressF1 = () =>
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F1', code: 'F1', cancelable: true }));
+
+  function mountHotkeyButton(props = {}, attachTo = document.body) {
+    return mount(LxButton, {
+      props: { label: 'Palīdzība', hotkey: 'help', ...props },
+      attachTo,
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    });
+  }
+
+  test('pressing the hotkey clicks the button', () => {
+    wrapper = mountHotkeyButton();
+    pressF1();
+    expect(wrapper.emitted('click')).toHaveLength(1);
+  });
+
+  test.each([{ disabled: true }, { busy: true }, { loading: true }])(
+    'does nothing when %o',
+    (state) => {
+      wrapper = mountHotkeyButton(state);
+      pressF1();
+      expect(wrapper.emitted('click')).toBeUndefined();
+    }
+  );
+
+  test('a button behind a modal (inert) does nothing', () => {
+    const host = document.createElement('div');
+    host.inert = true;
+    document.body.appendChild(host);
+    wrapper = mountHotkeyButton({}, host);
+    pressF1();
+    expect(wrapper.emitted('click')).toBeUndefined();
+    host.remove();
+  });
+
+  test('two buttons with the same hotkey click only once', () => {
+    wrapper = mountHotkeyButton();
+    const second = mountHotkeyButton();
+    pressF1();
+    expect((wrapper.emitted('click')?.length ?? 0) + (second.emitted('click')?.length ?? 0)).toBe(
+      1
+    );
+    second.unmount();
+  });
+
+  test('a label change keeps the first button first', async () => {
+    wrapper = mountHotkeyButton();
+    const second = mountHotkeyButton();
+    await wrapper.setProps({ label: 'Aizvērt' });
+    pressF1();
+    pressF1();
+    expect(wrapper.emitted('click')).toHaveLength(2);
+    expect(second.emitted('click')).toBeUndefined();
+    second.unmount();
+  });
+
+  test('a custom hotkey works without registering it first', () => {
+    wrapper = mountHotkeyButton({ hotkey: { name: 'archive', keys: ['alt', 'a'] } });
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'a', code: 'KeyA', altKey: true, cancelable: true })
+    );
+    expect(wrapper.emitted('click')).toHaveLength(1);
+    expect(useHotkeys().available.value.find((h) => h.name === 'archive').label).toBe('Palīdzība');
+  });
+
+  test('stops listening after unmount', () => {
+    const onClick = vi.fn();
+    wrapper = mountHotkeyButton({ onClick });
+    wrapper.unmount();
+    wrapper = null;
+    pressF1();
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  test('the hotkey list follows a label change', async () => {
+    wrapper = mountHotkeyButton({ label: 'Lejupielādēt' });
+    const { available } = useHotkeys();
+    expect(available.value.find((h) => h.name === 'help').label).toBe('Lejupielādēt');
+    await wrapper.setProps({ label: 'Saglabāt failu' });
+    expect(available.value.find((h) => h.name === 'help').label).toBe('Saglabāt failu');
+  });
+
+  test('menu items leave the hotkey to the menu', () => {
+    wrapper = mountHotkeyButton({ kind: 'menuitem' });
+    pressF1();
+    expect(wrapper.emitted('click')).toBeUndefined();
   });
 });

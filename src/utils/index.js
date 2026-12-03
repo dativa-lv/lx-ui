@@ -18,5 +18,6 @@ export * as lxFileUploaderUtils from '@/utils/fileUploaderUtils';
 export * as lxGeneralUtils from '@/utils/generalUtils';
 export * as lxLibLoader from '@/utils/libLoader';
 export * as lxFlagUtils from '@/utils/flagUtils';
+export * as lxHotkeyUtils from '@/utils/hotkeyUtils';
 export * as lxLanguageUtils from '@/utils/languageUtils';
 // Other utils you plan to export go here

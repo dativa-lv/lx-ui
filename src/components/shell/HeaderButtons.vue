@@ -1,12 +1,6 @@
 <script setup>
-import {
-  computed,
-  watch,
-  ref,
-  onMounted,
-  onBeforeUnmount,
-  inject,
-} from 'vue';
+import useHotkeys from '@/hooks/useHotkeys';
+import { computed, watch, ref, onMounted, onBeforeUnmount, inject } from 'vue';
 import { lxDefineAsyncComponent } from '@/utils/dynamicImportUtils';
 import LxButton from '@/components/Button.vue';
 import LxIcon from '@/components/Icon.vue';
@@ -115,6 +109,8 @@ const textsDefault = {
   animations: 'Animācijas',
   transparency: 'Caurspīdīgums',
   touchMode: 'Skārienvadība',
+  hotkeys: 'Īsinājumtaustiņi',
+  hotkeysList: 'Īsinājumtaustiņu saraksts',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -123,6 +119,8 @@ const textsDefault = {
   reduceTransparencyOn: 'Jā',
   touchModeOff: 'Nē',
   touchModeOn: 'Jā',
+  hotkeysOff: 'Nē',
+  hotkeysOn: 'Jā',
   showAllLabel: 'Vairāk',
   megaMenuTitle: 'Lietotnes',
   userMenuTitle: 'Lietotāja izvēlne',
@@ -841,6 +839,9 @@ const transparencyModel = computed({
   },
 });
 
+const hotkeys = useHotkeys();
+const openHotkeyList = inject('lxOpenHotkeyList', null);
+
 function triggerShowAllClick() {
   emits('megaMenuShowAllClick');
 }
@@ -898,6 +899,28 @@ const themeDisplayItems = computed(() => {
       size: props.isTouchSensitive ? 'm' : 's',
     },
     {
+      id: 'hotkeys',
+      kind: 'toggle',
+      name: displayTexts.value.hotkeys,
+      texts: {
+        valueYes: displayTexts.value.hotkeysOn,
+        valueNo: displayTexts.value.hotkeysOff,
+      },
+      groupId: 'animations-touch',
+      value: hotkeys.enabled.value,
+      size: props.isTouchSensitive ? 'm' : 's',
+    },
+    ...(openHotkeyList && hotkeys.available.value.length
+      ? [
+          {
+            id: 'hotkeyList',
+            name: displayTexts.value.hotkeysList,
+            icon: 'list-bulleted',
+            groupId: 'customizeSettings',
+          },
+        ]
+      : []),
+    {
       id: 'customizeSettings',
       name: displayTexts.value.customizeSettings,
       icon: 'open',
@@ -929,6 +952,10 @@ function themeDropdownClicked(id, value) {
     touchModeModel.value = value;
   } else if (id === 'transparency') {
     transparencyModel.value = value;
+  } else if (id === 'hotkeys') {
+    hotkeys.enabled.value = value;
+  } else if (id === 'hotkeyList') {
+    openHotkeyList?.();
   } else if (id === 'customizeSettings') {
     emits('settingsClick');
   } else {

@@ -39,6 +39,7 @@ const actionProps = computed(() => {
     badgeTitle: action.badgeTitle,
     href: action.href,
     customClass: action.customClass,
+    hotkey: action.hotkey,
   };
   props.omit.forEach((key) => delete res[key]);
   return res;
