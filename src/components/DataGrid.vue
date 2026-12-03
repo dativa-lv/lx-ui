@@ -3172,6 +3172,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               :label="col.name"
               v-for="col in columnsComputed?.filter((col) => col.type !== 'icon')"
               :key="col.id"
+              :data-col-id="col.id"
               columnSpan="2"
               :class="[
                 {
@@ -3355,6 +3356,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               <div
                 v-for="col in visibleIconColumns"
                 :key="col.id"
+                :data-col-id="col.id"
                 :class="[
                   {
                     'lx-cell-clickable': col.kind === 'clickable',

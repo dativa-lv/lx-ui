@@ -150,10 +150,19 @@ const expandIconTitle = computed(() => {
   }
   return displayTexts.value.expand;
 });
+
+const dataState = computed(() =>
+  JSON.stringify({
+    hasSelecting: props.hasSelecting,
+    selectionKind: props.selectionKind,
+  })
+);
 </script>
 <template>
   <div
     :id="id"
+    data-component="lx-data-block"
+    :data-state="dataState"
     class="lx-data-block-wrapper lx-region-component"
     :class="[
       { 'lx-data-block-wrapper-m': size === 'm' },
@@ -261,6 +270,7 @@ const expandIconTitle = computed(() => {
         />
         <LxDropDownMenu
           v-else
+          :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
           :disabled="isDisabled"

@@ -650,6 +650,7 @@ const dataState = computed(() =>
         :style="style"
         class="lx-appendable-list-item"
         :id="item._lx_appendableKey"
+        :data-id="item[idAttribute]"
         role="listitem"
         @keydown.delete="onDelete($event, item._lx_appendableKey)"
       >
