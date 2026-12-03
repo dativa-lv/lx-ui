@@ -18,7 +18,7 @@ import {
 } from '@vueuse/core';
 
 import { logError } from '@/utils/devUtils';
-import { getCategoryClass } from '@/utils/decorationUtils';
+import { getCategoryClass } from '@/utils/displayTypeUtils';
 import useLx from '@/hooks/useLx';
 import usePrintMode, { PRINT_AREA_WIDTH_REM } from '@/hooks/usePrintMode';
 import useScrollVirtualizer, {

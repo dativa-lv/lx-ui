@@ -1728,6 +1728,11 @@ h2.lx-section-header + p.lx-invalidation-message,
   background-color: var(--color-yellow-20);
 }
 
+.lx-markdown-text-area-wrapper .placeholder-teal,
+.lx-markdown-tag-item .placeholder-teal {
+  background-color: var(--color-teal-20);
+}
+
 .lx-markdown-text-area-wrapper .placeholder-label,
 .lx-markdown-tag-item .placeholder-label {
   background-color: var(--color-label-20);

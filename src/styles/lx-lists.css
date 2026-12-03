@@ -819,6 +819,10 @@
   background: var(--color-teal);
 }
 
+.lx-list-item.lx-category-black .lx-category-displayer {
+  background: var(--color-data);
+}
+
 .lx-list-item.lx-category-yellow .lx-category-displayer {
   background: var(--color-yellow);
 }

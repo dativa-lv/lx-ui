@@ -1,42 +1,15 @@
 import { Node, nodeInputRule, nodePasteRule } from '@tiptap/core';
+import { getDisplayTypeColor } from '@/utils/displayTypeUtils';
 
-function findPlaceholder(dictionary, word) {
-  return dictionary.find((item) => item.value === word).displayType;
-}
+const neutralColors = new Set(['grey', 'black']);
 
-function chooseColor(color) {
-  switch (color) {
-    case 'draft':
-    case 'new':
-      return 'placeholder-new';
-    case 'editing':
-    case 'edited':
-      return 'placeholder-edit';
-    case 'disabling':
-    case 'inactive':
-      return 'placeholder-delete';
-    case 'finishing':
-    case 'finished':
-      return 'placeholder-finished';
-    case 'red':
-      return 'placeholder-red';
-    case 'green':
-      return 'placeholder-green';
-    case 'blue':
-      return 'placeholder-blue';
-    case 'purple':
-      return 'placeholder-purple';
-    case 'orange':
-      return 'placeholder-orange';
-    case 'yellow':
-      return 'placeholder-yellow';
-    default:
-      return 'placeholder-label';
-  }
+export function getPlaceholderTypeClass(displayType) {
+  const color = getDisplayTypeColor(displayType);
+  return `placeholder-${neutralColors.has(color) ? 'label' : color}`;
 }
 
 function getPlaceholderClass(dictionary, word) {
-  return chooseColor(findPlaceholder(dictionary, word));
+  return getPlaceholderTypeClass(dictionary?.find((item) => item.value === word)?.displayType);
 }
 
 const PlaceholderData = Node.create({

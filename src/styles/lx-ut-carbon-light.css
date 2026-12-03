@@ -149,6 +149,7 @@
   --color-blue-20: rgb(38, 132, 255, 0.2);
   --color-label-20: rgb(131, 131, 131, 0.2);
   --color-yellow-20: rgb(241, 194, 27, 0.2);
+  --color-teal-20: rgb(3, 110, 129, 0.2);
 
   --color-good: var(--color-green);
   --color-success: var(--color-green);

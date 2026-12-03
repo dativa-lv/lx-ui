@@ -166,6 +166,10 @@
   --color-badge-background: var(--color-waiting);
 }
 
+.lx-data-grid-wrapper .lx-data-grid-table-wrapper .lx-data-grid-category-badge.lx-badge.lx-category-black {
+  --color-badge-background: var(--color-data);
+}
+
 .lx-data-grid-wrapper .lx-data-grid-table-wrapper .lx-data-grid-category-badge.lx-badge.lx-category-yellow {
   --color-badge-background: var(--color-yellow);
 }
@@ -240,6 +244,10 @@
 
 .lx-data-grid-wrapper .lx-category-orange > .lx-category-displayer {
   background: var(--color-orange);
+}
+
+.lx-data-grid-wrapper .lx-category-black > .lx-category-displayer {
+  background: var(--color-data);
 }
 
 .lx-data-grid-wrapper .lx-category-yellow > .lx-category-displayer {

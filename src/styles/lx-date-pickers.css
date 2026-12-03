@@ -887,6 +887,11 @@
   background-color: var(--color-yellow);
 }
 
+.lx .lx-layout .lx-calendar-container .bar-lx-teal,
+.lx .lx-layout .lx-day-layer-popper-layout .bar-lx-teal {
+  background-color: var(--color-teal);
+}
+
 .lx .lx-layout .lx-calendar-container .bar-lx-black,
 .lx .lx-layout .lx-day-layer-popper-layout .bar-lx-black {
   background-color: var(--color-data);

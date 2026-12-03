@@ -5,6 +5,11 @@ import useLx from '@/hooks/useLx';
 import usePrintMode from '@/hooks/usePrintMode';
 import { getKindConfig } from '@/components/datePicker/kindConfig';
 import { generateUUID } from '@/utils/stringUtils';
+import {
+  resolveDisplayType,
+  getDisplayTypeColor,
+  isTransitionalDisplayType,
+} from '@/utils/displayTypeUtils';
 import { DATE_VALIDATION_RESULT } from '@/constants';
 import LxDatePicker from '@/components/datePicker/DatePicker.vue';
 import LxDayMonthPicker from '@/components/datePicker/DayMonthPicker.vue';
@@ -197,42 +202,22 @@ const modelValueIso = computed(() => {
   return res;
 });
 
-const colors = [
-  { id: 'draft', color: 'lx-draft' },
-  { id: 'new', color: 'lx-new' },
-  { id: 'editing', color: 'lx-editing' },
-  { id: 'edited', color: 'lx-edited' },
-  { id: 'disabling', color: 'lx-disabling' },
-  { id: 'inactive', color: 'lx-inactive' },
-  { id: 'finishing', color: 'lx-finishing' },
-  { id: 'finished', color: 'lx-finished' },
-  { id: 'deleting', color: 'lx-deleting' },
-  { id: 'red-full', color: 'lx-red' },
-  { id: 'red', color: 'lx-red' },
-  { id: 'green-full', color: 'lx-green' },
-  { id: 'green', color: 'lx-green' },
-  { id: 'orange-full', color: 'lx-orange' },
-  { id: 'orange', color: 'lx-orange' },
-  { id: 'purple-full', color: 'lx-purple' },
-  { id: 'purple', color: 'lx-purple' },
-  { id: 'blue-full', color: 'lx-blue' },
-  { id: 'blue', color: 'lx-blue' },
-  { id: 'yellow-full', color: 'lx-yellow' },
-  { id: 'yellow', color: 'lx-yellow' },
-  { id: 'black-full', color: 'lx-black' },
-  { id: 'black', color: 'lx-black' },
-];
+function getBarColor(displayType) {
+  // In-progress states keep their own (region-coloured) bar classes
+  if (isTransitionalDisplayType(displayType)) return resolveDisplayType(displayType);
+  const color = getDisplayTypeColor(displayType);
+  return color === 'grey' ? 'inactive' : color;
+}
 
 const attributesComputed = computed(() => {
   const res = [];
   props.specialDates.forEach((element) => {
-    const found = props.dictionary.find((el) => el?.id === element?.category);
+    const found = props.dictionary.find((el) => (el?.id ?? el?.value) === element?.category);
     if (found) {
-      const colorFind = colors.find((el) => el.id === found?.displayType)?.color;
       res.push({
-        barColor: colorFind || 'blue',
+        barColor: `lx-${getBarColor(found.displayType)}`,
         dates: element?.dates,
-        popoverLabel: found?.name,
+        popoverLabel: found.name ?? found.displayName,
       });
     }
   });

@@ -5,6 +5,7 @@ import LxEmptyValue from '@/components/EmptyValue.vue';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import { isOutlinedDisplayType } from '@/utils/displayTypeUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -28,22 +29,6 @@ const textsDefault = {
 };
 
 const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxStateDisplay'));
-
-const outlineTypes = new Set([
-  'draft',
-  'editing',
-  'finishing',
-  'disabling',
-  'deleting',
-  'red',
-  'green',
-  'blue',
-  'black',
-  'purple',
-  'orange',
-  'yellow',
-  'teal',
-]);
 
 const availableIcons = new Set([
   'draft',
@@ -104,7 +89,9 @@ function getCustomStatusIcon(options, displayType) {
   const numIcon = numDictionary[options?.num];
 
   if (numIcon) {
-    return outlineTypes.has(displayType) ? `status-${numIcon}-outline` : `status-${numIcon}-filled`;
+    return isOutlinedDisplayType(displayType)
+      ? `status-${numIcon}-outline`
+      : `status-${numIcon}-filled`;
   }
   return 'status-default';
 }
@@ -112,7 +99,7 @@ function getCustomStatusIcon(options, displayType) {
 // Shapes are drawn as icons so their size stays predictable across browsers
 function getShapeIcon(displayShape, displayType) {
   const shape = displayShape === 'diamond' ? 'diamond' : 'circle';
-  return outlineTypes.has(displayType) ? `status-${shape}-outline` : `status-${shape}-filled`;
+  return isOutlinedDisplayType(displayType) ? `status-${shape}-outline` : `status-${shape}-filled`;
 }
 
 const isIconOnly = computed(() => !String(definition.value?.displayName ?? '').trim());

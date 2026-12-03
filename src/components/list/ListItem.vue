@@ -5,7 +5,7 @@ import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { loadLibrary } from '@/utils/libLoader';
 import { flattenNestedActions, resolveActionGroups } from '@/utils/actionDefinitionsUtils';
-import { getCategoryClass } from '@/utils/decorationUtils';
+import { getCategoryClass } from '@/utils/displayTypeUtils';
 
 import LxIcon from '@/components/Icon.vue';
 import LxDropDownMenu from '@/components/DropDownMenu.vue';

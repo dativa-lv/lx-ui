@@ -1,3 +1,5 @@
+import { DISPLAY_TYPES, getCategoryClass } from '@/utils/displayTypeUtils';
+
 export const SHAPES = {
   icons: {
     1: '<g clip-path="url(#clip0_1_2239)"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9961 16C7.16136 15.9979 7.72403e-07 8.83526 0 2.79754e-06L32 0C32 8.83526 24.8387 15.9979 16.0038 16C24.8387 16.0021 32 23.1648 32 32H1.39876e-06C1.39876e-06 23.1648 7.16136 16.0021 15.9961 16Z"  /> </g> <defs> <clipPath id="clip0_1_2239"> <rect width="32" height="32" fill="white"/> </clipPath> </defs>', // [8,2]
@@ -117,33 +119,9 @@ export const SHAPE_COLORS = [
   '192251',
 ];
 
-export const CATEGORY_VALUES = new Set([
-  'red',
-  'blue',
-  'teal',
-  'green',
-  'purple',
-  'orange',
-  'yellow',
-  'bad',
-  'new',
-  'good',
-  'draft',
-  'error',
-  'edited',
-  'signed',
-  'ongoing',
-  'waiting',
-  'deleted',
-  'disabled',
-  'inactive',
-  'finished',
-  'incomplete',
-]);
+export const CATEGORY_VALUES = new Set(DISPLAY_TYPES.filter((type) => type !== 'default'));
 
-export function getCategoryClass(category) {
-  return CATEGORY_VALUES.has(category) ? `lx-category-${category}` : null;
-}
+export { getCategoryClass };
 
 /*
     via 'avvvatars' https://github.com/nusu/avvvatars

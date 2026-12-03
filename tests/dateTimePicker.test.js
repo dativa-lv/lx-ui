@@ -1809,6 +1809,43 @@ describe('LxDateTimePicker', () => {
     expect(blackBarsThree.length).toBe(1);
   });
 
+  it('specialDates dictionary resolves semantic displayTypes to colours', async () => {
+    wrapper = mount(LxDateTimePicker, {
+      props: {
+        modelValue: '2025-05-07',
+        kind: 'date',
+        variant: 'picker',
+        specialDates: [
+          { category: 'one', dates: ['2025-05-07'] },
+          { category: 'two', dates: ['2025-05-07'] },
+          { category: 'three', dates: ['2025-05-07'] },
+        ],
+        dictionary: [
+          { id: 'one', name: 'Editing', displayType: 'editing' },
+          { value: 'two', displayName: 'Signed', displayType: 'signed' },
+          { id: 'three', name: 'Teal', displayType: 'teal-full' },
+        ],
+      },
+      global: {
+        stubs: ['router-link'],
+        directives: {
+          ClickAway: dummyClickAway,
+        },
+      },
+    });
+
+    const day = wrapper.findAll('.lx-calendar-day').find((d) => {
+      const content = d.find('.lx-calendar-day-content');
+      return content.exists() && content.text().trim() === '7';
+    });
+    const bars = day.findAll('.lx-day-layer-bar').map((bar) => bar.classes());
+    expect(bars).toEqual([
+      ['lx-day-layer-bar', 'bar-lx-editing'],
+      ['lx-day-layer-bar', 'bar-lx-purple'],
+      ['lx-day-layer-bar', 'bar-lx-teal'],
+    ]);
+  });
+
   describe('locale', () => {
     it('ENG', () => {
       expect(LxDateTimePicker).toBeTruthy();

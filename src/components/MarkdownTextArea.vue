@@ -1,7 +1,9 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick, inject } from 'vue';
 import { useElementSize } from '@vueuse/core';
-import PlaceholderData from '@/components/markdownExtensions/PlaceholderData';
+import PlaceholderData, {
+  getPlaceholderTypeClass,
+} from '@/components/markdownExtensions/PlaceholderData';
 import ImageComponent from '@/components/markdownExtensions/Image';
 import HiddenIdNode from '@/components/markdownExtensions/Node';
 import LxButton from '@/components/Button.vue';
@@ -819,37 +821,6 @@ function handleMarkdownImageActionClick(action) {
   }
 }
 
-function chooseColor(color) {
-  switch (color) {
-    case 'draft':
-    case 'new':
-      return 'placeholder-new';
-    case 'editing':
-    case 'edited':
-      return 'placeholder-edit';
-    case 'disabling':
-    case 'inactive':
-      return 'placeholder-delete';
-    case 'finishing':
-    case 'finished':
-      return 'placeholder-finished';
-    case 'red':
-      return 'placeholder-red';
-    case 'green':
-      return 'placeholder-green';
-    case 'blue':
-      return 'placeholder-blue';
-    case 'purple':
-      return 'placeholder-purple';
-    case 'orange':
-      return 'placeholder-orange';
-    case 'yellow':
-      return 'placeholder-yellow';
-    default:
-      return 'placeholder-label';
-  }
-}
-
 function postPlaceholder(content) {
   runToolbarCommand((chain) => chain.deleteSelection().setPlaceholderData({ content }));
   placeholderDropDown.value?.closeMenu();
@@ -1144,7 +1115,7 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
                 >
                   <p class="lx-data">{{ item?.name }}</p>
                   <div>
-                    <p :class="`${chooseColor(item.displayType)}`" class="lx-data">
+                    <p :class="getPlaceholderTypeClass(item.displayType)" class="lx-data">
                       {{ item?.value }}
                     </p>
                   </div>
