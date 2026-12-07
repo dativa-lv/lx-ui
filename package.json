@@ -78,7 +78,7 @@
     "axios": "1.20.0",
     "cyrillic-to-translit-js": "^3.2.1",
     "date-fns": "4.4.0",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.0",
     "exifreader": "4.51.0",
     "focus-trap": "^8",
     "i18n-iso-countries": "^7.14.0",
