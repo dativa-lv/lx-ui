@@ -152,7 +152,8 @@
 }
 
 .lx-layout .lx-dropdown-panel .lx-dropdown-menu-toggle-wrapper .lx-field-wrapper,
-.lx-dropdown-panel .lx-button .lx-loader-container {
+.lx-layout .lx-dropdown-panel .lx-button-set .lx-button .lx-loader-container,
+.lx-layout .lx-dropdown-panel > div > .lx-button .lx-loader-container {
   grid-area: icon-toggle;
 }
 
