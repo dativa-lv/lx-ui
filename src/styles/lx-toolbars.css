@@ -859,6 +859,8 @@
 /***/
 
 .lx-component-toolbar .lx-button.lx-button-ghost.lx-active {
+  --color-toolbar-button-ghost-background-focus: var(--color-selected-background);
+  --color-toolbar-embedded-button-ghost-background-focus: var(--color-selected-background);
   background: var(--color-selected-background);
   color: var(--color-selected);
   border-color: var(--color-selected-border);
