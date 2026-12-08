@@ -64,6 +64,9 @@ svg .lx-shade {
   top: var(--sticky-nav-row-size);
   background-color: var(--color-region);
   z-index: 10;
+
+  --lx-shadow-bottom-opacity: var(--form-top-shadow-opacity, 0);
+  --lx-shadow-bottom-offset: var(--form-header-size);
 }
 
 .lx-layout-public-shell .lx-form-grid .lx-form-grid-header-sticky {
@@ -180,6 +183,8 @@ svg .lx-shade {
   bottom: var(--space-0);
   background-color: var(--color-region);
   z-index: 5;
+
+  --lx-shadow-top-opacity: var(--form-bottom-shadow-opacity, 0);
 }
 
 .lx-modal .lx-form-grid .lx-form-grid-footer-sticky {
@@ -1289,11 +1294,6 @@ p .lx-person-display-wrapper {
   display: none;
 }
 
-.lx-form-grid .lx-form-grid-header-sticky {
-  --lx-shadow-bottom-opacity: var(--form-top-shadow-opacity, 0);
-  --lx-shadow-bottom-offset: var(--form-header-size);
-}
-
 .lx-form-with-tabs-steps .lx-tab-wizard-toolbar {
   --lx-shadow-display: initial;
   --lx-shadow-bottom-opacity: var(--form-top-shadow-opacity, 0);
@@ -1303,10 +1303,6 @@ p .lx-person-display-wrapper {
 
 .lx-form-with-tabs-steps .lx-form-grid-header-sticky::after {
   display: none;
-}
-
-.lx-form-grid .lx-form-grid-footer-sticky {
-  --lx-shadow-top-opacity: var(--form-bottom-shadow-opacity, 0);
 }
 
 .lx-form-grid .lx-row > .lx-row-header {

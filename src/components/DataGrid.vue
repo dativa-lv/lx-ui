@@ -1713,6 +1713,16 @@ const gridColumnWidths = {
   '*': 'minmax(auto, 20fr)',
 };
 
+function getActionColumnWidth({ actionWidthRem, horizontalPaddingRem, gapRem }) {
+  const rawCount = rowActionDefinitions.value?.length || 1;
+  const actionCount = Math.min(Math.max(0, rawCount), 2);
+  if (actionCount === 0) return '0px';
+
+  const gapsTotalRem = actionCount === 2 ? gapRem : 0;
+  const totalActionRem = actionWidthRem * actionCount + gapsTotalRem + horizontalPaddingRem;
+  return `${remToPx(totalActionRem)}px`;
+}
+
 function updateGridTemplateColumns() {
   const templateColumns = columnsComputed.value
     .filter((col) => props.showAllColumns || col.kind !== 'extra')
@@ -1726,21 +1736,14 @@ function updateGridTemplateColumns() {
   const needsSelectingColumn = showSelecting.value && !printMode.value;
 
   if (lxElement && (needsActionColumn || needsSelectingColumn)) {
-    const { actionWidthRem, horizontalPaddingRem, gapRem } = getActionColumnVars();
+    const columnVars = getActionColumnVars();
 
     if (needsActionColumn) {
-      const rawCount = rowActionDefinitions.value?.length || 1;
-      const actionCount = Math.min(Math.max(0, rawCount), 2);
-
-      if (actionCount > 0) {
-        const gapsTotalRem = actionCount === 2 ? gapRem : 0;
-        const totalActionRem = actionWidthRem * actionCount + gapsTotalRem + horizontalPaddingRem;
-        actionColumnWidth = `${remToPx(totalActionRem)}px`;
-      }
+      actionColumnWidth = getActionColumnWidth(columnVars);
     }
 
     if (needsSelectingColumn) {
-      const totalSelectingRem = actionWidthRem + horizontalPaddingRem;
+      const totalSelectingRem = columnVars.actionWidthRem + columnVars.horizontalPaddingRem;
       selectingColumnWidth = `${remToPx(totalSelectingRem)}px`;
     }
   }

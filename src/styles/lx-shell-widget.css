@@ -2016,13 +2016,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   padding-left: calc(var(--popover-item-icon-size) + var(--popover-item-gap));
 }
 
-/* Background lives on the wrapper (not the panel) so no empty gap shows when the scrollable panel is dragged/overscrolled aside. */
-.lx .popper .lx-dropdown-default-content,
-.lx .popper .lx-dropdown-panel-wrapper {
-  background: var(--color-popover-background);
-  border-radius: var(--popover-border-radius);
-}
-
 .lx .popper .lx-dropdown-panel {
   position: static;
   width: var(--aside-size);
@@ -2123,14 +2116,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   outline-color: var(--color-focus-background);
 }
 
-.lx-dropdown-panel .lx-button .lx-loader-container {
-  grid-area: icon-toggle;
-}
-
-.lx-dropdown-panel .lx-dropdown-menu-button {
-  position: relative;
-}
-
 .lx-dropdown-panel .lx-popover-item-checkmark {
   position: absolute;
   inset: var(--popover-checkmark-inset-s);
@@ -2138,27 +2123,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   height: var(--popover-checkmark-size);
   width: var(--popover-checkmark-size);
   fill: var(--color-popover-checkmark);
-}
-
-.lx-dropdown-default-content .lx-value-picker-item,
-.lx .lx-dropdown-panel .user-menu-panel .lx-button-content-wrapper,
-.lx .lx-dropdown-panel .lx-button-set .lx-button-content-wrapper,
-.lx .lx-dropdown-panel > div > .lx-button .lx-button-content-wrapper {
-  gap: var(--popover-item-gap);
-}
-
-.lx .lx-dropdown-panel .user-menu-panel .lx-button-content-wrapper,
-.lx .lx-dropdown-panel .lx-button-set .lx-button-content-wrapper,
-.lx .lx-dropdown-panel > div > .lx-button .lx-button-content-wrapper {
-  grid-template-areas: var(--popover-item-button-grid-areas);
-  grid-template-columns: var(--popover-item-button-grid-template-columns);
-  grid-template-rows: var(--popover-item-button-grid-template-rows);
-}
-
-.lx-dropdown-panel .lx-popover-item-text-only {
-  --popover-item-grid-areas: 'content';
-  --popover-item-grid-template-columns: 1fr;
-  --popover-item-gap: var(--space-0);
 }
 
 .lx-dropdown-panel .lx-popover-item-selecting {
@@ -2311,15 +2275,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   fill: var(--color-popover-item-icon-disabled);
 }
 
-/*** LxDropDownMenu action definitions ***/
-
-.lx-dropdown-panel-wrapper:focus-visible {
-  outline: none;
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-dropdown-menu-group {
-  position: relative;
-}
+/*** LxValuePicker dropdown items ***/
 
 .lx .lx-dropdown-default-content .lx-value-picker-item.lx-selected {
   color: var(--color-popover-item-text-selected);
@@ -2345,100 +2301,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   fill: var(--color-brand);
   width: var(--icon-size-m);
   height: var(--icon-size-m);
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel:has(.lx-button-set) .lx-mega-menu-container,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-button-set:not(:last-child),
-.lx-dropdown-panel-wrapper .user-menu-panel .lx-button-set:not(:last-child),
-.lx-dropdown-default-content > .lx-dropdown-panel > .select-all-wrapper {
-  position: relative;
-  padding-bottom: var(--popover-item-set-gap);
-}
-
-.lx-dropdown-panel .user-menu-panel:has(> .lx-button) > .lx-button-set {
-  margin-top: var(--space-0);
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel:has(.lx-mega-menu-container) .lx-button-set:first-of-type,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-button-set + .lx-button-set,
-.lx-dropdown-panel .user-menu-panel > .lx-logout-button-wrapper.lx-button-set,
-.lx-dropdown-panel .user-menu-panel > .lx-button:first-of-type,
-.lx-dropdown-panel .user-menu-panel > .lx-button-set {
-  margin-top: var(--popover-item-set-gap);
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-button-set:not(:last-child)::after,
-.lx-dropdown-panel-wrapper .user-menu-panel > .lx-button-set:not(:last-child)::after,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel .lx-mega-menu-container::after,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel .user-menu-context::after,
-.lx-dropdown-default-content .select-all-wrapper::after {
-  display: block;
-  content: '';
-  position: absolute;
-  background: var(--color-popover-divider);
-  width: stretch;
-  width: -webkit-fill-available;
-  margin: var(--popover-divider-margin);
-  height: var(--popover-divider-height);
-  bottom: var(--space-0);
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-dropdown-menu-group:has(+ .lx-mega-menu-container) {
-  padding-bottom: var(--space-0);
-}
-
-.lx-dropdown-panel-wrapper .user-menu-panel:not(:has(> .lx-button)):not(:has(> .lx-button-set)) .user-menu-context::after,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-dropdown-menu-group:has(+ .lx-mega-menu-container)::after,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel:not(:has(.lx-button-set)) .lx-mega-menu-container::after,
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-button-set:empty::after,
-.lx-dropdown-panel-wrapper .user-menu-panel > .lx-button-set:empty::after {
-  display: none;
-}
-
-.lx-dropdown-panel > .lx-button-set:first-child > .lx-button:first-child,
-.lx-dropdown-panel > .lx-dropdown-menu-group:first-of-type:not(:has(.lx-label)) > .lx-dropdown-menu-button:first-child .lx-button,
-.lx-dropdown-panel > .lx-dropdown-menu-group:first-of-type:not(:has(.lx-label)) > .lx-button:first-child,
-.lx-dropdown-default-content .lx-value-picker-item:first-of-type {
-  /* prettier-ignore */
-  border-radius: var(--popover-item-border-radius-outer)
-                 var(--popover-item-border-radius-outer)
-                 var(--popover-item-border-radius-inner)
-                 var(--popover-item-border-radius-inner);
-}
-
-.lx-dropdown-default-content .lx-value-picker-item:last-of-type,
-.lx-dropdown-panel > .lx-button-set:last-child > .lx-button:last-child,
-.lx-dropdown-panel > .user-menu-panel .lx-button-set:last-child .lx-button:last-child,
-.lx-dropdown-panel > .user-menu-panel:not(:has(.lx-button-set)) > .lx-button:last-of-type,
-.lx-dropdown-panel > .lx-dropdown-menu-group:has(+ .lx-mega-menu-container) > .lx-dropdown-menu-button:last-child > .lx-button,
-.lx-dropdown-panel > .lx-dropdown-menu-group:last-of-type > .lx-dropdown-menu-button:last-child .lx-button {
-  /* prettier-ignore */
-  border-radius: var(--popover-item-border-radius-inner)
-                 var(--popover-item-border-radius-inner)
-                 var(--popover-item-border-radius-outer)
-                 var(--popover-item-border-radius-outer);
-}
-
-.lx-dropdown-panel:has(.lx-button-set:empty) > .lx-alert-menu-list li:first-child .lx-info-box,
-.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:first-child > *,
-.lx-dropdown-default-content .lx-value-picker-item:only-child {
-  border-top-left-radius: var(--popover-item-border-radius-outer);
-}
-
-.lx-dropdown-panel:has(.lx-button-set:empty) > .lx-alert-menu-list li:first-child .lx-info-box,
-.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:nth-of-type(3) > *,
-.lx-dropdown-default-content .lx-value-picker-item:only-child {
-  border-top-right-radius: var(--popover-item-border-radius-outer);
-}
-
-.lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-dropdown-menu-group > .lx-label {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  padding: var(--popover-label-padding);
-  color: var(--color-popover-label);
-  font-size: var(--popover-label-font-size);
-  margin-bottom: var(--space-0);
 }
 
 /* LxAutoComplete item content (list items and the selected value) */
@@ -2671,7 +2533,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 /* Background lives on the wrapper (not the panel) so no empty gap shows when the scrollable panel is dragged/overscrolled aside. */
 .lx .popper .lx-dropdown-default-content,
 .lx .popper .lx-dropdown-panel-wrapper {
-  background: var(--color-region);
+  background: var(--color-popover-background);
   border-radius: var(--popover-border-radius);
 }
 
@@ -2706,6 +2568,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   position: relative;
 }
 
+.lx-dropdown-default-content .lx-value-picker-item,
 .lx .lx-dropdown-panel .user-menu-panel .lx-button-content-wrapper,
 .lx .lx-dropdown-panel .lx-button-set .lx-button-content-wrapper,
 .lx .lx-dropdown-panel > div > .lx-button .lx-button-content-wrapper {
@@ -2858,8 +2721,10 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   display: none;
 }
 
+.lx-dropdown-panel > .lx-button-set:first-child > .lx-button:first-child,
 .lx-dropdown-panel > .lx-dropdown-menu-group:first-of-type:not(:has(.lx-label)) > .lx-dropdown-menu-button:first-child .lx-button,
-.lx-dropdown-panel > .lx-dropdown-menu-group:first-of-type:not(:has(.lx-label)) > .lx-button:first-child {
+.lx-dropdown-panel > .lx-dropdown-menu-group:first-of-type:not(:has(.lx-label)) > .lx-button:first-child,
+.lx-dropdown-default-content .lx-value-picker-item:first-of-type {
   /* prettier-ignore */
   border-radius: var(--popover-item-border-radius-outer)
                  var(--popover-item-border-radius-outer)
@@ -2867,6 +2732,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
                  var(--popover-item-border-radius-inner);
 }
 
+.lx-dropdown-default-content .lx-value-picker-item:last-of-type,
 .lx-dropdown-panel > .lx-button-set:last-child > .lx-button:last-child,
 .lx-dropdown-panel > .user-menu-panel .lx-button-set:last-child .lx-button:last-child,
 .lx-dropdown-panel > .user-menu-panel:not(:has(.lx-button-set)) > .lx-button:last-of-type,
@@ -2880,12 +2746,14 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx-dropdown-panel:has(.lx-button-set:empty) > .lx-alert-menu-list li:first-child .lx-info-box,
-.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:first-child > * {
+.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:first-child > *,
+.lx-dropdown-default-content .lx-value-picker-item:only-child {
   border-top-left-radius: var(--popover-item-border-radius-outer);
 }
 
 .lx-dropdown-panel:has(.lx-button-set:empty) > .lx-alert-menu-list li:first-child .lx-info-box,
-.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:nth-of-type(3) > * {
+.lx-dropdown-panel > .lx-mega-menu-container .primary-menu-tile:nth-of-type(3) > *,
+.lx-dropdown-default-content .lx-value-picker-item:only-child {
   border-top-right-radius: var(--popover-item-border-radius-outer);
 }
 
@@ -2939,14 +2807,6 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx-autocomplete-default .lx-input-wrapper:not(.lx-disabled):has(input:focus),
 .lx-field-wrapper > .lx-text-input-wrapper.lx-input-wrapper:not(.lx-disabled) {
   cursor: text;
-}
-
-.lx .lx-input-wrapper input {
-  padding: var(--space-0);
-  height: 100%;
-  width: 100%;
-  outline: none;
-  grid-area: input;
 }
 
 .lx-dropdown-default:focus-within:not(:has(.lx-input-helper-wrapper:focus-within)) .lx-input-wrapper:not(.lx-disabled),
@@ -3135,6 +2995,11 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx .lx-input-wrapper input {
+  padding: var(--space-0);
+  height: 100%;
+  width: 100%;
+  outline: none;
+  grid-area: input;
   letter-spacing: var(--letter-spacing-1);
   color: var(--color-input-text);
 }

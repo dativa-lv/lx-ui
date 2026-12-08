@@ -13,10 +13,6 @@
   height: 1.25rem;
 }
 
-.lx-layout.lx-layout-digives > nav {
-  top: var(--digives-nav-header-size);
-}
-
 .lx-header-digives {
   display: grid;
   grid-template-columns: 1fr 20rem 20rem;
@@ -476,6 +472,7 @@
 }
 
 .lx-layout.lx-layout-digives > nav {
+  top: var(--digives-nav-header-size);
   z-index: 999;
 }
 

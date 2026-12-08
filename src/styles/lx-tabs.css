@@ -28,11 +28,6 @@
   display: none;
 }
 
-.lx-tab-wizard-toolbar {
-  height: auto;
-  z-index: 3;
-}
-
 .lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
   position: sticky;
   top: calc(var(--sticky-nav-row-size) + var(--sticky-row-size));
@@ -129,6 +124,9 @@
 }
 
 .lx-tab-wizard-toolbar {
+  height: auto;
+  z-index: 3;
+
   --lx-shadow-display: block;
   --lx-shadow-bottom-opacity: var(--tab-control-shadow-opacity, 0);
   --lx-shadow-bottom-offset: var(--tab-control-header-size);

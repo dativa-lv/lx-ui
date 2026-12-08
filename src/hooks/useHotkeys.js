@@ -115,6 +115,25 @@ function sameKeys(a, b) {
   return getHotkeySignature(a) === getHotkeySignature(b);
 }
 
+function resolveCustomDefinition(name, keys, label, target) {
+  const existing = getCustomHotkeyKeys(name);
+  if (!keys) {
+    if (existing) return { name, keys: [...existing], custom: true, label, target };
+    warn(`"${name}" is not a standard hotkey. Custom hotkeys need { name, keys }.`);
+    return null;
+  }
+  if (existing && !sameKeys(keys, existing)) {
+    warn(`"${name}" is already registered with other keys. Hotkey names must be unique.`);
+    return null;
+  }
+  const mainKeys = keys.filter((key) => !isModifierKey(key));
+  if (mainKeys.length !== 1 || mainKeys.length === keys.length) {
+    warn(`"${name}" needs at least one modifier and exactly one other key.`);
+    return null;
+  }
+  return { name, keys: [...keys], custom: true, label, target };
+}
+
 function resolveDefinition(value) {
   const name = typeof value === 'string' ? value : value?.name;
   const keys = typeof value === 'object' && Array.isArray(value?.keys) ? value.keys : null;
@@ -135,22 +154,7 @@ function resolveDefinition(value) {
     return { name, keys: resolveHotkeyKeys(name), custom: false, label, target };
   }
 
-  const existing = getCustomHotkeyKeys(name);
-  if (!keys) {
-    if (existing) return { name, keys: [...existing], custom: true, label, target };
-    warn(`"${name}" is not a standard hotkey. Custom hotkeys need { name, keys }.`);
-    return null;
-  }
-  if (existing && !sameKeys(keys, existing)) {
-    warn(`"${name}" is already registered with other keys. Hotkey names must be unique.`);
-    return null;
-  }
-  const mainKeys = keys.filter((key) => !isModifierKey(key));
-  if (mainKeys.length !== 1 || mainKeys.length === keys.length) {
-    warn(`"${name}" needs at least one modifier and exactly one other key.`);
-    return null;
-  }
-  return { name, keys: [...keys], custom: true, label, target };
+  return resolveCustomDefinition(name, keys, label, target);
 }
 
 function acquire(definition) {
@@ -187,6 +191,16 @@ function acquire(definition) {
     if (current.custom) deleteCustomHotkey(definition.name);
     syncListener();
   };
+}
+
+function isRegistered(name) {
+  return registry.has(name);
+}
+
+// Not reactive: inert and visibility are read from the DOM at call time
+function isUsable(name) {
+  const owners = registry.get(name)?.owners ?? [];
+  return owners.some(({ target }) => !target || isHotkeyTarget(target()));
 }
 
 export default function useHotkeys() {
@@ -235,16 +249,6 @@ export default function useHotkeys() {
       globalThis.removeEventListener?.(HOTKEY_EVENT, listener);
       listeners.delete(listener);
     };
-  }
-
-  function isRegistered(name) {
-    return registry.has(name);
-  }
-
-  // Not reactive: inert and visibility are read from the DOM at call time
-  function isUsable(name) {
-    const owners = registry.get(name)?.owners ?? [];
-    return owners.some(({ target }) => !target || isHotkeyTarget(target()));
   }
 
   function dispose() {

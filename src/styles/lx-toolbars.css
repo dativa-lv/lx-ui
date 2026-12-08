@@ -1459,6 +1459,8 @@
   position: sticky;
   top: calc(var(--sticky-nav-row-size) + var(--toolbar-gap-top, 0rem));
   z-index: 10;
+
+  --lx-shadow-bottom-offset: var(--row-size);
 }
 
 .lx-form-grid:has(.lx-form-grid-header-sticky) .lx-component-toolbar-sticky {
@@ -1570,10 +1572,6 @@
 .lx-map.lx-map-fullscreen .lx-component-toolbar-sticky.lx-toolbar-hidden-under-header {
   visibility: visible;
   pointer-events: auto;
-}
-
-.lx-component-toolbar-sticky {
-  --lx-shadow-bottom-offset: var(--row-size);
 }
 
 .lx-data-grid-wrapper.lx-grid-has-sticky-toolbar .lx-component-toolbar-sticky::after {
