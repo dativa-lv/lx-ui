@@ -426,6 +426,31 @@
   background: transparent;
 }
 
+.lx .lx-complex-displayer.lx-map-fullscreen,
+.lx .lx-complex-displayer.lx-file-viewer-fullscreen {
+  background: var(--color-region);
+  --displayer-complex-border-width: var(--border-width-0);
+}
+
+.lx .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
+.lx .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar {
+  --color-toolbar-embedded-background: var(--color-region);
+}
+
+.lx .lx-region .lx-complex-displayer.lx-map-fullscreen,
+.lx .lx-region .lx-complex-displayer.lx-file-viewer-fullscreen,
+.lx .lx-region-component .lx-complex-displayer.lx-map-fullscreen,
+.lx .lx-region-component .lx-complex-displayer.lx-file-viewer-fullscreen {
+  background: var(--color-region-2);
+}
+
+.lx .lx-region .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
+.lx .lx-region .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar,
+.lx .lx-region-component .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
+.lx .lx-region-component .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar {
+  --color-toolbar-embedded-background: var(--color-region-2);
+}
+
 .lx .lx-region .lx-embedded-toolbar,
 .lx .lx-region-component .lx-embedded-toolbar {
   --color-toolbar-embedded-background: transparent;

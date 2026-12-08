@@ -2734,9 +2734,8 @@ h2.lx-section-header + p.lx-invalidation-message,
   top: var(--space-0);
   left: var(--space-0);
   z-index: 8101;
-  background-color: var(--color-region);
   display: grid;
-  grid-template-rows: var(--row-size) 1fr;
+  grid-template-rows: var(--sticky-row-size) 1fr;
   grid-template-columns: 1fr;
   justify-content: center;
   align-items: flex-start;
@@ -2813,8 +2812,6 @@ h2.lx-section-header + p.lx-invalidation-message,
   left: var(--space-0);
   right: var(--space-0);
   z-index: 2;
-  background-color: var(--color-region);
-  background-color: var(--color-background-overlay);
   backdrop-filter: blur(5rem);
 }
 
