@@ -30,10 +30,10 @@ const props = defineProps({
     group: 'main',
     sequence: 3,
   }, // default || max
-  preferencesId: { type: String, default: 'lx-camera-settings' },
-  labelId: { type: String, default: null },
+  preferencesId: { type: String, default: 'lx-camera-settings', group: 'additional', sequence: 4 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 5 },
   actionDefinitions: { type: Array, default: () => [], group: 'additional', sequence: 1 },
-  actionGroupDefinitions: { type: Array, default: null },
+  actionGroupDefinitions: { type: Array, default: null, group: 'additional', sequence: 2 },
   stickyToolbar: { type: Boolean, default: false, group: 'main', sequence: 4 },
   helperText: { type: String, default: null, group: 'main', sequence: 5 },
   helperTextKind: {
@@ -43,7 +43,7 @@ const props = defineProps({
     group: 'main',
     sequence: 6,
   },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 3 },
   builderOptions: {
     type: Object,
     default: () => ({

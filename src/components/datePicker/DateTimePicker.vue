@@ -45,9 +45,9 @@ const props = defineProps({
   maxDate: { type: Date, default: null, group: 'main', sequence: 4 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
-  invalid: { type: Boolean, default: false, sequence: 1 },
-  invalidationMessage: { type: String, default: null, sequence: 2 },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
+  invalid: { type: Boolean, default: false },
+  invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 9 },
   helperTextKind: {
     type: String,
@@ -57,9 +57,12 @@ const props = defineProps({
     sequence: 10,
   },
   clearIfNotExact: { type: Boolean, default: false, group: 'additional', sequence: 3 },
-  locale: { type: Object, default: () => useLx().getGlobals()?.locale },
-  specialDates: { type: Array, default: () => [] },
-  dictionary: { type: Array, default: () => [] },
+  locale: {
+    type: Object,
+    default: () => useLx().getGlobals()?.locale,
+  },
+  specialDates: { type: Array, default: () => [], group: 'additional', sequence: 2 },
+  dictionary: { type: Array, default: () => [], group: 'additional', sequence: 6 },
   variant: {
     type: String,
     default: 'default',
@@ -69,12 +72,12 @@ const props = defineProps({
   }, // 'default', 'picker', 'full', 'full-rows', 'full-columns'
   cadenceOfMinutes: { type: Number, default: 1, options: [1, 5, 15], group: 'main', sequence: 5 }, // 1, 5, 15
   cadenceOfSeconds: { type: Number, default: 1, options: [1, 5, 15], group: 'main', sequence: 6 }, // 1, 5, 15
-  labelId: { type: String, default: null },
+  labelId: { type: String, default: null, group: 'additional', sequence: 7 },
   builderOptions: {
     type: Object,
     default: () => ({ schemaPath: null, componentStack: null, useRegistry: false }),
   },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 4 },
 });
 
 const textsDefault = {

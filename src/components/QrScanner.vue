@@ -13,7 +13,35 @@ import { useBuilderRegistration } from '@/utils/builderUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
-  formats: { type: Array, default: () => ['qr_code'], group: 'additional', sequence: 1 }, // TODO: add format values
+  formats: {
+    type: Array,
+    default: () => ['qr_code'],
+    options: [
+      'aztec',
+      'code_128',
+      'code_39',
+      'code_93',
+      'codabar',
+      'databar',
+      'databar_expanded',
+      'data_matrix',
+      'dx_film_edge',
+      'ean_13',
+      'ean_8',
+      'itf',
+      'maxi_code',
+      'micro_qr_code',
+      'pdf417',
+      'qr_code',
+      'rm_qr_code',
+      'upc_a',
+      'upc_e',
+      'linear_codes',
+      'matrix_codes',
+    ],
+    group: 'additional',
+    sequence: 4,
+  },
   hasFileUploader: { type: Boolean, default: true, group: 'main', sequence: 2 },
   selectionKind: {
     type: String,
@@ -21,14 +49,14 @@ const props = defineProps({
     options: ['single', 'multiple'],
     group: 'main',
     sequence: 1,
-  }, // single, multiple
+  },
   cameraSwitcherMode: {
     type: String,
     default: 'list',
     options: ['list', 'toggle'],
     group: 'main',
     sequence: 5,
-  }, // list, toggle
+  },
   hasFlashlightToggle: { type: Boolean, default: false, group: 'main', sequence: 3 },
   showAlerts: { type: Boolean, default: true, group: 'main', sequence: 4 },
   helperText: { type: String, default: null, group: 'main', sequence: 6 },
@@ -39,11 +67,11 @@ const props = defineProps({
     group: 'main',
     sequence: 7,
   },
-  labelId: { type: String, default: null },
-  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 2 },
-  actionDefinitions: { type: Array, default: () => [], group: 'additional', sequence: 3 },
-  actionGroupDefinitions: { type: Array, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 6 },
+  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 3 },
+  actionDefinitions: { type: Array, default: () => [], group: 'additional', sequence: 1 },
+  actionGroupDefinitions: { type: Array, default: null, group: 'additional', sequence: 2 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 5 },
   builderOptions: {
     type: Object,
     default: () => ({

@@ -44,17 +44,19 @@ const props = defineProps({
     type: Number,
     default: 1,
     group: 'additional',
+    sequence: 3,
     validator: makeIntegerValidator('step'),
   },
   stepMultiplier: {
     type: Number,
     default: 5,
     group: 'additional',
+    sequence: 4,
     validator: makeIntegerValidator('stepMultiplier'),
   },
   hasInput: { type: Boolean, default: false, group: 'main', sequence: 4 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   helperText: { type: String, default: null, group: 'main', sequence: 5 },
   helperTextKind: {
@@ -64,9 +66,9 @@ const props = defineProps({
     group: 'main',
     sequence: 6,
   },
-  labelId: { type: String, default: null },
-  disableArrowKeys: { type: Boolean, default: false },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 5 },
+  disableArrowKeys: { type: Boolean, default: false, group: 'main', sequence: 7 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
   builderOptions: {
     type: Object,
     default: () => ({

@@ -17,14 +17,14 @@ const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   modelValue: { type: String, default: null },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 1 },
-  width: { type: String, default: '500', group: 'additional', sequence: 2 },
-  height: { type: String, default: '400', group: 'additional', sequence: 3 },
+  width: { type: String, default: '500', group: 'additional', sequence: 4 },
+  height: { type: String, default: '400', group: 'additional', sequence: 5 },
   instrument: {
     type: String,
     default: 'brush',
     options: ['brush'],
     group: 'additional',
-    sequence: 1,
+    sequence: 3,
   }, // "brush"
   color: {
     type: String,
@@ -36,8 +36,8 @@ const props = defineProps({
   showInstruments: { type: Boolean, default: false, group: 'main', sequence: 2 },
   showColorPicker: { type: Boolean, default: false, group: 'main', sequence: 3 },
   showClearAll: { type: Boolean, default: false, group: 'main', sequence: 4 },
-  labelId: { type: String, default: null },
-  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 4 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 8 },
+  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 6 },
   helperText: { type: String, default: null, group: 'main', sequence: 5 },
   helperTextKind: {
     type: String,
@@ -46,9 +46,9 @@ const props = defineProps({
     group: 'main',
     sequence: 6,
   },
-  actionDefinitions: { type: Array, default: () => [], group: 'additional', sequence: 6 },
-  actionGroupDefinitions: { type: Array, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  actionDefinitions: { type: Array, default: () => [], group: 'additional', sequence: 1 },
+  actionGroupDefinitions: { type: Array, default: null, group: 'additional', sequence: 2 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 7 },
   builderOptions: {
     type: Object,
     default: () => ({

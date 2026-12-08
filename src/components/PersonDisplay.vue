@@ -21,7 +21,7 @@ const props = defineProps({
     group: 'main',
     sequence: 1,
   }, // 'default', 'initials'
-  name: { type: String, default: null },
+  name: { type: String, default: null, group: 'main', sequence: 7 },
   size: { type: String, default: 'm', options: ['s', 'm', 'l'], group: 'main', sequence: 2 }, // 's', 'm', 'l' */
   variant: {
     type: String,
@@ -30,9 +30,9 @@ const props = defineProps({
     group: 'main',
     sequence: 3,
   }, // 'full', 'icon-only'
-  description: { type: String, default: null },
-  role: { type: String, default: null },
-  institution: { type: String, default: null },
+  description: { type: String, default: null, group: 'main', sequence: 8 },
+  role: { type: String, default: null, group: 'main', sequence: 9 },
+  institution: { type: String, default: null, group: 'main', sequence: 10 },
   icon: { type: String, default: null, group: 'main', sequence: 4 },
   iconSet: {
     type: String,
@@ -41,20 +41,20 @@ const props = defineProps({
     group: 'main',
     sequence: 5,
   },
-  idAttribute: { type: String, default: 'id' },
-  nameAttribute: { type: String, default: 'name' },
-  firstNameAttribute: { type: String, default: 'firstName' },
-  lastNameAttribute: { type: String, default: 'lastName' },
-  descriptionAttribute: { type: String, default: 'description' },
-  roleAttribute: { type: String, default: 'role' },
-  institutionAttribute: { type: String, default: 'institution' },
-  iconAttribute: { type: String, default: 'icon' },
-  iconSetAttribute: { type: String, default: 'iconSet' },
+  idAttribute: { type: String, default: 'id', group: 'additional', sequence: 1 },
+  nameAttribute: { type: String, default: 'name', group: 'additional', sequence: 2 },
+  firstNameAttribute: { type: String, default: 'firstName', group: 'additional', sequence: 3 },
+  lastNameAttribute: { type: String, default: 'lastName', group: 'additional', sequence: 4 },
+  descriptionAttribute: { type: String, default: 'description', group: 'additional', sequence: 5 },
+  roleAttribute: { type: String, default: 'role', group: 'additional', sequence: 6 },
+  institutionAttribute: { type: String, default: 'institution', group: 'additional', sequence: 7 },
+  iconAttribute: { type: String, default: 'icon', group: 'additional', sequence: 8 },
+  iconSetAttribute: { type: String, default: 'iconSet', group: 'additional', sequence: 9 },
   maxLength: { type: Number, default: 3, group: 'main', sequence: 6 },
-  customAttributes: { type: Array, default: () => [] },
-  customRole: { type: String, default: null },
-  focusable: { type: Boolean, default: true },
-  texts: { type: Object, default: () => ({}) },
+  customAttributes: { type: Array, default: () => [], group: 'additional', sequence: 10 },
+  customRole: { type: String, default: null, group: 'additional', sequence: 11 },
+  focusable: { type: Boolean, default: true, group: 'additional', sequence: 12 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 13 },
   builderOptions: {
     type: Object,
     default: () => ({
@@ -303,7 +303,7 @@ function scrollIntoView({ behavior, block, container, inline }) {
   });
 }
 
-useBuilderRegistration('LxPersonDisplay', props);
+useBuilderRegistration('LxPersonDisplay', props, { texts: textsDefault });
 
 defineExpose({ focus, scrollIntoView });
 

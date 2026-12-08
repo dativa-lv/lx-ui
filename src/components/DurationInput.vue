@@ -30,11 +30,11 @@ const props = defineProps({
     group: 'main',
     sequence: 2,
   },
-  required: { type: Boolean, default: null },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
   invalid: { type: Boolean, default: false },
   invalidationMessage: { type: String, default: null },
-  labelId: { type: String, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 3 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
   builderOptions: {
     type: Object,
     default: () => ({

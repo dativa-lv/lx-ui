@@ -17,13 +17,13 @@ const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   modelValue: { type: [Array, String, Number], default: () => [] },
   items: { type: Array, default: () => [], group: 'main', sequence: 1 },
-  idAttribute: { type: String, default: 'id' },
-  nameAttribute: { type: String, default: 'name' },
-  iconAttribute: { type: String, default: 'icon' },
-  iconSetAttribute: { type: String, default: 'iconSet' },
-  categoryAttribute: { type: String, default: 'category' },
-  descriptionAttribute: { type: String, default: 'description' },
-  groupId: { type: String, default: () => generateUUID() },
+  idAttribute: { type: String, default: 'id', group: 'additional', sequence: 5 },
+  nameAttribute: { type: String, default: 'name', group: 'additional', sequence: 6 },
+  iconAttribute: { type: String, default: 'icon', group: 'additional', sequence: 7 },
+  iconSetAttribute: { type: String, default: 'iconSet', group: 'additional', sequence: 8 },
+  categoryAttribute: { type: String, default: 'category', group: 'additional', sequence: 9 },
+  descriptionAttribute: { type: String, default: 'description', group: 'additional', sequence: 10 },
+  groupId: { type: String, default: () => generateUUID(), group: 'additional', sequence: 11 },
   variant: {
     type: String,
     default: 'default',
@@ -53,10 +53,10 @@ const props = defineProps({
     sequence: 3,
   }, // 'single' (with radio buttons; can select one item) or 'multiple' (with checkboxes; can select many items)
   nullable: { type: Boolean, default: false, group: 'main', sequence: 5 }, // Only if selectionKind === 'single'. If true - adds default radio button 'Not selected'. If false - one item must be already selected.
-  standalone: { type: Boolean, default: true }, // If false, radio items (selectionKind 'single') behave like checkboxes for navigation: every item gets its own tab stop instead of the roving tabindex, and arrow keys no longer move focus/selection - only Tab does. Used by LxDropDownMenu's 'tags' groups.
+  standalone: { type: Boolean, default: true, group: 'additional', sequence: 12 }, // If false, radio items (selectionKind 'single') behave like checkboxes for navigation: every item gets its own tab stop instead of the roving tabindex, and arrow keys no longer move focus/selection - only Tab does. Used by LxDropDownMenu's 'tags' groups.
   placeholder: { type: String, default: null, group: 'main', sequence: 7 },
   hasSearch: { type: Boolean, default: false, group: 'main', sequence: 6 },
-  searchString: { type: String, default: '' },
+  searchString: { type: String, default: '', group: 'additional', sequence: 13 },
   tooltip: { type: String, default: null, group: 'main', sequence: 8 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   readOnlyRenderType: {
@@ -66,9 +66,9 @@ const props = defineProps({
     group: 'mode',
     sequence: 3,
   }, // 'row' || 'column'
-  alwaysAsArray: { type: Boolean, default: false, group: 'additional', sequence: 1 },
+  alwaysAsArray: { type: Boolean, default: false, group: 'additional', sequence: 2 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
   invalid: { type: Boolean, default: false },
   invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 9 },
@@ -79,11 +79,11 @@ const props = defineProps({
     group: 'main',
     sequence: 10,
   },
-  searchAttributes: { type: Array, default: null },
+  searchAttributes: { type: Array, default: null, group: 'additional', sequence: 14 },
   hasSelectAll: { type: Boolean, default: false, group: 'main', sequence: 4 },
-  labelId: { type: String, default: null },
-  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 2 },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 15 },
+  stickyToolbar: { type: Boolean, default: false, group: 'additional', sequence: 3 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 4 },
   builderOptions: {
     type: Object,
     default: () => ({

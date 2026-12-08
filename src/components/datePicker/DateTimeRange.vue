@@ -44,9 +44,9 @@ const props = defineProps({
   maxRangeLength: { type: Number, default: null },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
-  invalid: { type: Boolean, default: false, sequence: 1 },
-  invalidationMessage: { type: String, default: null, sequence: 2 },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
+  invalid: { type: Boolean, default: false },
+  invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 6 },
   helperTextKind: {
     type: String,
@@ -59,7 +59,7 @@ const props = defineProps({
     type: [String, Object],
     default: null,
     group: 'additional',
-    sequence: 8,
+    sequence: 4,
     validator: (v, p) => {
       getTimeAdjustWarnings(v).forEach((message) =>
         lxDevUtils.logWarn(
@@ -70,17 +70,20 @@ const props = defineProps({
       return true;
     },
   }, // 'HH:mm:ss', 'now' or { start, end }
-  locale: { type: Object, default: () => useLx().getGlobals()?.locale },
+  locale: {
+    type: Object,
+    default: () => useLx().getGlobals()?.locale,
+  },
   rangeMonth: {
     type: String,
     default: 'next',
     options: ['next', 'previous'],
     group: 'additional',
-    sequence: 5,
+    sequence: 3,
   }, // next, previous
-  clearIfNotExact: { type: Boolean, default: false, group: 'additional', sequence: 3 },
-  labelId: { type: String, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  clearIfNotExact: { type: Boolean, default: false, group: 'additional', sequence: 2 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 9 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 5 },
   builderOptions: {
     type: Object,
     default: () => ({

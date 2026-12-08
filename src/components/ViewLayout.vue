@@ -11,7 +11,13 @@ import { useBuilderRegistration } from '@/utils/builderUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
-  kind: { type: String, default: 'default', group: 'main', options: ['default', 'form', 'list'] }, // default | form | list
+  kind: {
+    type: String,
+    default: 'default',
+    group: 'main',
+    options: ['default', 'form', 'list'],
+    sequence: 1,
+  },
   layout: { type: String, default: 'default' }, // default
   actionGroupDefinitions: { type: Array, default: null },
   actionDefinitions: { type: Array, default: () => [] },

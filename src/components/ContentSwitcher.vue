@@ -12,8 +12,8 @@ const props = defineProps({
   id: { type: String, default: () => lxStringUtils.generateUUID() },
   modelValue: { type: String, default: null },
   items: { type: Array, default: () => [], group: 'main', sequence: 1 },
-  idAttribute: { type: String, default: 'id' },
-  nameAttribute: { type: String, default: 'name' },
+  idAttribute: { type: String, default: 'id', group: 'additional', sequence: 1 },
+  nameAttribute: { type: String, default: 'name', group: 'additional', sequence: 2 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
   kind: {
@@ -21,7 +21,7 @@ const props = defineProps({
     default: 'default',
     options: ['default', 'icon-only', 'combo'],
     group: 'main',
-    sequence: 1,
+    sequence: 2,
   }, // default, icon-only, combo
   icon: { type: String, default: null, group: 'main', sequence: 4 },
   iconSet: {
@@ -31,7 +31,7 @@ const props = defineProps({
     sequence: 5,
   },
   tooltip: { type: String, default: null, group: 'main', sequence: 3 },
-  labelId: { type: String, default: null },
+  labelId: { type: String, default: null, group: 'additional', sequence: 3 },
   builderOptions: {
     type: Object,
     default: () => ({

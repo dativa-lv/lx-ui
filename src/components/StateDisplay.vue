@@ -11,7 +11,7 @@ const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   value: { type: [Object, String, Number], default: null },
   dictionary: { type: Array, default: () => [{}], group: 'main', sequence: 1 },
-  texts: { type: Object, default: () => ({}) },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 1 },
   builderOptions: {
     type: Object,
     default: () => ({
@@ -112,7 +112,7 @@ const stateIcon = computed(() => {
   return getShapeIcon(displayShape, displayType);
 });
 
-useBuilderRegistration('LxStateDisplay', props);
+useBuilderRegistration('LxStateDisplay', props, { texts: textsDefault });
 </script>
 <template>
   <!--

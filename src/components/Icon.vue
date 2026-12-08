@@ -38,6 +38,8 @@ const props = defineProps({
   texts: {
     type: Object,
     default: () => ({}),
+    group: 'additional',
+    sequence: 1,
   },
   builderOptions: {
     type: Object,
@@ -113,7 +115,7 @@ const gradientComputed = computed(() => {
   return null;
 });
 
-useBuilderRegistration('LxIcon', props);
+useBuilderRegistration('LxIcon', props, { texts: defaultTexts });
 </script>
 
 <template>

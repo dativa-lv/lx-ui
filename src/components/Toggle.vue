@@ -14,9 +14,9 @@ const props = defineProps({
   modelValue: { type: Boolean, default: null },
   size: { type: String, default: 'm', options: ['s', 'm'], group: 'main', sequence: 1 }, // 's' (small) or 'm' (medium)
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
-  invalid: { type: Boolean, default: false, sequence: 1 },
-  invalidationMessage: { type: String, default: null, sequence: 2 },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
+  invalid: { type: Boolean, default: false },
+  invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 3 },
   helperTextKind: {
     type: String,
@@ -27,10 +27,10 @@ const props = defineProps({
   },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   tooltip: { type: String, default: null, group: 'main', sequence: 2 },
-  label: { type: String, default: null },
-  labelId: { type: String, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
-  role: { type: String, default: 'switch' },
+  label: { type: String, default: null, group: 'main', sequence: 5 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 3 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
+  role: { type: String, default: 'switch', group: 'additional', sequence: 4 },
   builderOptions: {
     type: Object,
     default: () => ({

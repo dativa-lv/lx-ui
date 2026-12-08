@@ -16,9 +16,9 @@ const props = defineProps({
   rows: { type: Number, default: 3, group: 'main', sequence: 2 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  required: { type: Boolean, default: null },
-  invalid: { type: Boolean, default: false, sequence: 1 },
-  invalidationMessage: { type: String, default: null, sequence: 2 },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
+  invalid: { type: Boolean, default: false },
+  invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 6 },
   helperTextKind: {
     type: String,
@@ -30,8 +30,8 @@ const props = defineProps({
   maxlength: { type: Number, default: null, group: 'main', sequence: 1 },
   dynamicHeight: { type: Boolean, default: false, group: 'main', sequence: 3 },
   tooltip: { type: String, default: null, group: 'main', sequence: 5 },
-  labelId: { type: String, default: null },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 3 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
   builderOptions: {
     type: Object,
     default: () => ({

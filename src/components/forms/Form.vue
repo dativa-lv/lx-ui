@@ -127,6 +127,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
+    sequence: 2,
   },
   /**
    * Determines whether the header should be sticky or not.
@@ -137,7 +138,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
-    sequence: 2,
+    sequence: 3,
   },
   /**
    * Determines whether to show the footer of the form.
@@ -148,7 +149,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
-    sequence: 3,
+    sequence: 4,
   },
   /**
    * Determines whether the footer should be sticky or not.
@@ -159,7 +160,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
-    sequence: 4,
+    sequence: 5,
   },
   /**
    * Determines whether to show preHeader information slot.
@@ -170,7 +171,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
-    sequence: 5,
+    sequence: 6,
   },
   /**
    * Determines whether to show postHeader information slot.
@@ -181,7 +182,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
     group: 'main',
-    sequence: 6,
+    sequence: 7,
   },
   /**
    * The array of sections in the form.
@@ -192,7 +193,7 @@ const props = defineProps({
     type: Array,
     default: () => [],
     group: 'main',
-    sequence: 8,
+    sequence: 10,
   },
   /**
    * The type of index for the form.
@@ -204,20 +205,20 @@ const props = defineProps({
     default: 'default', // 'default' or 'tabs' or 'expanders' or 'wizard' or 'none'
     options: ['none', 'default', 'tabs', 'expanders', 'wizard'],
     group: 'main',
-    sequence: 9,
+    sequence: 11,
   },
   /**
    * An array of buttons for the form.
    * @default []
    * @since 0.1.63
    */
-  actionGroupDefinitions: { type: Array, default: null },
   actionDefinitions: {
     type: Array,
     default: () => [], // { actionName: '', name: '', icon: '', kind: 'primary'/'secondary'/'tertiary'/'additional' }
     group: 'main',
-    sequence: 7,
+    sequence: 8,
   },
+  actionGroupDefinitions: { type: Array, default: null, group: 'main', sequence: 9 },
   /**
    * The required mode for the form.
    * @default 'optional'
@@ -228,7 +229,7 @@ const props = defineProps({
     default: 'none',
     options: ['none', 'required', 'required-asterisk', 'optional'],
     group: 'main',
-    sequence: 10,
+    sequence: 12,
   }, // none || required || required-asterisk || optional
   /**
    * Determines spacings between, before, after rows and sections in form.
@@ -240,7 +241,7 @@ const props = defineProps({
     default: 'default',
     options: ['default', 'compact', 'stripped'],
     group: 'main',
-    sequence: 11,
+    sequence: 13,
   }, // default || compact || stripped
   /**
    * The orientation of the forms rows
@@ -251,6 +252,8 @@ const props = defineProps({
     type: String,
     default: null,
     options: ['vertical', 'horizontal'],
+    group: 'main',
+    sequence: 14,
   }, // vertical || horizontal
   /**
    * Show skip link to skip form
@@ -267,8 +270,14 @@ const props = defineProps({
    * The object containing text translations for the form.
    * @since 0.3.5
    */
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
-  role: { type: String, default: 'form' }, // form || group
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
+  role: {
+    type: String,
+    default: 'form',
+    options: ['form', 'group'],
+    group: 'additional',
+    sequence: 3,
+  },
   builderOptions: {
     type: Object,
     default: () => ({

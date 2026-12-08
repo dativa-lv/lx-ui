@@ -81,6 +81,8 @@ const props = defineProps({
   hideLabel: {
     type: Boolean,
     default: false,
+    group: 'additional',
+    sequence: 2,
   },
   /**
    * The number of columns the row should take up.
@@ -115,6 +117,8 @@ const props = defineProps({
     type: String,
     default: null,
     options: [null, 'vertical', 'horizontal'],
+    group: 'main',
+    sequence: 4,
   },
   /**
    * Determines whether the row is required.
@@ -127,14 +131,14 @@ const props = defineProps({
    * @default null
    * @since 0.4.0
    */
-  inputId: { type: String, default: null },
+  inputId: { type: String, default: null, group: 'additional', sequence: 3 },
   /**
    * The action definitions for the row.
    * @default []
    * @since 1.5.0
    */
-  actionGroupDefinitions: { type: Array, default: null },
-  actionDefinitions: { type: Array, default: () => [], group: 'main', sequence: 4 },
+  actionDefinitions: { type: Array, default: () => [], group: 'main', sequence: 5 },
+  actionGroupDefinitions: { type: Array, default: null, group: 'main', sequence: 6 },
   builderOptions: {
     type: Object,
     default: () => ({

@@ -34,7 +34,7 @@ const props = defineProps({
       return true;
     },
   },
-  tooltipDisabled: { type: Boolean, default: false }, // Skips the hover tooltip but keeps it as the accessible name – for when a wrapping component already shows it
+  tooltipDisabled: { type: Boolean, default: false, group: 'main', sequence: 5 }, // Skips the hover tooltip but keeps it as the accessible name – for when a wrapping component already shows it
   type: {
     type: String,
     default: 'auto',

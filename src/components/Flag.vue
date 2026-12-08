@@ -27,7 +27,7 @@ const props = defineProps({
   },
   size: {
     type: String,
-    default: 'm', // s, m, l
+    default: 'm',
     options: ['s', 'm', 'l'],
     group: 'main',
     sequence: 1,
@@ -41,12 +41,17 @@ const props = defineProps({
   locale: {
     type: String,
     default: () => useLx().getGlobals()?.locale?.locale || 'lv',
+    options: ['lv', 'en'],
+    group: 'additional',
+    sequence: 2,
   },
   meaningful: {
     type: Boolean,
     default: true,
+    group: 'additional',
+    sequence: 3,
   },
-  texts: { type: Object, default: () => ({}) },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 1 },
   builderOptions: {
     type: Object,
     default: () => ({
@@ -109,7 +114,7 @@ watch(
 
 const flagTitle = computed(() => props.title || flagName.value || countryName.value);
 
-useBuilderRegistration('LxFlag', props);
+useBuilderRegistration('LxFlag', props, { texts: textsDefault });
 </script>
 <template>
   <div

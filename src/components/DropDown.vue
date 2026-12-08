@@ -22,11 +22,11 @@ const props = defineProps({
   items: { type: Array, required: true },
   idAttribute: { type: String, default: 'id' },
   idAttributeArray: { type: [Array, String], default: 'id' },
-  placeholder: { type: String, default: null },
+  placeholder: { type: String, default: null, group: 'main', sequence: 2 },
   nameAttribute: { type: String, default: 'name' },
-  tooltip: { type: String, default: null },
-  readOnly: { type: Boolean, default: false },
-  disabled: { type: Boolean, default: false },
+  tooltip: { type: String, default: null, group: 'main', sequence: 3 },
+  readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
+  disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
   required: { type: Boolean, default: null },
   invalid: { type: Boolean, default: false },
   invalidationMessage: { type: String, default: null },
@@ -597,10 +597,10 @@ const getSelectedItem = computed(
                           highlightedItemId && highlightedItemId === getIdAttributeString(item)
                             ? '0'
                             : !highlightedItemId
-                            ? index === 0
-                              ? '0'
+                              ? index === 0
+                                ? '0'
+                                : '-1'
                               : '-1'
-                            : '-1'
                         "
                         :class="[
                           {

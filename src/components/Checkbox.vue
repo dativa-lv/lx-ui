@@ -7,14 +7,14 @@ import { useBuilderRegistration } from '@/utils/builderUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
-  groupId: { type: String, default: null },
+  groupId: { type: String, default: null, group: 'additional', sequence: 2 },
   modelValue: { type: Boolean, default: false },
   label: { type: String, default: null, group: 'main', sequence: 1 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 1 },
-  required: { type: Boolean, default: null },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
   value: { type: String, default: 'none', group: 'main', sequence: 2 },
-  tabindex: { type: String, default: '0' },
-  labelId: { type: String, default: null },
+  tabindex: { type: String, default: '0', group: 'additional', sequence: 3 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 4 },
   builderOptions: {
     type: Object,
     default: () => ({

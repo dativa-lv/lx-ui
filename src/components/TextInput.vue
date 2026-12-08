@@ -57,12 +57,12 @@ const props = defineProps({
   modelValue: { type: [Number, String], default: null },
   placeholder: { type: String, default: null, group: 'main', sequence: 4 },
   readOnly: { type: Boolean, default: false, group: 'mode', sequence: 1 },
-  convertToString: { type: Boolean, default: true, group: 'additional', sequence: 2 },
+  convertToString: { type: Boolean, default: true, group: 'additional', sequence: 3 },
   disabled: { type: Boolean, default: false, group: 'mode', sequence: 2 },
-  uppercase: { type: Boolean, default: false, group: 'additional', sequence: 3 },
-  required: { type: Boolean, default: null },
-  invalid: { type: Boolean, default: false, sequence: 1 },
-  invalidationMessage: { type: String, default: null, sequence: 2 },
+  uppercase: { type: Boolean, default: false, group: 'additional', sequence: 4 },
+  required: { type: Boolean, default: null, group: 'additional', sequence: 1 },
+  invalid: { type: Boolean, default: false },
+  invalidationMessage: { type: String, default: null },
   helperText: { type: String, default: null, group: 'main', sequence: 6 },
   helperTextKind: {
     type: String,
@@ -120,8 +120,8 @@ const props = defineProps({
     type: RegExp,
     default: /./,
   },
-  scale: { type: [Number, String], default: 2, group: 'additional', sequence: 1 },
-  signed: { type: Boolean, default: false, group: 'additional', sequence: 4 },
+  scale: { type: [Number, String], default: 2, group: 'additional', sequence: 2 },
+  signed: { type: Boolean, default: false, group: 'additional', sequence: 5 },
   kind: {
     type: String,
     default: 'default',
@@ -129,12 +129,11 @@ const props = defineProps({
     group: 'main',
     sequence: 1,
   },
-  labelId: { type: String, default: null },
-  autocomplete: { type: String, default: 'off', group: 'additional', sequence: 5 },
+  labelId: { type: String, default: null, group: 'additional', sequence: 9 },
+  autocomplete: { type: String, default: 'off', group: 'additional', sequence: 6 },
   options: {
     type: Object,
     default: () => ({ phone: 'lv', locale: null, currency: null }),
-    // TODO: add group as well
   },
 
   builderOptions: {
@@ -146,7 +145,7 @@ const props = defineProps({
       useRegistry: false,
     }),
   },
-  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 100 },
+  texts: { type: Object, default: () => ({}), group: 'additional', sequence: 7 },
 });
 
 const textsDefault = {

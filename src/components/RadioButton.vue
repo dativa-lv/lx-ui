@@ -6,10 +6,10 @@ const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   groupId: { type: String, default: null },
   modelValue: { type: Boolean, default: false },
-  label: { type: String, default: null },
-  disabled: { type: Boolean, default: false },
+  label: { type: String, default: null, group: 'main', sequence: 1 },
+  disabled: { type: Boolean, default: false, group: 'mode', sequence: 1 },
   required: { type: Boolean, default: null },
-  value: { type: String, default: 'none' },
+  value: { type: String, default: 'none', group: 'main', sequence: 2 },
   tabindex: { type: String, default: '0' },
   labelId: { type: String, default: null },
 });
