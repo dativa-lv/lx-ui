@@ -167,7 +167,6 @@ test('LxButton icon-only', async () => {
     variant: 'icon-only',
     icon: undefined,
     iconSet: undefined,
-    label: undefined,
   });
   expect(inputElement.classes('lx-button-icon-only')).toBe(true);
 });

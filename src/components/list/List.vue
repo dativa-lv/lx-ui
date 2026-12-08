@@ -1,5 +1,15 @@
 <script setup>
-import { ref, computed, watch, onMounted, nextTick, inject, provide, onBeforeUnmount } from 'vue';
+import {
+  ref,
+  shallowRef,
+  computed,
+  watch,
+  onMounted,
+  nextTick,
+  inject,
+  provide,
+  onBeforeUnmount,
+} from 'vue';
 import LxButton from '@/components/Button.vue';
 import LxActionButton from '@/components/ActionButton.vue';
 import LxExpander from '@/components/Expander.vue';
@@ -217,7 +227,7 @@ const draggableIsDisabledByQuery = ref(false);
 const dragging = ref(false);
 const statesNotDefined = ref({});
 const showInvisibleBlock = ref(false);
-const draggable = ref(null);
+const draggable = shallowRef(null);
 const loadingLib = ref(false);
 const listWrapper = ref(null);
 const toolbarRef = ref(null);

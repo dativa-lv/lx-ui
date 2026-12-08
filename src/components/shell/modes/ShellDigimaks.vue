@@ -35,7 +35,6 @@ const {
   navToggle,
   contextPersonChange,
   alternativeProfileChange,
-  emits,
 } = useShellContext();
 </script>
 
@@ -123,7 +122,6 @@ const {
         @nav-toggle="navToggle"
         @contextPersonChange="contextPersonChange"
         @alternativeProfileChange="alternativeProfileChange"
-        @settingsClick="emits('settingsClick')"
       />
     </header>
     <div ref="modals" id="modals"></div>

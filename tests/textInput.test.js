@@ -1,12 +1,17 @@
 // @ts-nocheck
 import { test, expect, describe, afterEach, beforeAll, vi } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import { ref } from 'vue';
 import LxTextInput from '@/components/TextInput.vue';
 import * as devUtils from '@/utils/devUtils';
 import { setGlobalProperties } from '@/utils/global';
 
 let wrapper;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 const nbsp = (text) => text.replaceAll(' ', '\u00a0');
 
@@ -952,6 +957,9 @@ describe('LxTextInput', () => {
             'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
             ...props,
           },
+          global: {
+            stubs: ['router-link'],
+          },
         });
         return vi.waitFor(() => {
           expect(wrapper.find('.lx-search-input').exists()).toBe(true);
@@ -1234,7 +1242,7 @@ describe('LxTextInput required', () => {
   });
 
   test('required prop sets aria-required on the currency input', () => {
-    wrapper = mount(LxTextInput, { props: { mask: 'currency', required: true } });
+    wrapper = mount(LxTextInput, { props: { modelValue: '', mask: 'currency', required: true } });
     expect(wrapper.find('.lx-text-input').attributes('aria-required')).toBe('true');
   });
 });

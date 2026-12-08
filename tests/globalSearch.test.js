@@ -65,6 +65,7 @@ async function mountComponent({ globalSearchItems = items, screenWidth = 1024 } 
   wrapper = mount(LxGlobalSearch, {
     attachTo: mountPoint,
     global: {
+      stubs: { 'router-link': true },
       config: { globalProperties: { $router: router } },
       provide: {
         [shellContextKey]: {

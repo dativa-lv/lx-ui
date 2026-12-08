@@ -1,5 +1,5 @@
 import { test, expect, afterEach } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import LxHotkeyList from '@/components/HotkeyList.vue';
 import LxToolbar from '@/components/Toolbar.vue';
@@ -7,6 +7,11 @@ import useHotkeys from '@/hooks/useHotkeys';
 
 let wrapper;
 let hotkeys;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 afterEach(() => {
   wrapper?.unmount();

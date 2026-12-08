@@ -90,6 +90,7 @@ const props = defineProps({
 });
 
 const textsDefault = {
+  menu: 'Izvēlne',
   logOut: 'Iziet',
   openAlerts: 'Atvērt sarakstu',
   noAlerts: 'Nav paziņojumu',

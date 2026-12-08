@@ -1,11 +1,16 @@
 import { h, nextTick } from 'vue';
 import { describe, test, expect, afterEach, beforeEach } from 'vitest';
-import { mount, RouterLinkStub } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import LxActionButton from '@/components/ActionButton.vue';
 import LxButton from '@/components/Button.vue';
 import LxConfirmButton from '@/components/ConfirmButton.vue';
 
 let wrapper;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 beforeEach(() => {
   const el = document.createElement('div');
@@ -25,7 +30,6 @@ function mountComponent(props, attrs = {}) {
     props,
     attrs,
     attachTo: document.body,
-    global: { stubs: { RouterLink: RouterLinkStub } },
   });
 }
 

@@ -1,8 +1,13 @@
 import { test, expect, describe, afterEach } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import LxExpander from '@/components/Expander.vue';
 
 let wrapper;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 afterEach(() => {
   if (wrapper) {

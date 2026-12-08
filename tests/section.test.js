@@ -2,10 +2,15 @@ import { test, expect, afterEach } from 'vitest';
 import LxForm from '@/components/forms/Form.vue';
 import LxSection from '@/components/forms/Section.vue';
 import LxRow from '@/components/forms/Row.vue';
-import { mount } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import { h } from 'vue';
 
 let wrapper;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 afterEach(() => {
   if (wrapper) {

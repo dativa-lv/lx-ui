@@ -16,7 +16,7 @@ const items = [
 
 async function mountTree(props) {
   const wrapper = mount(LxTreeItem, {
-    props: { items, mode: 'client', ...props },
+    props: { items, mode: 'client', texts: { collapse: 'Collapse', expand: 'Expand' }, ...props },
     global: { stubs: { RouterLink: RouterLinkStub } },
   });
   await flushPromises();

@@ -2,13 +2,18 @@ import { test, expect, afterEach } from 'vitest';
 import LxForm from '@/components/forms/Form.vue';
 import LxRow from '@/components/forms/Row.vue';
 import LxSection from '@/components/forms/Section.vue';
-import { mount } from '@vue/test-utils';
+import { config, mount } from '@vue/test-utils';
 import { h } from 'vue';
 import LxTextInput from '@/components/TextInput.vue';
 import LxTextArea from '@/components/TextArea.vue';
 import LxValuePicker from '@/components/ValuePicker.vue';
 
 let wrapper;
+
+config.global.stubs = {
+  ...config.global.stubs,
+  'router-link': true,
+};
 
 afterEach(() => {
   if (wrapper) {

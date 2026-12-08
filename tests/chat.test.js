@@ -231,7 +231,10 @@ describe('LxChat', () => {
 
   describe('Sending', () => {
     test('emits send with trimmed text on Enter', async () => {
-      wrapper = mount(MessageComposer, { props: { id: 'c' }, ...mountOptions });
+      wrapper = mount(MessageComposer, {
+        props: { id: 'c', texts: { send: 'Send' } },
+        ...mountOptions,
+      });
 
       const textarea = wrapper.find('textarea');
       await textarea.setValue('  hello  ');
@@ -242,7 +245,10 @@ describe('LxChat', () => {
     });
 
     test('sends tags and ampersands as typed', async () => {
-      wrapper = mount(MessageComposer, { props: { id: 'c' }, ...mountOptions });
+      wrapper = mount(MessageComposer, {
+        props: { id: 'c', texts: { send: 'Send' } },
+        ...mountOptions,
+      });
 
       const text = 'Use `<LxSection id="a">` & <b>this</b>\n\n```vue\n<template #sections />\n```';
       const textarea = wrapper.find('textarea');
@@ -253,7 +259,10 @@ describe('LxChat', () => {
     });
 
     test('does not send on Shift+Enter', async () => {
-      wrapper = mount(MessageComposer, { props: { id: 'c' }, ...mountOptions });
+      wrapper = mount(MessageComposer, {
+        props: { id: 'c', texts: { send: 'Send' } },
+        ...mountOptions,
+      });
 
       const textarea = wrapper.find('textarea');
       await textarea.setValue('hello');
@@ -263,7 +272,10 @@ describe('LxChat', () => {
     });
 
     test('does not send when empty', async () => {
-      wrapper = mount(MessageComposer, { props: { id: 'c' }, ...mountOptions });
+      wrapper = mount(MessageComposer, {
+        props: { id: 'c', texts: { send: 'Send' } },
+        ...mountOptions,
+      });
 
       const textarea = wrapper.find('textarea');
       await textarea.setValue('   ');

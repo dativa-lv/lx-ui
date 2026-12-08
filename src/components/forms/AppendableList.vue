@@ -146,7 +146,7 @@ function findOwnItem(target) {
 function onListFocusIn(event) {
   const index = Number(findOwnItem(event.target)?.dataset.index);
   focusedItemKey.value = Number.isInteger(index)
-    ? itemsWithVirtualKey.value[index]?.virtualKey ?? null
+    ? (itemsWithVirtualKey.value[index]?.virtualKey ?? null)
     : null;
 }
 
@@ -409,6 +409,7 @@ const allActions = computed(() => {
     return [
       {
         id: 'appendableListDelete',
+        name: displayTexts.value.removeItem,
         icon: 'remove-item',
         destructive: true,
         title: displayTexts.value.removeItem,

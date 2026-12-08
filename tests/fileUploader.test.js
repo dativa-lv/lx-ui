@@ -1,10 +1,21 @@
 /* eslint-disable no-restricted-imports */
+import { h } from 'vue';
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import LxFileUploader from '@/components/fileUploader/FileUploader.vue';
 import LxFileUploaderItem from '@/components/fileUploader/FileUploaderItem.vue';
 
 let wrapper;
+
+const routerLinkStub = {
+  name: 'RouterLinkStub',
+  props: ['to'],
+  setup(props, { attrs, slots }) {
+    const href = typeof props.to === 'string' ? props.to : props.to?.path;
+
+    return () => h('a', { ...attrs, href }, slots.default?.());
+  },
+};
 
 const files = [
   {
@@ -29,7 +40,10 @@ const files = [
 function mountComponent(props = {}) {
   expect(LxFileUploader).toBeTruthy();
 
-  return mount(LxFileUploader, { props: { id: 'uploader', ...props } });
+  return mount(LxFileUploader, {
+    props: { id: 'uploader', ...props },
+    global: { stubs: { 'router-link': routerLinkStub } },
+  });
 }
 
 afterEach(() => {
@@ -95,7 +109,10 @@ describe('Test locator contract', () => {
 
   // LxList does not lay items out in jsdom, so the item contract is checked on the item itself
   test('should mark a file item with its id', () => {
-    wrapper = mount(LxFileUploaderItem, { props: { customItem: files[0] } });
+    wrapper = mount(LxFileUploaderItem, {
+      props: { customItem: files[0] },
+      global: { stubs: { 'router-link': routerLinkStub } },
+    });
 
     const item = wrapper.find('[data-container="file-uploader-item"]');
 
