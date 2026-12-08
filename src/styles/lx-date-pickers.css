@@ -918,6 +918,13 @@
   background: var(--color-region);
 }
 
+.lx-theme-contrast .dropdown-handle-toolbar {
+  --color-sheet-handle-icon: var(--contrast-foreground);
+  --color-sheet-button-icon: var(--contrast-foreground);
+  --color-sheet-button-icon-focus: var(--contrast-foreground);
+  --color-sheet-button-icon-hover: var(--contrast-background);
+}
+
 .lx .lx-layout .popper.higher-z-index.fullscreen-popper {
   z-index: 9100;
 }

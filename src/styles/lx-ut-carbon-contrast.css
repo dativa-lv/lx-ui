@@ -173,4 +173,6 @@
 
   --color-sheet-handle-icon: var(--contrast-background);
   --color-sheet-button-icon: var(--contrast-background);
+  --color-sheet-button-icon-focus: var(--contrast-background);
+  --color-sheet-button-icon-hover: var(--contrast-background);
 }

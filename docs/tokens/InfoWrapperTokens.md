@@ -71,7 +71,7 @@ markup. That is why the sheet has its own `--sheet-*` namespace, with defaults p
 | ------------------------------------------ | ------------------------------------------ |
 | `--color-sheet-background`                 | `--color-info-wrapper-background`          |
 | `--color-sheet-scroll-shadow`              | `--color-tooltip-background`               |
-| `--color-sheet-header-background`          | `--color-tooltip-background`               |
+| `--color-sheet-header-background`          | `--color-info-wrapper-background`          |
 | `--color-sheet-header-border`              | `--color-chrome`                           |
 | `--color-sheet-handle-icon`                | `--color-label`                            |
 | `--color-sheet-button-icon`                | `--color-nav-foreground`                   |

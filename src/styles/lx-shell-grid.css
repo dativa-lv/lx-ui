@@ -2507,6 +2507,10 @@
     margin-left: calc(var(--space-0) - var(--space-3000));
   }
 
+  .lx-theme-contrast .lx-layout.lx-layout-default.lx-collapsed > nav .lx-nav-panel {
+    box-shadow: none;
+  }
+
   .lx-list-2 li,
   .lx-list-3 li {
     display: flex;

@@ -915,7 +915,7 @@
   --color-info-wrapper-text-secondary: var(--color-tooltip-text-secondary);
   --color-sheet-scroll-shadow: var(--color-tooltip-background);
   --color-sheet-background: var(--color-info-wrapper-background);
-  --color-sheet-header-background: var(--color-tooltip-background);
+  --color-sheet-header-background: var(--color-info-wrapper-background);
   --color-sheet-header-border: var(--color-chrome);
   --color-sheet-handle-icon: var(--color-label);
   --color-sheet-button-icon: var(--color-nav-foreground);

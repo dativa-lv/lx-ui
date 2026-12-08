@@ -210,6 +210,8 @@
   --color-info-wrapper-text-primary: var(--color-data);
   --color-info-wrapper-text-secondary: var(--color-label);
   --color-info-wrapper-border: var(--color-chrome);
+  --color-sheet-button-icon: var(--color-data);
+  --color-sheet-button-icon-focus: var(--color-data);
 
   /* LxDataBlock */
   --data-block-button-border-radius: var(--border-radius-0250);
@@ -372,6 +374,8 @@
   --color-info-wrapper-text-primary: var(--color-data);
   --color-info-wrapper-text-secondary: var(--color-label);
   --color-info-wrapper-border: var(--color-chrome);
+  --color-sheet-button-icon: var(--color-data);
+  --color-sheet-button-icon-focus: var(--color-data);
 
   /* LxToolbar */
   --color-toolbar-background: var(--color-region);
@@ -398,6 +402,10 @@
 .lx.lx-theme-contrast {
   --input-border-width: 1px;
   --toolbar-input-border-width: var(--input-border-width);
+
+  --color-sheet-handle-icon: var(--contrast-foreground);
+  --color-sheet-button-icon: var(--contrast-foreground);
+  --color-sheet-button-icon-focus: var(--contrast-foreground);
 }
 
 .lx .lx-region .lx-component-toolbar,
