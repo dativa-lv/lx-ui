@@ -329,6 +329,24 @@
   z-index: 3;
 }
 
+/* Hidden textarea that checks whether the text fits beside the toolbar (width and fonts are set from JS).
+   [aria-hidden] raises specificity above the global .lx-override.lx-layout textarea rules (padding, border, height). */
+.lx-chat-wrapper .lx-chat-composer textarea.lx-chat-composer-mirror[aria-hidden='true'] {
+  position: absolute;
+  top: var(--space-0);
+  left: var(--space-0);
+  height: 0;
+  min-height: 0;
+  padding: var(--space-0);
+  border: var(--border-width-0);
+  box-sizing: content-box;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  /* Trailing spaces take up width and wrap too, instead of hanging past the edge as in pre-wrap */
+  white-space: break-spaces;
+}
+
 .lx-chat-wrapper .lx-chat-composer .lx-chat-composer-field {
   flex: 1 1 auto;
   min-width: 0;

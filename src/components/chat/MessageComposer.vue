@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useElementSize, useMediaQuery } from '@vueuse/core';
 import { generateUUID } from '@/utils/stringUtils';
 import LxTextArea from '@/components/TextArea.vue';
@@ -18,7 +18,8 @@ const emit = defineEmits(['send']);
 const isTouchMode = useMediaQuery('(pointer: coarse), (pointer: none)');
 
 const composerRef = ref(null);
-const { width: composerWidth } = useElementSize(composerRef);
+// Border-box width: set by the parent, so the stacked layout's border does not change it.
+const { width: composerWidth } = useElementSize(composerRef, undefined, { box: 'border-box' });
 const rawText = ref(props.text ?? '');
 
 watch(
@@ -78,127 +79,88 @@ function onKeydown(event) {
   }
 }
 
-let resizeObserver = null;
-let frame = null;
-let mirror = null;
-let textareaEl = null;
-let reserved = 0;
+// Font styles the hidden mirror copies from the real textarea; being a textarea itself, it already wraps the same way.
+const MIRRORED_FONT_STYLES = new Set([
+  'fontFamily',
+  'fontSize',
+  'fontWeight',
+  'fontStyle',
+  'letterSpacing',
+  'wordSpacing',
+  'textTransform',
+  'tabSize',
+]);
 
-function readGap() {
-  if (!composerRef.value) {
-    return 0;
-  }
-  const gap = Number.parseFloat(getComputedStyle(composerRef.value).columnGap);
-  return Number.isFinite(gap) ? gap : 0;
+const mirrorRef = ref(null);
+
+// Composer width minus the textarea's text width in the beside layout (toolbar, gap, textarea padding and borders).
+// Read only while beside: the stacked layout changes the borders and the toolbar width, and measuring there
+// would give a different wrap width, which makes the layout bounce at the boundary.
+let besideOffset = 0;
+
+function toPx(value) {
+  const px = Number.parseFloat(value);
+  return Number.isFinite(px) ? px : 0;
+}
+
+function readTextWidth(el, style) {
+  return (
+    el.getBoundingClientRect().width -
+    toPx(style.borderLeftWidth) -
+    toPx(style.borderRightWidth) -
+    toPx(style.paddingLeft) -
+    toPx(style.paddingRight)
+  );
+}
+
+function wrapsAt(width, textareaStyle) {
+  const mirror = mirrorRef.value;
+  MIRRORED_FONT_STYLES.forEach((prop) => {
+    mirror.style[prop] = textareaStyle[prop];
+  });
+  mirror.style.width = `${width}px`;
+
+  mirror.value = 'X';
+  const singleLineHeight = mirror.scrollHeight;
+  mirror.value = rawText.value;
+  return mirror.scrollHeight > singleLineHeight + 1;
 }
 
 function measure() {
-  if (!composerRef.value) {
-    return;
-  }
-  if (!textareaEl) {
-    textareaEl = composerRef.value.querySelector('textarea.lx-text-area-dynamic');
-  }
-  if (!textareaEl || !mirror) {
+  const textarea = composerRef.value?.querySelector('textarea.lx-text-area-dynamic');
+  if (!textarea || !mirrorRef.value) {
     return;
   }
 
-  // Explicit line breaks always stack.
-  if (rawText.value.includes('\n')) {
-    isMultiline.value = true;
+  // The composer's border-box width is set by its parent, so it is the same in both layouts.
+  const fullWidth = composerRef.value.getBoundingClientRect().width;
+  if (!fullWidth) {
     return;
   }
-
-  // Measure the toolbar's reserved width only from the beside layout (where it is not stretched).
+  const textareaStyle = getComputedStyle(textarea);
   if (!isMultiline.value) {
-    const toolbarEl = composerRef.value.querySelector('.lx-chat-composer-toolbar');
-    if (toolbarEl?.offsetWidth) {
-      reserved = toolbarEl.offsetWidth + readGap();
+    besideOffset = fullWidth - readTextWidth(textarea, textareaStyle);
+  }
+
+  isMultiline.value =
+    rawText.value.includes('\n') || wrapsAt(fullWidth - besideOffset, textareaStyle);
+}
+
+watch(rawText, measure, { flush: 'post' });
+
+// On a resize the toolbar width can change, so the beside offset is read again. If stacked, switch to beside
+// first: both DOM updates happen before the next paint, so the switch is never visible.
+watch(
+  composerWidth,
+  async () => {
+    if (isMultiline.value) {
+      isMultiline.value = false;
+      await nextTick();
     }
-  }
-
-  const fullWidth = composerWidth.value;
-  if (!fullWidth || !reserved) {
-    return;
-  }
-
-  // Mirror the textarea's box exactly so its wrapping matches the real field at the beside width.
-  const cs = getComputedStyle(textareaEl);
-  mirror.style.fontFamily = cs.fontFamily;
-  mirror.style.fontSize = cs.fontSize;
-  mirror.style.fontWeight = cs.fontWeight;
-  mirror.style.lineHeight = cs.lineHeight;
-  mirror.style.letterSpacing = cs.letterSpacing;
-  mirror.style.paddingTop = cs.paddingTop;
-  mirror.style.paddingBottom = cs.paddingBottom;
-  mirror.style.paddingLeft = cs.paddingLeft;
-  mirror.style.paddingRight = cs.paddingRight;
-  mirror.style.borderTopWidth = cs.borderTopWidth;
-  mirror.style.borderBottomWidth = cs.borderBottomWidth;
-  mirror.style.borderLeftWidth = cs.borderLeftWidth;
-  mirror.style.borderRightWidth = cs.borderRightWidth;
-  mirror.style.width = `${Math.max(0, fullWidth - reserved)}px`;
-
-  mirror.textContent = 'X';
-  const singleLineHeight = mirror.scrollHeight;
-  mirror.textContent = rawText.value || 'X';
-
-  isMultiline.value = mirror.scrollHeight > singleLineHeight + 1;
-}
-
-function scheduleMeasure() {
-  if (frame) {
-    globalThis.cancelAnimationFrame(frame);
-  }
-  frame = globalThis.requestAnimationFrame(measure);
-}
-
-onMounted(() => {
-  mirror = document.createElement('div');
-  Object.assign(mirror.style, {
-    position: 'absolute',
-    top: '0',
-    left: '-9999px',
-    visibility: 'hidden',
-    pointerEvents: 'none',
-    boxSizing: 'border-box',
-    borderStyle: 'solid',
-    whiteSpace: 'pre-wrap',
-    overflowWrap: 'anywhere',
-    wordBreak: 'break-word',
-  });
-  composerRef.value?.appendChild(mirror);
-
-  if (typeof ResizeObserver !== 'undefined' && composerRef.value) {
-    // React to width changes only — reacting to height (which the layout flip itself changes) would bounce at the boundary.
-    let lastWidth = 0;
-    resizeObserver = new ResizeObserver((entries) => {
-      const width = entries[0]?.contentRect?.width ?? 0;
-      if (Math.abs(width - lastWidth) < 1) {
-        return;
-      }
-      lastWidth = width;
-      // On a real width change, re-measure the reserved toolbar width (only used while beside).
-      if (!isMultiline.value) {
-        reserved = 0;
-      }
-      scheduleMeasure();
-    });
-    resizeObserver.observe(composerRef.value);
-  }
-
-  nextTick(measure);
-});
-
-onBeforeUnmount(() => {
-  if (frame) {
-    globalThis.cancelAnimationFrame(frame);
-  }
-  resizeObserver?.disconnect();
-  mirror?.remove();
-});
-
-watch(rawText, () => nextTick(measure));
+    measure();
+  },
+  { flush: 'post' }
+);
 </script>
 
 <template>
@@ -223,6 +185,14 @@ watch(rawText, () => nextTick(measure));
       defaultArea="right"
       :noBorders="true"
       @actionClick="onAction"
+    />
+    <!-- Hidden textarea that checks whether the text fits beside the toolbar -->
+    <textarea
+      ref="mirrorRef"
+      class="lx-chat-composer-mirror"
+      aria-hidden="true"
+      tabindex="-1"
+      readonly
     />
   </div>
 </template>
