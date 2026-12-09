@@ -1756,6 +1756,7 @@ onUnmounted(() => {
     ref="fileViewerWrapperRef"
   >
     <LxEmptyState
+      :id="`${id}-error-state`"
       v-if="!supportedFileType"
       :label="displayTexts.invalidFileUploadedLabel"
       :description="displayTexts.invalidFileUploadedDescription"

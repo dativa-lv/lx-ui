@@ -269,6 +269,11 @@ defineExpose({ scrollToBottom, focusLastMessage });
       </li>
     </ul>
 
-    <LxEmptyState v-else :label="texts.empty" :description="texts.emptyDescription" />
+    <LxEmptyState
+      v-else
+      :id="`${id}-empty-state`"
+      :label="texts.empty"
+      :description="texts.emptyDescription"
+    />
   </div>
 </template>

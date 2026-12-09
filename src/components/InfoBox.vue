@@ -136,6 +136,7 @@ function handleClick(event) {
       />
       <LxDropDownMenu
         v-else
+        :id="`${id}-actions-menu`"
         :actionDefinitions="actionDefinitionsResolved"
         :actionGroupDefinitions="actionGroupDefinitions"
         @actionClick="(id) => handleActionClick(id, props.id)"

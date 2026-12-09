@@ -702,6 +702,7 @@ const dataState = computed(() =>
             :class="actionsOverflow.length === 0 ? 'lx-toolbar-overflow-hidden' : null"
           >
             <LxDropDownMenu
+              :id="`${id}-overflow-left-menu`"
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="actionGroupDefinitions"
@@ -749,6 +750,7 @@ const dataState = computed(() =>
               />
               <LxDropDownMenu
                 v-else-if="isActionDropDown(action)"
+                :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
@@ -837,6 +839,7 @@ const dataState = computed(() =>
               />
               <LxDropDownMenu
                 v-else-if="isActionDropDown(action)"
+                :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
@@ -870,6 +873,7 @@ const dataState = computed(() =>
             :class="actionsOverflow.length === 0 ? 'lx-toolbar-overflow-hidden' : null"
           >
             <LxDropDownMenu
+              :id="`${id}-overflow-right-menu`"
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="actionGroupDefinitions"

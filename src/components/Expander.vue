@@ -264,12 +264,14 @@ defineExpose({ focus });
           />
           <LxDropDownMenu
             v-else
+            :id="`${id}-actions-menu`"
             :actionDefinitions="actionDefinitionsResolved"
             :actionGroupDefinitions="actionGroupDefinitions"
             :disabled="disabled"
             @actionClick="handleActionClick"
           >
             <LxButton
+              :id="`${id}-overflow-button`"
               icon="overflow-menu"
               kind="ghost"
               :label="displayTexts.overflowMenu"

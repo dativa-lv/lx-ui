@@ -1565,6 +1565,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
 
     <LxLoaderView :loading="loadingLib" label="" :texts="loaderViewTexts">
       <LxSkipLink
+        :id="`${id}-skip-link`"
         v-if="props.hasSkipLink"
         :label="displayTexts.skipLinkLabel"
         :title="displayTexts.skipLinkTitle"
@@ -1629,6 +1630,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               class="selection-action-buttons-small"
             >
               <LxDropDownMenu
+                :id="`${id}-selection-actions-menu`"
                 :disabled="loading || busy"
                 :actionDefinitions="selectionActionsResolved"
                 :actionGroupDefinitions="selectionActionGroupDefinitions"
@@ -1637,6 +1639,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 "
               >
                 <LxButton
+                  :id="`${id}-selection-overflow-button`"
                   icon="menu"
                   kind="ghost"
                   :label="displayTexts.overflowMenu"
@@ -1687,6 +1690,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 class="selection-action-buttons-small"
               >
                 <LxDropDownMenu
+                  :id="`${id}-selection-actions-menu`"
                   :disabled="loading || busy"
                   :actionDefinitions="selectionActionsResolved"
                   :actionGroupDefinitions="selectionActionGroupDefinitions"
@@ -1695,6 +1699,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   "
                 >
                   <LxButton
+                    :id="`${id}-selection-overflow-button`"
                     icon="menu"
                     kind="ghost"
                     :label="displayTexts.overflowMenu"
@@ -2763,6 +2768,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
 
       <LxEmptyState
         v-if="items?.length === 0 && !(loading || busy) && !searchStringClientRaw"
+        :id="`${id}-empty-state`"
         :label="displayTexts?.noItems"
         :description="displayTexts?.noItemsDescription"
         :icon="emptyStateIcon"
@@ -2777,11 +2783,13 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
           ((props.kind !== 'treelist' && filteredItems.length === 0) ||
             (props.kind === 'treelist' && filteredTreeItems?.length === 0))
         "
+        :id="`${id}-not-found`"
         :label="`${displayTexts.notFoundSearch} ${JSON.stringify(searchStringClientRaw)}`"
         :announce="showInvisibleBlock"
       />
       <div class="lx-load-more-button" v-if="showLoadMore">
         <LxButton
+          :id="`${id}-load-more-button`"
           :label="displayTexts.loadMore"
           icon="add-item"
           kind="tertiary"

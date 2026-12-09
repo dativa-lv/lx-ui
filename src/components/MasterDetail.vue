@@ -144,6 +144,7 @@ watch([navSize.height, detailSize.height], ([navHeight, detailHeight]) => {
     <Transition :name="windowWidth < 1200 ? 'master-detail-slide-left' : ''">
       <div class="lx-detail" v-if="windowWidth >= 1200 || model" ref="detailRef">
         <LxEmptyState
+          :id="`${id}-empty-state`"
           v-if="!model"
           :label="displayTexts.noData"
           :description="displayTexts.noDataDescription"

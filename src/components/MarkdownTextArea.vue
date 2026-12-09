@@ -1090,6 +1090,7 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
         >
           <template #placeholder>
             <LxDropDownMenu
+              :id="`${id}-placeholder-menu`"
               ref="placeholderDropDown"
               :disabled="isDisabled || !checkArrayObjectProperty(dictionary, 'value')"
             >
@@ -1153,8 +1154,12 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
           @close="handleMarkdownImageModalClose"
           @action-click="handleMarkdownImageActionClick"
         >
-          <LxContentSwitcher :items="imageInputTypes" v-model="imageModalInputType" />
-          <LxForm :show-header="false" :show-footer="false">
+          <LxContentSwitcher
+            :id="`${id}-image-input-type`"
+            :items="imageInputTypes"
+            v-model="imageModalInputType"
+          />
+          <LxForm :id="`${id}-image-form`" :show-header="false" :show-footer="false">
             <LxRow
               :label="displayTexts.imageModalLinkDescription"
               v-if="imageModalInputType === 'url'"
@@ -1173,6 +1178,7 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
               v-if="imageModalInputType === 'fileUploader'"
             >
               <LxFileUploader
+                :id="`${id}-image-uploader`"
                 ref="fileUploader"
                 v-model="uploadedImage"
                 data-type="content"

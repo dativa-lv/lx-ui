@@ -432,6 +432,7 @@ const isDisabledOrReadOnly = computed(() => props.disabled || props.readOnly);
     :aria-required="ariaRequired"
   >
     <LxToolbar
+      :id="`${id}-toolbar`"
       v-if="(hasSearch || (hasSelectAll && selectionKind === 'multiple')) && !readOnly"
       class="lx-floating-toolbar"
       :disabled="disabled"

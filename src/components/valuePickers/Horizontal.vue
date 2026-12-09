@@ -467,6 +467,7 @@ const wrapperRef = ref();
 <template>
   <div ref="wrapperRef" class="lx-value-picker-horizontal-container" :id="id">
     <LxToolbar
+      :id="`${id}-toolbar`"
       v-if="(hasSearch || (hasSelectAll && selectionKind === 'multiple')) && !readOnly"
       class="lx-floating-toolbar"
       :disabled="disabled"

@@ -205,6 +205,7 @@ const dataState = computed(() =>
           <div class="lx-icons" v-if="hasSelecting && selectable" @click.stop>
             <LxRadioButton
               v-if="selectionKind === 'single'"
+              :id="`${id}-select`"
               v-model="selected"
               :disabled="isDisabled"
               @keyup.space.stop="emits('selectingClick', id)"
@@ -212,6 +213,7 @@ const dataState = computed(() =>
             />
             <LxCheckbox
               v-else-if="selectionKind === 'multiple'"
+              :id="`${id}-select`"
               v-model="selected"
               :disabled="isDisabled"
               @keyup.space.stop="emits('selectingClick', id)"
@@ -277,6 +279,7 @@ const dataState = computed(() =>
           @actionClick="(id) => handleActionClick(id, props.id)"
         >
           <LxButton
+            :id="`${id}-overflow-button`"
             icon="overflow-menu"
             kind="ghost"
             :disabled="isDisabled"

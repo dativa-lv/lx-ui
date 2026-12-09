@@ -610,7 +610,7 @@ const dataState = computed(() =>
   >
     <LxToolbar
       class="lx-floating-toolbar"
-      :id="`${props.id}-toolbar`"
+      :id="`${id}-toolbar`"
       :actionDefinitions="toolbarActions"
       :actionGroupDefinitions="toolbarActionGroupDefinitions"
       :texts="displayTexts"
@@ -640,7 +640,7 @@ const dataState = computed(() =>
       @focusin="onListFocusIn"
       @focusout="onListFocusOut"
       :aria-labelledby="labelledBy"
-      :id="props.id"
+      :id="id"
       role="list"
     >
       <div
@@ -685,6 +685,7 @@ const dataState = computed(() =>
             @selectingClick="changeSelecting"
           >
             <LxForm
+              :id="`${id}-${item[idAttribute]}-form`"
               kind="stripped"
               role="group"
               :columnCount="columnCount"
@@ -704,6 +705,7 @@ const dataState = computed(() =>
 
         <template v-else>
           <LxForm
+            :id="`${id}-${item[idAttribute]}-form`"
             kind="stripped"
             role="group"
             :tabindex="!readOnly && (!hideRemoveAttribute || !item[hideRemoveAttribute]) ? 0 : null"

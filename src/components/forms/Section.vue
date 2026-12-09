@@ -514,11 +514,13 @@ onBeforeUnmount(() => {
         />
         <LxDropDownMenu
           v-else
+          :id="`${sectionUUID}-actions-menu`"
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
           @actionClick="(id) => handleActionClick(id)"
         >
           <LxButton
+            :id="`${sectionUUID}-overflow-button`"
             icon="overflow-menu"
             kind="ghost"
             :label="rowRequiredTexts.overflowMenu"

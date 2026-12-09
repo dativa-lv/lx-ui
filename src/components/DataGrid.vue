@@ -3140,6 +3140,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
 
       <LxEmptyState
         v-if="items?.length < 1 && !(loading || busy)"
+        :id="`${id}-empty-state`"
         :label="displayTexts.noItems"
         :description="displayTexts.noItemsDescription"
         :icon="emptyStateIcon"

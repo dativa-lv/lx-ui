@@ -265,6 +265,7 @@ useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: fa
           />
           <LxDropDownMenu
             v-if="(fastFilters && fastFilters.length > 1) || enableFilterEditing"
+            :id="`${id}-fast-filters-menu`"
             :actionDefinitions="fastFilterDisplay"
             :disabled="disabled"
             @actionClick="(id) => fastFilterClick(id)"
@@ -301,6 +302,7 @@ useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: fa
     </LxExpander>
     <div class="shortlist-wrapper" v-if="$slots.shortlist && filterSize.height.value === 0">
       <LxForm
+        :id="`${id}-shortlist-form`"
         kind="compact"
         :column-count="shortlistColumnCount"
         :show-footer="false"

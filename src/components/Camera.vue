@@ -475,6 +475,7 @@ const wrapperRef = ref();
       />
       <div v-if="error && !loading" class="lx-camera-error">
         <LxEmptyState
+          :id="`${id}-error-state`"
           :label="displayTexts.errorLabel"
           icon="invalid"
           :description="displayTexts.errorDescription"

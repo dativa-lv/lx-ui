@@ -994,6 +994,7 @@ defineExpose({ focus });
         <Money3Component
           v-if="mask === 'currency'"
           ref="currencyInput"
+          :id="id"
           :key="config.thousands"
           v-model="model"
           v-bind="config"

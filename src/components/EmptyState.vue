@@ -58,6 +58,7 @@ function handleActionClick(actionName) {
       </div>
       <div v-if="actionDefinitionsResolved?.length && actionDefinitionsResolved?.length > 3">
         <LxDropDownMenu
+          :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
           @actionClick="(id) => handleActionClick(id)"

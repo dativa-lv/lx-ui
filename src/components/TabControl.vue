@@ -198,10 +198,17 @@ onMounted(() => {
             />
             <LxDropDownMenu
               v-else
+              :id="`${id}-tab-${t.id}-actions-menu`"
               :actionDefinitions="getSectionActions(t.id)"
               @actionClick="(actionId) => getSectionActionHandler(t.id)?.(actionId)"
             >
-              <LxButton icon="overflow-menu" kind="ghost" variant="icon-only" tabindex="-1" />
+              <LxButton
+                :id="`${id}-tab-${t.id}-overflow-button`"
+                icon="overflow-menu"
+                kind="ghost"
+                variant="icon-only"
+                tabindex="-1"
+              />
             </LxDropDownMenu>
           </div>
         </div>
@@ -248,10 +255,17 @@ onMounted(() => {
           />
           <LxDropDownMenu
             v-else
+            :id="`${id}-dropdown-actions-menu`"
             :actionDefinitions="getSectionActions(model)"
             @actionClick="(actionId) => getSectionActionHandler(model)?.(actionId)"
           >
-            <LxButton icon="overflow-menu" kind="ghost" variant="icon-only" tabindex="-1" />
+            <LxButton
+              :id="`${id}-dropdown-overflow-button`"
+              icon="overflow-menu"
+              kind="ghost"
+              variant="icon-only"
+              tabindex="-1"
+            />
           </LxDropDownMenu>
         </div>
       </div>

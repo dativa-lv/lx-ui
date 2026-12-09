@@ -4990,6 +4990,7 @@ if (typeof globalThis !== 'undefined') {
                 </ul>
               </LxRow>
               <LxEmptyState
+                :id="`${id}-special-dates-empty-state`"
                 v-if="
                   !hasSpecialDatesInSelectedMonth || hasSpecialDatesInSelectedMonth.length === 0
                 "

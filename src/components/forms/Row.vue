@@ -309,11 +309,13 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
 
         <LxDropDownMenu
           v-else-if="actionDefinitionsResolved?.length > 1"
+          :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsDefaults"
           :actionGroupDefinitions="actionGroupDefinitions"
           @actionClick="(actionId, value) => handleActionClick(id, actionId, value)"
         >
           <LxButton
+            :id="`${id}-overflow-button`"
             icon="overflow-menu"
             kind="ghost"
             :label="requiredTexts?.overflowMenu"
@@ -378,11 +380,13 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
 
         <LxDropDownMenu
           v-else-if="actionDefinitionsResolved?.length > 1"
+          :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsDefaults"
           :actionGroupDefinitions="actionGroupDefinitions"
           @actionClick="(actionId, value) => handleActionClick(id, actionId, value)"
         >
           <LxButton
+            :id="`${id}-overflow-button`"
             icon="overflow-menu"
             kind="ghost"
             :label="requiredTexts?.overflowMenu"

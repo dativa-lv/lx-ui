@@ -437,7 +437,11 @@ const wrapperRef = ref();
               <div class="lx-qr-success-core">
                 <LxIcon value="accept" />
                 <p>{{ displayTexts.success }}</p>
-                <LxButton :label="displayTexts.continueScanning" @click="resetAccepted()" />
+                <LxButton
+                  :id="`${id}-continue-button`"
+                  :label="displayTexts.continueScanning"
+                  @click="resetAccepted()"
+                />
               </div>
             </div>
           </Transition>
@@ -446,6 +450,7 @@ const wrapperRef = ref();
             <div class="lx-qr-error" v-show="error">
               <div class="lx-qr-error-core">
                 <LxEmptyState
+                  :id="`${id}-error-state`"
                   :label="displayTexts.errorLabel"
                   :description="errorMessage"
                   icon="invalid"

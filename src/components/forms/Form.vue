@@ -990,6 +990,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
     :style="`${topOutOfBounds}; ${bottomOutOfBounds}`"
   >
     <LxSkipLink
+      :id="`${id}-skip-link`"
       v-if="props.hasSkipLink"
       :label="displayTexts.skipLinkLabel"
       :title="displayTexts.skipLinkTitle"
@@ -1262,7 +1263,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
         class="responsive-default-index-button"
         v-if="additionalButtons?.length === 0 && props.indexType === 'default' && index?.length > 0"
       >
-        <LxDropDownMenu>
+        <LxDropDownMenu :id="`${id}-index-menu`">
           <LxButton
             :id="`${id}-index-menu-button`"
             icon="menu"
@@ -1409,6 +1410,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
         />
 
         <LxDropDownMenu
+          :id="`${id}-footer-overflow-menu`"
           custom-class="responsive-overflow"
           v-if="notPrimaryButtonCount > 1"
           :actionDefinitions="combinedFooterActions"

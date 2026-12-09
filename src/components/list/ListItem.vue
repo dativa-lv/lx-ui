@@ -210,6 +210,7 @@ defineExpose({ focus });
         >
           <LxDropDownMenu
             v-if="visibleActionDefinitions.length > 1"
+            :id="`${id}-actions-menu`"
             :disabled="loading || busy || disabled"
             :actionDefinitions="visibleActionDefinitions"
             :actionGroupDefinitions="actionGroupDefinitions"
@@ -298,6 +299,7 @@ defineExpose({ focus });
         >
           <LxDropDownMenu
             v-if="visibleActionDefinitions.length > 1"
+            :id="`${id}-actions-menu`"
             :disabled="loading || busy || disabled"
             :actionDefinitions="visibleActionDefinitions"
             :actionGroupDefinitions="actionGroupDefinitions"
@@ -345,6 +347,7 @@ defineExpose({ focus });
     >
       <LxDropDownMenu
         v-if="visibleActionDefinitions.length > 1"
+        :id="`${id}-actions-menu`"
         :disabled="loading || busy || disabled"
         :actionDefinitions="visibleActionDefinitions"
         :actionGroupDefinitions="actionGroupDefinitions"

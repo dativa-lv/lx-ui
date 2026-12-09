@@ -434,6 +434,7 @@ const wrapperRef = ref();
 
     <template v-else>
       <LxToolbar
+        :id="`${id}-toolbar`"
         v-if="hasSearch || (hasSelectAll && selectionKind === 'multiple')"
         class="lx-floating-toolbar"
         :disabled="disabled"

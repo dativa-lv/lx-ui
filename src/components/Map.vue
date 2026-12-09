@@ -527,11 +527,13 @@ const additionalOptionsGroups = computed(() => [
       >
         <template #additionalOptions>
           <LxDropDownMenu
+            :id="`${id}-actions-menu`"
             :actionDefinitions="additionalOptions"
             :groupDefinitions="additionalOptionsGroups"
             @actionClick="handleOptionClick"
           >
             <LxButton
+              :id="`${id}-overflow-button`"
               icon="overflow-menu"
               kind="ghost"
               :label="displayTexts.moreOptions"
@@ -542,6 +544,7 @@ const additionalOptionsGroups = computed(() => [
               <div class="lx-button-set lx-dropdown-menu-group">
                 <div class="lx-label">{{ displayTexts.grayscale }}</div>
                 <LxNumberInput
+                  :id="`${id}-grayscale`"
                   v-model="grayscaleRef"
                   :min="0"
                   :max="100"
@@ -629,6 +632,7 @@ const additionalOptionsGroups = computed(() => [
         </LPolyline>
       </LMap>
       <LxEmptyState
+        :id="`${id}-error-state`"
         v-else-if="baseLayerDefinitions?.length === 0"
         :label="displayTexts.errorTitle"
         :description="displayTexts.errorDescription"
