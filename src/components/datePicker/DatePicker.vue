@@ -198,9 +198,7 @@ function setActiveInput(type, id, defaultFocus = false) {
     return;
   }
 
-  if (!responsiveView.value) {
-    activeInput.value = type;
-  }
+  activeInput.value = type;
 
   const shouldPreservePickerFocus =
     props.pickerType === 'range' &&
