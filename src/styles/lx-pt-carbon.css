@@ -1091,6 +1091,11 @@
   --flag-text-font-weight: var(--font-weight);
   --flag-text-line-height: 1.25;
 
+  --rating-padding: var(--space-0500);
+  --rating-border-radius: var(--info-wrapper-content-border-radius);
+  --rating-icon-size: var(--icon-size-l);
+  --rating-item-border-radius: var(--border-radius-0);
+
   --info-box-grid-areas: var(--notification-grid-areas);
   --info-box-grid-template-columns: var(--notification-grid-template-columns);
   --info-box-grid-template-rows: var(--notification-grid-template-rows);

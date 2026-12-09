@@ -194,6 +194,9 @@
   --list-category-margin: var(--space-0500) var(--space-0250);
   --list-category-border-radius: var(--border-radius-full);
 
+  /* LxRating */
+  --rating-item-border-radius: var(--border-radius-full);
+
   /* LxTooltip, LxInfoWrapper */
   --tooltip-border-radius: var(--border-radius-0250);
   --info-wrapper-content-border-radius: var(--border-radius-0250);

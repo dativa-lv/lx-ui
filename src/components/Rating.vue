@@ -93,6 +93,8 @@ const valueClass = computed(() => {
   return '';
 });
 
+const iconClass = computed(() => `lx-rating-icon ${valueClass.value}`.trim());
+
 const accessibleLabel = computed(() => {
   if (model.value) {
     return `${displayTexts.value.label}: ${model.value}, ${valueDescription.value}`;
@@ -174,21 +176,6 @@ const getTabIndex = (value) => {
   return isActive ? 0 : -1;
 };
 
-const hoveredValue = ref(null);
-function hover(value) {
-  if (props.disabled) {
-    hoveredValue.value = null;
-  } else if (props.readOnly) {
-    hoveredValue.value = value;
-  }
-}
-
-function reset() {
-  if (props.disabled || props.readOnly) {
-    hoveredValue.value = null;
-  }
-}
-
 const showInvalid = computed(() => props.invalid && !props.readOnly);
 
 const rowRequired = inject('rowRequired', ref(null));
@@ -238,18 +225,13 @@ const printMode = usePrintMode();
           :class="[
             { 'lx-disabled': disabled },
             { 'lx-read-only': readOnly },
-            { 'lx-select-1': hoveredValue === 1 },
-            { 'lx-select-2': hoveredValue === 2 },
-            { 'lx-select-3': hoveredValue === 3 },
-            { 'lx-select-4': hoveredValue === 4 },
-            { 'lx-select-5': hoveredValue === 5 },
             { 'lx-colorful': variant === 'colorful' },
             { 'lx-invalid': showInvalid },
           ]"
         >
           <!-- eslint-disable-next-line vuejs-accessibility/interactive-supports-focus -->
           <div
-            class="lx-star-1"
+            class="lx-rating-item lx-star-1"
             :class="[{ 'lx-selected': valueDecomposition[0] !== 'star' }]"
             role="radio"
             :aria-checked="model >= 1 && model < 2"
@@ -259,16 +241,12 @@ const printMode = usePrintMode();
             :tabindex="getTabIndex(1)"
             @click="setValue(1)"
             @keydown="handleRadioKeydown($event, 1)"
-            @mouseover="hover(1)"
-            @focus="hover(1)"
-            @mouseleave="reset()"
-            @blur="reset()"
           >
-            <LxIcon :value="valueDecomposition[0]" :customClass="valueClass" />
+            <LxIcon :value="valueDecomposition[0]" :customClass="iconClass" />
           </div>
           <!-- eslint-disable-next-line vuejs-accessibility/interactive-supports-focus -->
           <div
-            class="lx-star-2"
+            class="lx-rating-item lx-star-2"
             :class="[{ 'lx-selected': valueDecomposition[1] !== 'star' }]"
             role="radio"
             :aria-checked="model >= 2 && model < 3"
@@ -278,16 +256,12 @@ const printMode = usePrintMode();
             :tabindex="getTabIndex(2)"
             @click="setValue(2)"
             @keydown="handleRadioKeydown($event, 2)"
-            @mouseover="hover(2)"
-            @focus="hover(2)"
-            @mouseleave="reset()"
-            @blur="reset()"
           >
-            <LxIcon :value="valueDecomposition[1]" :customClass="valueClass" />
+            <LxIcon :value="valueDecomposition[1]" :customClass="iconClass" />
           </div>
           <!-- eslint-disable-next-line vuejs-accessibility/interactive-supports-focus -->
           <div
-            class="lx-star-3"
+            class="lx-rating-item lx-star-3"
             :class="[{ 'lx-selected': valueDecomposition[2] !== 'star' }]"
             role="radio"
             :aria-checked="model >= 3 && model < 4"
@@ -297,16 +271,12 @@ const printMode = usePrintMode();
             :tabindex="getTabIndex(3)"
             @click="setValue(3)"
             @keydown="handleRadioKeydown($event, 3)"
-            @mouseover="hover(3)"
-            @focus="hover(3)"
-            @mouseleave="reset()"
-            @blur="reset()"
           >
-            <LxIcon :value="valueDecomposition[2]" :customClass="valueClass" />
+            <LxIcon :value="valueDecomposition[2]" :customClass="iconClass" />
           </div>
           <!-- eslint-disable-next-line vuejs-accessibility/interactive-supports-focus -->
           <div
-            class="lx-star-4"
+            class="lx-rating-item lx-star-4"
             :class="[{ 'lx-selected': valueDecomposition[3] !== 'star' }]"
             role="radio"
             :aria-checked="model >= 4 && model < 5"
@@ -316,16 +286,12 @@ const printMode = usePrintMode();
             :tabindex="getTabIndex(4)"
             @click="setValue(4)"
             @keydown="handleRadioKeydown($event, 4)"
-            @mouseover="hover(4)"
-            @focus="hover(4)"
-            @mouseleave="reset()"
-            @blur="reset()"
           >
-            <LxIcon :value="valueDecomposition[3]" :customClass="valueClass" />
+            <LxIcon :value="valueDecomposition[3]" :customClass="iconClass" />
           </div>
           <!-- eslint-disable-next-line vuejs-accessibility/interactive-supports-focus -->
           <div
-            class="lx-star-5"
+            class="lx-rating-item lx-star-5"
             :class="[{ 'lx-selected': valueDecomposition[4] !== 'star' }]"
             role="radio"
             :aria-checked="model >= 5"
@@ -335,12 +301,8 @@ const printMode = usePrintMode();
             :tabindex="getTabIndex(5)"
             @click="setValue(5)"
             @keydown="handleRadioKeydown($event, 5)"
-            @mouseover="hover(5)"
-            @focus="hover(5)"
-            @mouseleave="reset()"
-            @blur="reset()"
           >
-            <LxIcon :value="valueDecomposition[4]" :customClass="valueClass" />
+            <LxIcon :value="valueDecomposition[4]" :customClass="iconClass" />
           </div>
         </div>
 

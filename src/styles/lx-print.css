@@ -1024,7 +1024,7 @@
     /** */
 
     /** LxRating */
-    .lx-ratings-wrapper div {
+    .lx-ratings-wrapper > :not(.lx-print) {
       display: none;
     }
     /* A value like other inputs' */

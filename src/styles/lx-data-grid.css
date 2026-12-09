@@ -632,8 +632,8 @@
   opacity: 1;
 }
 
-.lx-grid-row .lx-cell-secondary .lx-ratings svg,
-.lx-grid-row .lx-cell-extra .lx-ratings svg {
+.lx-grid-row .lx-cell-secondary .lx-ratings .lx-rating-icon,
+.lx-grid-row .lx-cell-extra .lx-ratings .lx-rating-icon {
   opacity: 0.25;
 }
 
@@ -684,7 +684,7 @@
 
 .lx-grid-row:hover .lx-cell .lx-person-icon-display > svg,
 .lx-grid-row:hover .lx-cell .lx-user-icon-display > svg,
-.lx-grid-row:hover .lx-cell .lx-ratings svg {
+.lx-grid-row:hover .lx-cell .lx-ratings .lx-rating-icon {
   fill: var(--color-data-grid-foreground-hover);
 }
 
@@ -692,10 +692,10 @@
   border-color: var(--color-label);
 }
 
-.lx-theme-contrast .lx-grid-row .lx-cell-secondary .lx-ratings svg,
-.lx-grid-row:hover .lx-cell-secondary .lx-ratings svg,
-.lx-theme-contrast .lx-grid-row .lx-cell-extra .lx-ratings svg,
-.lx-grid-row:hover .lx-cell-extra .lx-ratings svg {
+.lx-theme-contrast .lx-grid-row .lx-cell-secondary .lx-ratings .lx-rating-icon,
+.lx-grid-row:hover .lx-cell-secondary .lx-ratings .lx-rating-icon,
+.lx-theme-contrast .lx-grid-row .lx-cell-extra .lx-ratings .lx-rating-icon,
+.lx-grid-row:hover .lx-cell-extra .lx-ratings .lx-rating-icon {
   opacity: 1;
 }
 
