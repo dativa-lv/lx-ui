@@ -1,5 +1,6 @@
 // See docs/Hotkeys.md
 import { computed, getCurrentScope, onScopeDispose, reactive, ref } from 'vue';
+import { isClient } from '@vueuse/core';
 import useLx from '@/hooks/useLx';
 import { logWarn } from '@/utils/devUtils';
 import {
@@ -104,7 +105,6 @@ function onKeydown(event) {
 }
 
 function syncListener() {
-  if (typeof globalThis.addEventListener !== 'function') return;
   const needed = registry.size > 0;
   if (needed && !listenerBound) globalThis.addEventListener('keydown', onKeydown);
   if (!needed && listenerBound) globalThis.removeEventListener('keydown', onKeydown);
@@ -209,6 +209,7 @@ export default function useHotkeys() {
   const listeners = new Set();
 
   function registerOne(value) {
+    if (!isClient) return () => {};
     const definition = resolveDefinition(value);
     if (!definition) return () => {};
     const release = acquire(definition);
@@ -240,20 +241,21 @@ export default function useHotkeys() {
    * @returns {() => void}
    */
   function on(name, handler) {
+    if (!isClient) return () => {};
     const listener = (event) => {
       if (event.detail?.name === name) handler(event.detail);
     };
-    globalThis.addEventListener?.(HOTKEY_EVENT, listener);
+    globalThis.addEventListener(HOTKEY_EVENT, listener);
     listeners.add(listener);
     return () => {
-      globalThis.removeEventListener?.(HOTKEY_EVENT, listener);
+      globalThis.removeEventListener(HOTKEY_EVENT, listener);
       listeners.delete(listener);
     };
   }
 
   function dispose() {
     [...own.keys()].forEach(unregister);
-    listeners.forEach((listener) => globalThis.removeEventListener?.(HOTKEY_EVENT, listener));
+    listeners.forEach((listener) => globalThis.removeEventListener(HOTKEY_EVENT, listener));
     listeners.clear();
   }
 

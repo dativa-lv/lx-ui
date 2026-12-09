@@ -8,6 +8,7 @@ import { useGlobalSearchPlacement } from '@/components/shell/shellContext';
 const mockedScreenWidth = ref(1024);
 
 vi.mock('@vueuse/core', () => ({
+  isClient: true,
   useColorMode: () => ref('light'),
   usePreferredReducedMotion: () => ref('no-preference'),
   usePreferredReducedTransparency: () => ref('no-preference'),

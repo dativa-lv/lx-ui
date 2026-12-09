@@ -121,7 +121,8 @@
     "markdown-it": "15.0.3",
     "follow-redirects": "1.16.2",
     "glob": "14.0.6",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.10",
+    "dompurify": "3.5.0"
   },
   "peerDependencies": {
     "vue": "^3.5.17"
