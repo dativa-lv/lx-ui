@@ -167,6 +167,8 @@ const safeShowAllHref = computedAsync(() => computeSafeTo(props.showAllHref), nu
         :tabindex="-1"
         :disabled="disabled"
         :label="displayTexts.megaMenuTitle"
+        hotkey="megaMenu"
+        hotkeyDisplayOnly
       />
     </div>
 

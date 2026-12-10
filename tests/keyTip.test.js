@@ -21,3 +21,9 @@ test('LxKeyTip renders nothing for an unknown hotkey', () => {
   expect(wrapper.find('kbd').exists()).toBe(false);
   wrapper.unmount();
 });
+
+test('LxKeyTip shows only the first combination', () => {
+  const wrapper = mount(LxKeyTip, { props: { value: 'help' } });
+  expect(wrapper.find('.lx-key-tip').text()).toBe('F1');
+  wrapper.unmount();
+});

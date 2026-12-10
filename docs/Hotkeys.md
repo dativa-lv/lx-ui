@@ -4,16 +4,32 @@ Keyboard shortcuts with one shared vocabulary, so apps do not invent their own.
 
 ## Standard hotkeys
 
-`lxHotkeyUtils.standardHotkeys`. `mod` is ⌘ on Apple devices and Ctrl elsewhere.
+`lxHotkeyUtils.standardHotkeys`. `mod` is ⌘ on Apple devices and Ctrl elsewhere. A hotkey can have
+two combinations; either one runs it. Key tips and tooltips show the first one (`F1`), the
+hotkey list shows both as separate key tips.
 
-| Name           | Keys      |
-| -------------- | --------- |
-| `save`         | `mod` `S` |
-| `help`         | `F1`      |
-| `edit`         | `F2`      |
-| `search`       | `F3`      |
-| `globalSearch` | `mod` `K` |
-| `hotkeyList`   | `mod` `/` |
+| Name                    | Keys                  |
+| ----------------------- | --------------------- |
+| `save`                  | `mod` `S`             |
+| `help`                  | `F1`, `alt` `H`       |
+| `edit`                  | `F2`                  |
+| `search`                | `F3`                  |
+| `copy`                  | `mod` `C`             |
+| `paste`                 | `mod` `V`             |
+| `cut`                   | `mod` `X`             |
+| `undo`                  | `mod` `Z`             |
+| `redo`                  | `mod` `Y`             |
+| `export`                | `alt` `shift` `E`     |
+| `import`                | `alt` `shift` `I`     |
+| `alerts`                | `alt` `shift` `N`     |
+| `megaMenu`              | `alt` `shift` `M`     |
+| `accessibilitySettings` | `alt` `0`             |
+| `globalSearch`          | `mod` `K`             |
+| `hotkeyList`            | `mod` `/`             |
+| nav items (`LxShell`)   | `alt` `1` … `alt` `9` |
+
+`copy`, `paste`, `cut`, `undo` and `redo` stay the browser's own in text fields and while text is
+selected; elsewhere a registered one runs instead.
 
 ## Using hotkeys
 
@@ -27,7 +43,8 @@ Pass its name – no registration or keys needed.
 ```
 
 ```js
-// Action definitions (LxDropDownMenu, LxActionButton); works while the menu is closed
+// Action definitions of any component (LxToolbar, LxForm, LxDataGrid, LxDropDownMenu…);
+// also work while the action sits in a closed menu
 const actions = [
   { id: 'save', name: 'Save', icon: 'save', hotkey: 'save' },
   { id: 'edit', name: 'Edit', icon: 'edit', hotkey: 'edit' },
@@ -71,18 +88,27 @@ hotkeys.on('archive', () => archive());
 
 While `archive` is registered, other places can refer to it by name alone (`hotkey="archive"`).
 
+Two combinations are a list of key lists. The first one is shown in key tips and tooltips, the
+hotkey list shows both. Combinations past the second are ignored with a warning:
+
+```js
+{ name: 'archive', keys: [['alt', 'a'], ['mod', 'shift', 'a']] }
+```
+
 Keys:
 
 - Modifiers: `mod` (⌘ on Apple, Ctrl elsewhere), `ctrl`, `alt`, `shift`, `meta`. Prefer `mod`, so
   the hotkey feels native on both platforms.
 - Main key: a letter or digit, `F1`–`F12`, `enter`, `escape`, `backspace`, `delete`, `tab`,
   `space`, arrows (`arrowup`…), `/`.
-- A custom hotkey needs at least one modifier and exactly one main key – `['a']` or
-  `['ctrl', 'a', 'b']` is not registered.
-- To work while typing in a field, use `mod`, `ctrl` or `alt`, or an F-key; `shift` alone is
-  ignored there.
+- Each combination of a custom hotkey needs at least one modifier and exactly one main key –
+  `['a']` or `['ctrl', 'a', 'b']` is not registered. Single character keys are never hotkeys
+  ([WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html)).
+- To work while typing in a field, use `mod`, `ctrl` or an F-key. `alt` works there too, except on
+  Apple devices, where ⌥ types characters (⌥ A is ā on the Latvian layout); `shift` alone is
+  ignored.
 - Avoid combinations the browser or OS keeps for itself (⌘W, ⌘T, ⌘Q, Ctrl+Tab) – they never reach
-  the page.
+  the page. On Linux some browsers switch tabs with Alt + 1…9.
 
 ## `useLxHotkeys`
 
@@ -104,14 +130,15 @@ hotkeys.on('save', () => saveForm());
 Registrations and `on` handlers made during a component's setup are released when it unmounts.
 Outside a component, call the function `register` / `on` returns, or `unregister(name)`.
 
-| Member               | Description                                                               |
-| -------------------- | ------------------------------------------------------------------------- |
-| `register(value)`    | Name, `{ name, keys?, label? }`, or a list. Returns a release function    |
-| `unregister(name)`   | Releases this caller's registrations of `name`                            |
-| `on(name, handler)`  | Calls `handler(detail)` when `name` is pressed, see the event below       |
-| `isRegistered(name)` | Whether anyone has `name` registered                                      |
-| `available`          | Computed list of `{ name, keys, custom, label, keyLabel }` registered now |
-| `enabled`            | Writable computed; `false` switches all hotkeys off globally              |
+| Member               | Description                                                            |
+| -------------------- | ---------------------------------------------------------------------- |
+| `register(value)`    | Name, `{ name, keys?, label? }`, or a list. Returns a release function |
+| `isUsable(name)`     | Whether an owner of `name` can act now (visible, not `inert`)          |
+| `unregister(name)`   | Releases this caller's registrations of `name`                         |
+| `on(name, handler)`  | Calls `handler(detail)` when `name` is pressed, see the event below    |
+| `isRegistered(name)` | Whether anyone has `name` registered                                   |
+| `available`          | Computed list of `{ name, keys, combos, custom, label, keyLabel }` now |
+| `enabled`            | Writable computed; `false` switches all hotkeys off globally           |
 
 Rules:
 
@@ -119,7 +146,8 @@ Rules:
   registered again with different keys – both log a warning and keep the first keys.
 - The same name may be registered by several owners; it stays until the last one releases it.
 - Two names on the same keys log a warning; both are triggered.
-- In text fields only F-keys and combinations with Ctrl, ⌘ or Alt work, so typing is not hijacked.
+- In text fields only F-keys and combinations with Ctrl, ⌘ or (not on Apple) Alt work, so typing is
+  not hijacked.
 - Key repeats and events a component already handled (`preventDefault`) are ignored.
 
 ## `lxHotkeyActionClick`
@@ -131,7 +159,8 @@ browser's own action (Ctrl+S, F1, F3…).
 import { LX_HOTKEY_EVENT } from '@dativa-lv/lx-ui'; // 'lxHotkeyActionClick'
 
 window.addEventListener(LX_HOTKEY_EVENT, (e) => {
-  // handled: a component already acted on it (listeners added before it see false)
+  // keys: the combination pressed. handled: a component already acted on it
+  // (listeners added before it see false)
   const { name, keys, originalEvent, handled } = e.detail;
 });
 ```
@@ -142,9 +171,18 @@ window.addEventListener(LX_HOTKEY_EVENT, (e) => {
 
 - `LxButton` – `hotkey` registers the hotkey and clicks the button when it is pressed. The key tip is
   shown in the tooltip (inside the item for `kind="menuitem"`) and `aria-keyshortcuts` is set.
-- Action definitions – `hotkey` field. `LxActionButton` passes it to `LxButton`; `LxDropDownMenu`
-  runs its actions' hotkeys while the menu is closed, with the confirmation dialog for
-  `requiresConfirmation`. Toggles, tag groups and `href` / `to` actions are not run by hotkey.
+  `hotkeyDisplayOnly` shows the key tip without registering or running it, for a hotkey that is
+  handled elsewhere (the shell's "View keyboard shortcuts" item shows `hotkeyList` this way).
+- `LxConfirmButton` – `hotkey` the same as `LxButton`; pressing it opens the confirmation.
+- Action definitions – `hotkey` field, in every component that takes them: `actionDefinitions`,
+  `toolbarActionDefinitions`, `selectionActionDefinitions`, `emptyStateActionDefinitions` and
+  `typingActionDefinitions` (LxToolbar, LxForm, LxModal, LxDialog, LxDataGrid, LxList, LxWidget,
+  LxExpander…). The hotkey runs the action like a click, so the component emits its usual event
+  (`actionClick`, `toolbarActionClick`, `selectionActionClick`…), also when the action is in a
+  closed overflow or "more" menu. The key tip is shown next to the menu item or in the button's
+  tooltip. `requiresConfirmation` opens the confirmation dialog first. Toggles, tag groups and
+  `href` / `to` actions are not run by hotkey. `hotkeyDisplayOnly: true` only shows the key tip, the
+  same as on `LxButton`.
 - `LxKeyTip` – `<LxKeyTip value="save" />` renders `⌘ S` as nested `<kbd>` elements, without a `+`
   between them.
 - `v-tooltip` – `{ value, hotkey }` shows the key tip on its own line under the text, without
@@ -156,10 +194,28 @@ hotkey, the first one able to act sets `detail.handled`, and the others skip it.
 registered, so a shell hotkey such as `globalSearch` wins over a page button that reuses it. The
 first time a press finds more than one of them able to act, a warning names the hotkey.
 
+## `LxShell`
+
+The shell registers hotkeys for what it shows, so apps get them without code:
+
+- `help` clicks the help button (`hasHelp`), or emits `helpClick` when the button is not shown.
+- `alerts` opens the alerts menu or clicks the alerts button (`hasAlerts`).
+- `megaMenu` opens the applications menu (`hasMegaMenu`).
+- `accessibilitySettings` opens the accessibility settings view, as "Customize settings" does: it
+  emits `settingsClick`, or opens the settings modal in `full-screen` mode (`hasThemePicker`).
+- `hotkeyList` opens the hotkey list.
+- `alt` `1` … `alt` `9` run the nav items in order, primary items first, then secondary ones – if
+  there are four primary items, `alt` `5` is the first secondary one. An item with nested items
+  opens them and focuses the first one. No nav hotkeys while `hideNavBar` is set.
+
+When the nav is closed (small screens), a hotkey for something inside it opens the nav first; a
+nested item in a collapsed nav opens the nav too. The header buttons and nav items show these as key tips and `aria-keyshortcuts`. The shell registers before the page, so it wins over a
+page button with the same hotkey (see above). Nothing runs while `headerNavDisable` is set or a modal is open.
+
 ## Accessibility settings
 
 - The shell's accessibility menu has a "Keyboard shortcuts" toggle that switches hotkeys off globally
-  (`enabled`), and a "Keyboard shortcut list" item that opens
+  (`enabled`), and a "View keyboard shortcuts" item (with the `hotkeyList` key tip) that opens
   `LxHotkeyList` in a modal over the view.
 - `LxAccessibilitySettings` has a "Keyboard shortcuts" block under interactions with the same switch
   and, expanded, `LxHotkeyList`. On its own route it lists only that route's hotkeys.
@@ -168,6 +224,7 @@ first time a press finds more than one of them able to act, a warning names the 
 
 `LxHotkeyList` lists `available` in a two-column `LxList`, with its search (`hasSearch`) that matches
 the label or the keys ("⌘S", "ctrl s"). Each hotkey is shown by `label`: `LxButton` and
-`LxDropDownMenu` pass their own label, standard hotkeys fall back to the `hotkeySave`,
-`hotkeyHelp`… texts, anything else to its name. Its texts (`empty`, `disabled`, `searchPlaceholder`, `search`, `clear`, `overflowMenu`, `notFound`, `hotkey…`) are set globally with
+`LxDropDownMenu` pass their own label, the shell passes the nav item's label, standard hotkeys fall
+back to the `hotkeySave`, `hotkeyHelp`… texts, anything else to its name. The shell's nav item
+hotkeys (`alt` `1`…`9`) get their own `navigation` group below the rest, which stay ungrouped. Its texts (`empty`, `disabled`, `searchPlaceholder`, `search`, `clear`, `overflowMenu`, `notFound`, `navigation`, `hotkey…`) are set globally with
 `setLxComponentTexts({ LxHotkeyList })`.

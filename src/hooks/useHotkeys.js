@@ -8,11 +8,15 @@ import {
   formatHotkey,
   getCustomHotkeyKeys,
   getEventSignature,
-  getHotkeySignature,
+  getHotkeySignatures,
+  isApplePlatform,
+  MAX_HOTKEY_COMBOS,
   isModifierKey,
   isStandardHotkey,
-  resolveHotkeyKeys,
+  nativeEditingHotkeys,
+  resolveHotkeyCombos,
   setCustomHotkey,
+  toHotkeyCombos,
 } from '@/utils/hotkeyUtils';
 
 export const HOTKEY_EVENT = 'lxHotkeyActionClick';
@@ -50,10 +54,19 @@ function isEditableTarget(event) {
   );
 }
 
+// ⌥ types characters on Apple (⌥ A is ā on the Latvian layout), so there Alt alone is not enough
 function worksWhileTyping(signature) {
   const parts = signature.split('+');
   const main = parts.at(-1);
-  return /^f\d{1,2}$/.test(main) || parts.some((p) => p === 'ctrl' || p === 'meta' || p === 'alt');
+  if (/^f\d{1,2}$/.test(main) || parts.includes('ctrl') || parts.includes('meta')) return true;
+  return parts.includes('alt') && !isApplePlatform();
+}
+
+const NATIVE_EDITING = new Set(nativeEditingHotkeys);
+
+function hasTextSelection() {
+  const selection = globalThis.getSelection?.();
+  return Boolean(selection && !selection.isCollapsed && selection.toString());
 }
 
 /**
@@ -86,11 +99,15 @@ function onKeydown(event) {
   const signature = getEventSignature(event);
   if (!signature) return;
 
+  const editable = isEditableTarget(event);
+  if (editable && !worksWhileTyping(signature)) return;
+  const leaveToBrowser = editable || hasTextSelection();
   const matches = [...registry.values()].filter(
-    (entry) => getHotkeySignature(entry.keys) === signature
+    (entry) =>
+      getHotkeySignatures(entry.combos).includes(signature) &&
+      !(leaveToBrowser && NATIVE_EDITING.has(entry.name))
   );
   if (!matches.length) return;
-  if (isEditableTarget(event) && !worksWhileTyping(signature)) return;
 
   // Blocks the browser's own Ctrl+S, F1, F3…
   event.preventDefault();
@@ -98,7 +115,12 @@ function onKeydown(event) {
   matches.forEach((entry) => {
     globalThis.dispatchEvent(
       new CustomEvent(HOTKEY_EVENT, {
-        detail: { name: entry.name, keys: [...entry.keys], originalEvent: event, handled: false },
+        detail: {
+          name: entry.name,
+          keys: [...entry.combos.find((combo) => getHotkeySignatures(combo).includes(signature))],
+          originalEvent: event,
+          handled: false,
+        },
       })
     );
   });
@@ -112,13 +134,20 @@ function syncListener() {
 }
 
 function sameKeys(a, b) {
-  return getHotkeySignature(a) === getHotkeySignature(b);
+  const first = getHotkeySignatures(a);
+  const second = getHotkeySignatures(b);
+  return first.length === second.length && first.every((sig) => second.includes(sig));
+}
+
+function isValidCombo(combo) {
+  const mainKeys = combo.filter((key) => !isModifierKey(key));
+  return mainKeys.length === 1 && mainKeys.length < combo.length;
 }
 
 function resolveCustomDefinition(name, keys, label, target) {
   const existing = getCustomHotkeyKeys(name);
   if (!keys) {
-    if (existing) return { name, keys: [...existing], custom: true, label, target };
+    if (existing) return { name, combos: resolveHotkeyCombos(name), custom: true, label, target };
     warn(`"${name}" is not a standard hotkey. Custom hotkeys need { name, keys }.`);
     return null;
   }
@@ -126,23 +155,31 @@ function resolveCustomDefinition(name, keys, label, target) {
     warn(`"${name}" is already registered with other keys. Hotkey names must be unique.`);
     return null;
   }
-  const mainKeys = keys.filter((key) => !isModifierKey(key));
-  if (mainKeys.length !== 1 || mainKeys.length === keys.length) {
-    warn(`"${name}" needs at least one modifier and exactly one other key.`);
+  if (!keys.length || !keys.every(isValidCombo)) {
+    warn(`"${name}" needs at least one modifier and exactly one other key in each combination.`);
     return null;
   }
-  return { name, keys: [...keys], custom: true, label, target };
+  return { name, combos: keys, custom: true, label, target };
 }
 
 function resolveDefinition(value) {
   const name = typeof value === 'string' ? value : value?.name;
-  const keys = typeof value === 'object' && Array.isArray(value?.keys) ? value.keys : null;
+  let keys =
+    typeof value === 'object' && Array.isArray(value?.keys)
+      ? toHotkeyCombos(value.keys, { limit: Infinity })
+      : null;
   const label = typeof value?.label === 'string' && value.label.trim() ? value.label : null;
   const target = typeof value?.target === 'function' ? value.target : null;
 
   if (typeof name !== 'string' || !name) {
     warn('a hotkey needs a name.');
     return null;
+  }
+  if (keys?.length > MAX_HOTKEY_COMBOS) {
+    warn(
+      `"${name}" has more than ${MAX_HOTKEY_COMBOS} key combinations, only the first ${MAX_HOTKEY_COMBOS} are used.`
+    );
+    keys = keys.slice(0, MAX_HOTKEY_COMBOS);
   }
 
   if (isStandardHotkey(name)) {
@@ -151,7 +188,7 @@ function resolveDefinition(value) {
         `"${name}" is a standard hotkey and cannot be redefined. Give the custom one its own name.`
       );
     }
-    return { name, keys: resolveHotkeyKeys(name), custom: false, label, target };
+    return { name, combos: resolveHotkeyCombos(name), custom: false, label, target };
   }
 
   return resolveCustomDefinition(name, keys, label, target);
@@ -163,15 +200,17 @@ function acquire(definition) {
   if (entry) {
     entry.owners.push(owner);
   } else {
-    const signature = getHotkeySignature(definition.keys);
-    const clash = [...registry.values()].find((e) => getHotkeySignature(e.keys) === signature);
+    const signatures = getHotkeySignatures(definition.combos);
+    const clash = [...registry.values()].find((e) =>
+      getHotkeySignatures(e.combos).some((sig) => signatures.includes(sig))
+    );
     if (clash) {
       warn(`"${definition.name}" uses the same keys as "${clash.name}", both will be triggered.`);
     }
-    if (definition.custom) setCustomHotkey(definition.name, definition.keys);
+    if (definition.custom) setCustomHotkey(definition.name, definition.combos);
     registry.set(definition.name, {
       name: definition.name,
-      keys: definition.keys,
+      combos: definition.combos,
       custom: definition.custom,
       // One per registration, so a label leaves with its owner
       owners: [owner],
@@ -222,7 +261,7 @@ export default function useHotkeys() {
   }
 
   /**
-   * @param {string | { name: string, keys?: string[], label?: string, target?: () => Element | null } | Array<string | { name: string, keys?: string[], label?: string, target?: () => Element | null }>} value
+   * @param {string | { name: string, keys?: string[] | string[][], label?: string, target?: () => Element | null } | Array<string | { name: string, keys?: string[] | string[][], label?: string, target?: () => Element | null }>} value
    * @returns {() => void}
    */
   function register(value) {
@@ -262,12 +301,13 @@ export default function useHotkeys() {
   if (getCurrentScope()) onScopeDispose(dispose);
 
   const available = computed(() =>
-    [...registry.values()].map(({ name, keys, custom, owners }) => ({
+    [...registry.values()].map(({ name, combos, custom, owners }) => ({
       name,
-      keys: [...keys],
+      keys: [...combos[0]],
+      combos: combos.map((combo) => [...combo]),
       custom,
       label: owners.find((owner) => owner.label)?.label ?? null,
-      keyLabel: formatHotkey(keys),
+      keyLabel: formatHotkey(combos[0]),
     }))
   );
 

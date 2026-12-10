@@ -1,15 +1,33 @@
 // See docs/Hotkeys.md
 import { reactive } from 'vue';
 
-// `mod` is ⌘ on Apple, Ctrl elsewhere
+function standard(...combos) {
+  const frozen = Object.freeze(combos.map((combo) => Object.freeze(combo)));
+  return Object.freeze({ keys: frozen.length === 1 ? frozen[0] : frozen });
+}
+
+// `mod` is ⌘ on Apple, Ctrl elsewhere. `keys` is one combination, or a list of them
 export const standardHotkeys = Object.freeze({
-  save: Object.freeze({ keys: Object.freeze(['mod', 's']) }),
-  help: Object.freeze({ keys: Object.freeze(['F1']) }),
-  edit: Object.freeze({ keys: Object.freeze(['F2']) }),
-  search: Object.freeze({ keys: Object.freeze(['F3']) }),
-  globalSearch: Object.freeze({ keys: Object.freeze(['mod', 'k']) }),
-  hotkeyList: Object.freeze({ keys: Object.freeze(['mod', '/']) }),
+  save: standard(['mod', 's']),
+  help: standard(['F1'], ['alt', 'h']),
+  edit: standard(['F2']),
+  search: standard(['F3']),
+  copy: standard(['mod', 'c']),
+  paste: standard(['mod', 'v']),
+  cut: standard(['mod', 'x']),
+  undo: standard(['mod', 'z']),
+  redo: standard(['mod', 'y']),
+  export: standard(['alt', 'shift', 'e']),
+  import: standard(['alt', 'shift', 'i']),
+  alerts: standard(['alt', 'shift', 'n']),
+  megaMenu: standard(['alt', 'shift', 'm']),
+  accessibilitySettings: standard(['alt', '0']),
+  globalSearch: standard(['mod', 'k']),
+  hotkeyList: standard(['mod', '/']),
 });
+
+// Left to the browser in text fields and while text is selected
+export const nativeEditingHotkeys = Object.freeze(['copy', 'paste', 'cut', 'undo', 'redo']);
 
 const MODIFIERS = new Set(['mod', 'ctrl', 'alt', 'shift', 'meta']);
 const MODIFIER_ORDER = ['ctrl', 'alt', 'shift', 'meta'];
@@ -26,7 +44,7 @@ const KEY_ALIASES = {
   right: 'arrowright',
 };
 
-// name -> keys, added through useLxHotkeys
+// name -> combinations, added through useLxHotkeys
 const customHotkeys = reactive(new Map());
 
 const APPLE_LABELS = {
@@ -91,20 +109,53 @@ export function isApplePlatform() {
   return applePlatform;
 }
 
+function cleanCombo(combo) {
+  return Array.isArray(combo) ? combo.filter((key) => typeof key === 'string' && key) : [];
+}
+
+export const MAX_HOTKEY_COMBOS = 2;
+
+const NAV_HOTKEY_PATTERN = /^navItem[1-9]$/;
+
+export function getNavHotkeyName(index) {
+  return `navItem${index}`;
+}
+
+export function isNavHotkey(name) {
+  return NAV_HOTKEY_PATTERN.test(name);
+}
+
 /**
- * @param {string | string[] | { name?: string, keys?: string[] }} value
- * @returns {string[]}
+ * @param {string[] | string[][]} keys one combination, or a list of them
+ * @param {{ limit?: number }} [options]
+ * @returns {string[][]} at most `limit` combinations
  */
-export function resolveHotkeyKeys(value) {
-  if (Array.isArray(value)) return value.filter((key) => typeof key === 'string' && key);
+export function toHotkeyCombos(keys, { limit = MAX_HOTKEY_COMBOS } = {}) {
+  if (!Array.isArray(keys)) return [];
+  const combos = keys.some(Array.isArray) ? keys.map(cleanCombo) : [cleanCombo(keys)];
+  return combos.filter((combo) => combo.length).slice(0, limit);
+}
+
+/**
+ * @param {string | string[] | string[][] | { name?: string, keys?: string[] | string[][] }} value
+ * @returns {string[][]} up to two combinations, the first is the one shown
+ */
+export function resolveHotkeyCombos(value) {
+  if (Array.isArray(value)) return toHotkeyCombos(value);
   if (value && typeof value === 'object') {
-    return Array.isArray(value.keys)
-      ? resolveHotkeyKeys(value.keys)
-      : resolveHotkeyKeys(value.name);
+    return Array.isArray(value.keys) ? toHotkeyCombos(value.keys) : resolveHotkeyCombos(value.name);
   }
   if (typeof value !== 'string' || !value) return [];
-  if (standardHotkeys[value]) return [...standardHotkeys[value].keys];
-  return customHotkeys.has(value) ? [...customHotkeys.get(value)] : [];
+  if (standardHotkeys[value]) return toHotkeyCombos(standardHotkeys[value].keys);
+  return customHotkeys.has(value) ? customHotkeys.get(value).map((combo) => [...combo]) : [];
+}
+
+/**
+ * @param {string | string[] | string[][] | { name?: string, keys?: string[] | string[][] }} value
+ * @returns {string[]} the first combination
+ */
+export function resolveHotkeyKeys(value) {
+  return resolveHotkeyCombos(value)[0] ?? [];
 }
 
 export function isStandardHotkey(name) {
@@ -116,7 +167,7 @@ export function getCustomHotkeyKeys(name) {
 }
 
 export function setCustomHotkey(name, keys) {
-  customHotkeys.set(name, Object.freeze([...keys]));
+  customHotkeys.set(name, Object.freeze(toHotkeyCombos(keys).map((combo) => Object.freeze(combo))));
 }
 
 export function deleteCustomHotkey(name) {
@@ -128,15 +179,10 @@ function normalizeKey(key) {
   return KEY_ALIASES[lower] ?? lower;
 }
 
-/**
- * @param {string | string[]} value
- * @param {{ apple?: boolean }} [options]
- * @returns {string | null} e.g. `ctrl+shift+s`, null without a main key
- */
-export function getHotkeySignature(value, { apple = isApplePlatform() } = {}) {
+function comboSignature(combo, apple) {
   const modifiers = new Set();
   let main = null;
-  resolveHotkeyKeys(value).forEach((key) => {
+  combo.forEach((key) => {
     const lower = key.toLowerCase();
     if (lower === 'mod') modifiers.add(apple ? 'meta' : 'ctrl');
     else if (MODIFIERS.has(lower)) modifiers.add(lower);
@@ -144,6 +190,26 @@ export function getHotkeySignature(value, { apple = isApplePlatform() } = {}) {
   });
   if (!main) return null;
   return [...MODIFIER_ORDER.filter((m) => modifiers.has(m)), main].join('+');
+}
+
+/**
+ * @param {string | string[] | string[][]} value
+ * @param {{ apple?: boolean }} [options]
+ * @returns {string | null} of the first combination, e.g. `ctrl+shift+s`, null without a main key
+ */
+export function getHotkeySignature(value, { apple = isApplePlatform() } = {}) {
+  return comboSignature(resolveHotkeyKeys(value), apple);
+}
+
+/**
+ * @param {string | string[] | string[][]} value
+ * @param {{ apple?: boolean }} [options]
+ * @returns {string[]} one per combination
+ */
+export function getHotkeySignatures(value, { apple = isApplePlatform() } = {}) {
+  return resolveHotkeyCombos(value)
+    .map((combo) => comboSignature(combo, apple))
+    .filter(Boolean);
 }
 
 /**
@@ -188,32 +254,39 @@ function keyLabel(key, apple) {
 }
 
 /**
- * @param {string | string[]} value
+ * @param {string | string[] | string[][]} value
  * @param {{ apple?: boolean }} [options]
- * @returns {string[]}
+ * @returns {string[]} of the first combination
  */
 export function getHotkeyLabels(value, { apple = isApplePlatform() } = {}) {
   return resolveHotkeyKeys(value).map((key) => keyLabel(key, apple));
 }
 
 /**
- * @param {string | string[]} value
- * @param {{ apple?: boolean, separator?: string }} [options]
- * @returns {string}
+ * @param {string | string[] | string[][]} value
+ * @param {{ apple?: boolean }} [options]
+ * @returns {string[][]} one list of labels per combination
  */
-export function formatHotkey(value, { apple = isApplePlatform(), separator = ' + ' } = {}) {
-  return getHotkeyLabels(value, { apple }).join(separator);
+export function getHotkeyComboLabels(value, { apple = isApplePlatform() } = {}) {
+  return resolveHotkeyCombos(value).map((combo) => combo.map((key) => keyLabel(key, apple)));
 }
 
 /**
- * @param {string | string[]} value
- * @param {{ apple?: boolean }} [options]
- * @returns {string | null}
+ * @param {string | string[] | string[][]} value
+ * @param {{ apple?: boolean, separator?: string, comboSeparator?: string }} [options]
+ * @returns {string} e.g. `F1 / Alt + H`
  */
-export function getAriaKeyShortcuts(value, { apple = isApplePlatform() } = {}) {
-  const keys = resolveHotkeyKeys(value);
-  if (!keys.length) return null;
-  return keys
+export function formatHotkey(
+  value,
+  { apple = isApplePlatform(), separator = ' + ', comboSeparator = ' / ' } = {}
+) {
+  return getHotkeyComboLabels(value, { apple })
+    .map((labels) => labels.join(separator))
+    .join(comboSeparator);
+}
+
+function ariaCombo(combo, apple) {
+  return combo
     .map((key) => {
       const lower = key.toLowerCase();
       if (lower === 'mod') return apple ? 'Meta' : 'Control';
@@ -221,4 +294,15 @@ export function getAriaKeyShortcuts(value, { apple = isApplePlatform() } = {}) {
       return key.length === 1 ? key.toUpperCase() : key;
     })
     .join('+');
+}
+
+/**
+ * @param {string | string[] | string[][]} value
+ * @param {{ apple?: boolean }} [options]
+ * @returns {string | null} combinations separated by a space, as `aria-keyshortcuts` takes them
+ */
+export function getAriaKeyShortcuts(value, { apple = isApplePlatform() } = {}) {
+  const combos = resolveHotkeyCombos(value);
+  if (!combos.length) return null;
+  return combos.map((combo) => ariaCombo(combo, apple)).join(' ');
 }

@@ -116,7 +116,7 @@ const textsDefault = {
   fonts: 'Iekārtas fonti',
   touchMode: 'Skārienvadība',
   hotkeys: 'Īsinājumtaustiņi',
-  hotkeysList: 'Īsinājumtaustiņu saraksts',
+  hotkeysList: 'Skatīt īsinājumtaustiņus',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',

@@ -529,6 +529,7 @@ describe('v-tooltip hotkey', () => {
     open(trigger());
     expect(tooltipText()).toBe('Palīdzība');
     expect(keys()).toEqual(['F1']);
+    expect(trigger().getAttribute('data-lx-tooltip')).toBe('Palīdzība');
     const area = document.querySelector('.lx-info-wrapper-panel-area');
     expect(area.classList.contains('lx-tooltip-has-key-tip')).toBe(true);
     expect(area.lastElementChild.classList.contains('lx-tooltip-key-tip')).toBe(true);

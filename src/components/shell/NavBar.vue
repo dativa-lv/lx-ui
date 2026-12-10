@@ -78,7 +78,7 @@ const textsDefault = {
   transparency: 'Caurspīdīgums',
   touchMode: 'Skārienvadība',
   hotkeys: 'Īsinājumtaustiņi',
-  hotkeysList: 'Īsinājumtaustiņu saraksts',
+  hotkeysList: 'Skatīt īsinājumtaustiņus',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -173,6 +173,7 @@ const emits = defineEmits([
 ]);
 
 const shellContext = inject(shellContextKey, {});
+const navItemHotkey = inject('lxNavItemHotkey', () => null);
 const hotkeys = useHotkeys();
 const navPanelRef = ref(null);
 const openSearchOnMount = ref(false);
@@ -420,6 +421,8 @@ const closeSignal = inject('closeSignal');
 
 watch(closeSignal, () => {
   overflowMenu?.value?.closeMenu();
+  closeNestedNavs();
+  dropdownRefs.value.forEach((menu) => menu?.closeMenu());
 });
 
 provide('insideNavBar', insideNavBar);
@@ -457,6 +460,8 @@ provide('insideNavBar', insideNavBar);
             :id="getNavItemDomId(item)"
             :label="item.label"
             :href="item.to"
+            :hotkey="navItemHotkey(item)"
+            hotkeyDisplayOnly
             :icon="
               (((index === 0 && width >= 900) || width < 900) &&
                 (props.layoutMode === 'public' || props.layoutMode === 'latvijalv')) ||
@@ -593,6 +598,8 @@ provide('insideNavBar', insideNavBar);
             :id="getNavItemDomId(item)"
             :label="item.label"
             :href="item.to"
+            :hotkey="navItemHotkey(item)"
+            hotkeyDisplayOnly
             :icon="item.icon"
             :iconSet="item?.iconSet"
             :tabindex="getTabIndex"

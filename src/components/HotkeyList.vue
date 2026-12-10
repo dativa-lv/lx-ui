@@ -1,10 +1,11 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import LxKeyTip from '@/components/KeyTip.vue';
 import LxList from '@/components/list/List.vue';
+import LxSearchableText from '@/components/SearchableText.vue';
 import useHotkeys from '@/hooks/useHotkeys';
 import { getDisplayTexts } from '@/utils/generalUtils';
-import { getAriaKeyShortcuts, getHotkeyLabels } from '@/utils/hotkeyUtils';
+import { getAriaKeyShortcuts, getHotkeyComboLabels, isNavHotkey } from '@/utils/hotkeyUtils';
 import { capitalizeFirstLetter, generateUUID } from '@/utils/stringUtils';
 
 const props = defineProps({
@@ -13,6 +14,8 @@ const props = defineProps({
   names: { type: Array, default: null }, // only these hotkeys, e.g. the ones usable when opened
   texts: { type: Object, default: () => ({}) },
 });
+
+const NAV_GROUP = 'navigation';
 
 const textsDefault = {
   empty: 'Šajā skatā nav pieejamu īsinājumtaustiņu.',
@@ -25,8 +28,19 @@ const textsDefault = {
   hotkeyHelp: 'Palīdzība',
   hotkeyEdit: 'Labot',
   hotkeySearch: 'Meklēt',
+  hotkeyCopy: 'Kopēt',
+  hotkeyPaste: 'Ielīmēt',
+  hotkeyCut: 'Izgriezt',
+  hotkeyUndo: 'Atsaukt',
+  hotkeyRedo: 'Atcelt atsaukšanu',
+  hotkeyExport: 'Eksportēt',
+  hotkeyImport: 'Importēt',
+  hotkeyAlerts: 'Atvērt paziņojumus',
+  hotkeyMegaMenu: 'Atvērt lietotņu izvēlni',
+  hotkeyAccessibilitySettings: 'Atvērt piekļūstamības iestatījumus',
   hotkeyGlobalSearch: 'Atvērt meklētāju',
   hotkeyHotkeyList: 'Atvērt īsinājumtaustiņu sarakstu',
+  navigation: 'Navigācija',
 };
 
 const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxHotkeyList'));
@@ -42,12 +56,16 @@ const listTexts = computed(() => ({
 
 const hotkeys = useHotkeys();
 
-function keySpellings(keys) {
-  const apple = getHotkeyLabels(keys, { apple: true });
-  const other = getHotkeyLabels(keys, { apple: false });
-  return [apple, other]
+// The custom item does not get the search string, so it is kept here for the highlight
+const searchString = ref('');
+
+function keySpellings(combos) {
+  return [
+    ...getHotkeyComboLabels(combos, { apple: true }),
+    ...getHotkeyComboLabels(combos, { apple: false }),
+  ]
     .flatMap((labels) => [labels.join(''), labels.join(' '), labels.join('+')])
-    .concat(getAriaKeyShortcuts(keys) || [])
+    .concat(getAriaKeyShortcuts(combos) || [])
     .join(' ');
 }
 
@@ -59,8 +77,16 @@ const items = computed(() =>
       id: item.name,
       name:
         item.label || displayTexts.value[`hotkey${capitalizeFirstLetter(item.name)}`] || item.name,
-      description: keySpellings(item.keys),
+      description: keySpellings(item.combos),
+      combos: item.combos,
+      group: isNavHotkey(item.name) ? NAV_GROUP : null,
     }))
+);
+
+const groupDefinitions = computed(() =>
+  items.value.some((item) => item.group === NAV_GROUP)
+    ? [{ id: NAV_GROUP, name: displayTexts.value.navigation, expanded: true }]
+    : null
 );
 </script>
 <template>
@@ -74,13 +100,23 @@ const items = computed(() =>
       :id="`${id}-list`"
       :items="items"
       listType="2"
+      :groupDefinitions="groupDefinitions"
+      hideFilteredItems
+      includeUnspecifiedGroups
       :hasSearch="hasSearch && items.length > 0"
       :texts="listTexts"
+      v-model:searchString="searchString"
     >
       <template #customItem="item">
         <div class="lx-hotkey-list-item">
-          <span class="lx-hotkey-list-label">{{ item.name }}</span>
-          <LxKeyTip :value="item.id" />
+          <LxSearchableText
+            class="lx-hotkey-list-label"
+            :value="item.name"
+            :search-string="searchString"
+          />
+          <div class="lx-hotkey-list-keys">
+            <LxKeyTip v-for="(combo, index) in item.combos" :key="index" :value="combo" />
+          </div>
         </div>
       </template>
     </LxList>

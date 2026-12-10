@@ -24,6 +24,7 @@ import { getDisplayTexts, focusFirstElementInContainer } from '@/utils/generalUt
 import { generateUUID } from '@/utils/stringUtils';
 import { shellContextKey } from '@/components/shell/shellContext';
 import { shellModeLoaders } from '@/components/shell/shellModeLoaders';
+import useShellHotkeys from '@/components/shell/useShellHotkeys';
 
 function getGlobals() {
   return /** @type {any} */ (useLx().getGlobals());
@@ -304,7 +305,7 @@ const textsDefault = {
   fonts: 'Iekārtas fonti',
   touchMode: 'Skārienvadība',
   hotkeys: 'Īsinājumtaustiņi',
-  hotkeysList: 'Īsinājumtaustiņu saraksts',
+  hotkeysList: 'Skatīt īsinājumtaustiņus',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -1596,12 +1597,17 @@ watch(
 const closeSignal = ref(false);
 provide('closeSignal', closeSignal);
 
+// Header menus and the mega menu close on this signal
+function closeMenus() {
+  closeSignal.value = !closeSignal.value;
+}
+
 function closeEverything() {
   if (navBarSwitchModel.value !== true) {
     navBarSwitchModel.value = true;
   }
 
-  closeSignal.value = !closeSignal.value;
+  closeMenus();
 }
 
 const settingsModal = ref();
@@ -1617,6 +1623,7 @@ function openHotkeyList() {
   // Read before the modal makes the page inert, and not again while it is open
   if (hotkeyListOpen.value) return;
   hotkeyListOpen.value = true;
+  closeMenus();
   hotkeyListNames.value = hotkeys.available.value
     .filter(({ name }) => hotkeys.isUsable(name))
     .map(({ name }) => name);
@@ -1628,7 +1635,8 @@ provide('lxOpenHotkeyList', openHotkeyList);
 
 hotkeys.register('hotkeyList');
 hotkeys.on('hotkeyList', (detail) => {
-  if (detail.handled) return;
+  // One modal at a time
+  if (detail.handled || modals.value?.hasChildNodes()) return;
   // eslint-disable-next-line no-param-reassign
   detail.handled = true;
   openHotkeyList();
@@ -1645,6 +1653,17 @@ function handleSettingsClick() {
   emits('settingsClick');
   closeEverything();
 }
+
+useShellHotkeys(props, {
+  helpClicked,
+  alertsClicked,
+  settingsClicked: handleSettingsClick,
+  navClick,
+  isNavCollapsed: () => navBarSwitchModel.value,
+  openNav: () => navToggle(false),
+  isModalOpen: () => Boolean(modals.value?.hasChildNodes()),
+  closeMenus,
+});
 
 provide(shellContextKey, {
   props,

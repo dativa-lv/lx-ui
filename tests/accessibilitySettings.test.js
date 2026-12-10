@@ -50,7 +50,8 @@ test('lists the hotkeys registered in the view', async () => {
     'Palīdzība',
     'Arhivēt',
   ]);
-  expect(items[0].find('.lx-key-tip').text()).toBe('F1');
+  expect(items[0].findAll('.lx-key-tip').map((tip) => tip.text())).toEqual(['F1', 'AltH']);
+  expect(items[1].findAll('.lx-key-tip').map((tip) => tip.text())).toEqual(['AltA']);
 });
 
 test('shows an empty state without hotkeys', async () => {

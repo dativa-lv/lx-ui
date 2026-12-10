@@ -4,6 +4,7 @@ import { describe, test, expect, afterEach, beforeEach } from 'vitest';
 import { mount, RouterLinkStub } from '@vue/test-utils';
 import LxDropDownMenu from '@/components/DropDownMenu.vue';
 import LxButton from '@/components/Button.vue';
+import useHotkeys from '@/hooks/useHotkeys';
 import {
   actionDefinitionsCommon,
   checkActionDefinitionsButtonsMultiple,
@@ -167,7 +168,7 @@ describe('Action definitions', () => {
     const keyTip = help.querySelector('.lx-button-content > .lx-button-key-tip');
 
     expect(keyTip.textContent).toBe('F1');
-    expect(help.getAttribute('aria-keyshortcuts')).toBe('F1');
+    expect(help.getAttribute('aria-keyshortcuts')).toBe('F1 Alt+H');
     expect(panelElement.querySelector('#plain .lx-key-tip')).toBeNull();
   });
 
@@ -188,6 +189,20 @@ describe('Action definitions', () => {
     press('F2');
 
     expect(wrapper.emitted('actionClick')).toEqual([['help', undefined]]);
+  });
+
+  test('a display-only action hotkey shows the key tip but is not run', async () => {
+    const actionDefinitions = [
+      { id: 'help', name: 'Palīdzība', hotkey: 'help', hotkeyDisplayOnly: true },
+    ];
+    wrapper = mountComponent({ props: { actionDefinitions } });
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F1', code: 'F1', cancelable: true }));
+    expect(wrapper.emitted('actionClick')).toBeUndefined();
+    expect(useHotkeys().isRegistered('help')).toBe(false);
+
+    const panelElement = await openMenu();
+    expect(panelElement.querySelector('#help .lx-button-key-tip').textContent).toBe('F1');
   });
 
   test('renders action toggles correctly', async () => {

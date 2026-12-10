@@ -610,3 +610,72 @@ test('LxForm wizard button overrides with any kind are not rendered as separate 
   expect(wrapper.findAll('[id="wizardForm-action-_lx_next_step"]')).toHaveLength(1);
   expect(wrapper.find('#wizardForm-action-save').exists()).toBe(true);
 });
+
+test('LxForm header menu actions run their hotkeys and show key tips', async () => {
+  document.body.innerHTML = '<div id="poppers"></div><div id="modals"></div>';
+  wrapper = mount(LxForm, {
+    props: {
+      id: 'hk',
+      actionDefinitions: [
+        {
+          id: 'info',
+          name: 'Info',
+          kind: 'additional',
+          hotkey: { name: 'hkInfo', keys: ['alt', 'i'] },
+        },
+        { id: 'download', name: 'Download', kind: 'additional' },
+      ],
+    },
+    attachTo: document.body,
+  });
+  await flushPromises();
+
+  window.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'i', code: 'KeyI', altKey: true, cancelable: true })
+  );
+  expect(wrapper.emitted('actionClick')).toEqual([['info']]);
+
+  await wrapper.find('#hk-header-actions-button').trigger('click');
+  await flushPromises();
+  const item = document.getElementById('hk-action-info');
+  expect(item.querySelector('.lx-button-key-tip')).not.toBeNull();
+  item.click();
+  expect(wrapper.emitted('actionClick')[1]).toEqual(['info']);
+  wrapper.unmount();
+  wrapper = null;
+});
+
+test('LxForm header menu shows the table of contents only on narrow screens', async () => {
+  const { innerWidth } = window;
+  const mountWithIndex = async (width) => {
+    window.innerWidth = width;
+    document.body.innerHTML = '<div id="poppers"></div><div id="modals"></div>';
+    wrapper = mount(LxForm, {
+      props: {
+        id: 'toc',
+        indexType: 'default',
+        index: [{ id: 'first', name: 'First' }],
+        actionDefinitions: [
+          { id: 'info', name: 'Info', kind: 'additional' },
+          { id: 'download', name: 'Download', kind: 'additional' },
+        ],
+      },
+      attachTo: document.body,
+    });
+    await flushPromises();
+    await wrapper.find('#toc-header-actions-button').trigger('click');
+    await flushPromises();
+  };
+
+  await mountWithIndex(600);
+  expect(document.getElementById('toc-table-of-contents-group')).not.toBeNull();
+  expect(document.getElementById('toc-action-info')).not.toBeNull();
+  wrapper.unmount();
+
+  await mountWithIndex(1200);
+  expect(document.getElementById('toc-table-of-contents-group')).toBeNull();
+  expect(document.getElementById('toc-action-info')).not.toBeNull();
+  wrapper.unmount();
+  wrapper = null;
+  window.innerWidth = innerWidth;
+});

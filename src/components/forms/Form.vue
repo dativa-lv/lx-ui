@@ -594,39 +594,31 @@ const additionalButtons = computed(() =>
   actionDefinitionsResolved.value?.filter((x) => x.kind === 'additional')
 );
 
-function getActionGroupLabel(groupId) {
-  const group = props.actionGroupDefinitions?.find((g) => g?.id === groupId);
-  return group?.name || group?.label || null;
-}
-
 const isIndexInMenu = computed(
   () => props.indexType === 'default' && props.index?.length > 0 && width.value <= 800
 );
 
-function getAdditionalGroupLabel(groupName, groupIndex) {
-  const label = getActionGroupLabel(groupName);
-  if (label) {
-    return label;
-  }
-  return isIndexInMenu.value && groupIndex === 0 ? displayTexts.value.additionalActions : null;
-}
+const headerActionIdPrefix = computed(() => `${props.id}-action-`);
 
-const additionalButtonsGrouped = computed(() =>
-  additionalButtons.value.reduce((acc, action) => {
-    if (action?.groupId) {
-      if (!acc[action?.groupId]) {
-        acc[action?.groupId] = [];
-      }
-      acc[action?.groupId].push(action);
-    } else {
-      if (!acc.lx_group) {
-        acc.lx_group = [];
-      }
-      acc.lx_group.push(action);
-    }
-    return acc;
-  }, {})
+// Prefixes keep the form's own button and group ids
+const headerMenuActions = computed(() =>
+  additionalButtons.value.map((action) => {
+    let groupId;
+    if (action.groupId) groupId = `${props.id}-${action.groupId}`;
+    else if (isIndexInMenu.value) groupId = `${props.id}-additional`;
+    return { ...action, id: `${headerActionIdPrefix.value}${action.id}`, groupId };
+  })
 );
+
+const headerMenuGroups = computed(() => [
+  ...(props.actionGroupDefinitions || []).map((group) => ({
+    ...group,
+    id: `${props.id}-${group.id}`,
+  })),
+  ...(isIndexInMenu.value
+    ? [{ id: `${props.id}-additional`, name: displayTexts.value.additionalActions }]
+    : []),
+]);
 
 const hasPreHeaderInfoSlot = computed(
   () => props.showPreHeaderInfo && slots.preHeaderInfo !== undefined
@@ -662,6 +654,10 @@ const clickHandler = (actionName) => {
   }
   emits('actionClick', actionName);
 };
+
+function headerMenuClick(menuActionId) {
+  clickHandler(menuActionId.slice(headerActionIdPrefix.value.length));
+}
 
 const selectedSection = computed(() => {
   const ret = [];
@@ -1185,7 +1181,12 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
                 index?.length > 0)
             "
           >
-            <LxDropDownMenu :id="`${id}-header-actions-menu`">
+            <LxDropDownMenu
+              :id="`${id}-header-actions-menu`"
+              :actionDefinitions="headerMenuActions"
+              :groupDefinitions="headerMenuGroups"
+              @actionClick="headerMenuClick"
+            >
               <LxButton
                 :id="`${id}-header-actions-button`"
                 icon="overflow-menu"
@@ -1207,38 +1208,8 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
                 customClass="additional-button-icon-menu"
                 :disabled="additionalMenuButtonDisabled"
               />
-              <template #panel>
+              <template #panel v-if="isIndexInMenu">
                 <div
-                  v-for="(group, groupName, groupIndex) in additionalButtonsGrouped"
-                  :key="groupName"
-                  class="lx-button-set lx-dropdown-menu-group lx-dropdown-menu-no-panel"
-                  :role="getAdditionalGroupLabel(groupName, groupIndex) ? 'group' : null"
-                  :aria-labelledby="
-                    getAdditionalGroupLabel(groupName, groupIndex)
-                      ? `${id}-${groupName}-group`
-                      : null
-                  "
-                >
-                  <div
-                    v-if="getAdditionalGroupLabel(groupName, groupIndex)"
-                    :id="`${id}-${groupName}-group`"
-                    class="lx-label"
-                  >
-                    {{ getAdditionalGroupLabel(groupName, groupIndex) }}
-                  </div>
-                  <template v-for="button in group" :key="button?.id">
-                    <LxActionButton
-                      :action="button"
-                      :omit="['variant']"
-                      :id="`${id}-action-${button.id}`"
-                      kind="ghost"
-                      @click="clickHandler(button.id)"
-                    />
-                  </template>
-                </div>
-
-                <div
-                  v-if="isIndexInMenu"
                   class="lx-button-set lx-dropdown-menu-group lx-dropdown-menu-no-panel"
                   role="group"
                   :aria-labelledby="`${id}-table-of-contents-group`"

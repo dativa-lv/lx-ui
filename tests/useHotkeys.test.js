@@ -245,3 +245,79 @@ describe('useHotkeys', () => {
     expect(names).toEqual(['help']);
   });
 });
+
+describe('several combinations', () => {
+  test('help runs on F1 and Alt+H, the detail names the pressed keys', () => {
+    const details = [];
+    const listener = (e) => details.push(e.detail.keys.join('+'));
+    window.addEventListener(HOTKEY_EVENT, listener);
+    cleanups.push(() => window.removeEventListener(HOTKEY_EVENT, listener));
+    const hotkeys = use();
+    hotkeys.register('help');
+    press({ key: 'F1', code: 'F1' });
+    press({ key: 'h', code: 'KeyH', altKey: true });
+    expect(details).toEqual(['F1', 'alt+h']);
+    const help = hotkeys.available.value.find((hk) => hk.name === 'help');
+    expect(help.keys).toEqual(['F1']);
+    expect(help.combos).toEqual([['F1'], ['alt', 'h']]);
+    expect(help.keyLabel).toBe('F1');
+  });
+
+  test('a custom hotkey can have several combinations, each with a modifier', () => {
+    const names = capture();
+    const hotkeys = use();
+    hotkeys.register({
+      name: 'archive',
+      keys: [
+        ['alt', 'a'],
+        ['ctrl', 'shift', 'a'],
+      ],
+    });
+    press({ key: 'a', code: 'KeyA', altKey: true });
+    press({ key: 'A', code: 'KeyA', ctrlKey: true, shiftKey: true });
+    expect(names).toEqual(['archive', 'archive']);
+
+    const warn = vi.spyOn(devUtils, 'logWarn').mockImplementation(() => {});
+    cleanups.push(() => warn.mockRestore());
+    hotkeys.register({ name: 'broken', keys: [['alt', 'b'], ['b']] });
+    expect(hotkeys.isRegistered('broken')).toBe(false);
+
+    hotkeys.register({
+      name: 'many',
+      keys: [
+        ['alt', '1'],
+        ['alt', '2'],
+        ['alt', '3'],
+      ],
+    });
+    expect(warn.mock.calls.some(([message]) => message.includes('more than 2'))).toBe(true);
+    expect(hotkeys.available.value.find((hk) => hk.name === 'many').combos).toEqual([
+      ['alt', '1'],
+      ['alt', '2'],
+    ]);
+    names.length = 0;
+    press({ key: '3', code: 'Digit3', altKey: true });
+    expect(names).toEqual([]);
+  });
+
+  test('copy, paste, cut, undo and redo are left to the browser in fields and on selected text', () => {
+    const names = capture();
+    use().register(['copy', 'undo']);
+    const input = document.createElement('input');
+    const text = document.createElement('p');
+    text.textContent = 'Some text';
+    document.body.append(input, text);
+
+    const inField = press({ key: 'c', code: 'KeyC', ctrlKey: true }, input);
+    expect(inField.defaultPrevented).toBe(false);
+
+    window.getSelection().selectAllChildren(text);
+    const onSelection = press({ key: 'z', code: 'KeyZ', ctrlKey: true });
+    expect(onSelection.defaultPrevented).toBe(false);
+    window.getSelection().removeAllRanges();
+
+    const elsewhere = press({ key: 'c', code: 'KeyC', ctrlKey: true });
+    expect(elsewhere.defaultPrevented).toBe(true);
+    expect(names).toEqual(['copy']);
+  });
+});

@@ -480,7 +480,7 @@ test('LxButton hotkey', async () => {
     global: { stubs: { RouterLink: RouterLinkStub } },
   });
   const button = wrapper.find('button');
-  expect(button.attributes('aria-keyshortcuts')).toBe('F1');
+  expect(button.attributes('aria-keyshortcuts')).toBe('F1 Alt+H');
   expect(button.attributes('data-lx-tooltip')).toBe('Palīdzība');
 
   await wrapper.setProps({ variant: 'default', icon: '' });
@@ -593,6 +593,14 @@ describe('LxButton hotkey click', () => {
     expect(available.value.find((h) => h.name === 'help').label).toBe('Lejupielādēt');
     await wrapper.setProps({ label: 'Saglabāt failu' });
     expect(available.value.find((h) => h.name === 'help').label).toBe('Saglabāt failu');
+  });
+
+  test('a display-only hotkey keeps aria-keyshortcuts but is not registered or run', () => {
+    wrapper = mountHotkeyButton({ hotkeyDisplayOnly: true });
+    pressF1();
+    expect(wrapper.emitted('click')).toBeUndefined();
+    expect(useHotkeys().isRegistered('help')).toBe(false);
+    expect(wrapper.find('button').attributes('aria-keyshortcuts')).toBe('F1 Alt+H');
   });
 
   test('menu items leave the hotkey to the menu', () => {

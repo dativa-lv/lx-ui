@@ -434,6 +434,7 @@ const hotkeyActions = computed(() =>
   actionsResolved.value.filter(
     (action) =>
       hotkeyName(action?.hotkey) &&
+      !action.hotkeyDisplayOnly &&
       action.kind !== 'main' &&
       action.kind !== 'toggle' &&
       !action.href &&

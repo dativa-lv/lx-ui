@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, provide } from 'vue';
+import { computed, ref, watch, provide, inject } from 'vue';
 import { lxDefineAsyncComponent } from '@/utils/dynamicImportUtils';
 import { useWindowSize, onClickOutside } from '@vueuse/core';
 import LxButton from '@/components/Button.vue';
@@ -318,6 +318,8 @@ function navClick(id) {
     emits('nav-toggle', true);
   }
 }
+
+const navItemHotkey = inject('lxNavItemHotkey', () => null);
 
 // navItems are provided by consuming apps and historically don't always carry an id,
 // so a fallback is generated (and cached per item) to avoid duplicate DOM ids.
@@ -840,6 +842,8 @@ onClickOutside(navPanel, toggleNavBar);
             :id="getNavItemDomId(item)"
             :label="item.label"
             :href="item.to"
+            :hotkey="navItemHotkey(item)"
+            hotkeyDisplayOnly
             @click="navClick(item?.id)"
           />
         </li>
@@ -855,6 +859,8 @@ onClickOutside(navPanel, toggleNavBar);
           :id="getNavItemDomId(item)"
           :label="item.label"
           :href="item.to"
+          :hotkey="navItemHotkey(item)"
+          hotkeyDisplayOnly
           @click="navClick(item?.id)"
         />
       </li>

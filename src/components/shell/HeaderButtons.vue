@@ -110,7 +110,7 @@ const textsDefault = {
   transparency: 'Caurspīdīgums',
   touchMode: 'Skārienvadība',
   hotkeys: 'Īsinājumtaustiņi',
-  hotkeysList: 'Īsinājumtaustiņu saraksts',
+  hotkeysList: 'Skatīt īsinājumtaustiņus',
   customizeSettings: 'Pielāgot iestatījumus',
   accessibilityTools: 'Piekļūstamības rīki',
   reduceMotionOff: 'Nē',
@@ -915,7 +915,9 @@ const themeDisplayItems = computed(() => {
           {
             id: 'hotkeyList',
             name: displayTexts.value.hotkeysList,
-            icon: 'list-bulleted',
+            icon: 'hotkey',
+            hotkey: 'hotkeyList',
+            hotkeyDisplayOnly: true, // LxShell runs it
             groupId: 'customizeSettings',
           },
         ]
@@ -924,6 +926,8 @@ const themeDisplayItems = computed(() => {
       id: 'customizeSettings',
       name: displayTexts.value.customizeSettings,
       icon: 'open',
+      hotkey: 'accessibilitySettings',
+      hotkeyDisplayOnly: true, // LxShell runs it
       groupId: 'customizeSettings',
     }
   );
@@ -955,8 +959,10 @@ function themeDropdownClicked(id, value) {
   } else if (id === 'hotkeys') {
     hotkeys.enabled.value = value;
   } else if (id === 'hotkeyList') {
+    themeMenu.value?.closeMenu();
     openHotkeyList?.();
   } else if (id === 'customizeSettings') {
+    themeMenu.value?.closeMenu();
     emits('settingsClick');
   } else {
     themeChange(value);
@@ -1094,6 +1100,8 @@ const loginButtonKind = computed(() => {
         :label="helpLabel || displayTexts.helpTitle"
         :variant="mode === 'cover' || mode === 'cover-digives-lite' ? 'default' : buttonVariant"
         :disabled="headerNavDisable"
+        hotkey="help"
+        hotkeyDisplayOnly
         @click="helpClicked"
       />
     </div>
@@ -1195,6 +1203,8 @@ const loginButtonKind = computed(() => {
           :ariaLabel="ariaLabel"
           :disabled="headerNavDisable"
           :tabindex="-1"
+          hotkey="alerts"
+          hotkeyDisplayOnly
         />
 
         <template v-if="clickSafeAlerts" v-slot:clickSafePanel>
@@ -1277,6 +1287,8 @@ const loginButtonKind = computed(() => {
         :badgeType="alertLevelToBadgeType"
         :badge-title="displayTexts.alertsTitle"
         :ariaLabel="ariaLabel"
+        hotkey="alerts"
+        hotkeyDisplayOnly
         @click="alertsClicked"
       />
     </div>

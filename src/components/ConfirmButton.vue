@@ -36,6 +36,8 @@ const props = defineProps({
   active: { type: Boolean, default: false },
   tabindex: { type: [Number, String], default: 0 },
   customClass: { type: String, default: '' },
+  hotkey: { type: [String, Object], default: null },
+  hotkeyDisplayOnly: { type: Boolean, default: false },
   dialogKind: {
     type: String,
     default: 'warning',
@@ -239,6 +241,8 @@ defineExpose({
     :badgeTitle="badgeTitle"
     :active="active"
     :tabindex="tabindex"
+    :hotkey="hotkey"
+    :hotkeyDisplayOnly="hotkeyDisplayOnly"
     :customClass="holdClass"
     :style="holdStyle"
     :texts="{ badgeTypes: displayTexts.badgeTypes }"

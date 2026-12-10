@@ -113,7 +113,7 @@ const blocks = [
   },
   {
     id: 'hotkeys',
-    icon: 'tools',
+    icon: 'hotkey',
     label: 'hotkeysTitle',
     description: 'hotkeysDescription',
     section: 'interactions',

@@ -318,13 +318,26 @@
 
 .lx-hotkey-list .lx-hotkey-list-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-1000);
 }
 
+/* LxAccessibilitySettings spaces its headings, which would push the group label up */
+.lx-hotkey-list .lx-expander .heading-4 {
+  margin-bottom: var(--space-0);
+}
+
 .lx-hotkey-list .lx-hotkey-list-label {
   font-weight: var(--font-weight-bold);
+}
+
+.lx-hotkey-list .lx-hotkey-list-keys {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-0250);
 }
 
 .lx-hotkey-list .lx-key-tip {

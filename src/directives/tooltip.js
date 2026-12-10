@@ -3,7 +3,7 @@
 import useLx from '@/hooks/useLx';
 import { logWarn } from '@/utils/devUtils';
 import { safeMatchMedia } from '@/utils/accessibilityUtils';
-import { formatHotkey, getHotkeyLabels } from '@/utils/hotkeyUtils';
+import { formatHotkey, getHotkeyLabels, resolveHotkeyKeys } from '@/utils/hotkeyUtils';
 
 // v-tooltip: hover tooltip that does not wrap its trigger. Single source of the tooltip markup –
 // LxTooltip (src/components/Tooltip.vue) renders through it too.
@@ -70,7 +70,7 @@ function normalizeValue(value) {
   return {
     text: text.trim() ? text : '',
     keyLabels,
-    keyText: keyLabels.length ? formatHotkey(hotkey) : '',
+    keyText: keyLabels.length ? formatHotkey(resolveHotkeyKeys(hotkey)) : '',
     suppressed,
     onToggle,
   };

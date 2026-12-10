@@ -55,6 +55,7 @@ const props = defineProps({
   openInNewTab: { type: Boolean, default: false },
   texts: { type: Object, default: () => ({}) },
   hotkey: { type: [String, Object], default: null }, // hotkey name or custom { name, keys }
+  hotkeyDisplayOnly: { type: Boolean, default: false }, // shows the key tip, something else runs it
 });
 
 const textsDefault = {
@@ -207,7 +208,9 @@ function getElement() {
 }
 
 // LxDropDownMenu runs menu item hotkeys
-const ownHotkey = computed(() => (props.kind === 'menuitem' ? null : props.hotkey));
+const ownHotkey = computed(() =>
+  props.kind === 'menuitem' || props.hotkeyDisplayOnly ? null : props.hotkey
+);
 const ownHotkeyName = computed(() =>
   typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name
 );

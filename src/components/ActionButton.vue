@@ -40,6 +40,7 @@ const actionProps = computed(() => {
     href: action.href,
     customClass: action.customClass,
     hotkey: action.hotkey,
+    hotkeyDisplayOnly: action.hotkeyDisplayOnly,
   };
   props.omit.forEach((key) => delete res[key]);
   return res;
