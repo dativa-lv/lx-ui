@@ -526,7 +526,7 @@
   --button-tertiary-width: 100%;
 }
 
-.lx-layout-digimaks .lx-settings-menu > .lx-form-grid > .lx-main > .lx-form-section {
+.lx-layout-digimaks .lx-settings-menu .lx-form-grid-content > .lx-main > .lx-form-section {
   padding: var(--space-0);
   padding-top: var(--space-1000);
   gap: var(--space-0250);

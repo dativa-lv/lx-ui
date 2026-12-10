@@ -599,6 +599,18 @@ function getActionGroupLabel(groupId) {
   return group?.name || group?.label || null;
 }
 
+const isIndexInMenu = computed(
+  () => props.indexType === 'default' && props.index?.length > 0 && width.value <= 800
+);
+
+function getAdditionalGroupLabel(groupName, groupIndex) {
+  const label = getActionGroupLabel(groupName);
+  if (label) {
+    return label;
+  }
+  return isIndexInMenu.value && groupIndex === 0 ? displayTexts.value.additionalActions : null;
+}
+
 const additionalButtonsGrouped = computed(() =>
   additionalButtons.value.reduce((acc, action) => {
     if (action?.groupId) {
@@ -640,8 +652,6 @@ const additionalMenuButtonDisabled = computed(
     allAdditionalButtonsDisabled.value &&
     !(props.indexType === 'default' && props.index?.length > 0)
 );
-
-const sectionLocations = ref({});
 
 const visibilities = ref({});
 
@@ -979,6 +989,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
     class="lx-form-grid"
     :role="role"
     :class="[
+      { 'lx-form-grid-compact': kind === 'compact' },
       { 'lx-form-grid-stripped': kind === 'stripped' },
       { 'lx-region-component': !isInsideRegionContainer },
       { 'lx-header-scrolled': isHeaderScrolled },
@@ -986,7 +997,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
       { 'lx-form-with-tabs-steps': props.indexType === 'tabs' || props.indexType === 'wizard' },
     ]"
     ref="form"
-    :aria-labelledby="showHeader && kind !== 'stripped' ? `${id}-header` : null"
+    :aria-labelledby="showHeader && kind !== 'stripped' && slots.header ? `${id}-header` : null"
     :style="`${topOutOfBounds}; ${bottomOutOfBounds}`"
   >
     <LxSkipLink
@@ -1004,16 +1015,17 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
       aria-label="navigation block"
       ref="indexDefault"
     >
-      <ul>
+      <ul class="lx-index-container">
         <li
           v-for="i in modifiedIndexRef"
           :key="i.id"
           :data-id="i.id"
           ref="indexItems"
+          class="lx-index-item-wrapper"
           :class="[{ 'lx-selected': findIfSectionSelected(i.id) }]"
         >
           <div
-            class="index-text"
+            class="lx-index-item"
             :class="{ 'lx-invalid': i?.invalid }"
             role="button"
             tabindex="0"
@@ -1022,9 +1034,8 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
             @click="scrollTo(i.id)"
             v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
           >
-            {{ sectionLocations[`${props.id}-${i.id}`] }}
-            <p>{{ i.name }}</p>
-            <LxIcon value="invalid" v-if="i?.invalid" />
+            <span class="lx-index-label">{{ i.name }}</span>
+            <LxIcon value="invalid" customClass="lx-index-icon" v-if="i?.invalid" />
           </div>
         </li>
       </ul>
@@ -1035,16 +1046,17 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
       class="lx-index lx-index-small"
       aria-label="navigation block"
     >
-      <ul>
+      <ul class="lx-index-container">
         <li
           v-for="(i, index) in modifiedIndexRef"
           :key="i.id"
           :data-id="i.id"
           ref="indexItems"
+          class="lx-index-item-wrapper"
           :class="[{ 'lx-selected': findIfSectionSelected(i.id) }]"
         >
           <div
-            class="index-text"
+            class="lx-index-item"
             :class="{ 'lx-invalid': i?.invalid }"
             v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
             role="button"
@@ -1053,412 +1065,427 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
             @keydown.space.prevent="scrollTo(i.id)"
             @click="scrollTo(i.id)"
           >
-            <div class="inner-text">
-              {{ sectionLocations[`${props.id}-${i.id}`] }}
-
-              {{ index + 1 }}
-              <span class="index-hide-collapsed">&nbsp;{{ i.name }} </span>
-            </div>
-            <LxIcon value="invalid" v-if="i?.invalid" />
+            <div class="lx-index-item-number">{{ index + 1 }}</div>
+            <span class="lx-index-label lx-index-collapsable-label">{{ i.name }}</span>
+            <LxIcon value="invalid" customClass="lx-index-icon" v-if="i?.invalid" />
           </div>
         </li>
       </ul>
     </aside>
 
-    <header
-      ref="formHeader"
-      class="lx-form-grid-header"
-      :class="[
-        { 'lx-form-grid-header-sticky lx-shadow-bottom': stickyHeader },
-        { 'lx-simple': slots.preHeader === undefined },
-        { 'lx-form-with-aside': props.indexType === 'default' && index?.length > 0 },
-      ]"
-      v-if="showHeader && kind !== 'stripped'"
-    >
-      <div class="lx-group pre-header-group">
-        <LxInfoWrapper
-          v-if="hasPreHeaderInfoSlot"
-          :id="`${id}-pre-header-info`"
-          placement="bottom-start"
-        >
-          <div class="lx-toolbar-chip">
-            <slot name="preHeader" />
-          </div>
-          <template #panel>
-            <slot name="preHeaderInfo" />
-          </template>
-        </LxInfoWrapper>
-
-        <div class="lx-toolbar-chip" v-else>
-          <slot name="preHeader" />
-        </div>
-      </div>
-
-      <div class="lx-group lx-primary">
-        <div class="lx-toolbar-chip" :id="`${id}-header`" role="heading" aria-level="2">
-          <slot name="header" />
-        </div>
-      </div>
-
-      <div class="lx-group post-header-group">
-        <LxInfoWrapper
-          v-if="hasPostHeaderInfoSlot"
-          :id="`${id}-post-header-info`"
-          placement="bottom-end"
-        >
-          <div class="lx-toolbar-chip">
-            <slot name="postHeader" />
-          </div>
-          <template #panel>
-            <slot name="postHeaderInfo" />
-          </template>
-        </LxInfoWrapper>
-
-        <div class="lx-toolbar-chip" v-else>
-          <slot name="postHeader" />
-        </div>
-      </div>
-
-      <div class="responsive-overflow-header">
-        <div class="overflow-icon-container">
-          <LxInfoWrapper v-if="slots.preHeader || slots.postHeader">
-            <LxIcon value="info" />
+    <div class="lx-form-grid-content">
+      <header
+        ref="formHeader"
+        class="lx-form-grid-header"
+        :class="[
+          { 'lx-form-grid-header-sticky lx-shadow-bottom': stickyHeader },
+          { 'lx-simple': slots.preHeader === undefined },
+          { 'lx-form-with-aside': props.indexType === 'default' && index?.length > 0 },
+        ]"
+        v-if="showHeader && kind !== 'stripped'"
+      >
+        <div class="lx-group pre-header-group" v-if="slots.preHeader">
+          <LxInfoWrapper
+            v-if="hasPreHeaderInfoSlot"
+            :id="`${id}-pre-header-info`"
+            placement="bottom-start"
+          >
+            <div class="lx-toolbar-chip">
+              <slot name="preHeader" />
+            </div>
             <template #panel>
-              <div class="responsive-slot pre-header" v-if="slots.preHeader">
-                <slot name="preHeader" />
-              </div>
-              <div class="responsive-slot pre-header-info" v-if="slots.preHeaderInfo">
-                <slot name="preHeaderInfo" />
-              </div>
-              <div class="responsive-slot post-header" v-if="slots.postHeader">
-                <slot name="postHeader" />
-              </div>
-              <div class="responsive-slot post-header-info" v-if="slots.postHeaderInfo">
-                <slot name="postHeaderInfo" />
-              </div>
+              <slot name="preHeaderInfo" />
             </template>
           </LxInfoWrapper>
+
+          <div class="lx-toolbar-chip" v-else>
+            <slot name="preHeader" />
+          </div>
         </div>
-      </div>
 
-      <div class="lx-group lx-single-header-button" v-if="additionalButtons?.length === 1">
-        <LxActionButton
-          v-for="button in additionalButtons"
-          :key="button.id"
-          :action="button"
-          :id="`${id}-action-${button.id}`"
-          kind="ghost"
-          variant="icon-only"
-          @click="clickHandler(button.id)"
-        />
-      </div>
+        <div class="lx-group lx-primary" v-if="slots.header">
+          <div class="lx-toolbar-chip" :id="`${id}-header`" role="heading" aria-level="2">
+            <slot name="header" />
+          </div>
+        </div>
 
-      <div
-        class="lx-group"
-        :class="[
-          {
-            'lx-multiple-header-button':
-              props.indexType === 'default' && additionalButtons?.length === 1,
-          },
-        ]"
-        v-if="
-          additionalButtons?.length > 1 ||
-          (additionalButtons?.length === 1 && props.indexType === 'default' && index?.length > 0)
-        "
-      >
-        <LxDropDownMenu :id="`${id}-header-actions-menu`">
-          <LxButton
-            :id="`${id}-header-actions-button`"
-            icon="overflow-menu"
-            kind="ghost"
-            variant="icon-only"
-            tabindex="-1"
-            customClass="additional-button-icon"
-            :label="displayTexts?.otherActions"
-            :disabled="allAdditionalButtonsDisabled"
-          />
-          <LxButton
-            :id="`${id}-header-menu-button`"
-            :icon="index?.length > 0 && props.indexType === 'default' ? 'menu' : 'overflow-menu'"
-            kind="ghost"
-            variant="icon-only"
-            :label="displayTexts.overflowMenu"
-            customClass="additional-button-icon-menu"
-            :disabled="additionalMenuButtonDisabled"
-          />
-          <template #panel>
-            <p
-              class="lx-description additional-buttons-label"
-              v-if="index?.length > 0 && props.indexType === 'default'"
-            >
-              {{ displayTexts.additionalActions }}
-            </p>
-
-            <div
-              v-for="(group, groupName) in additionalButtonsGrouped"
-              :key="groupName"
-              class="lx-button-set lx-dropdown-menu-group lx-dropdown-menu-no-panel"
-              :role="getActionGroupLabel(groupName) ? 'group' : null"
-              :aria-labelledby="getActionGroupLabel(groupName) ? `${id}-${groupName}-group` : null"
-            >
-              <div
-                v-if="getActionGroupLabel(groupName)"
-                :id="`${id}-${groupName}-group`"
-                class="lx-label"
-              >
-                {{ getActionGroupLabel(groupName) }}
-              </div>
-              <template v-for="button in group" :key="button?.id">
-                <LxActionButton
-                  :action="button"
-                  :omit="['variant']"
-                  :id="`${id}-action-${button.id}`"
-                  kind="ghost"
-                  @click="clickHandler(button.id)"
-                />
-              </template>
+        <div class="lx-group post-header-group" v-if="slots.postHeader">
+          <LxInfoWrapper
+            v-if="hasPostHeaderInfoSlot"
+            :id="`${id}-post-header-info`"
+            placement="bottom-end"
+          >
+            <div class="lx-toolbar-chip">
+              <slot name="postHeader" />
             </div>
+            <template #panel>
+              <slot name="postHeaderInfo" />
+            </template>
+          </LxInfoWrapper>
 
-            <div
-              class="responsive-default-index-button"
-              v-if="props.indexType === 'default' && index?.length > 0"
-            >
-              <hr />
-              <p class="lx-description additional-buttons-label">
-                {{ displayTexts.tableOfContents }}
-              </p>
-              <div class="lx-button-set">
+          <div class="lx-toolbar-chip" v-else>
+            <slot name="postHeader" />
+          </div>
+        </div>
+
+        <div class="responsive-overflow-header" v-if="slots.preHeader || slots.postHeader">
+          <div class="overflow-icon-container">
+            <LxInfoWrapper v-if="slots.preHeader || slots.postHeader">
+              <LxIcon value="info" />
+              <template #panel>
+                <div class="responsive-slot pre-header" v-if="slots.preHeader">
+                  <slot name="preHeader" />
+                </div>
+                <div class="responsive-slot pre-header-info" v-if="slots.preHeaderInfo">
+                  <slot name="preHeaderInfo" />
+                </div>
+                <div class="responsive-slot post-header" v-if="slots.postHeader">
+                  <slot name="postHeader" />
+                </div>
+                <div class="responsive-slot post-header-info" v-if="slots.postHeaderInfo">
+                  <slot name="postHeaderInfo" />
+                </div>
+              </template>
+            </LxInfoWrapper>
+          </div>
+        </div>
+
+        <div
+          class="lx-form-header-actions"
+          v-if="
+            slots.headerAdditional ||
+            additionalButtons?.length > 0 ||
+            (props.indexType === 'default' && index?.length > 0)
+          "
+        >
+          <div class="lx-group lx-single-header-button" v-if="additionalButtons?.length === 1">
+            <LxActionButton
+              v-for="button in additionalButtons"
+              :key="button.id"
+              :action="button"
+              :id="`${id}-action-${button.id}`"
+              kind="ghost"
+              variant="icon-only"
+              @click="clickHandler(button.id)"
+            />
+          </div>
+
+          <div
+            class="lx-group lx-additional-buttons"
+            :class="[
+              {
+                'lx-multiple-header-button':
+                  props.indexType === 'default' && additionalButtons?.length === 1,
+              },
+            ]"
+            v-if="
+              additionalButtons?.length > 1 ||
+              (additionalButtons?.length === 1 &&
+                props.indexType === 'default' &&
+                index?.length > 0)
+            "
+          >
+            <LxDropDownMenu :id="`${id}-header-actions-menu`">
+              <LxButton
+                :id="`${id}-header-actions-button`"
+                icon="overflow-menu"
+                kind="ghost"
+                variant="icon-only"
+                tabindex="-1"
+                customClass="additional-button-icon"
+                :label="displayTexts?.otherActions"
+                :disabled="allAdditionalButtonsDisabled"
+              />
+              <LxButton
+                :id="`${id}-header-menu-button`"
+                :icon="
+                  index?.length > 0 && props.indexType === 'default' ? 'menu' : 'overflow-menu'
+                "
+                kind="ghost"
+                variant="icon-only"
+                :label="displayTexts.overflowMenu"
+                customClass="additional-button-icon-menu"
+                :disabled="additionalMenuButtonDisabled"
+              />
+              <template #panel>
                 <div
-                  v-for="i in modifiedIndexRef"
-                  class="additional-index-button lx-button lx-button-ghost"
-                  :key="i.id"
-                  ref="indexItems"
-                  :class="[
-                    { 'lx-active': findIfSectionSelected(i.id) },
-                    { 'lx-invalid': i?.invalid },
-                  ]"
-                  v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
-                  tabindex="0"
-                  role="button"
-                  @keyup.enter="scrollTo(i.id)"
-                  @keyup.space="scrollTo(i.id)"
-                  @click="scrollTo(i.id)"
+                  v-for="(group, groupName, groupIndex) in additionalButtonsGrouped"
+                  :key="groupName"
+                  class="lx-button-set lx-dropdown-menu-group lx-dropdown-menu-no-panel"
+                  :role="getAdditionalGroupLabel(groupName, groupIndex) ? 'group' : null"
+                  :aria-labelledby="
+                    getAdditionalGroupLabel(groupName, groupIndex)
+                      ? `${id}-${groupName}-group`
+                      : null
+                  "
                 >
-                  <div class="lx-button-content-wrapper">
-                    <span class="lx-button-content">{{ i.name }}</span>
-                    <LxIcon value="invalid" v-if="i.invalid" />
+                  <div
+                    v-if="getAdditionalGroupLabel(groupName, groupIndex)"
+                    :id="`${id}-${groupName}-group`"
+                    class="lx-label"
+                  >
+                    {{ getAdditionalGroupLabel(groupName, groupIndex) }}
+                  </div>
+                  <template v-for="button in group" :key="button?.id">
+                    <LxActionButton
+                      :action="button"
+                      :omit="['variant']"
+                      :id="`${id}-action-${button.id}`"
+                      kind="ghost"
+                      @click="clickHandler(button.id)"
+                    />
+                  </template>
+                </div>
+
+                <div
+                  v-if="isIndexInMenu"
+                  class="lx-button-set lx-dropdown-menu-group lx-dropdown-menu-no-panel"
+                  role="group"
+                  :aria-labelledby="`${id}-table-of-contents-group`"
+                >
+                  <div :id="`${id}-table-of-contents-group`" class="lx-label">
+                    {{ displayTexts.tableOfContents }}
+                  </div>
+                  <div
+                    v-for="i in modifiedIndexRef"
+                    class="additional-index-button lx-button lx-button-ghost"
+                    :key="i.id"
+                    ref="indexItems"
+                    :class="[
+                      { 'lx-active': findIfSectionSelected(i.id) },
+                      { 'lx-invalid': i?.invalid },
+                    ]"
+                    v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
+                    tabindex="0"
+                    role="button"
+                    @keyup.enter="scrollTo(i.id)"
+                    @keyup.space="scrollTo(i.id)"
+                    @click="scrollTo(i.id)"
+                  >
+                    <div class="lx-button-content-wrapper">
+                      <span class="lx-button-content">{{ i.name }}</span>
+                      <LxIcon value="invalid" v-if="i.invalid" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </template>
-        </LxDropDownMenu>
-      </div>
+              </template>
+            </LxDropDownMenu>
+          </div>
 
-      <div class="lx-group lx-single-header-button" data-container="form-header-additional-slot">
-        <slot name="headerAdditional" />
-      </div>
+          <div
+            class="lx-group lx-single-header-button"
+            data-container="form-header-additional-slot"
+            v-if="slots.headerAdditional"
+          >
+            <slot name="headerAdditional" />
+          </div>
+
+          <div
+            class="responsive-default-index-button"
+            v-if="
+              additionalButtons?.length === 0 && props.indexType === 'default' && index?.length > 0
+            "
+          >
+            <LxDropDownMenu :id="`${id}-index-menu`">
+              <LxButton
+                :id="`${id}-index-menu-button`"
+                icon="menu"
+                kind="ghost"
+                variant="icon-only"
+                tabindex="-1"
+                :label="displayTexts.overflowMenu"
+              />
+              <template #panel>
+                <div class="lx-button-set">
+                  <div
+                    v-for="i in modifiedIndexRef"
+                    :id="`${id}-action-${i.id}`"
+                    :key="i.id"
+                    class="additional-index-button lx-button lx-button-ghost"
+                    ref="indexItems"
+                    :class="[
+                      { 'lx-active': findIfSectionSelected(i.id) },
+                      { 'lx-invalid': i?.invalid },
+                    ]"
+                    v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
+                    tabindex="0"
+                    role="button"
+                    @keyup.enter="scrollTo(i.id)"
+                    @keyup.space="scrollTo(i.id)"
+                    @click="scrollTo(i.id)"
+                  >
+                    <div class="lx-button-content-wrapper">
+                      <span class="lx-button-content">{{ i.name }}</span>
+                      <LxIcon value="invalid" v-if="i.invalid" />
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </LxDropDownMenu>
+          </div>
+        </div>
+      </header>
+
+      <LxTabControl
+        v-if="props.indexType === 'tabs' && index?.length > 0"
+        ref="tabControl"
+        :id="`${id}-tab-control`"
+        v-model="tabModel"
+        :items="itemsCopy"
+        :kind="indexHasIcons ? 'combo' : 'default'"
+        :texts="displayTexts"
+        @actionClick="clickHandler"
+      >
+        <template #body>
+          <div
+            class="lx-main"
+            :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
+          >
+            <LxSection
+              id="default"
+              :columnCount="columnCount"
+              :builderOptions="{
+                schemaPath: builderOptions?.defaultSectionSchemaPath
+                  ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
+                  : builderOptions?.schemaPath,
+                componentStack: builderOptions?.componentStack,
+                useRegistry: builderOptions?.useRegistry,
+              }"
+            >
+              <slot />
+            </LxSection>
+            <slot name="sections" />
+          </div>
+        </template>
+      </LxTabControl>
+
+      <LxWizard
+        ref="wizard"
+        :id="`${id}-wizard`"
+        v-model="wizardModel"
+        :items="itemsCopy"
+        :texts="{ printStepLabel: displayTexts.printStepLabel }"
+        @update:modelValue="hideAll"
+        v-else-if="props.indexType === 'wizard' && index?.length > 0"
+      >
+        <template #body>
+          <div
+            class="lx-main"
+            :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
+          >
+            <LxSection
+              id="default"
+              :columnCount="columnCount"
+              :builderOptions="{
+                schemaPath: builderOptions?.defaultSectionSchemaPath
+                  ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
+                  : builderOptions?.schemaPath,
+                componentStack: builderOptions?.componentStack,
+                useRegistry: builderOptions?.useRegistry,
+              }"
+            >
+              <slot />
+            </LxSection>
+            <slot name="sections" />
+          </div>
+        </template>
+      </LxWizard>
 
       <div
-        class="responsive-default-index-button"
-        v-if="additionalButtons?.length === 0 && props.indexType === 'default' && index?.length > 0"
+        class="lx-main"
+        v-else
+        :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
       >
-        <LxDropDownMenu :id="`${id}-index-menu`">
-          <LxButton
-            :id="`${id}-index-menu-button`"
-            icon="menu"
-            kind="ghost"
-            variant="icon-only"
-            tabindex="-1"
-            :label="displayTexts.overflowMenu"
-          />
-          <template #panel>
-            <div class="lx-button-set">
-              <div
-                v-for="i in modifiedIndexRef"
-                :id="`${id}-action-${i.id}`"
-                :key="i.id"
-                class="additional-index-button lx-button lx-button-ghost"
-                ref="indexItems"
-                :class="[
-                  { 'lx-active': findIfSectionSelected(i.id) },
-                  { 'lx-invalid': i?.invalid },
-                ]"
-                v-tooltip="i.invalid ? clampText(i.invalidationMessage) : ''"
-                tabindex="0"
-                role="button"
-                @keyup.enter="scrollTo(i.id)"
-                @keyup.space="scrollTo(i.id)"
-                @click="scrollTo(i.id)"
-              >
-                <div class="lx-button-content-wrapper">
-                  <span class="lx-button-content">{{ i.name }}</span>
-                  <LxIcon value="invalid" v-if="i.invalid" />
-                </div>
-              </div>
-            </div>
-          </template>
-        </LxDropDownMenu>
+        <LxSection
+          id="default"
+          :columnCount="columnCount"
+          :builderOptions="{
+            schemaPath: builderOptions?.defaultSectionSchemaPath
+              ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
+              : builderOptions?.schemaPath,
+            componentStack: builderOptions?.componentStack,
+            useRegistry: builderOptions?.useRegistry && builderOptions?.defaultSectionSchemaPath,
+          }"
+        >
+          <slot />
+        </LxSection>
+        <slot name="sections" />
       </div>
-    </header>
 
-    <LxTabControl
-      v-if="props.indexType === 'tabs' && index?.length > 0"
-      ref="tabControl"
-      :id="`${id}-tab-control`"
-      v-model="tabModel"
-      :items="itemsCopy"
-      :kind="indexHasIcons ? 'combo' : 'default'"
-      :texts="displayTexts"
-      @actionClick="clickHandler"
-    >
-      <template #body>
-        <div
-          class="lx-main"
-          :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
-        >
-          <LxSection
-            id="default"
-            :columnCount="columnCount"
-            :builderOptions="{
-              schemaPath: builderOptions?.defaultSectionSchemaPath
-                ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
-                : builderOptions?.schemaPath,
-              componentStack: builderOptions?.componentStack,
-              useRegistry: builderOptions?.useRegistry,
-            }"
-          >
-            <slot />
-          </LxSection>
-          <slot name="sections" />
-        </div>
-      </template>
-    </LxTabControl>
-
-    <LxWizard
-      ref="wizard"
-      :id="`${id}-wizard`"
-      v-model="wizardModel"
-      :items="itemsCopy"
-      :texts="{ printStepLabel: displayTexts.printStepLabel }"
-      @update:modelValue="hideAll"
-      v-else-if="props.indexType === 'wizard' && index?.length > 0"
-    >
-      <template #body>
-        <div
-          class="lx-main"
-          :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
-        >
-          <LxSection
-            id="default"
-            :columnCount="columnCount"
-            :builderOptions="{
-              schemaPath: builderOptions?.defaultSectionSchemaPath
-                ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
-                : builderOptions?.schemaPath,
-              componentStack: builderOptions?.componentStack,
-              useRegistry: builderOptions?.useRegistry,
-            }"
-          >
-            <slot />
-          </LxSection>
-          <slot name="sections" />
-        </div>
-      </template>
-    </LxWizard>
-
-    <div
-      class="lx-main"
-      v-else
-      :class="[{ 'lx-compact-sections': kind === 'compact' || kind === 'stripped' }]"
-    >
-      <LxSection
-        id="default"
-        :columnCount="columnCount"
-        :builderOptions="{
-          schemaPath: builderOptions?.defaultSectionSchemaPath
-            ? `${builderOptions?.schemaPath}.${builderOptions?.defaultSectionSchemaPath}`
-            : builderOptions?.schemaPath,
-          componentStack: builderOptions?.componentStack,
-          useRegistry: builderOptions?.useRegistry && builderOptions?.defaultSectionSchemaPath,
-        }"
+      <footer
+        class="lx-form-grid-footer"
+        :class="[
+          { 'lx-form-grid-footer-sticky lx-shadow-top': stickyFooter },
+          { 'crowded-primary-buttons': primaryButtons?.length > 1 },
+          { 'crowded-not-primary-buttons': notPrimaryButtonCount > 2 },
+        ]"
+        v-if="showFooter && kind !== 'stripped'"
+        ref="formFooter"
       >
-        <slot />
-      </LxSection>
-      <slot name="sections" />
-    </div>
-
-    <footer
-      class="lx-form-grid-footer"
-      :class="[
-        { 'lx-form-grid-footer-sticky lx-shadow-top': stickyFooter },
-        { 'crowded-primary-buttons': primaryButtons?.length > 1 },
-        { 'crowded-not-primary-buttons': notPrimaryButtonCount > 2 },
-      ]"
-      v-if="showFooter && kind !== 'stripped'"
-      ref="formFooter"
-    >
-      <div class="lx-group lx-buttons">
-        <LxActionButton
-          v-for="button in primaryButtons"
-          :key="button.id"
-          :action="button"
-          :omit="['variant']"
-          :id="`${id}-action-${button.id}`"
-          kind="primary"
-          @click="clickHandler(button.id)"
-        />
-
-        <LxDropDownMenu
-          :id="`${id}-footer-overflow-menu`"
-          custom-class="responsive-overflow"
-          v-if="notPrimaryButtonCount > 1"
-          :actionDefinitions="combinedFooterActions"
-          :actionGroupDefinitions="actionGroupDefinitions"
-          @actionClick="(id) => clickHandler(id)"
+        <div
+          class="lx-group lx-buttons"
+          v-if="primaryButtons?.length || secondaryButtons?.length || notPrimaryButtonCount > 1"
         >
-          <LxButton
-            :id="`${id}-footer-overflow-button`"
+          <LxActionButton
+            v-for="button in primaryButtons"
+            :key="button.id"
+            :action="button"
+            :omit="['variant']"
+            :id="`${id}-action-${button.id}`"
+            kind="primary"
+            @click="clickHandler(button.id)"
+          />
+
+          <LxDropDownMenu
+            custom-class="responsive-overflow"
+            v-if="notPrimaryButtonCount > 1"
+            :actionDefinitions="combinedFooterActions"
+            :actionGroupDefinitions="actionGroupDefinitions"
+            @actionClick="(id) => clickHandler(id)"
+          >
+            <LxButton
+              :id="`${id}-footer-overflow-button`"
+              kind="secondary"
+              icon="overflow-menu"
+              :label="displayTexts?.otherActions"
+              tabindex="-1"
+              :disabled="allNotPrimaryButtonsDisabled"
+            />
+          </LxDropDownMenu>
+
+          <LxActionButton
+            v-for="button in secondaryButtons"
+            :key="button.id"
+            :action="button"
+            :omit="['variant']"
+            :id="`${id}-action-${button.id}`"
             kind="secondary"
-            icon="overflow-menu"
-            :label="displayTexts?.otherActions"
-            tabindex="-1"
-            :disabled="allNotPrimaryButtonsDisabled"
+            :customClass="
+              notPrimaryButtonCount === 1 ? 'only-responsive-button' : 'responsive-button'
+            "
+            @click="clickHandler(button.id)"
           />
-        </LxDropDownMenu>
+        </div>
 
-        <LxActionButton
-          v-for="button in secondaryButtons"
-          :key="button.id"
-          :action="button"
-          :omit="['variant']"
-          :id="`${id}-action-${button.id}`"
-          kind="secondary"
-          :customClass="
-            notPrimaryButtonCount === 1 ? 'only-responsive-button' : 'responsive-button'
-          "
-          @click="clickHandler(button.id)"
-        />
-      </div>
+        <div class="lx-group lx-footer-slot" v-if="$slots.footer">
+          <slot name="footer" />
+        </div>
 
-      <div :class="$slots.footer ? 'lx-group lx-footer-slot' : 'lx-group'">
-        <slot name="footer" />
-      </div>
-
-      <div class="lx-group lx-responsive-l">
-        <LxActionButton
-          v-for="button in tertiaryButtons"
-          :key="button.id"
-          :action="button"
-          :omit="['variant']"
-          :id="`${id}-action-${button.id}`"
-          :customClass="
-            notPrimaryButtonCount === 1 ? 'only-responsive-button' : 'responsive-button'
-          "
-          kind="tertiary"
-          @click="clickHandler(button.id)"
-        />
-      </div>
-    </footer>
+        <div class="lx-group lx-responsive-l" v-if="tertiaryButtons?.length">
+          <LxActionButton
+            v-for="button in tertiaryButtons"
+            :key="button.id"
+            :action="button"
+            :omit="['variant']"
+            :id="`${id}-action-${button.id}`"
+            :customClass="
+              notPrimaryButtonCount === 1 ? 'only-responsive-button' : 'responsive-button'
+            "
+            kind="tertiary"
+            @click="clickHandler(button.id)"
+          />
+        </div>
+      </footer>
+    </div>
   </article>
 </template>

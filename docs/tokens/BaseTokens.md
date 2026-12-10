@@ -51,6 +51,7 @@
 | `--space-1000` | 1rem          |
 | `--space-1250` | 1.25rem       |
 | `--space-1500` | 1.5rem        |
+| `--space-1750` | 1.75rem       |
 | `--space-2000` | 2rem          |
 | `--space-2500` | 2.5rem        |
 | `--space-3000` | 3rem          |

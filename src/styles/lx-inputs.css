@@ -485,6 +485,29 @@
   text-transform: uppercase;
 }
 
+.lx-field-wrapper > .lx-data,
+.lx-value-picker-wrapper > .lx-data,
+.lx-value-picker-default-wrapper > .lx-data,
+.lx-value-picker-horizontal-wrapper > .lx-data,
+.lx-value-picker-tile-tag-container > .lx-data,
+.lx-duration-container > .lx-data,
+.lx-ratings > .lx-data,
+.lx-toggle-read-only .lx-toggle-text,
+.lx-vertical > .lx-data,
+.lx-horizontal > .lx-data,
+.lx-vertical > .lx-stack > .lx-data,
+.lx-horizontal > .lx-stack > .lx-data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-top: var(--space-0250);
+  padding-bottom: var(--space-0250);
+  color: var(--color-data);
+  font-weight: var(--font-weight-data);
+  line-height: 1.25em;
+}
+
 .lx-input-wrapper.lx-disabled .lx-markdown-text-area p,
 .lx-input-wrapper.lx-disabled .lx-markdown-text-area a,
 .lx-input-wrapper.lx-disabled .lx-input-text,
@@ -868,7 +891,7 @@
   background: var(--color-input-background);
 }
 
-.lx-form-grid > .lx-main .popper ul.lx-list li {
+.lx-form-grid-content > .lx-main .popper ul.lx-list li {
   background: var(--color-tooltip-background);
 }
 

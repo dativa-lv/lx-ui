@@ -503,7 +503,7 @@ onBeforeUnmount(() => {
           {{ description }}
         </div>
       </div>
-      <div v-if="actionDefinitionsResolved?.length > 0">
+      <div v-if="actionDefinitionsResolved?.length > 0" class="lx-section-action">
         <LxActionButton
           v-if="actionDefinitionsResolved?.length === 1"
           :action="actionDefinitionsResolved?.[0]"

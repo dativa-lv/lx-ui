@@ -146,6 +146,10 @@
   --color-popover-item-text-active: var(--contrast-background);
   --color-popover-item-icon-active: var(--contrast-background);
 
+  --color-form-index-item-text-selected: var(--color-highlight-foreground);
+  --color-form-index-item-background-selected: var(--color-highlight);
+  --color-form-index-item-border-selected: var(--color-highlight);
+
   --color-nav-item-text: var(--contrast-foreground);
   --color-nav-item-icon: var(--contrast-foreground);
   --color-nav-item-text-focus: var(--contrast-foreground);

@@ -380,7 +380,7 @@ describe('Layout state classes', () => {
 
   test('keeps lx-toolbar-hidden-under-header when root classes re-render', async () => {
     const form = document.createElement('div');
-    form.className = 'lx-form-grid';
+    form.className = 'lx-form-grid-content';
     const header = document.createElement('div');
     header.className = 'lx-form-grid-header-sticky';
     const host = document.createElement('div');

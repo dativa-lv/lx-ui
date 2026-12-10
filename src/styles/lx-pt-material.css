@@ -6,7 +6,7 @@
   --font-weight-extra-bold: 600;
 
   --native-sticky-shadow-display: none;
-  --sticky-row-size: 3rem;
+  --sticky-row-size: 3.5rem;
   --sticky-nav-row-size: 3rem;
 
   /* LxModal */
@@ -224,18 +224,34 @@
 
   /* LxForm */
   --form-border-radius: var(--border-radius-1500);
-  --form-footer-border-radius: var(--border-radius-1500);
-  --form-footer-button-min-width: 8rem;
-  --form-footer-divider-border: var(--border-width-1) solid var(--color-chrome);
-  --form-footer-divider-margin: var(--space-0);
-  --form-footer-padding: var(--space-1500);
   --form-header-border-radius: var(--border-radius-1500) var(--border-radius-2000) var(--border-radius-0) var(--border-radius-0);
   --form-header-divider-border: var(--border-width-1) solid var(--color-chrome);
   --form-header-divider-margin: var(--space-0);
-  --form-header-footer-divider-display: none;
+  --form-header-divider-display: none;
+  --form-header-padding-l: var(--space-0250);
+  --form-header-padding-s: var(--space-0250);
+  --form-compact-header-padding-l: var(--space-0250);
+  --form-compact-header-padding-s: var(--space-0250);
+  --form-header-leading-border-radius: var(--border-radius-full);
+  --form-header-trailing-border-radius: var(--border-radius-full);
+  --form-header-text-primary-padding-l: var(--space-0) var(--space-1500);
+  --form-footer-border-radius: var(--border-radius-1500);
+  --form-footer-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --form-footer-divider-margin: var(--space-0);
+  --form-footer-divider-display: none;
+  --form-footer-padding-l: var(--space-1500) var(--space-1750);
+  --form-footer-padding-s: var(--space-1000) var(--space-1250);
+  --form-compact-footer-padding-l: var(--space-1500);
+  --form-footer-button-primary-min-width: 8rem;
+  --form-footer-button-secondary-min-width: 8rem;
+  --form-footer-button-tertiary-min-width: 8rem;
   --form-section-divider-border: var(--border-width-1) solid var(--color-chrome);
   --form-section-divider-margin: var(--space-0) var(--space-1500);
-  --form-section-padding: var(--space-2000) var(--space-1500);
+  --form-section-padding-l: var(--space-2000) var(--space-1750) var(--space-3000);
+  --form-section-padding-s: var(--space-2000) var(--space-1250) var(--space-3000);
+  --form-compact-section-padding-l: var(--space-1000) var(--space-1750);
+  --form-compact-section-padding-s: var(--space-1000) var(--space-1250);
+  --form-index-item-border-radius-outer: var(--border-radius-0750);
 
   /* LxToolbar */
   --toolbar-box-shadow: var(--shadow-dropdown);

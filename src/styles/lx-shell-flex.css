@@ -760,8 +760,8 @@ code {
 
 .lx-card .lx-expander:not(.lx-modal .lx-expander) {
   border-top: var(--border-width-2) var(--color-chrome) solid;
-  margin-left: var(--padding-form-negative);
-  margin-right: var(--padding-form-negative);
+  margin-left: calc(var(--space-2000) * -1);
+  margin-right: calc(var(--space-2000) * -1);
 }
 
 .lx-card .lx-expander .lx-head {
@@ -776,8 +776,8 @@ code {
 }
 
 .lx-card .lx-button-set:not(.lx-modal .lx-button-set):not(.lx-dropdown-panel .lx-button-set) {
-  margin-left: var(--padding-form-negative) !important;
-  margin-right: var(--padding-form-negative) !important;
+  margin-left: calc(var(--space-2000) * -1) !important;
+  margin-right: calc(var(--space-2000) * -1) !important;
   padding-left: var(--space-2000);
   padding-right: var(--space-2000);
   width: var(--body-column-size) !important;
@@ -792,8 +792,8 @@ code {
 }
 
 .lx-toolbar.lx-wide-toolbar {
-  margin-left: var(--padding-form-negative);
-  margin-right: var(--padding-form-negative);
+  margin-left: calc(var(--space-2000) * -1);
+  margin-right: calc(var(--space-2000) * -1);
 }
 
 .lx-toolbar .lx-toolbar-chip.lx-secondary,

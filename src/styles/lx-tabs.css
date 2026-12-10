@@ -49,7 +49,7 @@
   top: calc(var(--sticky-row-size) - var(--lx-modal-top-padding, 0rem));
 }
 
-.lx-modal .lx-form-grid > .lx-tab-control > .lx-tab-control-default .lx-dropdown-default-panel .lx-input-text {
+.lx-modal .lx-form-grid-content > .lx-tab-control > .lx-tab-control-default .lx-dropdown-default-panel .lx-input-text {
   margin-left: var(--space-0);
 }
 

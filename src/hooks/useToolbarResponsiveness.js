@@ -617,7 +617,7 @@ export function useToolbarResponsiveness({
     const toolbar = toolbarRef.value?.$el ?? toolbarRef.value;
     if (!(toolbar instanceof HTMLElement)) return;
 
-    const form = toolbar.closest('.lx-form-grid');
+    const form = toolbar.closest('.lx-form-grid-content');
     if (!(form instanceof HTMLElement)) {
       isHiddenUnderHeader.value = false;
       isHiddenUnderFooter.value = false;

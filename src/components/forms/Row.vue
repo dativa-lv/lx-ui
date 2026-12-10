@@ -281,7 +281,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
         </span>
       </label>
 
-      <div v-if="!hideLabel">
+      <div v-if="!hideLabel" class="lx-row-action">
         <template v-if="actionDefinitionsResolved?.length === 1">
           <LxToggle
             v-if="actionDefinitionsResolved?.[0]?.kind === 'toggle'"
@@ -352,7 +352,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
         </template>
       </LxInfoWrapper>
 
-      <div v-if="!hideLabel">
+      <div v-if="!hideLabel" class="lx-row-action">
         <template v-if="actionDefinitionsResolved?.length === 1">
           <LxToggle
             v-if="actionDefinitionsResolved?.[0]?.kind === 'toggle'"

@@ -1804,7 +1804,7 @@
       border-top: none;
     }
 
-    .lx-form-grid > .lx-tab-wizard {
+    .lx-form-grid-content > .lx-tab-wizard {
       > .lx-tab-wizard-toolbar {
         display: block;
         position: static;
@@ -1851,8 +1851,8 @@
       }
     }
 
-    .lx-form-grid > .lx-main > .lx-expander > .lx-body,
-    .lx-form-grid > .lx-tab-wizard .lx-expander > .lx-body {
+    .lx-form-grid-content > .lx-main > .lx-expander > .lx-body,
+    .lx-form-grid-content > .lx-tab-wizard .lx-expander > .lx-body {
       padding: var(--space-0);
     }
     /**  */
@@ -2039,7 +2039,7 @@
       display: none;
     }
 
-    .lx-form-grid > footer {
+    .lx-form-grid-content > footer {
       display: none;
     }
   }
