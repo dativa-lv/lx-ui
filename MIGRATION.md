@@ -158,6 +158,19 @@ is missing from `items` is now shown as the id instead of an empty field.
 - Don't add new usages of `preloadedItems` or function `items`.
 - Update `customItem` templates to the `{ item, context }` slot props when switching to `mode="new"`.
 
+## 2.3.16 → 2.3.17
+
+### Breaking changes
+
+#### LxPersonDisplay
+
+LxPersonDisplay's styles have moved into their own file -
+`lx-person-displays.css`. If you import style files one by one instead of a bundle, add it:
+
+```js
+import '@dativa-lv/lx-ui/dist/styles/lx-person-displays.css';
+```
+
 ## 2.3.15 → 2.3.16
 
 ### Breaking changes

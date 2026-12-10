@@ -209,6 +209,11 @@ const displayItems = computed(() => {
   return items.slice(0, props.maxLength);
 });
 
+const overflowText = computed(() => {
+  const count = filteredValues.value.length - props.maxLength;
+  return props.size === 's' && count >= 10 ? `${count}` : `+${count}`;
+});
+
 const tooltipItems = computed(() => {
   if (!Array.isArray(props.value) || props.value.length === 0) return '';
   return filteredValues.value;
@@ -328,7 +333,7 @@ const printMode = usePrintMode();
     >
       <div
         v-if="!showMultiple"
-        class="lx-person-display lx-aligned-row"
+        class="lx-person-display"
         :class="[
           { 'lx-person-display-s': size === 's' },
           { 'lx-person-display-m': size === 'm' },
@@ -339,6 +344,7 @@ const printMode = usePrintMode();
         <template v-if="!icon">
           <LxAvatar
             v-if="hasAvatar(value)"
+            class="lx-person-display-avatar"
             :value="getAvatarValue(value)"
             :initialsValue="getAvatarInitialsValue(value)"
             :kind="kind"
@@ -346,27 +352,24 @@ const printMode = usePrintMode();
           />
           <div
             v-else-if="name || description"
-            class="lx-user-icon-display"
-            :class="[
-              { 'lx-user-icon-display-s': size === 's' },
-              { 'lx-user-icon-display-l': size === 'l' },
-            ]"
+            class="lx-person-display-avatar lx-user-icon-display"
             :size="size"
           >
-            <LxIcon value="user" :size="size" />
+            <LxIcon value="user" :size="size" customClass="lx-person-display-icon" />
           </div>
         </template>
 
         <div
           v-else-if="name || description"
-          class="lx-person-icon-display"
-          :class="[
-            { 'lx-person-icon-display-s': size === 's' },
-            { 'lx-person-icon-display-l': size === 'l' },
-          ]"
+          class="lx-person-display-avatar lx-person-icon-display"
           :size="size"
         >
-          <LxIcon :value="icon" :iconSet="iconSet" :size="size" />
+          <LxIcon
+            :value="icon"
+            :iconSet="iconSet"
+            :size="size"
+            customClass="lx-person-display-icon"
+          />
         </div>
 
         <template v-if="!name && description && size !== 'l' && variant !== 'icon-only'">
@@ -377,24 +380,36 @@ const printMode = usePrintMode();
         </template>
 
         <template v-if="variant !== 'icon-only'">
-          <p class="lx-data lx-person-display-name" :class="{ 'lx-first-line-text': size !== 'l' }">
+          <div
+            class="lx-data lx-person-display-name"
+            :class="{ 'lx-first-line-text': size !== 'l' }"
+          >
             {{ name }}
-          </p>
-          <p v-if="showDescription" class="lx-description">
+          </div>
+          <div v-if="showDescription" class="lx-description">
             <LxEmptyValue
               v-if="description === '—'"
               :texts="{ emptyValue: displayTexts.emptyValue }"
             />
             <template v-else>{{ description }}</template>
-          </p>
+          </div>
         </template>
       </div>
 
-      <div class="lx-person-display-multiple" v-if="showMultiple">
+      <div
+        v-if="showMultiple"
+        class="lx-person-display-multiple"
+        :class="[
+          { 'lx-person-display-s': size === 's' },
+          { 'lx-person-display-m': size === 'm' },
+          { 'lx-person-display-l': size === 'l' },
+        ]"
+      >
         <template v-for="(item, index) in displayItems" :key="index">
           <template v-if="!item[iconAttribute]">
             <LxAvatar
               v-if="hasAvatar(item)"
+              class="lx-person-display-avatar"
               :value="getAvatarValue(item)"
               :initialsValue="getAvatarInitialsValue(item)"
               :kind="kind"
@@ -408,14 +423,10 @@ const printMode = usePrintMode();
                 item[nameAttribute] ||
                 item[descriptionAttribute]
               "
-              class="lx-user-icon-display"
-              :class="[
-                { 'lx-user-icon-display-s': size === 's' },
-                { 'lx-user-icon-display-l': size === 'l' },
-              ]"
+              class="lx-person-display-avatar lx-user-icon-display"
               :size="size"
             >
-              <LxIcon value="user" />
+              <LxIcon value="user" customClass="lx-person-display-icon" />
             </div>
           </template>
 
@@ -425,22 +436,20 @@ const printMode = usePrintMode();
               item[nameAttribute] ||
               item[descriptionAttribute]
             "
-            class="lx-person-icon-display"
-            :class="[
-              { 'lx-person-icon-display-s': size === 's' },
-              { 'lx-person-icon-display-l': size === 'l' },
-            ]"
+            class="lx-person-display-avatar lx-person-icon-display"
             :size="size"
           >
-            <LxIcon :value="item[iconAttribute]" :iconSet="item[iconSetAttribute]" :size="size" />
+            <LxIcon
+              :value="item[iconAttribute]"
+              :iconSet="item[iconSetAttribute]"
+              :size="size"
+              customClass="lx-person-display-icon"
+            />
           </div>
         </template>
 
-        <div class="overflow" v-if="displayItems.length < filteredValues.length">
-          <p>
-            <span :class="[{ plus: filteredValues.length - maxLength >= 10 }]">+</span>
-            {{ filteredValues.length - maxLength }}
-          </p>
+        <div v-if="displayItems.length < filteredValues.length" class="lx-person-display-overflow">
+          {{ overflowText }}
         </div>
       </div>
 
@@ -459,33 +468,33 @@ const printMode = usePrintMode();
             :label="key?.name"
             v-show="value?.[key?.attributeName]"
           >
-            <p class="lx-data">{{ value?.[key?.attributeName] }}</p>
+            <div class="lx-data">{{ value?.[key?.attributeName] }}</div>
           </LxRow>
         </template>
 
         <template v-else-if="!showMultiple">
           <LxRow :label="displayTexts.name" v-if="name">
-            <p class="lx-data">{{ name }}</p>
+            <div class="lx-data">{{ name }}</div>
           </LxRow>
           <LxRow :label="displayTexts.description" v-if="description && description !== '—'">
-            <p class="lx-data">{{ description }}</p>
+            <div class="lx-data">{{ description }}</div>
           </LxRow>
           <LxRow :label="displayTexts.role" v-if="role && name">
-            <p class="lx-data">{{ role }}</p>
+            <div class="lx-data">{{ role }}</div>
           </LxRow>
           <LxRow :label="displayTexts.institution" v-if="institution && name">
-            <p class="lx-data">{{ institution }}</p>
+            <div class="lx-data">{{ institution }}</div>
           </LxRow>
         </template>
 
         <template v-else>
           <LxRow v-for="i in tooltipItems.slice(0, 10)" :key="i" :hide-label="true">
-            <p class="lx-data">
+            <div class="lx-data">
               {{ (i.firstName && i.lastName) || i.name ? formatName(i) : i.description }}
-            </p>
+            </div>
           </LxRow>
           <LxRow v-if="filteredValues.length > 10">
-            <p class="lx-data">+ {{ filteredValues.length - 10 }}</p>
+            <div class="lx-data">+ {{ filteredValues.length - 10 }}</div>
           </LxRow>
         </template>
       </template>
@@ -493,22 +502,24 @@ const printMode = usePrintMode();
 
     <div v-if="printMode" class="lx-print">
       <template v-if="showMultiple">
-        <p v-for="i in tooltipItems.slice(0, 10)" :key="i" class="lx-data">
+        <div v-for="i in tooltipItems.slice(0, 10)" :key="i" class="lx-data">
           <span v-if="(i.firstName && i.lastName) || i.name" class="lx-person-display-name">
             {{ formatName(i) }}
           </span>
           <span v-if="((i.firstName && i.lastName) || i.name) && i.description">; </span>
           <span v-if="i.description" class="lx-description">{{ i.description }}</span>
-        </p>
-        <p v-if="filteredValues.length > 10" class="lx-data">+ {{ filteredValues.length - 10 }}</p>
+        </div>
+        <div v-if="filteredValues.length > 10" class="lx-data">
+          + {{ filteredValues.length - 10 }}
+        </div>
       </template>
-      <p v-else class="lx-data">
+      <div v-else class="lx-data">
         <span v-if="name" class="lx-data lx-person-display-name">
           {{ name }}
         </span>
         <span v-if="name && description">; </span>
         <span v-if="description" class="lx-description">{{ description }}</span>
-      </p>
+      </div>
     </div>
   </div>
 </template>

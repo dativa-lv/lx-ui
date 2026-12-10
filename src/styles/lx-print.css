@@ -1099,14 +1099,8 @@
     /** */
 
     /** LxPersonDisplay */
-    .lx-person-display-wrapper > div {
+    .lx-person-display-wrapper > :not(.lx-print) {
       display: none;
-    }
-    .lx-person-display-wrapper > .lx-print {
-      display: block;
-    }
-    .lx-person-display-wrapper p {
-      margin: var(--space-0);
     }
     /** */
 

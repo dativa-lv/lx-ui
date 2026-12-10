@@ -1096,6 +1096,23 @@
   --rating-icon-size: var(--icon-size-l);
   --rating-item-border-radius: var(--border-radius-0);
 
+  --person-display-border-radius: var(--info-wrapper-content-border-radius);
+  --person-display-padding-s: var(--space-0);
+  --person-display-padding-m: var(--space-0);
+  --person-display-padding-l: var(--space-0250) var(--space-0);
+  --person-display-gap-s: var(--space-0500);
+  --person-display-gap-m: var(--space-0500);
+  --person-display-gap-l: var(--space-0500);
+  --person-display-avatar-size-s: 1.5rem;
+  --person-display-avatar-size-m: 2rem;
+  --person-display-avatar-size-l: 2.5rem;
+  --person-display-text-primary-font-size: inherit;
+  --person-display-text-primary-font-weight: var(--font-weight-data);
+  --person-display-text-primary-line-height: 1.25;
+  --person-display-text-secondary-font-size: var(--font-size-small);
+  --person-display-text-secondary-font-weight: var(--font-weight);
+  --person-display-text-secondary-line-height: 1.25;
+
   --info-box-grid-areas: var(--notification-grid-areas);
   --info-box-grid-template-columns: var(--notification-grid-template-columns);
   --info-box-grid-template-rows: var(--notification-grid-template-rows);

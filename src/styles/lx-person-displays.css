@@ -1,0 +1,142 @@
+.lx-person-display,
+.lx-person-display-multiple {
+  --person-display-avatar-size: var(--person-display-avatar-size-m);
+  --person-display-gap: var(--person-display-gap-m);
+  --person-display-padding: var(--person-display-padding-m);
+  --first-line-icon-size: var(--person-display-avatar-size);
+}
+
+.lx-person-display-s {
+  --person-display-avatar-size: var(--person-display-avatar-size-s);
+  --person-display-gap: var(--person-display-gap-s);
+  --person-display-padding: var(--person-display-padding-s);
+}
+
+.lx-person-display-l {
+  --person-display-avatar-size: var(--person-display-avatar-size-l);
+  --person-display-gap: var(--person-display-gap-l);
+  --person-display-padding: var(--person-display-padding-l);
+}
+
+.lx-person-display.lx-icon-only {
+  --person-display-gap: var(--space-0);
+}
+
+.lx-person-display-wrapper {
+  --info-wrapper-content-border-radius: var(--person-display-border-radius);
+
+  display: flex;
+  align-items: flex-start;
+}
+
+.lx-person-display-wrapper .lx-info-wrapper {
+  display: flex;
+}
+
+.lx-person-display {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-0) var(--person-display-gap);
+  padding: var(--person-display-padding);
+}
+
+.lx-person-display .lx-person-display-name {
+  color: var(--color-person-display-text-primary);
+  font-size: var(--person-display-text-primary-font-size);
+  font-weight: var(--person-display-text-primary-font-weight);
+  line-height: var(--person-display-text-primary-line-height);
+}
+
+.lx-person-display .lx-description {
+  color: var(--color-person-display-text-secondary);
+  font-size: var(--person-display-text-secondary-font-size);
+  font-weight: var(--person-display-text-secondary-font-weight);
+  line-height: var(--person-display-text-secondary-line-height);
+}
+
+.lx-person-display-l .lx-person-display-name,
+.lx-person-display-l .lx-description {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lx-person-display-l .lx-person-display-name {
+  align-self: end;
+}
+
+.lx-person-display-l .lx-description {
+  align-self: start;
+}
+
+.lx-person-display-wrapper .lx-person-display-avatar {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  align-self: flex-start;
+  width: var(--person-display-avatar-size);
+  height: var(--person-display-avatar-size);
+  border: var(--border-width-2) solid var(--color-region);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-region);
+  overflow: hidden;
+}
+
+.lx-person-display-l .lx-person-display-avatar {
+  grid-row: span 2;
+}
+
+.lx-person-display .lx-person-icon-display {
+  border-width: var(--border-width-0);
+  border-radius: var(--border-radius-0);
+  background-color: transparent;
+}
+
+.lx-person-display-icon {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-person-display-icon);
+}
+
+.lx-person-display-multiple .lx-person-icon-display {
+  padding: var(--space-0250);
+}
+
+.lx-region .lx-person-display-wrapper .lx-person-display-avatar,
+.lx-region-component .lx-person-display-wrapper .lx-person-display-avatar {
+  border-color: var(--color-region-2);
+}
+
+.lx-person-display-multiple {
+  display: flex;
+}
+
+.lx-person-display-multiple > * {
+  margin-left: calc(var(--space-0250) - var(--person-display-avatar-size) / 2);
+}
+
+.lx-person-display-multiple > :first-child {
+  margin-left: var(--space-0);
+}
+
+.lx-person-display-multiple .lx-person-display-overflow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--person-display-avatar-size);
+  height: var(--person-display-avatar-size);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-region);
+  color: var(--color-data);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-data);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.lx-person-display-l .lx-person-display-overflow {
+  font-size: var(--font-size);
+}

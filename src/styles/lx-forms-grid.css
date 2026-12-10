@@ -914,51 +914,7 @@ svg .lx-shade {
   --color-button-ghost-icon-focus: var(--color-data);
 }
 
-.lx-person-display-wrapper .lx-info-wrapper {
-  display: flex;
-}
-
-.lx-person-display {
-  --first-line-icon-size: 2rem;
-
-  gap: 0 1ch;
-}
-
-.lx-person-display.lx-person-display-s {
-  --first-line-icon-size: 1.5rem;
-
-  gap: 0 0.75ch;
-}
-
-.lx-person-display.lx-icon-only {
-  gap: var(--space-0);
-}
-
-.lx-person-display p.lx-data {
-  font-weight: var(--font-weight-data);
-  line-height: 1.1em;
-}
-
-.lx-person-display p.lx-description {
-  font-size: var(--font-size-small);
-  color: var(--color-label);
-  margin-top: calc(var(--space-0125) * -1);
-}
-
-.lx-person-display > svg {
-  height: var(--icon-size-l);
-  width: var(--icon-size-l);
-  fill: var(--color-label);
-}
-
-.lx-person-display.lx-person-display-s > svg {
-  height: var(--icon-size-m);
-  width: var(--icon-size-m);
-}
-
-.lx-avatar-display,
-.lx-user-icon-display,
-.lx-person-icon-display {
+.lx-avatar-display {
   height: 2rem;
   width: 2rem;
   display: grid;
@@ -972,26 +928,7 @@ svg .lx-shade {
   background-color: var(--color-region);
 }
 
-.lx-person-icon-display {
-  border: var(--border-width-0);
-  border-radius: var(--border-radius-0);
-  background-color: transparent;
-}
-
-.lx-person-display-multiple .lx-person-icon-display {
-  border: var(--border-width-2) solid var(--color-region);
-  border-radius: var(--border-radius-full);
-  background-color: var(--color-region);
-}
-
-.lx-person-display-multiple .lx-person-icon-display > svg {
-  height: var(--icon-size-s);
-  width: var(--icon-size-s);
-}
-
-.lx-avatar-display > svg,
-.lx-user-icon-display > svg,
-.lx-person-icon-display > svg {
+.lx-avatar-display > svg {
   height: 100%;
   width: 100%;
 }
@@ -1050,16 +987,8 @@ svg .lx-shade {
   padding: var(--space-0125);
 }
 
-.lx-user-icon-displaym .lx-person-icon-display {
-  border: var(--border-width-1) solid var(--color-region);
-}
-
 .lx-region .lx-avatar-display,
-.lx-region-component .lx-avatar-display,
-.lx-region .lx-user-icon-display,
-.lx-region-component .lx-user-icon-display,
-.lx-region .lx-person-icon-display,
-.lx-region-component .lx-person-icon-display {
+.lx-region-component .lx-avatar-display {
   border-color: var(--color-region-2);
 }
 
@@ -1072,34 +1001,16 @@ svg .lx-shade {
   min-height: auto;
 }
 
-.lx-avatar-display-s,
-.lx-user-icon-display-s,
-.lx-person-icon-display-s {
+.lx-avatar-display-s {
   height: 1.5rem;
   width: 1.5rem;
   padding: var(--space-0250);
 }
 
-.lx-user-icon-display,
-.lx-user-icon-display-s,
-.lx-user-icon-display-l,
-.lx-person-icon-display,
-.lx-person-icon-display-s,
-.lx-person-icon-display-l {
-  padding: var(--space-0);
-}
-
-.lx-person-display.lx-person-display-l {
-  height: var(--row-size);
-}
-
-.lx-avatar-display-l,
-.lx-user-icon-display-l,
-.lx-person-icon-display-l {
+.lx-avatar-display-l {
   height: 2.5rem;
   width: 2.5rem;
-  grid-row: span 2;
-  margin-top: var(--space-0250);
+  padding: var(--space-0500);
 }
 
 .lx-avatar-display-xl {
@@ -1109,105 +1020,6 @@ svg .lx-shade {
 
 .lx-avatar-display.lx-avatar-display-xl > svg {
   height: 66%;
-}
-
-.lx-avatar-display-l {
-  padding: var(--space-0500);
-}
-
-.lx-person-display.lx-person-display-l p.lx-data {
-  align-self: end;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.lx-person-display.lx-person-display-l p.lx-description {
-  align-self: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-p .lx-person-display-wrapper {
-  display: inline-grid;
-  margin-left: 0.75ch;
-  margin-right: 0.75ch;
-}
-
-.lx-person-display-multiple {
-  display: flex;
-}
-
-.lx-person-display-multiple .lx-avatar-display,
-.lx-person-display-multiple .lx-user-icon-display,
-.lx-person-display-multiple .lx-person-icon-display,
-.lx-person-display-multiple .lx-avatar-display + .overflow,
-.lx-person-display-multiple .lx-user-icon-display + .overflow,
-.lx-person-display-multiple .lx-person-icon-display + .overflow {
-  margin-left: calc(var(--space-0750) * -1);
-}
-
-.lx-person-display-multiple .lx-avatar-display-s,
-.lx-person-display-multiple .lx-user-icon-display-s,
-.lx-person-display-multiple .lx-person-icon-display-s,
-.lx-person-display-multiple .lx-avatar-display-s + .overflow,
-.lx-person-display-multiple .lx-user-icon-display-s + .overflow,
-.lx-person-display-multiple .lx-person-icon-display-s + .overflow {
-  margin-left: calc(var(--space-0500) * -1);
-}
-
-.lx-person-display-multiple .lx-avatar-display-l,
-.lx-person-display-multiple .lx-user-icon-display-l,
-.lx-person-display-multiple .lx-person-icon-display-l,
-.lx-person-display-multiple .lx-avatar-display-l + .overflow,
-.lx-person-display-multiple .lx-user-icon-display-l + .overflow,
-.lx-person-display-multiple .lx-person-icon-display-l + .overflow {
-  margin-left: calc(var(--space-1000) * -1);
-}
-
-.lx-person-display-multiple .lx-avatar-display:first-of-type,
-.lx-person-display-multiple .lx-user-icon-display:first-of-type,
-.lx-person-display-multiple .lx-person-icon-display:first-of-type {
-  margin-left: var(--space-0);
-}
-
-.lx-person-display-multiple .lx-avatar-display + .overflow,
-.lx-person-display-multiple .lx-user-icon-display + .overflow,
-.lx-person-display-multiple .lx-person-icon-display + .overflow {
-  background-color: var(--color-region);
-  border-radius: var(--border-radius-full);
-  height: 2rem;
-  width: 2rem;
-  font-size: var(--font-size-small);
-  display: grid;
-  justify-content: center;
-  align-items: center;
-  font-weight: var(--font-weight-data);
-  color: var(--color-data);
-  font-family: var(--font-family-mono);
-  overflow: hidden;
-}
-
-.lx-person-display-multiple .lx-avatar-display-s + .overflow,
-.lx-person-display-multiple .lx-user-icon-display-s + .overflow,
-.lx-person-display-multiple .lx-person-icon-display-s + .overflow {
-  height: 1.5rem;
-  width: 1.5rem;
-}
-
-.lx-person-display-multiple .lx-avatar-display-l + .overflow,
-.lx-person-display-multiple .lx-user-icon-display-l + .overflow,
-.lx-person-display-multiple .lx-person-icon-display-l + .overflow {
-  height: 2.5rem;
-  width: 2.5rem;
-  font-size: var(--font-size);
-}
-
-.lx-person-display-multiple .lx-avatar-display-s + .overflow > p .plus,
-.lx-person-display-multiple .lx-user-icon-display-s + .overflow > p .plus,
-.lx-person-display-multiple .lx-person-icon-display-s + .overflow > p .plus {
-  display: none;
 }
 
 .lx-filter > .lx-body > .lx-filter-form > .lx-form-grid > .lx-compact-sections > .lx-form-section {

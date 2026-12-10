@@ -682,8 +682,7 @@
   color: var(--color-data-grid-foreground-hover);
 }
 
-.lx-grid-row:hover .lx-cell .lx-person-icon-display > svg,
-.lx-grid-row:hover .lx-cell .lx-user-icon-display > svg,
+.lx-grid-row:hover .lx-cell .lx-person-display-icon,
 .lx-grid-row:hover .lx-cell .lx-ratings .lx-rating-icon {
   fill: var(--color-data-grid-foreground-hover);
 }
@@ -807,10 +806,6 @@
 .lx-data-grid-wrapper .lx-cell-person-wrapper .lx-button svg {
   --color-button-ghost-icon: var(--color-data);
   --color-button-ghost-icon-focus: var(--color-data);
-}
-
-.lx-form-grid > .lx-main .lx-row > div.lx-vertical > .lx-stack .lx-info-wrapper p.lx-data.lx-person-display-name {
-  color: var(--color-data);
 }
 
 .lx-data-grid span.lx-cell-tooltip {
@@ -1031,10 +1026,6 @@
 
 .lx .lx-form-grid .lx-row .lx-info-wrapper-panel > .lx-row > .lx-vertical > p.lx-data {
   color: var(--color-tooltip-text-primary);
-  min-height: auto;
-}
-
-.lx .lx-form-grid .lx-row .lx-info-wrapper-content > .lx-person-display > p.lx-data.lx-person-display-name {
   min-height: auto;
 }
 
@@ -1432,8 +1423,8 @@
   display: block;
 }
 
-.lx-data-grid-wrapper .lx-data-grid .lx-cell-secondary p.lx-person-display-name,
-.lx-data-grid-wrapper .lx-data-grid .lx-cell-extra p.lx-person-display-name {
+.lx-data-grid-wrapper .lx-data-grid .lx-cell-secondary .lx-person-display-name,
+.lx-data-grid-wrapper .lx-data-grid .lx-cell-extra .lx-person-display-name {
   overflow: hidden;
   text-overflow: ellipsis;
   word-wrap: normal;

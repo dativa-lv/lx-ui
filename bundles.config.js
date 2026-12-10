@@ -48,6 +48,7 @@ export const commonStyles = [
   'lx-content-switchers',
   'lx-badges',
   'lx-flags',
+  'lx-person-displays',
   'lx-info-boxes',
   'lx-popovers',
   'lx-toolbars',
