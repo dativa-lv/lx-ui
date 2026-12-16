@@ -1204,10 +1204,6 @@ svg .lx-shade {
   padding-right: var(--space-0125);
 }
 
-.lx-form-grid .lx-form-section .lx-row .lx-data-block-wrapper.form-builder-data-block .lx-data-block-content > .lx-main {
-  padding: var(--space-0);
-}
-
 .additional-index-button.lx-button.lx-invalid {
   color: var(--color-bad);
   --color-popover-item-icon-selected: var(--color-bad);
