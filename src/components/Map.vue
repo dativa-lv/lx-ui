@@ -33,6 +33,7 @@ const emits = defineEmits([
   'update:selected-base-layer',
   'update:selected-overlay-layers',
   'actionClick',
+  'hotkeyToggle',
 ]);
 
 const props = defineProps({
@@ -523,6 +524,7 @@ const additionalOptionsGroups = computed(() => [
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"
+        @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
         @search="emitSearch"
       >
         <template #additionalOptions>

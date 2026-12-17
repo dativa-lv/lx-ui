@@ -9,6 +9,7 @@ import LxConfirmDialog from '@/components/ConfirmDialog.vue';
 import LxToggle from '@/components/Toggle.vue';
 import LxValuePicker from '@/components/ValuePicker.vue';
 import LxIcon from '@/components/Icon.vue';
+import LxKeyTip from '@/components/KeyTip.vue';
 import { logWarn } from '@/utils/devUtils';
 import useLx from '@/hooks/useLx';
 import {
@@ -23,6 +24,7 @@ import {
 import { generateUUID } from '@/utils/stringUtils';
 import { resolveActionGroups } from '@/utils/actionDefinitionsUtils';
 import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
+import { isHotkeyDisplayOnly } from '@/utils/hotkeyUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -46,7 +48,7 @@ const textsDefault = {
 
 const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxDropDownMenu'));
 
-const emits = defineEmits(['actionClick']);
+const emits = defineEmits(['actionClick', 'hotkeyToggle']);
 
 const togglerRef = ref(null);
 const panelRef = ref(null);
@@ -438,14 +440,17 @@ function hotkeyName(hotkey) {
   return typeof hotkey === 'string' ? hotkey : hotkey?.name;
 }
 
+function shownHotkey(action) {
+  return hotkeys.enabled.value ? action?.hotkey : null;
+}
+
 // Runs action hotkeys, also while the menu is closed
 const hotkeyActions = computed(() =>
   actionsResolved.value.filter(
     (action) =>
       hotkeyName(action?.hotkey) &&
-      !action.hotkeyDisplayOnly &&
+      !isHotkeyDisplayOnly(action.hotkey) &&
       action.kind !== 'main' &&
-      action.kind !== 'toggle' &&
       !action.href &&
       !action.to &&
       groupMap.value[action.groupId]?.kind !== 'tags'
@@ -459,6 +464,18 @@ function runActionHotkey(id, detail) {
   if (isBlocked || !isHotkeyTarget(togglerRef.value)) return;
   // eslint-disable-next-line no-param-reassign
   detail.handled = true;
+
+  if (action.kind === 'toggle') {
+    action.value = !action.value;
+    handleActionClick(id, { value: action.value });
+    emits('hotkeyToggle', {
+      name: detail.name,
+      id,
+      label: action.name || action.label || null,
+      value: action.value,
+    });
+    return;
+  }
 
   if (action.requiresConfirmation) {
     confirmationHost.request(
@@ -800,7 +817,14 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                     aria-hidden="true"
                     @click.stop
                   >
-                    {{ action?.name || action?.label }}
+                    <span class="lx-dropdown-toggle-label-text">
+                      {{ action?.name || action?.label }}
+                    </span>
+                    <LxKeyTip
+                      v-if="shownHotkey(action)"
+                      :value="shownHotkey(action)"
+                      class="lx-dropdown-toggle-key-tip"
+                    />
                   </label>
                   <LxToggle
                     role="menuitem"
@@ -911,7 +935,14 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                     aria-hidden="true"
                     @click.stop
                   >
-                    {{ action?.name || action?.label }}
+                    <span class="lx-dropdown-toggle-label-text">
+                      {{ action?.name || action?.label }}
+                    </span>
+                    <LxKeyTip
+                      v-if="shownHotkey(action)"
+                      :value="shownHotkey(action)"
+                      class="lx-dropdown-toggle-key-tip"
+                    />
                   </label>
                   <LxToggle
                     role="menuitem"

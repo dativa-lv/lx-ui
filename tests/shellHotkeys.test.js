@@ -235,7 +235,6 @@ describe('nav items', () => {
               id: `nav-item-${item.id}`,
               label: item.label,
               hotkey: navItemHotkey(item),
-              hotkeyDisplayOnly: true,
             })
           );
       },

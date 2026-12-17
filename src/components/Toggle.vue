@@ -8,6 +8,8 @@ import { formatValueBool } from '@/utils/format/value';
 import { clampText, getDisplayTexts, isDefined, isNil } from '@/utils/generalUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 import usePrintMode from '@/hooks/usePrintMode';
+import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
+import { getAriaKeyShortcuts, isHotkeyDisplayOnly } from '@/utils/hotkeyUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -31,6 +33,7 @@ const props = defineProps({
   labelId: { type: String, default: null, group: 'additional', sequence: 3 },
   texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
   role: { type: String, default: 'switch', group: 'additional', sequence: 4 },
+  hotkey: { type: [String, Object], default: null }, // hotkey name or { name, keys, displayOnly }
   builderOptions: {
     type: Object,
     default: () => ({
@@ -43,7 +46,7 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-const emits = defineEmits(['update:modelValue']);
+const emits = defineEmits(['update:modelValue', 'hotkeyToggle']);
 
 const internalModel = ref(props.modelValue);
 
@@ -158,6 +161,57 @@ onMounted(() => {
   checkModelState();
 });
 
+const hotkeys = useHotkeys();
+const wrapperRef = ref(null);
+const shownHotkey = computed(() => (hotkeys.enabled.value ? props.hotkey : null));
+const ariaKeyShortcuts = computed(() =>
+  shownHotkey.value ? getAriaKeyShortcuts(shownHotkey.value) : null
+);
+const tooltipBinding = computed(() => ({
+  value: tooltipValue.value,
+  hotkey: props.disabled ? null : shownHotkey.value,
+}));
+
+const ownHotkey = computed(() => (isHotkeyDisplayOnly(props.hotkey) ? null : props.hotkey));
+const ownHotkeyName = computed(() =>
+  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name
+);
+const hotkeyLabel = computed(() => props.label || props.tooltip || null);
+
+watch(
+  [ownHotkey, hotkeyLabel],
+  ([hotkey, label], _, onCleanup) => {
+    if (!ownHotkeyName.value) return;
+    const definition = typeof hotkey === 'string' ? { name: hotkey } : hotkey;
+    onCleanup(hotkeys.register({ label, ...definition, target: () => wrapperRef.value }));
+  },
+  { immediate: true }
+);
+
+// Separate from the label, so a label change does not move the listener behind later ones
+watch(
+  ownHotkeyName,
+  (name, _, onCleanup) => {
+    if (!name) return;
+    onCleanup(
+      hotkeys.on(name, (detail) => {
+        const blocked = detail.handled || props.disabled || innerReadOnly.value;
+        if (blocked || !input.value || !isHotkeyTarget(wrapperRef.value)) return;
+        // eslint-disable-next-line no-param-reassign
+        detail.handled = true;
+        input.value.click();
+        emits('hotkeyToggle', {
+          name,
+          id: props.id,
+          label: hotkeyLabel.value,
+          value: input.value.checked,
+        });
+      })
+    );
+  },
+  { immediate: true }
+);
+
 useBuilderRegistration('LxToggle', props, { texts: textsDefault, skipInnerComponent: true });
 
 const dataState = computed(() =>
@@ -206,6 +260,7 @@ const dataState = computed(() =>
     </div>
     <div
       v-else
+      ref="wrapperRef"
       class="lx-toggle-wrapper"
       :class="{
         'lx-small': size === 's',
@@ -216,7 +271,7 @@ const dataState = computed(() =>
       }"
       :data-disabled="disabled ? '' : null"
       :data-invalid="invalid ? '' : null"
-      v-tooltip="tooltipValue"
+      v-tooltip="tooltipBinding"
     >
       <!-- it's labelled by the label below, or if that's absent, by aria-label -->
       <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label-->
@@ -237,6 +292,7 @@ const dataState = computed(() =>
         :aria-label="accessibleLabel || (!(size !== 's' && hasSlots) ? tooltipValue : null)"
         :aria-labelledby="accessibleLabel ? null : labelledBy"
         :aria-required="ariaRequired"
+        :aria-keyshortcuts="ariaKeyShortcuts"
         tabindex="0"
       />
       <!-- it's fine, because key events are being caught by the input above, clicks aren't -->
@@ -251,7 +307,6 @@ const dataState = computed(() =>
             v-if="internalModel && size === 'm'"
             customClass="lx-toggle-checkmark"
             value="check"
-            :title="tooltipValue"
           />
           <span class="lx-toggle-thumb" />
         </div>

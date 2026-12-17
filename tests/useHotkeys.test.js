@@ -1,7 +1,7 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { defineComponent, h, nextTick } from 'vue';
-import useHotkeys, { HOTKEY_EVENT } from '@/hooks/useHotkeys';
+import useHotkeys from '@/hooks/useHotkeys';
 import { getHotkeyLabels, getEventSignature, getHotkeySignature } from '@/utils/hotkeyUtils';
 import * as devUtils from '@/utils/devUtils';
 
@@ -18,12 +18,11 @@ function press(init, target = document.body) {
   return event;
 }
 
-function capture() {
-  const names = [];
-  const listener = (e) => names.push(e.detail.name);
-  window.addEventListener(HOTKEY_EVENT, listener);
-  cleanups.push(() => window.removeEventListener(HOTKEY_EVENT, listener));
-  return names;
+function capture(...names) {
+  const pressed = [];
+  const hotkeys = useHotkeys();
+  names.forEach((name) => cleanups.push(hotkeys.on(name, (detail) => pressed.push(detail.name))));
+  return pressed;
 }
 
 function use() {
@@ -52,16 +51,43 @@ describe('hotkey signatures', () => {
 });
 
 describe('useHotkeys', () => {
-  test('a registered hotkey dispatches lxHotkeyActionClick and blocks the browser default', () => {
-    const names = capture();
+  test('a registered hotkey calls its handlers and blocks the browser default', () => {
+    const names = capture('help');
     use().register('help');
     const event = press({ key: 'F1', code: 'F1' });
     expect(names).toEqual(['help']);
     expect(event.defaultPrevented).toBe(true);
   });
 
+  test('handlers run in the order they were added, an error in one does not stop the others', () => {
+    const logError = vi.spyOn(devUtils, 'logError').mockImplementation(() => {});
+    cleanups.push(() => logError.mockRestore());
+    const order = [];
+    const hotkeys = use();
+    hotkeys.register('help');
+    cleanups.push(
+      hotkeys.on('help', () => {
+        order.push('first');
+        throw new Error('broken');
+      }),
+      hotkeys.on('help', (detail) => order.push(detail.name))
+    );
+    press({ key: 'F1', code: 'F1' });
+    expect(order).toEqual(['first', 'help']);
+    expect(logError).toHaveBeenCalledTimes(1);
+  });
+
+  test('nothing is dispatched on window', () => {
+    const onWindow = vi.fn();
+    window.addEventListener('lxHotkeyActionClick', onWindow);
+    cleanups.push(() => window.removeEventListener('lxHotkeyActionClick', onWindow));
+    use().register('help');
+    press({ key: 'F1', code: 'F1' });
+    expect(onWindow).not.toHaveBeenCalled();
+  });
+
   test('unregistered keys are left alone', () => {
-    const names = capture();
+    const names = capture('help');
     use().register('help');
     const event = press({ key: 'F2', code: 'F2' });
     expect(names).toEqual([]);
@@ -69,7 +95,7 @@ describe('useHotkeys', () => {
   });
 
   test('custom hotkeys need keys and resolve by name afterwards', () => {
-    const names = capture();
+    const names = capture('archive');
     const hotkeys = use();
     hotkeys.register({ name: 'archive', keys: ['alt', 'a'] });
     expect(getHotkeyLabels('archive', { apple: false })).toEqual(['Alt', 'A']);
@@ -207,7 +233,7 @@ describe('useHotkeys', () => {
   });
 
   test('Shift combinations do not fire while typing, F-keys and other modifiers do', () => {
-    const names = capture();
+    const names = capture('next', 'help', 'dup');
     use().register([
       { name: 'next', keys: ['shift', 'n'] },
       'help',
@@ -224,7 +250,7 @@ describe('useHotkeys', () => {
   });
 
   test('repeats and already handled events are ignored', () => {
-    const names = capture();
+    const names = capture('help');
     use().register('help');
     press({ key: 'F1', code: 'F1', repeat: true });
     const handled = new KeyboardEvent('keydown', { key: 'F1', code: 'F1', cancelable: true });
@@ -234,7 +260,7 @@ describe('useHotkeys', () => {
   });
 
   test('can be switched off globally', () => {
-    const names = capture();
+    const names = capture('help');
     const hotkeys = use();
     hotkeys.register('help');
     hotkeys.enabled.value = false;
@@ -249,10 +275,8 @@ describe('useHotkeys', () => {
 describe('several combinations', () => {
   test('help runs on F1 and Alt+H, the detail names the pressed keys', () => {
     const details = [];
-    const listener = (e) => details.push(e.detail.keys.join('+'));
-    window.addEventListener(HOTKEY_EVENT, listener);
-    cleanups.push(() => window.removeEventListener(HOTKEY_EVENT, listener));
     const hotkeys = use();
+    cleanups.push(hotkeys.on('help', (detail) => details.push(detail.keys.join('+'))));
     hotkeys.register('help');
     press({ key: 'F1', code: 'F1' });
     press({ key: 'h', code: 'KeyH', altKey: true });
@@ -264,7 +288,7 @@ describe('several combinations', () => {
   });
 
   test('a custom hotkey can have several combinations, each with a modifier', () => {
-    const names = capture();
+    const names = capture('archive');
     const hotkeys = use();
     hotkeys.register({
       name: 'archive',
@@ -301,7 +325,7 @@ describe('several combinations', () => {
   });
 
   test('copy, paste, cut, undo and redo are left to the browser in fields and on selected text', () => {
-    const names = capture();
+    const names = capture('copy', 'undo');
     use().register(['copy', 'undo']);
     const input = document.createElement('input');
     const text = document.createElement('p');

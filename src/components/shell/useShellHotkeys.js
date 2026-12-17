@@ -138,12 +138,12 @@ export default function useShellHotkeys(props, shell) {
     return [...primary, ...secondary].slice(0, NAV_HOTKEY_COUNT);
   });
 
-  // For the nav bars' key tips and aria-keyshortcuts
+  // For the nav bars' key tips and aria-keyshortcuts, the shell runs them
   provide('lxNavItemHotkey', (item) => {
     const index = navHotkeyItems.value.findIndex(
       (navItem) => navItem === item || (item?.id && navItem?.id === item.id)
     );
-    return index === -1 ? null : getNavHotkeyName(index + 1);
+    return index === -1 ? null : { name: getNavHotkeyName(index + 1), displayOnly: true };
   });
 
   function openNested(item, el) {

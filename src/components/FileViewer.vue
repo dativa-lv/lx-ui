@@ -125,7 +125,7 @@ const ZOOM_LEVELS = [50, 75, 100, 125, 150, 175, 200, 250, 300];
 const pdfjsLib = shallowRef(null);
 const loadingPdfjs = ref(false);
 
-const emits = defineEmits(['download', 'actionClick']);
+const emits = defineEmits(['download', 'actionClick', 'hotkeyToggle']);
 
 async function loadPdfLib() {
   if (!pdfjsLib.value) {
@@ -1773,6 +1773,7 @@ onUnmounted(() => {
       :texts="displayTexts"
       :wrapperRef="fileViewerWrapperRef"
       @actionClick="toolbarActionClick"
+      @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
     >
       <template #pagination>
         <LxButton

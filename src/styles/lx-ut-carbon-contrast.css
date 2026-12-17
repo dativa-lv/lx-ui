@@ -145,6 +145,7 @@
   --color-popover-item-icon-hover: var(--contrast-background);
   --color-popover-item-text-active: var(--contrast-background);
   --color-popover-item-icon-active: var(--contrast-background);
+  --color-popover-item-key-tip-hover: var(--color-popover-item-text-hover);
 
   --color-form-index-item-text-selected: var(--color-highlight-foreground);
   --color-form-index-item-background-selected: var(--color-highlight);

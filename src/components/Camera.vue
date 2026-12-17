@@ -77,7 +77,7 @@ const showInfoHelper = computed(() => hasHelperText.value && props.helperTextKin
 
 const system = useLx().getGlobals()?.systemId;
 
-const emits = defineEmits(['update:modelValue', 'actionClick']);
+const emits = defineEmits(['update:modelValue', 'actionClick', 'hotkeyToggle']);
 
 const model = computed({
   get() {
@@ -472,6 +472,7 @@ const wrapperRef = ref();
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"
+        @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
       />
       <div v-if="error && !loading" class="lx-camera-error">
         <LxEmptyState

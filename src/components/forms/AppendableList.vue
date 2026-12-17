@@ -67,6 +67,7 @@ const emits = defineEmits([
   'actionClick',
   'toolbarActionClick',
   'update:selectedValues',
+  'hotkeyToggle',
 ]);
 
 // Adds a unique key to each object in the model
@@ -617,6 +618,7 @@ const dataState = computed(() =>
       :sticky="stickyToolbar"
       :wrapperRef="wrapperRef"
       @actionClick="handleToolbarActionClick"
+      @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
     >
       <template #leftArea>
         <slot name="leftToolbar" />

@@ -1,7 +1,9 @@
 // @ts-nocheck
 import { mount } from '@vue/test-utils';
 import { describe, test, expect, afterEach } from 'vitest';
+import { nextTick } from 'vue';
 import LxToggle from '@/components/Toggle.vue';
+import useHotkeys from '@/hooks/useHotkeys';
 
 let wrapper;
 
@@ -80,4 +82,61 @@ test('LxToggle required', () => {
   wrapper.unmount();
   wrapper = mount(LxToggle);
   expect(wrapper.find('.lx-toggle').attributes('aria-required')).toBeUndefined();
+});
+
+describe('LxToggle hotkey', () => {
+  const hotkey = { name: 'toggleDark', keys: ['alt', 'd'] };
+  const press = () =>
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'd', code: 'KeyD', altKey: true, cancelable: true })
+    );
+
+  function mountToggle(props = {}) {
+    return mount(LxToggle, {
+      props: {
+        id: 'dark',
+        label: 'Tumšais režīms',
+        modelValue: false,
+        hotkey,
+        'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
+        ...props,
+      },
+      attachTo: document.body,
+    });
+  }
+
+  test('switches the toggle, tells the app and sets aria-keyshortcuts', async () => {
+    wrapper = mountToggle();
+    expect(wrapper.find('input').attributes('aria-keyshortcuts')).toBe('Alt+D');
+
+    press();
+    await nextTick();
+    press();
+    await nextTick();
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[true], [false]]);
+    expect(wrapper.emitted('hotkeyToggle')).toEqual([
+      [{ name: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: true }],
+      [{ name: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: false }],
+    ]);
+  });
+
+  test('does nothing while disabled or read-only', () => {
+    wrapper = mountToggle({ disabled: true });
+    press();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+    wrapper.unmount();
+
+    wrapper = mountToggle({ readOnly: true });
+    press();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+  });
+
+  test('a display-only hotkey is not registered or run', () => {
+    wrapper = mountToggle({ hotkey: { ...hotkey, displayOnly: true } });
+    press();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+    expect(useHotkeys().isRegistered('toggleDark')).toBe(false);
+    expect(wrapper.find('input').attributes('aria-keyshortcuts')).toBe('Alt+D');
+  });
 });

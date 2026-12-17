@@ -461,7 +461,6 @@ provide('insideNavBar', insideNavBar);
             :label="item.label"
             :href="item.to"
             :hotkey="navItemHotkey(item)"
-            hotkeyDisplayOnly
             :icon="
               (((index === 0 && width >= 900) || width < 900) &&
                 (props.layoutMode === 'public' || props.layoutMode === 'latvijalv')) ||
@@ -599,7 +598,6 @@ provide('insideNavBar', insideNavBar);
             :label="item.label"
             :href="item.to"
             :hotkey="navItemHotkey(item)"
-            hotkeyDisplayOnly
             :icon="item.icon"
             :iconSet="item?.iconSet"
             :tabindex="getTabIndex"

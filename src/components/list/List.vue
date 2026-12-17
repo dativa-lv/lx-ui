@@ -217,6 +217,7 @@ const emits = defineEmits([
   'selectionActionClick',
   'toolbarActionClick',
   'emptyStateActionClick',
+  'hotkeyToggle',
 ]);
 
 const UNSPECIFIED_GROUP_CODE = 'lx_list_nullable_group';
@@ -1589,6 +1590,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
         :sticky="stickyToolbar"
         :wrapperRef="listWrapper"
         @actionClick="handleToolbarActionClick"
+        @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
         @search="search"
         @searchExpandedChange="(expanded) => (isSearchExpanded = expanded)"
         @update:searchString="(searchString) => (searchStringClientRaw = searchString)"

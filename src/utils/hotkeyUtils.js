@@ -115,14 +115,25 @@ function cleanCombo(combo) {
 
 export const MAX_HOTKEY_COMBOS = 2;
 
-const NAV_HOTKEY_PATTERN = /^navItem[1-9]$/;
-
 export function getNavHotkeyName(index) {
   return `navItem${index}`;
 }
 
-export function isNavHotkey(name) {
-  return NAV_HOTKEY_PATTERN.test(name);
+/**
+ * @param {string | { name?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
+ * @returns {boolean} whether only the key tip is shown and something else runs the hotkey
+ */
+export function isHotkeyDisplayOnly(hotkey) {
+  return Boolean(hotkey && typeof hotkey === 'object' && hotkey.displayOnly);
+}
+
+/**
+ * @param {string | { name?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
+ * @returns {{ name?: string, keys?: string[] | string[][], displayOnly: true } | null} the same hotkey, only shown
+ */
+export function toDisplayOnlyHotkey(hotkey) {
+  if (!hotkey) return null;
+  return { ...(typeof hotkey === 'string' ? { name: hotkey } : hotkey), displayOnly: true };
 }
 
 /**

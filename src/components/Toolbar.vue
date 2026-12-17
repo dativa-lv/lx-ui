@@ -26,6 +26,8 @@ import { logWarn } from '@/utils/devUtils';
 import { resolveActionGroups } from '@/utils/actionDefinitionsUtils';
 import { useToolbarResponsiveness } from '@/hooks/useToolbarResponsiveness';
 import { shadowOpacity } from '@/utils/shadowUtils';
+import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
+import { isHotkeyDisplayOnly, toDisplayOnlyHotkey } from '@/utils/hotkeyUtils';
 
 const LxAutoComplete = lxDefineAsyncComponent(() => import('@/components/AutoComplete.vue'));
 
@@ -68,6 +70,7 @@ const emits = defineEmits([
   'deselectAll',
   'update:searchString',
   'searchExpandedChange',
+  'hotkeyToggle',
 ]);
 
 provide('rowRequired', ref(null));
@@ -329,6 +332,64 @@ function getActionId(actionId) {
 function handleActionClick(id, { value = undefined } = {}) {
   emits('actionClick', id, value);
 }
+
+const hotkeys = useHotkeys();
+
+function getToggleElement(actionId) {
+  if (typeof document === 'undefined') return null;
+  return document.getElementById(getActionId(actionId))?.closest('.lx-toggle-wrapper') ?? null;
+}
+
+// Run here rather than by LxToggle, so hotkeyToggle gets the action id; the overflow menu runs hidden ones
+const hotkeyToggleActions = computed(() =>
+  (actionsProcessed.value ?? []).filter(
+    (action) =>
+      isActionToggle(action) &&
+      (typeof action.hotkey === 'string' || action.hotkey?.name) &&
+      !isHotkeyDisplayOnly(action.hotkey)
+  )
+);
+
+function runToggleHotkey(id, detail) {
+  const action = actionsProcessed.value?.find((a) => a?.id === id);
+  const toggleElement = getToggleElement(id);
+  const input = toggleElement?.querySelector('input');
+  const blocked =
+    detail.handled || !action || !input || action.disabled || props.disabled || props.loading;
+  if (blocked || !isHotkeyTarget(toggleElement)) return;
+  // eslint-disable-next-line no-param-reassign
+  detail.handled = true;
+  // Clicked like by the user, as the switch shows the input's state and emits the action click
+  input.click();
+  emits('hotkeyToggle', {
+    name: detail.name,
+    id,
+    label: action.name || action.label || null,
+    value: input.checked,
+  });
+}
+
+watch(
+  hotkeyToggleActions,
+  (actions, _, onCleanup) => {
+    const cleanups = actions.map((action) => {
+      const definition =
+        typeof action.hotkey === 'string' ? { name: action.hotkey } : action.hotkey;
+      const release = hotkeys.register({
+        label: action.name || action.label,
+        ...definition,
+        target: () => getToggleElement(action.id),
+      });
+      const off = hotkeys.on(definition.name, (detail) => runToggleHotkey(action.id, detail));
+      return () => {
+        off();
+        release();
+      };
+    });
+    onCleanup(() => cleanups.forEach((cleanup) => cleanup()));
+  },
+  { immediate: true }
+);
 
 const toolbarRef = ref(null);
 const leftAreaRef = ref(null);
@@ -707,6 +768,7 @@ const dataState = computed(() =>
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="actionGroupDefinitions"
               @actionClick="(id, value) => handleActionClick(id, { value })"
+              @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >
               <LxButton
                 :id="`${id}-overflow-left`"
@@ -743,6 +805,7 @@ const dataState = computed(() =>
                 v-model="action.value"
                 :texts="action?.texts"
                 :tooltip="action?.title || action?.tooltip"
+                :hotkey="toDisplayOnlyHotkey(action?.hotkey)"
                 :builderOptions="{
                   innerComponent: true,
                 }"
@@ -754,6 +817,7 @@ const dataState = computed(() =>
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
+                @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
                 <LxActionButton
                   v-if="isActionDropDown(action)"
@@ -832,6 +896,7 @@ const dataState = computed(() =>
                 v-model="action.value"
                 :texts="action?.texts"
                 :tooltip="action?.title || action?.tooltip"
+                :hotkey="toDisplayOnlyHotkey(action?.hotkey)"
                 :builderOptions="{
                   innerComponent: true,
                 }"
@@ -843,6 +908,7 @@ const dataState = computed(() =>
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
+                @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
                 <LxActionButton
                   v-if="isActionDropDown(action)"
@@ -878,6 +944,7 @@ const dataState = computed(() =>
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="actionGroupDefinitions"
               @actionClick="(id, value) => handleActionClick(id, { value })"
+              @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >
               <LxButton
                 :id="`${id}-overflow-right`"

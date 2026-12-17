@@ -106,7 +106,7 @@ const helperTextClamped = computed(() => clampText(props.helperText));
 const showInlineHelper = computed(() => hasHelperText.value && props.helperTextKind === 'label');
 const showInfoHelper = computed(() => hasHelperText.value && props.helperTextKind === 'icon');
 
-const emits = defineEmits(['update', 'error', 'actionClick']);
+const emits = defineEmits(['update', 'error', 'actionClick', 'hotkeyToggle']);
 
 const accepted = ref(false);
 const error = ref(false);
@@ -378,6 +378,7 @@ const wrapperRef = ref();
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"
+        @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
       />
       <div
         class="lx-qr-scanner lx-input-wrapper"

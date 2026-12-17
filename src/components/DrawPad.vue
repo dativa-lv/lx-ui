@@ -88,6 +88,7 @@ const emits = defineEmits([
   'update:instrument',
   'update:color',
   'actionClick',
+  'hotkeyToggle',
 ]);
 
 const colorsList = ref([
@@ -501,6 +502,7 @@ useBuilderRegistration('LxDrawPad', props, { texts: textsDefault });
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"
+        @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
       />
 
       <div class="lx-input-wrapper" :class="{ 'lx-disabled': disabled }">

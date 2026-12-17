@@ -470,6 +470,8 @@
   --color-popover-item-border-selected: transparent transparent transparent var(--color-selected-border);
   --color-popover-item-tag-border: var(--color-chrome);
   --color-popover-item-tag-border-selected: var(--color-selected-border);
+  --color-popover-item-key-tip: var(--color-label);
+  --color-popover-item-key-tip-hover: var(--color-popover-item-key-tip);
 
   --color-toolbar-input-text: var(--color-input-text);
   --color-toolbar-input-background: transparent;

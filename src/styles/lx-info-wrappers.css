@@ -288,6 +288,10 @@
   gap: var(--space-0125);
 }
 
+.lx-info-wrapper.lx-tooltip-kind .lx-info-wrapper-panel-area.lx-tooltip-has-key-tip:not(:has(> .lx-tooltip-text)) {
+  align-items: center;
+}
+
 .lx-info-wrapper .lx-tooltip-key-tip {
   color: var(--color-tooltip-text-secondary);
   font-size: var(--tooltip-text-font-size);
@@ -323,11 +327,6 @@
   gap: var(--space-1000);
 }
 
-/* LxAccessibilitySettings spaces its headings, which would push the group label up */
-.lx-hotkey-list .lx-expander .heading-4 {
-  margin-bottom: var(--space-0);
-}
-
 .lx-hotkey-list .lx-hotkey-list-label {
   font-weight: var(--font-weight-bold);
 }
@@ -342,11 +341,20 @@
 
 .lx-hotkey-list .lx-key-tip {
   flex-shrink: 0;
-  padding: var(--space-0) var(--space-0500);
-  border-radius: var(--border-radius-full);
-  background-color: var(--color-region);
+  align-items: center;
+  min-width: var(--badge-min-width-s);
+  min-height: var(--badge-min-height-s);
+  padding: var(--badge-padding-s);
+  border: var(--badge-border-s);
+  border-radius: var(--badge-border-radius-s);
+  background: var(--color-badge-background);
+  color: var(--color-badge-text);
+  font-size: var(--badge-text-font-size);
+  font-weight: var(--badge-text-font-weight);
+  line-height: var(--badge-text-line-height);
 }
 
-.lx-hotkey-list.lx-hotkey-list-disabled .lx-hotkey-list-item {
+.lx-hotkey-list.lx-hotkey-list-disabled .lx-hotkey-list-item,
+.lx-hotkey-list.lx-hotkey-list-disabled .lx-key-tip {
   color: var(--color-disabled-foreground);
 }

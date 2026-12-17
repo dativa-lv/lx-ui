@@ -916,8 +916,7 @@ const themeDisplayItems = computed(() => {
             id: 'hotkeyList',
             name: displayTexts.value.hotkeysList,
             icon: 'hotkey',
-            hotkey: 'hotkeyList',
-            hotkeyDisplayOnly: true, // LxShell runs it
+            hotkey: { name: 'hotkeyList', displayOnly: true }, // LxShell runs it
             groupId: 'customizeSettings',
           },
         ]
@@ -926,8 +925,7 @@ const themeDisplayItems = computed(() => {
       id: 'customizeSettings',
       name: displayTexts.value.customizeSettings,
       icon: 'open',
-      hotkey: 'accessibilitySettings',
-      hotkeyDisplayOnly: true, // LxShell runs it
+      hotkey: { name: 'accessibilitySettings', displayOnly: true }, // LxShell runs it
       groupId: 'customizeSettings',
     }
   );
@@ -1100,8 +1098,7 @@ const loginButtonKind = computed(() => {
         :label="helpLabel || displayTexts.helpTitle"
         :variant="mode === 'cover' || mode === 'cover-digives-lite' ? 'default' : buttonVariant"
         :disabled="headerNavDisable"
-        hotkey="help"
-        hotkeyDisplayOnly
+        :hotkey="{ name: 'help', displayOnly: true }"
         @click="helpClicked"
       />
     </div>
@@ -1203,8 +1200,7 @@ const loginButtonKind = computed(() => {
           :ariaLabel="ariaLabel"
           :disabled="headerNavDisable"
           :tabindex="-1"
-          hotkey="alerts"
-          hotkeyDisplayOnly
+          :hotkey="{ name: 'alerts', displayOnly: true }"
         />
 
         <template v-if="clickSafeAlerts" v-slot:clickSafePanel>
@@ -1287,8 +1283,7 @@ const loginButtonKind = computed(() => {
         :badgeType="alertLevelToBadgeType"
         :badge-title="displayTexts.alertsTitle"
         :ariaLabel="ariaLabel"
-        hotkey="alerts"
-        hotkeyDisplayOnly
+        :hotkey="{ name: 'alerts', displayOnly: true }"
         @click="alertsClicked"
       />
     </div>

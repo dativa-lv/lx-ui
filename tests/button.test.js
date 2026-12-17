@@ -596,7 +596,7 @@ describe('LxButton hotkey click', () => {
   });
 
   test('a display-only hotkey keeps aria-keyshortcuts but is not registered or run', () => {
-    wrapper = mountHotkeyButton({ hotkeyDisplayOnly: true });
+    wrapper = mountHotkeyButton({ hotkey: { name: 'help', displayOnly: true } });
     pressF1();
     expect(wrapper.emitted('click')).toBeUndefined();
     expect(useHotkeys().isRegistered('help')).toBe(false);

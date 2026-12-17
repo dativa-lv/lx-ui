@@ -11,7 +11,7 @@ import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import { lxDevUtils } from '@/utils';
 import { vTooltip } from '@/directives/tooltip';
-import { getAriaKeyShortcuts } from '@/utils/hotkeyUtils';
+import { getAriaKeyShortcuts, isHotkeyDisplayOnly } from '@/utils/hotkeyUtils';
 
 const emits = defineEmits(['click']);
 
@@ -54,8 +54,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
   openInNewTab: { type: Boolean, default: false },
   texts: { type: Object, default: () => ({}) },
-  hotkey: { type: [String, Object], default: null }, // hotkey name or custom { name, keys }
-  hotkeyDisplayOnly: { type: Boolean, default: false }, // shows the key tip, something else runs it
+  hotkey: { type: [String, Object], default: null }, // hotkey name or { name, keys, displayOnly }
 });
 
 const textsDefault = {
@@ -209,7 +208,7 @@ function getElement() {
 
 // LxDropDownMenu runs menu item hotkeys
 const ownHotkey = computed(() =>
-  props.kind === 'menuitem' || props.hotkeyDisplayOnly ? null : props.hotkey
+  props.kind === 'menuitem' || isHotkeyDisplayOnly(props.hotkey) ? null : props.hotkey
 );
 const ownHotkeyName = computed(() =>
   typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name

@@ -76,6 +76,7 @@ The prop `selectionActionDefinitions` is available for following components:
 | `requiresConfirmation` | All | Boolean | Asks for confirmation in a dialog before the action click is emitted, the same as `LxConfirmButton`. See [Confirmation](#confirmation). |
 | `dialogKind` | All | String | Kind of the confirmation dialog. Allowed values: `default`, `question`, `info`, `warning`, `error`, `success`. Defaults to `warning`. |
 | `texts` | All | Object | Texts of the confirmation dialog, the same as `texts` of `LxConfirmButton`: `dialogLabel`, `dialogDescription`, `dialogPrimaryLabel`, `dialogSecondaryLabel`, `dialogClose`. |
+| `hotkey` | All | String \| Object | Hotkey that runs the action like a click: a standard hotkey name (`'save'`, `'help'`…) or `{ name, keys, displayOnly }`, e.g. `{ name: 'archive', keys: ['alt', 'a'] }`. The key tip is shown next to the menu item or in the button's tooltip. See [Hotkeys](#hotkeys). |
 
 Groups:
 
@@ -197,3 +198,27 @@ A nested group is defined with `nested: true` in `actionGroupDefinitions` (see [
 - Components that place actions by `kind` (`LxForm`, `LxModal`, `LxModalForm`, `LxDialog`, `LxErrorPage`, `LxViewLayout`) also give the children the trigger's `kind`, so they appear where the trigger would be. Limits of the component still apply, for example `LxModal` shows only one primary and one secondary action.
 
 The trigger is skipped only when other actions have a matching `groupId`. An action with `nestedGroupId` and no matching actions is rendered as a regular action.
+
+### Hotkeys
+
+`hotkey` takes a standard hotkey name, or an object:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `name` | String | Unique hotkey name. A standard name (`save`, `help`, `edit`…) uses its standard keys. |
+| `keys` | Array | Keys of a custom hotkey: one combination (`['alt', 'a']`) or up to two (`[['alt', 'a'], ['mod', 'shift', 'a']]`). Each needs at least one modifier and exactly one other key. |
+| `displayOnly` | Boolean | Only shows the key tip, without registering or running the hotkey, for a hotkey handled elsewhere. |
+
+- The hotkey works while the component is shown, also when the action is in a closed overflow or "more" menu, and does nothing while the action is disabled, busy or loading.
+- `requiresConfirmation` opens the confirmation dialog first.
+- Toggles (`kind: 'toggle'`) are switched by hotkey, in toolbars and in dropdown menus, and `LxToolbar`, `LxDropDownMenu` and the components with a toolbar inside (`LxDataGrid`, `LxList`…) emit `hotkeyToggle` (see [Hotkeys.md](./Hotkeys.md#hotkeytoggle)), so the app can tell the user about the new state. Tag groups and `href` / `to` actions are not run by hotkey.
+
+```js
+const actionDefinitions = [
+  { id: 'save', name: 'Saglabāt', icon: 'save', kind: 'primary', hotkey: 'save' },
+  { id: 'archive', name: 'Arhivēt', icon: 'archive', hotkey: { name: 'archive', keys: ['alt', 'a'] } },
+  { id: 'darkMode', name: 'Tumšais režīms', kind: 'toggle', hotkey: { name: 'darkMode', keys: ['alt', 'd'] } },
+];
+```
+
+More in [Hotkeys.md](./Hotkeys.md).

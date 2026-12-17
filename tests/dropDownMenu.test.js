@@ -193,7 +193,7 @@ describe('Action definitions', () => {
 
   test('a display-only action hotkey shows the key tip but is not run', async () => {
     const actionDefinitions = [
-      { id: 'help', name: 'Palīdzība', hotkey: 'help', hotkeyDisplayOnly: true },
+      { id: 'help', name: 'Palīdzība', hotkey: { name: 'help', displayOnly: true } },
     ];
     wrapper = mountComponent({ props: { actionDefinitions } });
 
@@ -203,6 +203,44 @@ describe('Action definitions', () => {
 
     const panelElement = await openMenu();
     expect(panelElement.querySelector('#help .lx-button-key-tip').textContent).toBe('F1');
+  });
+
+  test('shows the key tip of a toggle and switches it by hotkey', async () => {
+    const actionDefinitions = [
+      {
+        id: 'dark',
+        name: 'Tumšais režīms',
+        kind: 'toggle',
+        hotkey: { name: 'dark', keys: ['alt', 'd'] },
+      },
+    ];
+    wrapper = mount(LxDropDownMenu, {
+      props: { actionDefinitions },
+      attachTo: document.body,
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    });
+
+    const press = () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'd', code: 'KeyD', altKey: true, cancelable: true })
+      );
+    press();
+    press();
+
+    expect(wrapper.emitted('actionClick')).toEqual([
+      ['dark', true],
+      ['dark', false],
+    ]);
+    expect(wrapper.emitted('hotkeyToggle')).toEqual([
+      [{ name: 'dark', id: 'dark', label: 'Tumšais režīms', value: true }],
+      [{ name: 'dark', id: 'dark', label: 'Tumšais režīms', value: false }],
+    ]);
+
+    const panelElement = await openMenu();
+    const keyTip = panelElement.querySelector(
+      '.lx-dropdown-toggle-label .lx-dropdown-toggle-key-tip'
+    );
+    expect(keyTip.textContent).toMatch(/^(Alt|⌥)D$/);
   });
 
   test('renders action toggles correctly', async () => {

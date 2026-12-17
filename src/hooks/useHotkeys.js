@@ -2,7 +2,7 @@
 import { computed, getCurrentScope, onScopeDispose, reactive, ref } from 'vue';
 import { isClient } from '@vueuse/core';
 import useLx from '@/hooks/useLx';
-import { logWarn } from '@/utils/devUtils';
+import { logError, logWarn } from '@/utils/devUtils';
 import {
   deleteCustomHotkey,
   formatHotkey,
@@ -19,9 +19,9 @@ import {
   toHotkeyCombos,
 } from '@/utils/hotkeyUtils';
 
-export const HOTKEY_EVENT = 'lxHotkeyActionClick';
-
 const registry = reactive(new Map());
+// { name, handler } in the order they were added, so the first able owner acts
+const handlers = new Set();
 const enabled = ref(true);
 let listenerBound = false;
 
@@ -113,16 +113,21 @@ function onKeydown(event) {
   event.preventDefault();
   matches.forEach(warnIfShared);
   matches.forEach((entry) => {
-    globalThis.dispatchEvent(
-      new CustomEvent(HOTKEY_EVENT, {
-        detail: {
-          name: entry.name,
-          keys: [...entry.combos.find((combo) => getHotkeySignatures(combo).includes(signature))],
-          originalEvent: event,
-          handled: false,
-        },
-      })
-    );
+    const detail = {
+      name: entry.name,
+      keys: [...entry.combos.find((combo) => getHotkeySignatures(combo).includes(signature))],
+      originalEvent: event,
+      handled: false,
+    };
+    [...handlers]
+      .filter((item) => item.name === entry.name)
+      .forEach(({ handler }) => {
+        try {
+          handler(detail);
+        } catch (error) {
+          logError(error, useLx().getGlobals()?.environment);
+        }
+      });
   });
 }
 
@@ -245,7 +250,7 @@ function isUsable(name) {
 export default function useHotkeys() {
   // name -> release functions of this caller's registrations
   const own = new Map();
-  const listeners = new Set();
+  const ownHandlers = new Set();
 
   function registerOne(value) {
     if (!isClient) return () => {};
@@ -281,21 +286,19 @@ export default function useHotkeys() {
    */
   function on(name, handler) {
     if (!isClient) return () => {};
-    const listener = (event) => {
-      if (event.detail?.name === name) handler(event.detail);
-    };
-    globalThis.addEventListener(HOTKEY_EVENT, listener);
-    listeners.add(listener);
+    const item = { name, handler };
+    handlers.add(item);
+    ownHandlers.add(item);
     return () => {
-      globalThis.removeEventListener(HOTKEY_EVENT, listener);
-      listeners.delete(listener);
+      handlers.delete(item);
+      ownHandlers.delete(item);
     };
   }
 
   function dispose() {
     [...own.keys()].forEach(unregister);
-    listeners.forEach((listener) => globalThis.removeEventListener(HOTKEY_EVENT, listener));
-    listeners.clear();
+    ownHandlers.forEach((item) => handlers.delete(item));
+    ownHandlers.clear();
   }
 
   if (getCurrentScope()) onScopeDispose(dispose);

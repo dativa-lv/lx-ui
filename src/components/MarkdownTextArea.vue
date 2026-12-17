@@ -69,7 +69,13 @@ const props = defineProps({
   },
 });
 
-const emits = defineEmits(['update:modelValue', 'notification', 'preparedImage', 'actionClick']);
+const emits = defineEmits([
+  'update:modelValue',
+  'notification',
+  'preparedImage',
+  'actionClick',
+  'hotkeyToggle',
+]);
 
 const textsDefault = {
   undo: 'Atcelt pēdējo darbību',
@@ -1087,6 +1093,7 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
           :sticky="stickyToolbar"
           :wrapperRef="markdownWrapper"
           @actionClick="toolbarActionClick"
+          @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
         >
           <template #placeholder>
             <LxDropDownMenu

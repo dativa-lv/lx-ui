@@ -127,18 +127,31 @@ hotkeys.register(['help', 'edit']);
 hotkeys.on('save', () => saveForm());
 ```
 
+A pressed hotkey prevents the browser's own action (Ctrl+S, F1, F3…) and calls the `on` handlers of
+its name, in the order they were added, with `detail`:
+
+```js
+hotkeys.on('save', (detail) => {
+  // keys: the combination pressed. handled: a handler before this one already acted on it
+  const { name, keys, originalEvent, handled } = detail;
+});
+```
+
+Nothing is dispatched on `window`; components that act on a hotkey tell the app with their own
+events (`actionClick`, [`hotkeyToggle`](#hotkeytoggle)…).
+
 Registrations and `on` handlers made during a component's setup are released when it unmounts.
 Outside a component, call the function `register` / `on` returns, or `unregister(name)`.
 
-| Member               | Description                                                            |
-| -------------------- | ---------------------------------------------------------------------- |
-| `register(value)`    | Name, `{ name, keys?, label? }`, or a list. Returns a release function |
-| `isUsable(name)`     | Whether an owner of `name` can act now (visible, not `inert`)          |
-| `unregister(name)`   | Releases this caller's registrations of `name`                         |
-| `on(name, handler)`  | Calls `handler(detail)` when `name` is pressed, see the event below    |
-| `isRegistered(name)` | Whether anyone has `name` registered                                   |
-| `available`          | Computed list of `{ name, keys, combos, custom, label, keyLabel }` now |
-| `enabled`            | Writable computed; `false` switches all hotkeys off globally           |
+| Member               | Description                                                                |
+| -------------------- | -------------------------------------------------------------------------- |
+| `register(value)`    | Name, `{ name, keys?, label? }`, or a list. Returns a release function     |
+| `isUsable(name)`     | Whether an owner of `name` can act now (visible, not `inert`)              |
+| `unregister(name)`   | Releases this caller's registrations of `name`                             |
+| `on(name, handler)`  | Calls `handler(detail)` when `name` is pressed. Returns a release function |
+| `isRegistered(name)` | Whether anyone has `name` registered                                       |
+| `available`          | Computed list of `{ name, keys, combos, custom, label, keyLabel }` now     |
+| `enabled`            | Writable computed; `false` switches all hotkeys off globally               |
 
 Rules:
 
@@ -150,39 +163,52 @@ Rules:
   not hijacked.
 - Key repeats and events a component already handled (`preventDefault`) are ignored.
 
-## `lxHotkeyActionClick`
+## `hotkeyToggle`
 
-Every registered hotkey that is pressed dispatches a `CustomEvent` on `window` and prevents the
-browser's own action (Ctrl+S, F1, F3…).
+When a hotkey switches a toggle, the component that switched it emits `hotkeyToggle` after the
+switch: `LxToggle`, `LxToolbar` (also for toggles in its overflow menu) and `LxDropDownMenu`.
+Components with a toolbar inside pass it on from their toolbar: `LxDataGrid`, `LxList`,
+`LxAppendableList`, `LxMarkdownTextArea`, `LxFileViewer`, `LxMap`, `LxCamera`, `LxQrScanner` and
+`LxDrawPad`. lx/ui shows nothing itself, so the app decides how to tell the user, for example with a notification –
+useful when the toggle is in a closed menu.
+
+```vue
+<LxToolbar :actionDefinitions="actions" @hotkeyToggle="onHotkeyToggle" />
+```
 
 ```js
-import { LX_HOTKEY_EVENT } from '@dativa-lv/lx-ui'; // 'lxHotkeyActionClick'
-
-window.addEventListener(LX_HOTKEY_EVENT, (e) => {
-  // keys: the combination pressed. handled: a component already acted on it
-  // (listeners added before it see false)
-  const { name, keys, originalEvent, handled } = e.detail;
-});
+// id: the action id of a toggle action – the same in the toolbar and in its overflow menu – or
+// the id of a standalone LxToggle. label: action name, or LxToggle label (or tooltip). value: new state
+function onHotkeyToggle({ name, id, label, value }) {
+  notify.pushInfo(`${value ? 'Ieslēgts' : 'Izslēgts'}: ${label}`);
+}
 ```
 
 ## Components
 
-`hotkey` takes a hotkey name, or `{ name, keys }` for a custom one.
+`hotkey` takes a hotkey name, or `{ name, keys }` for a custom one. `displayOnly: true` in it
+(`{ name: 'save', displayOnly: true }`) shows the key tip without registering or running the hotkey,
+for a hotkey that is handled elsewhere (the shell's "View keyboard shortcuts" item shows
+`hotkeyList` this way).
 
 - `LxButton` – `hotkey` registers the hotkey and clicks the button when it is pressed. The key tip is
   shown in the tooltip (inside the item for `kind="menuitem"`) and `aria-keyshortcuts` is set.
-  `hotkeyDisplayOnly` shows the key tip without registering or running it, for a hotkey that is
-  handled elsewhere (the shell's "View keyboard shortcuts" item shows `hotkeyList` this way).
 - `LxConfirmButton` – `hotkey` the same as `LxButton`; pressing it opens the confirmation.
+- `LxToggle` – `hotkey` the same as `LxButton`; pressing it switches the toggle
+  (`update:modelValue`) and emits [`hotkeyToggle`](#hotkeytoggle). Nothing happens while it
+  is disabled or read-only. The key tip is shown in the tooltip.
 - Action definitions – `hotkey` field, in every component that takes them: `actionDefinitions`,
   `toolbarActionDefinitions`, `selectionActionDefinitions`, `emptyStateActionDefinitions` and
   `typingActionDefinitions` (LxToolbar, LxForm, LxModal, LxDialog, LxDataGrid, LxList, LxWidget,
   LxExpander…). The hotkey runs the action like a click, so the component emits its usual event
   (`actionClick`, `toolbarActionClick`, `selectionActionClick`…), also when the action is in a
   closed overflow or "more" menu. The key tip is shown next to the menu item or in the button's
-  tooltip. `requiresConfirmation` opens the confirmation dialog first. Toggles, tag groups and
-  `href` / `to` actions are not run by hotkey. `hotkeyDisplayOnly: true` only shows the key tip, the
-  same as on `LxButton`.
+  tooltip. `requiresConfirmation` opens the confirmation dialog first. Tag groups and `href` / `to`
+  actions are not run by hotkey.
+- Toggles (`kind: 'toggle'`) are switched by hotkey wherever they are shown: as `LxToggle` in a
+  toolbar, or in dropdown menus (`LxDropDownMenu`, overflow and row menus), where the key tip is
+  shown next to the label and the hotkey works also while the menu is closed. The component emits
+  its action click with the new value and [`hotkeyToggle`](#hotkeytoggle).
 - `LxKeyTip` – `<LxKeyTip value="save" />` renders `⌘ S` as nested `<kbd>` elements, without a `+`
   between them.
 - `v-tooltip` – `{ value, hotkey }` shows the key tip on its own line under the text, without
@@ -225,6 +251,8 @@ page button with the same hotkey (see above). Nothing runs while `headerNavDisab
 `LxHotkeyList` lists `available` in a two-column `LxList`, with its search (`hasSearch`) that matches
 the label or the keys ("⌘S", "ctrl s"). Each hotkey is shown by `label`: `LxButton` and
 `LxDropDownMenu` pass their own label, the shell passes the nav item's label, standard hotkeys fall
-back to the `hotkeySave`, `hotkeyHelp`… texts, anything else to its name. The shell's nav item
-hotkeys (`alt` `1`…`9`) get their own `navigation` group below the rest, which stay ungrouped. Its texts (`empty`, `disabled`, `searchPlaceholder`, `search`, `clear`, `overflowMenu`, `notFound`, `navigation`, `hotkey…`) are set globally with
+back to the `hotkeySave`, `hotkeyHelp`… texts, anything else to its name. All hotkeys, the shell's
+nav item hotkeys (`alt` `1`…`9`) included, are listed together, without groups. Its texts (`empty`,
+`disabled`, `searchPlaceholder`, `search`, `clear`, `overflowMenu`, `notFound`, `hotkey…`) are set
+globally with
 `setLxComponentTexts({ LxHotkeyList })`.

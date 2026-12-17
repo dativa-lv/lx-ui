@@ -754,9 +754,35 @@
 .lx-dropdown-panel .lx-button .lx-button-content > .lx-button-key-tip {
   margin-inline-start: auto;
   font-size: var(--font-size-small);
-  color: var(--color-label);
+  color: var(--color-popover-item-key-tip);
 }
 
-.lx-dropdown-panel .lx-button:is(:hover, :active, :focus, .lx-disabled) .lx-button-key-tip {
+.lx-dropdown-panel .lx-button:is(:hover, :active) .lx-button-key-tip {
+  color: var(--color-popover-item-key-tip-hover);
+}
+
+.lx-dropdown-panel .lx-button.lx-disabled .lx-button-key-tip {
+  color: inherit;
+}
+
+.lx-layout .lx-dropdown-panel .lx-dropdown-menu-toggle-wrapper .lx-dropdown-toggle-label:has(> .lx-dropdown-toggle-key-tip) {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-0500);
+}
+
+.lx-dropdown-menu-toggle-wrapper .lx-dropdown-toggle-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lx-dropdown-menu-toggle-wrapper .lx-dropdown-toggle-key-tip {
+  margin-inline-start: auto;
+  font-size: var(--font-size-small);
+  color: var(--color-popover-item-key-tip);
+}
+
+.lx-dropdown-menu-toggle-wrapper:has(.lx-toggle[disabled]) .lx-dropdown-toggle-key-tip {
   color: inherit;
 }

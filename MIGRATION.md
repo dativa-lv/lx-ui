@@ -179,6 +179,54 @@ import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-dark.css';
 import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
 ```
 
+## 2.3.17 → 2.3.18
+
+### Breaking changes
+
+#### Hotkeys
+
+**`hotkeyDisplayOnly` removed**
+
+The `hotkeyDisplayOnly` prop of `LxButton` and `LxConfirmButton`, and the `hotkeyDisplayOnly` field
+of action definitions, are gone. Put `displayOnly: true` in `hotkey` instead:
+
+```vue
+<!-- Before -->
+<LxButton label="Help" hotkey="help" hotkeyDisplayOnly />
+<!-- After -->
+<LxButton label="Help" :hotkey="{ name: 'help', displayOnly: true }" />
+```
+
+```js
+// Before
+{ id: 'archive', name: 'Archive', hotkey: { name: 'archive', keys: ['alt', 'a'] }, hotkeyDisplayOnly: true }
+// After
+{ id: 'archive', name: 'Archive', hotkey: { name: 'archive', keys: ['alt', 'a'], displayOnly: true } }
+```
+
+**`lxHotkeyActionClick` window event and `LX_HOTKEY_EVENT` removed**
+
+Hotkeys no longer dispatch an event on `window`. Listen to a hotkey with `useLxHotkeys().on`, which
+gets the same `detail`:
+
+```js
+// Before
+window.addEventListener(LX_HOTKEY_EVENT, (e) => {
+  if (e.detail.name === 'save') saveForm();
+});
+// After
+useLxHotkeys().on('save', () => saveForm());
+```
+
+**`lxHotkeyUtils.isNavHotkey` removed**
+
+It is no longer used. To recognise the shell's nav item hotkeys, compare the name with
+`lxHotkeyUtils.getNavHotkeyName(1)` … `getNavHotkeyName(9)` (`navItem1` … `navItem9`).
+
+**LxHotkeyList: no navigation group**
+
+Nav item hotkeys are listed together with the rest, so the `navigation` text is no longer used and
+can be removed from `setLxComponentTexts({ LxHotkeyList })`.
 
 ## 2.3.16 → 2.3.17
 

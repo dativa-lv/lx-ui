@@ -5,7 +5,7 @@ import LxList from '@/components/list/List.vue';
 import LxSearchableText from '@/components/SearchableText.vue';
 import useHotkeys from '@/hooks/useHotkeys';
 import { getDisplayTexts } from '@/utils/generalUtils';
-import { getAriaKeyShortcuts, getHotkeyComboLabels, isNavHotkey } from '@/utils/hotkeyUtils';
+import { getAriaKeyShortcuts, getHotkeyComboLabels } from '@/utils/hotkeyUtils';
 import { capitalizeFirstLetter, generateUUID } from '@/utils/stringUtils';
 
 const props = defineProps({
@@ -14,8 +14,6 @@ const props = defineProps({
   names: { type: Array, default: null }, // only these hotkeys, e.g. the ones usable when opened
   texts: { type: Object, default: () => ({}) },
 });
-
-const NAV_GROUP = 'navigation';
 
 const textsDefault = {
   empty: 'Šajā skatā nav pieejamu īsinājumtaustiņu.',
@@ -40,7 +38,6 @@ const textsDefault = {
   hotkeyAccessibilitySettings: 'Atvērt piekļūstamības iestatījumus',
   hotkeyGlobalSearch: 'Atvērt meklētāju',
   hotkeyHotkeyList: 'Atvērt īsinājumtaustiņu sarakstu',
-  navigation: 'Navigācija',
 };
 
 const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxHotkeyList'));
@@ -79,14 +76,7 @@ const items = computed(() =>
         item.label || displayTexts.value[`hotkey${capitalizeFirstLetter(item.name)}`] || item.name,
       description: keySpellings(item.combos),
       combos: item.combos,
-      group: isNavHotkey(item.name) ? NAV_GROUP : null,
     }))
-);
-
-const groupDefinitions = computed(() =>
-  items.value.some((item) => item.group === NAV_GROUP)
-    ? [{ id: NAV_GROUP, name: displayTexts.value.navigation, expanded: true }]
-    : null
 );
 </script>
 <template>
@@ -100,9 +90,7 @@ const groupDefinitions = computed(() =>
       :id="`${id}-list`"
       :items="items"
       listType="2"
-      :groupDefinitions="groupDefinitions"
       hideFilteredItems
-      includeUnspecifiedGroups
       :hasSearch="hasSearch && items.length > 0"
       :texts="listTexts"
       v-model:searchString="searchString"

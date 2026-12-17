@@ -69,24 +69,12 @@ test('LxHotkeyList shows only the given names', () => {
   expect(labels()).toEqual(['Arhivēt']);
 });
 
-test('LxHotkeyList puts nav item hotkeys in their own group, below the rest', async () => {
+test('LxHotkeyList lists nav item hotkeys with the rest, without groups', async () => {
   hotkeys = useHotkeys();
   hotkeys.register(['save', { name: 'navItem1', keys: ['alt', '1'], label: 'Sākums' }]);
   wrapper = mount(LxHotkeyList, { props: { id: 'list' }, attachTo: document.body });
   await nextTick();
 
   expect(labels()).toEqual(['Saglabāt', 'Sākums']);
-  const group = wrapper.find('.lx-expander');
-  expect(group.text()).toContain('Navigācija');
-  expect(group.find('.lx-hotkey-list-label').text()).toBe('Sākums');
-
-  await search('saglab');
-  expect(wrapper.find('.lx-expander').exists()).toBe(false);
-});
-
-test('LxHotkeyList has no groups without nav item hotkeys', () => {
-  hotkeys = useHotkeys();
-  hotkeys.register('save');
-  wrapper = mount(LxHotkeyList, { props: { id: 'list' } });
   expect(wrapper.find('.lx-expander').exists()).toBe(false);
 });

@@ -843,7 +843,6 @@ onClickOutside(navPanel, toggleNavBar);
             :label="item.label"
             :href="item.to"
             :hotkey="navItemHotkey(item)"
-            hotkeyDisplayOnly
             @click="navClick(item?.id)"
           />
         </li>
@@ -860,7 +859,6 @@ onClickOutside(navPanel, toggleNavBar);
           :label="item.label"
           :href="item.to"
           :hotkey="navItemHotkey(item)"
-          hotkeyDisplayOnly
           @click="navClick(item?.id)"
         />
       </li>

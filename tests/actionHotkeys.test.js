@@ -207,3 +207,57 @@ test('a hotkey on an action that requires confirmation opens the confirmation fi
   expect(wrapper.emitted('actionClick')).toBeUndefined();
   expect(document.body.querySelector('.lx-dialog')).not.toBeNull();
 });
+
+test('a hotkey on a toggle action in a toolbar switches the toggle and reports the action id', async () => {
+  wrapper = mount(LxToolbar, {
+    props: {
+      id: 'tasks',
+      actionDefinitions: [{ id: 'dark', name: 'Dark', kind: 'toggle', hotkey }],
+    },
+    attachTo: document.body,
+  });
+  await settle();
+
+  window.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'q', code: 'KeyQ', altKey: true, cancelable: true })
+  );
+  await settle();
+
+  expect(wrapper.emitted('actionClick')).toEqual([['dark', true]]);
+  expect(wrapper.emitted('hotkeyToggle')).toEqual([
+    [{ name: 'actionHotkey', id: 'dark', label: 'Dark', value: true }],
+  ]);
+  expect(document.getElementById('tasks-action-dark').checked).toBe(true);
+  expect(document.getElementById('tasks-action-dark').getAttribute('aria-keyshortcuts')).toBe(
+    'Alt+Q'
+  );
+});
+
+const TOOLBAR_WRAPPERS = new Set([
+  'LxDataGrid toolbar',
+  'LxList toolbar',
+  'LxAppendableList toolbar',
+  'LxMarkdownTextArea',
+]);
+
+test.each(cases.filter(([name]) => TOOLBAR_WRAPPERS.has(name)))(
+  '%s passes on hotkeyToggle from its toolbar',
+  async (_name, component, props) => {
+    wrapper = mount(component, {
+      props: { hasVirtualization: false, ...props(() => actions('toggle')) },
+      attachTo: document.body,
+      global: { stubs: { RouterLink: RouterLinkStub } },
+    });
+    await settle();
+
+    await vi.waitFor(async () => {
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'q', code: 'KeyQ', altKey: true, cancelable: true })
+      );
+      await flushPromises();
+      const [[detail]] = wrapper.emitted('hotkeyToggle') ?? [[{}]];
+      expect(detail).toMatchObject({ name: 'actionHotkey', id: 'run', value: true });
+    });
+    await settle();
+  }
+);
