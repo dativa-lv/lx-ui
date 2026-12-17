@@ -1,36 +1,41 @@
 <script setup>
-import { foldToAscii } from '@/utils/stringUtils';
 import { computed } from 'vue';
+import { foldToAscii, splitByQuery } from '@/utils/stringUtils';
 
 const props = defineProps({
   value: { type: String, default: null },
   searchString: { type: String, default: null },
+  mode: { type: String, default: 'default' }, // default, words
 });
 
-const res = computed(() => {
-  if (props.searchString) {
-    const formattedVal = foldToAscii(props.value)?.toLowerCase();
-    const formattedSearch = foldToAscii(props.searchString)?.toLowerCase();
+function splitByPhrase(searchString, value) {
+  if (searchString) {
+    const formattedVal = foldToAscii(value)?.toLowerCase();
+    const formattedSearch = foldToAscii(searchString)?.toLowerCase();
     const foundIndex = formattedVal?.indexOf(formattedSearch);
     if (foundIndex >= 0) {
-      const len = props.searchString.length;
-      return {
-        prefix: props.value?.substring(0, foundIndex),
-        found: props.value?.substring(foundIndex, foundIndex + len),
-        postfix: props.value?.substring(foundIndex + len),
-      };
+      const len = searchString.length;
+      return [
+        { text: value.substring(0, foundIndex), match: false },
+        { text: value.substring(foundIndex, foundIndex + len), match: true },
+        { text: value.substring(foundIndex + len), match: false },
+      ].filter((part) => part.text);
     }
   }
-  return {
-    prefix: props.value,
-    found: null,
-    postfix: null,
-  };
-});
+  return value ? [{ text: value, match: false }] : [];
+}
+
+const parts = computed(() =>
+  props.mode === 'words'
+    ? splitByQuery(props.searchString, props.value)
+    : splitByPhrase(props.searchString, props.value)
+);
 </script>
 <template>
-  <span
-    >{{ res.prefix }}<span class="lx-highlight" v-if="res.found">{{ res.found }}</span
-    >{{ res.postfix }}</span
-  >
+  <span>
+    <template v-for="(part, index) in parts" :key="index">
+      <span v-if="part.match" class="lx-highlight">{{ part.text }}</span>
+      <template v-else>{{ part.text }}</template>
+    </template>
+  </span>
 </template>

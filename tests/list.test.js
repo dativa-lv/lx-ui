@@ -474,6 +474,19 @@ describe('Search', () => {
       expect(items[1].get('.lx-secondary').get('.lx-highlight').text()).toBe(searchValue);
     });
 
+    test('query words are found in any order across name and description', async () => {
+      const items = await searchItems('two item');
+
+      expect(items.length).toBe(1);
+      expect(items[0].get('.lx-primary').text()).toBe(props.items[1].name);
+      expect(
+        items[0]
+          .get('.lx-secondary')
+          .findAll('.lx-highlight')
+          .map((el) => el.text())
+      ).toEqual(['item', 'two']);
+    });
+
     test('initial searchString filters the items and is not cleared', async () => {
       wrapper = mountComponent({ props: { ...props, searchString: '1' } });
       await vi.advanceTimersByTimeAsync(searchDelay);

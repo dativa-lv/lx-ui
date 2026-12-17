@@ -205,6 +205,22 @@ describe('LxAutoComplete mode="new" search', () => {
     expect(document.querySelector('#poppers .lx-empty').textContent).toContain('3');
   });
 
+  test('highlights the matching words in single and multiple selection', async () => {
+    mountNew();
+    await openMenu();
+    await wrapper.find('input').setValue('dot ');
+    const highlights = () =>
+      [...document.querySelectorAll('#poppers [role="option"] .lx-highlight')].map(
+        (el) => el.textContent
+      );
+    expect(listItems().map(textOf)).toEqual(['Dota 2']);
+    expect(highlights()).toEqual(['Dot']);
+
+    await wrapper.setProps({ selectionKind: 'multiple' });
+    await wrapper.find('input').setValue('dot');
+    expect(highlights()).toEqual(['Dot']);
+  });
+
   test('does not hide local items because of queryMinLength', async () => {
     mountNew({ queryMinLength: 3 });
     await openMenu();

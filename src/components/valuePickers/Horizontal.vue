@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue';
-import { textSearch, generateUUID } from '@/utils/stringUtils';
+import { wordSearch, generateUUID } from '@/utils/stringUtils';
 import useLx from '@/hooks/useLx';
 import { lxDevUtils } from '@/utils';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
@@ -283,7 +283,7 @@ function attributesSearch(item) {
   let found = false;
   props.searchAttributes?.forEach((attrName) => {
     const attrValue = item[attrName];
-    if (textSearch(query.value, attrValue)) {
+    if (wordSearch(query.value, attrValue)) {
       found = true;
     }
   });
@@ -300,8 +300,8 @@ function search(string) {
         hiddenValues.value.push(val);
       }
     } else if (
-      !textSearch(string, val[props.nameAttribute]) &&
-      !textSearch(string, val[props.descriptionAttribute]) &&
+      !wordSearch(string, val[props.nameAttribute]) &&
+      !wordSearch(string, val[props.descriptionAttribute]) &&
       string.length !== 0
     ) {
       hiddenValues.value.push(val);
@@ -551,7 +551,11 @@ const wrapperRef = ref();
                 :id="`${id}-label-${item[idAttribute]}`"
               >
                 <div class="lx-value-picker-horizontal-item-label">
-                  <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+                  <LxSearchableText
+                    mode="words"
+                    :value="item[nameAttribute]"
+                    :search-string="query"
+                  />
                 </div>
                 <span v-if="item[descriptionAttribute]" class="lx-invisible" aria-hidden="false">
                   {{ item[descriptionAttribute] }}
@@ -586,7 +590,11 @@ const wrapperRef = ref();
                 :id="`${id}-label-${item[idAttribute]}`"
               >
                 <div class="lx-value-picker-horizontal-item-label">
-                  <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+                  <LxSearchableText
+                    mode="words"
+                    :value="item[nameAttribute]"
+                    :search-string="query"
+                  />
                 </div>
                 <span v-if="item[descriptionAttribute]" class="lx-invisible" aria-hidden="false">
                   {{ item[descriptionAttribute] }}

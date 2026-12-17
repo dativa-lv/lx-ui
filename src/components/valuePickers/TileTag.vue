@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue';
-import { textSearch, generateUUID } from '@/utils/stringUtils';
+import { wordSearch, generateUUID } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
 
 import LxIcon from '@/components/Icon.vue';
@@ -265,7 +265,7 @@ function attributesSearch(item) {
   let found = false;
   props.searchAttributes?.forEach((attrName) => {
     const attrValue = item[attrName];
-    if (textSearch(query.value, attrValue)) {
+    if (wordSearch(query.value, attrValue)) {
       found = true;
     }
   });
@@ -282,8 +282,8 @@ function search(string) {
         hiddenValues.value.push(val);
       }
     } else if (
-      !textSearch(string, val[props.nameAttribute]) &&
-      !textSearch(string, val[props.descriptionAttribute]) &&
+      !wordSearch(string, val[props.nameAttribute]) &&
+      !wordSearch(string, val[props.descriptionAttribute]) &&
       string.length !== 0
     ) {
       hiddenValues.value.push(val);
@@ -508,7 +508,11 @@ const wrapperRef = ref();
             <template v-if="variant === 'tiles'">
               <div class="lx-value-picker-tile-header">
                 <div class="lx-value-picker-tile-name">
-                  <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+                  <LxSearchableText
+                    mode="words"
+                    :value="item[nameAttribute]"
+                    :search-string="query"
+                  />
                 </div>
                 <LxRadioButton
                   :model-value="
@@ -523,7 +527,11 @@ const wrapperRef = ref();
                 />
               </div>
               <div class="lx-value-picker-description">
-                <LxSearchableText :value="item[descriptionAttribute]" :search-string="query" />
+                <LxSearchableText
+                  mode="words"
+                  :value="item[descriptionAttribute]"
+                  :search-string="query"
+                />
               </div>
             </template>
             <div class="lx-value-picker-tile-header" v-else-if="variant === 'tiles-custom'">
@@ -564,7 +572,11 @@ const wrapperRef = ref();
             <template v-if="variant === 'tiles'">
               <div class="lx-value-picker-tile-header">
                 <div class="lx-value-picker-tile-name">
-                  <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+                  <LxSearchableText
+                    mode="words"
+                    :value="item[nameAttribute]"
+                    :search-string="query"
+                  />
                 </div>
                 <LxCheckbox
                   :model-value="itemsModel[item[idAttribute]]"
@@ -575,7 +587,11 @@ const wrapperRef = ref();
                 />
               </div>
               <div class="lx-value-picker-description">
-                <LxSearchableText :value="item[descriptionAttribute]" :search-string="query" />
+                <LxSearchableText
+                  mode="words"
+                  :value="item[descriptionAttribute]"
+                  :search-string="query"
+                />
               </div>
             </template>
             <template v-else-if="variant === 'tiles-custom'">
@@ -644,7 +660,7 @@ const wrapperRef = ref();
             @keydown.up.prevent="focusRadio(-1)"
           >
             <template v-if="variant === 'tags'">
-              <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+              <LxSearchableText mode="words" :value="item[nameAttribute]" :search-string="query" />
             </template>
             <template v-else-if="variant === 'tags-custom'">
               <slot name="customItem" v-bind="item" />
@@ -686,7 +702,7 @@ const wrapperRef = ref();
             @keydown.space.prevent="selectMultiple(item[idAttribute])"
           >
             <template v-if="variant === 'tags'">
-              <LxSearchableText :value="item[nameAttribute]" :search-string="query" />
+              <LxSearchableText mode="words" :value="item[nameAttribute]" :search-string="query" />
             </template>
             <template v-else-if="variant === 'tags-custom'">
               <slot name="customItem" v-bind="item"></slot>

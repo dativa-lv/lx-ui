@@ -3,7 +3,7 @@ import { ref, computed, nextTick } from 'vue';
 import LxList from '@/components/list/List.vue';
 import useLx from '@/hooks/useLx';
 import { getDisplayTexts } from '@/utils/generalUtils';
-import { generateUUID, foldToAscii } from '@/utils/stringUtils';
+import { generateUUID, wordSearch } from '@/utils/stringUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -105,12 +105,11 @@ const hasAdvancedSearch = computed(() =>
   Boolean(props.advancedSearchOptions?.builder && props.advancedSearchOptions?.schema)
 );
 
-function matchesQuery(item, normalizedQuery) {
-  return [item[props.nameAttribute], item[props.descriptionAttribute]].some((value) =>
-    foldToAscii(value?.toString() || '')
-      .toLowerCase()
-      .includes(normalizedQuery)
-  );
+function matchesQuery(item, searchString) {
+  const text = [item[props.nameAttribute], item[props.descriptionAttribute]]
+    .filter((value) => value != null && value !== '')
+    .join('\n');
+  return wordSearch(searchString, text);
 }
 
 function hasValue(value) {
@@ -132,13 +131,12 @@ const isSearchActive = computed(() => Boolean(activeQuery.value) || hasValue(app
 // Nothing shown until searched; client prefilter avoids a flash of all items before LxList's debounced search
 const displayItems = computed(() => {
   if (!isSearchActive.value) return [];
-  const normalizedQuery = foldToAscii(activeQuery.value || '').toLowerCase();
   const items = (props.items || []).map((item) => ({
     ...item,
     [props.clickableAttribute]: item[props.clickableAttribute] ?? true,
   }));
-  if (props.searchSide !== 'client' || !normalizedQuery) return items;
-  return items.filter((item) => matchesQuery(item, normalizedQuery));
+  if (props.searchSide !== 'client' || !activeQuery.value) return items;
+  return items.filter((item) => matchesQuery(item, activeQuery.value));
 });
 
 // Emits only applied filters, not unconfirmed filter form edits

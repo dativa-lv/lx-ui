@@ -19,6 +19,7 @@ vi.mock('@/components/AutoComplete.vue', async () => {
         'modelValue',
         'searchString',
         'queryMinLength',
+        'queryDebounce',
         'hasDetails',
         'detailMode',
         'placeholder',
@@ -193,6 +194,26 @@ describe('LxGlobalSearch', () => {
     expect(rendered.every((el) => el.classList.contains('lx-global-search-result-with-icon'))).toBe(
       true
     );
+  });
+
+  test('results highlight the parts that match the query words', async () => {
+    await mountComponent();
+    const autoComplete = await openPanel();
+    autoComplete.vm.$emit('update:searchString', 'lie taj');
+    autoComplete.vm.shownItems = [items[0]];
+    await flushPromises();
+
+    const marks = [...document.querySelectorAll('.lx-global-search-result .lx-highlight')];
+    expect(marks.map((el) => el.textContent)).toEqual(['Lie', 'tāj']);
+    expect(document.querySelector('.lx-global-search-result > span').textContent).toBe('Lietotāji');
+  });
+
+  test('passes the query debounce from the shell', async () => {
+    const { props } = await mountComponent();
+    props.globalSearchQueryDebounce = 0;
+    const autoComplete = await openPanel();
+
+    expect(autoComplete.props('queryDebounce')).toBe(0);
   });
 
   test('selecting an item emits it, navigates to its href and closes the panel', async () => {

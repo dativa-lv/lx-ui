@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue';
-import { textSearch, generateUUID } from '@/utils/stringUtils';
+import { wordSearch, generateUUID } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
 
 import useLx from '@/hooks/useLx';
@@ -242,7 +242,7 @@ function attributesSearch(item) {
   let found = false;
   props.searchAttributes?.forEach((attrName) => {
     const attrValue = item[attrName];
-    if (textSearch(query.value, attrValue)) {
+    if (wordSearch(query.value, attrValue)) {
       found = true;
     }
   });
@@ -259,8 +259,8 @@ function search(string) {
         hiddenValues.value.push(val);
       }
     } else if (
-      !textSearch(string, val[props.nameAttribute]) &&
-      !textSearch(string, val[props.descriptionAttribute]) &&
+      !wordSearch(string, val[props.nameAttribute]) &&
+      !wordSearch(string, val[props.descriptionAttribute]) &&
       string.length !== 0
     ) {
       hiddenValues.value.push(val);

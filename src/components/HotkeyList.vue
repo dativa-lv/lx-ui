@@ -110,6 +110,7 @@ const groupDefinitions = computed(() =>
       <template #customItem="item">
         <div class="lx-hotkey-list-item">
           <LxSearchableText
+            mode="words"
             class="lx-hotkey-list-label"
             :value="item.name"
             :search-string="searchString"

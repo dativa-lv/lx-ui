@@ -1069,6 +1069,35 @@ test('LxValuePicker default search', async () => {
   expect(items[2].classes()).toContain('lx-value-hidden');
 });
 
+test('LxValuePicker default search matches words like the highlight, ignoring extra spaces', async () => {
+  wrapper = mount(LxValuePicker, {
+    props: {
+      variant: 'default',
+      items: [
+        { id: 'witcher', name: 'The Witcher 3: Wild Hunt' },
+        { id: 'fallout', name: 'Fallout 4' },
+      ],
+      hasSearch: true,
+    },
+    global: {
+      stubs: ['router-link'],
+    },
+  });
+
+  await flushPromises(); // LxToolbar loads LxTextInput on demand
+  const search = wrapper.get('.lx-component-toolbar .lx-search-input');
+  const items = wrapper.findAll('.lx-value-picker-default-item');
+
+  await search.setValue('wil ');
+  expect(items[0].classes()).not.toContain('lx-value-hidden');
+  expect(items[0].get('.lx-highlight').text()).toBe('Wil');
+  expect(items[1].classes()).toContain('lx-value-hidden');
+
+  await search.setValue('hunt wil');
+  expect(items[0].classes()).not.toContain('lx-value-hidden');
+  expect(items[1].classes()).toContain('lx-value-hidden');
+});
+
 test('LxValuePicker default search 2', async () => {
   expect(LxValuePicker).toBeTruthy();
 

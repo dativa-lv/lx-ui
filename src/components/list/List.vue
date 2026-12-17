@@ -27,7 +27,7 @@ import LxToolbar from '@/components/Toolbar.vue';
 import TransitionGroupWrapper from '@/components/TransitionGroupWrapper.vue';
 import useLx from '@/hooks/useLx';
 import usePrintMode from '@/hooks/usePrintMode';
-import { generateUUID, foldToAscii, stringifyItemsByIdAttribute } from '@/utils/stringUtils';
+import { generateUUID, stringifyItemsByIdAttribute, wordSearch } from '@/utils/stringUtils';
 import { lxDevUtils } from '@/utils';
 import { focusNextFocusableElement, getDisplayTexts } from '@/utils/generalUtils';
 import { loadLibrary } from '@/utils/libLoader';
@@ -297,14 +297,13 @@ function validate() {
   return 0;
 }
 
-function isFiltered(value) {
-  if (searchStringClient.value && !value) {
-    return false;
-  }
-  if (searchStringClient.value && value) {
-    return foldToAscii(value).toLowerCase().includes(searchStringClient.value.toLowerCase());
-  }
-  return true;
+// Query words may be found in the name or the description
+function isFiltered(item) {
+  if (!searchStringClient.value) return true;
+  const text = [item?.[props.nameAttribute], item?.[props.descriptionAttribute]]
+    .filter((value) => value != null && value !== '')
+    .join('\n');
+  return wordSearch(searchStringClient.value, text);
 }
 
 function handleActionClick(actionName, rowCode) {
@@ -313,9 +312,7 @@ function handleActionClick(actionName, rowCode) {
 
 const filteredItems = computed(() => {
   if (stringifiedItems.value) {
-    return stringifiedItems.value.filter(
-      (o) => isFiltered(o[props.nameAttribute]) || isFiltered(o[props.descriptionAttribute])
-    );
+    return stringifiedItems.value.filter((o) => isFiltered(o));
   }
   return [];
 });
@@ -462,7 +459,7 @@ function findObjectById(array) {
   const queue = [...array];
   while (queue.length > 0) {
     const obj = queue.shift();
-    if (isFiltered(obj[props.nameAttribute]) || isFiltered(obj[props.descriptionAttribute])) {
+    if (isFiltered(obj)) {
       res.push(obj);
     }
     if (obj?.[props.childrenAttribute]) {
@@ -527,9 +524,7 @@ const filteredGroupedItems = computed(() => {
     const ret = {};
     props.groupDefinitions?.forEach((group) => {
       ret[prepareCode(group.id)] = listItems?.filter(
-        (o) =>
-          prepareCode(o[props.groupAttribute]) === prepareCode(group.id) &&
-          (isFiltered(o[props.nameAttribute]) || isFiltered(o[props.descriptionAttribute]))
+        (o) => prepareCode(o[props.groupAttribute]) === prepareCode(group.id) && isFiltered(o)
       );
     });
     return ret;

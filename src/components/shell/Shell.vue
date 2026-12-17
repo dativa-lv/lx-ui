@@ -260,6 +260,7 @@ const props = defineProps({
   hasGlobalSearch: { type: Boolean, default: false },
   globalSearchItems: { type: Array, default: () => [] }, // id, name, href, icon, iconSet
   globalSearchLoading: { type: Boolean, default: false },
+  globalSearchQueryDebounce: { type: [String, Number], default: 200 },
 
   texts: { type: Object, default: () => ({}) },
 });

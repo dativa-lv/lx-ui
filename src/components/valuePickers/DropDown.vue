@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue';
-import { textSearch, generateUUID } from '@/utils/stringUtils';
+import { wordSearch, generateUUID } from '@/utils/stringUtils';
 import LxIcon from '@/components/Icon.vue';
 import LxCheckbox from '@/components/Checkbox.vue';
 import LxButton from '@/components/Button.vue';
@@ -351,7 +351,7 @@ function attributesSearch(item) {
   let found = false;
   props.searchAttributes?.forEach((attrName) => {
     const attrValue = item[attrName];
-    if (textSearch(query.value, attrValue)) {
+    if (wordSearch(query.value, attrValue)) {
       found = true;
     }
   });
@@ -364,7 +364,7 @@ watch(
     emits('update:searchString', value || '');
     hiddenValues.value = [];
     itemsDisplay.value?.forEach((val) => {
-      if (!textSearch(query.value, val.name) && query.value.length !== 0) {
+      if (!wordSearch(query.value, val.name) && query.value.length !== 0) {
         hiddenValues.value.push(val);
       }
     });
@@ -398,7 +398,7 @@ const filteredItems = computed(() => {
     } else {
       items = itemsDisplay.value.filter((item) => {
         const name = item[props.nameAttribute];
-        return textSearch(query.value, name);
+        return wordSearch(query.value, name);
       });
     }
   }
@@ -968,6 +968,7 @@ function countDigits(number) {
                         @click="selectMultiple(item[idAttribute])"
                       >
                         <LxSearchableText
+                          mode="words"
                           :value="item[nameAttribute]"
                           :search-string="query"
                           v-if="variant === 'dropdown'"

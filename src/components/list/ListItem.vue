@@ -162,10 +162,10 @@ defineExpose({ focus });
       <header>
         <template v-if="!$slots.customItem">
           <p :id="`${id}-label`" class="lx-primary">
-            <LxSearchableText :value="label" :search-string="searchString" />
+            <LxSearchableText mode="words" :value="label" :search-string="searchString" />
           </p>
           <p :id="`${id}-desc`" class="lx-secondary" v-if="description">
-            <LxSearchableText :value="description" :search-string="searchString" />
+            <LxSearchableText mode="words" :value="description" :search-string="searchString" />
           </p>
         </template>
         <slot name="customItem" v-bind="value" v-if="value && $slots.customItem"></slot>
@@ -251,10 +251,10 @@ defineExpose({ focus });
       <header>
         <template v-if="!$slots.customItem">
           <p :id="`${id}-label`" class="lx-primary">
-            <LxSearchableText :value="label" :search-string="searchString" />
+            <LxSearchableText mode="words" :value="label" :search-string="searchString" />
           </p>
           <p :id="`${id}-desc`" class="lx-secondary" v-if="description">
-            <LxSearchableText :value="description" :search-string="searchString" />
+            <LxSearchableText mode="words" :value="description" :search-string="searchString" />
           </p>
         </template>
         <slot name="customItem" v-bind="value" v-if="value && $slots.customItem"></slot>

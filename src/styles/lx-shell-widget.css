@@ -2016,6 +2016,11 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   padding-left: calc(var(--popover-item-icon-size) + var(--popover-item-gap));
 }
 
+.lx-global-search-result .lx-highlight {
+  background-color: var(--color-highlight);
+  color: var(--color-highlight-foreground);
+}
+
 .lx .popper .lx-dropdown-panel {
   position: static;
   width: var(--aside-size);

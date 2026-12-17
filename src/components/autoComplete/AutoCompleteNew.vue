@@ -2,7 +2,7 @@
 import { ref, computed, nextTick, watch, inject, onUnmounted, useSlots } from 'vue';
 import { onClickOutside, useDebounceFn, useWindowSize } from '@vueuse/core';
 import { IMaskDirective as vImask } from 'vue-imask';
-import { generateUUID, textSearch } from '@/utils/stringUtils';
+import { generateUUID, wordSearch } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined, isNil } from '@/utils/generalUtils';
 import { logError } from '@/utils/devUtils';
 import useLx from '@/hooks/useLx';
@@ -251,9 +251,9 @@ const isQueryTooShort = computed(
 
 function matchesQuery(entry) {
   if (Array.isArray(props.searchAttributes) && props.searchAttributes.length > 0) {
-    return props.searchAttributes.some((attr) => textSearch(query.value, entry.data?.[attr]));
+    return props.searchAttributes.some((attr) => wordSearch(query.value, entry.data?.[attr]));
   }
-  return textSearch(query.value, getName(entry));
+  return wordSearch(query.value, getName(entry));
 }
 
 const filteredEntries = computed(() => {
@@ -1298,6 +1298,7 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                             :value="getIcon(entry)"
                           />
                           <LxSearchableText
+                            mode="words"
                             :class="{ 'lx-first-line-text': getIcon(entry) }"
                             :value="getName(entry)"
                             :search-string="query"
@@ -1323,9 +1324,19 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                         />
                         <span v-else-if="getIcon(entry)" class="lx-autocomplete-item-content">
                           <LxIcon class="lx-first-line-icon" :value="getIcon(entry)" />
-                          <span class="lx-first-line-text">{{ getName(entry) }}</span>
+                          <LxSearchableText
+                            mode="words"
+                            class="lx-first-line-text"
+                            :value="getName(entry)"
+                            :search-string="query"
+                          />
                         </span>
-                        <template v-else>{{ getName(entry) }}</template>
+                        <LxSearchableText
+                          mode="words"
+                          v-else
+                          :value="getName(entry)"
+                          :search-string="query"
+                        />
                       </div>
 
                       <LxIcon

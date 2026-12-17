@@ -121,6 +121,104 @@ export function textSearch(query, text) {
   return foldToAscii(text)?.toLowerCase()?.includes(foldToAscii(query)?.toLowerCase());
 }
 
+const PRINTABLE_ASCII = /^[ -~]*$/;
+
+function foldToken(token) {
+  return (foldToAscii(token) ?? '').toLowerCase();
+}
+
+// Folded word by word, so wordSearch and splitByQuery see the same text (transliteration depends on context)
+function foldForSearch(text) {
+  return String(text ?? '')
+    .split(/(\s+)/)
+    .map((token) => (/^\s*$/.test(token) ? token : foldToken(token)))
+    .join('');
+}
+
+function commonPrefixLength(a, b) {
+  let length = 0;
+  while (length < a.length && length < b.length && a[length] === b[length]) length += 1;
+  return length;
+}
+
+// Same text as foldForSearch, with the source range each folded character comes from
+function foldWithSourceRanges(source) {
+  let folded = '';
+  const starts = [];
+  const ends = [];
+  let offset = 0;
+  source.split(/(\s+)/).forEach((token) => {
+    const isPlain = /^\s*$/.test(token) || PRINTABLE_ASCII.test(token);
+    const foldedToken = isPlain ? token.toLowerCase() : foldToken(token);
+    let boundary = 0;
+    let charOffset = 0;
+    Array.from(token).forEach((char, index, chars) => {
+      const charEnd = charOffset + char.length;
+      let next = foldedToken.length;
+      if (index < chars.length - 1) {
+        next = isPlain
+          ? charEnd
+          : Math.max(boundary, commonPrefixLength(foldToken(token.slice(0, charEnd)), foldedToken));
+      }
+      starts.push(...Array(next - boundary).fill(offset + charOffset));
+      ends.push(...Array(next - boundary).fill(offset + charEnd));
+      boundary = next;
+      charOffset = charEnd;
+    });
+    folded += foldedToken;
+    offset += token.length;
+  });
+  return { folded, starts, ends };
+}
+
+function getQueryWords(query) {
+  return foldForSearch(query).split(/\s+/).filter(Boolean);
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Whether every word of the query is found in the text, in any order, e.g., 'form anat' finds 'Forms (Anatomy)' */
+export function wordSearch(query, text) {
+  const haystack = foldForSearch(text);
+  return getQueryWords(query).every((word) => haystack.includes(word));
+}
+
+/**
+ * Split text into parts, marking those that match a query word (as in wordSearch), for highlighting.
+ * The whole query is marked as one part where it occurs, spaces included
+ */
+export function splitByQuery(query, text) {
+  const source = String(text ?? '');
+  const words = getQueryWords(query);
+  if (!words.length || !source) return source ? [{ text: source, match: false }] : [];
+
+  const { folded, starts, ends } = foldWithSourceRanges(source);
+  const marked = new Array(source.length).fill(false);
+  const mark = (index, length) => marked.fill(true, starts[index], ends[index + length - 1]);
+
+  words.forEach((word) => {
+    let index = folded.indexOf(word);
+    while (index !== -1) {
+      mark(index, word.length);
+      index = folded.indexOf(word, index + word.length);
+    }
+  });
+  if (words.length > 1) {
+    const phrase = new RegExp(words.map(escapeRegExp).join('\\s+'), 'g');
+    Array.from(folded.matchAll(phrase)).forEach((match) => mark(match.index, match[0].length));
+  }
+
+  const parts = [];
+  marked.forEach((match, i) => {
+    const last = parts[parts.length - 1];
+    if (last?.match === match) last.text += source[i];
+    else parts.push({ text: source[i], match });
+  });
+  return parts;
+}
+
 /** Take and join values only if they are not empty */
 export function joinValues(arr, separator = ', ') {
   return arr?.filter(Boolean)?.join(separator) || '';
