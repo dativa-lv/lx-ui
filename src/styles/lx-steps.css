@@ -1,60 +1,61 @@
-.lx .lx-steps-container-wrapper {
-  width: auto;
-  position: relative;
-  justify-content: left;
+.lx-steps-container-wrapper {
   display: flex;
   flex-direction: column;
-  height: auto;
-  padding: var(--space-1000);
   min-width: 5rem;
 }
 
-.lx-steps-filled-slider {
-  position: relative;
-  background-color: var(--color-data);
-  margin-top: var(--space-0750);
-  height: 0.2rem;
-  z-index: 10;
-}
-
 .lx-steps-slider {
-  flex-direction: row;
-  height: 20px;
+  margin: var(--steps-bar-margin);
 }
 
 .lx-steps-full-slider {
-  position: relative;
-  background-color: var(--color-background);
-  margin-top: calc(var(--space-0250) * -1);
   width: 100%;
-  height: 0.2rem;
-  z-index: 1;
+  height: var(--steps-bar-height);
+  border-radius: var(--steps-bar-border-radius);
+  background-color: var(--color-steps-bar-track);
+  overflow: hidden;
+}
+
+.lx-steps-filled-slider {
+  height: 100%;
+  border-radius: var(--steps-bar-border-radius);
+  background-color: var(--color-steps-bar-active);
 }
 
 .lx-steps-data {
   display: flex;
   align-items: start;
-  bottom: var(--space-2000);
-  width: auto;
-}
-
-.lx-steps-data-block {
-  --first-line-icon-size: var(--icon-size-xs);
-
-  display: flex;
-  align-items: top;
-  width: 100%;
-  height: auto;
+  column-gap: var(--steps-item-set-gap);
 }
 
 .lx-steps-compact .lx-steps-data {
   overflow-x: auto;
   overflow-y: hidden;
-  gap: var(--space-1000);
+  column-gap: var(--steps-compact-item-set-gap);
+}
+
+.lx-steps-data-block,
+.lx-steps-compact .lx-steps-data-block-small-content {
+  --first-line-icon-size: var(--steps-icon-size);
+
+  font-size: var(--steps-text-primary-font-size);
+  line-height: var(--steps-text-primary-line-height);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--steps-item-gap);
+}
+
+.lx-steps-data-block {
+  width: 100%;
+  min-width: 0;
 }
 
 .lx-steps-compact .lx-steps-data-block {
   width: auto;
+  min-width: auto;
 }
 
 .lx-steps-compact .lx-steps-data-block-small .lx-info-wrapper-content {
@@ -65,44 +66,74 @@
   color: var(--color-data);
 }
 
-.lx-steps-icon {
+.lx-steps-icon,
+.lx-steps-loader {
+  --loader-size-s: var(--steps-icon-size);
+
   width: var(--icon-size-xs);
   height: var(--icon-size-xs);
 }
 
-.lx-steps-loader {
-  width: var(--icon-size-xs);
-  height: var(--icon-size-xs);
-  --loader-size-s: var(--icon-size-xs);
+.lx-steps-label,
+.lx-steps-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lx-steps-label {
+  font-size: var(--steps-text-primary-font-size);
+  font-weight: var(--steps-text-primary-font-weight);
+  line-height: var(--steps-text-primary-line-height);
 }
 
 .lx-steps-description {
-  line-height: 1.1em;
-  font-size: var(--font-size-small);
+  font-size: var(--steps-text-secondary-font-size);
+  font-weight: var(--steps-text-secondary-font-weight);
+  line-height: var(--steps-text-secondary-line-height);
 }
 
-.lx-info-wrapper .lx-steps-description .lx-description {
+.lx-steps-container-wrapper .lx-steps-label {
+  color: var(--color-steps-text-primary);
+}
+
+.lx-steps-container-wrapper .lx-steps-description {
+  color: var(--color-steps-text-secondary);
+}
+
+.lx-steps-container-wrapper .lx-steps-icon {
+  fill: var(--color-steps-icon);
+}
+
+.lx-steps-current .lx-steps-icon,
+.lx-steps-complete .lx-steps-icon {
+  fill: var(--color-brand);
+}
+
+.lx-steps-disabled .lx-steps-icon {
+  fill: var(--color-disabled-background);
+}
+
+.lx-steps-invalid .lx-steps-icon {
+  fill: var(--color-bad);
+}
+
+.lx-info-wrapper .lx-steps-icon {
+  fill: var(--color-info-wrapper-text-primary);
+}
+
+.lx-info-wrapper .lx-steps-description {
   color: var(--color-tooltip-text-secondary);
-}
-
-.lx-steps-container-wrapper-disabled {
-  color: var(--color-disabled-background);
-  cursor: not-allowed;
 }
 
 .lx-steps-data-block.lx-steps-data-block-small {
   display: none;
 }
 
-.lx-steps-data-block-small > .lx-info-wrapper .lx-info-wrapper-panel .lx-steps-description > .lx-description {
-  color: var(--color-tooltip-text-primary);
-}
-
-.lx .lx-layout .lx-info-wrapper svg.lx-steps-icon {
-  fill: var(--color-info-wrapper-text-primary);
-}
-
 @media (max-width: 800px) {
+  .lx-steps-compact .lx-steps-data {
+    overflow: visible;
+  }
+
   .lx-steps-container-wrapper .lx-steps-data .lx-steps-data-block {
     display: none;
   }

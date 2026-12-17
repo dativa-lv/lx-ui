@@ -36,6 +36,7 @@ LX uses some custom properties (variables) to promote and improve consistency, a
 - [Popovers](tokens/PopoverTokens.md)
 - [LxRating](tokens/RatingTokens.md)
 - [LxStateDisplay](tokens/StateDisplayTokens.md)
+- [LxSteps](tokens/StepsTokens.md)
 - [LxTile](tokens/TileTokens.md)
 - [LxToggle](tokens/ToggleTokens.md)
 - [LxToolbar](tokens/ToolbarTokens.md)

@@ -895,9 +895,25 @@ svg .lx-shade {
   padding: var(--space-0);
 }
 
+.lx-form-grid-content > .lx-wizard {
+  --wizard-container-padding: var(--form-header-padding-l);
+  --wizard-steps-padding: var(--form-header-text-primary-padding-l);
+}
+
+.lx-form-grid-compact .lx-form-grid-content > .lx-wizard {
+  --wizard-container-padding: var(--form-compact-header-padding-l);
+  --wizard-steps-padding: var(--form-header-text-primary-padding-compact-l);
+}
+
+.lx-form-grid-content > .lx-wizard .lx-wizard-container {
+  padding: var(--wizard-container-padding);
+  padding-block: var(--space-0);
+}
+
 .lx-form-grid-content > .lx-wizard .lx-steps-container-wrapper {
   margin: var(--space-0);
-  padding: var(--space-0) var(--space-2000);
+  padding: var(--wizard-steps-padding);
+  padding-block: var(--space-0);
 }
 
 .lx-form-grid .lx-form-grid-footer .lx-context-container.responsive-overflow {
@@ -1766,8 +1782,14 @@ svg .lx-shade {
     column-gap: var(--form-compact-section-column-gap-s);
   }
 
-  .lx-form-grid-content > .lx-wizard .lx-steps-container-wrapper {
-    padding: var(--space-0) var(--space-1000);
+  .lx-form-grid-content > .lx-wizard {
+    --wizard-container-padding: var(--form-header-padding-s);
+    --wizard-steps-padding: var(--form-header-text-primary-padding-s);
+  }
+
+  .lx-form-grid-compact .lx-form-grid-content > .lx-wizard {
+    --wizard-container-padding: var(--form-compact-header-padding-s);
+    --wizard-steps-padding: var(--form-header-text-primary-padding-compact-s);
   }
 
   .lx-form-grid-content > .lx-tab-control > .lx-tab-control-default {

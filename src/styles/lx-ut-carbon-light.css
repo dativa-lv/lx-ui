@@ -887,6 +887,12 @@
   --color-person-display-text-secondary: var(--color-label);
   --color-person-display-icon: var(--color-data);
 
+  --color-steps-bar-active: var(--color-loader-active);
+  --color-steps-bar-track: var(--color-loader-track);
+  --color-steps-icon: var(--color-data);
+  --color-steps-text-primary: var(--color-data);
+  --color-steps-text-secondary: var(--color-data);
+
   --color-info-box-background: var(--color-notification-background);
   --color-info-box-border: var(--color-notification-border);
   --color-info-box-text-primary: var(--color-notification-text-primary);

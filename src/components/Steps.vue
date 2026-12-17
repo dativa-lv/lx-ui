@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import LxIcon from '@/components/Icon.vue';
 import LxLoader from '@/components/Loader.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
@@ -64,7 +64,6 @@ const printStep = computed(() => {
 });
 
 const fillingUp = computed(() => (myElement.value / props.items?.length) * 100);
-const color = ref('--color-brand');
 
 const printMode = usePrintMode();
 </script>
@@ -75,23 +74,29 @@ const printMode = usePrintMode();
     :data-id="id"
     data-component="lx-steps"
     class="lx-steps-container-wrapper"
-    :class="{ 'lx-steps-compact': kind === 'compact' }"
+    :class="[
+      { 'lx-steps-compact': kind === 'compact' },
+      { 'lx-steps-disabled': isDisabledLoadingBusy },
+    ]"
   >
     <p v-if="printMode && printStep" class="lx-print lx-steps-print">
       {{ displayTexts.printStepLabel }} <span class="lx-primary">{{ printStep.name }}</span>
       {{ printStep.position }}
     </p>
     <div v-if="kind === 'default'" class="lx-steps-slider">
-      <div
-        class="lx-steps-filled-slider"
-        :style="`width: ${fillingUp}%; background-color: var(${color})`"
-      ></div>
-      <div class="lx-steps-full-slider"></div>
+      <div class="lx-steps-full-slider">
+        <div class="lx-steps-filled-slider" :style="{ width: `${fillingUp}%` }"></div>
+      </div>
     </div>
 
     <div class="lx-steps-data">
       <div
-        class="lx-steps-data-block lx-aligned-row"
+        class="lx-steps-data-block"
+        :class="[
+          { 'lx-steps-current': item[stateAttribute] === 'current' },
+          { 'lx-steps-complete': item[stateAttribute] === 'complete' },
+          { 'lx-steps-invalid': item[stateAttribute] === 'invalid' },
+        ]"
         v-for="item in items"
         :key="item[idAttribute]"
         :id="`${id}-step-${item[idAttribute]}`"
@@ -99,16 +104,6 @@ const printMode = usePrintMode();
         <LxIcon
           v-if="(busy && item[stateAttribute] !== 'current') || !busy"
           customClass="lx-steps-icon lx-first-line-icon"
-          :style="{
-            fill:
-              item[stateAttribute] === 'invalid'
-                ? 'var(--color-bad)'
-                : isDisabledLoadingBusy
-                  ? 'var(--color-disabled-background)'
-                  : item[stateAttribute] === 'current' || item[stateAttribute] === 'complete'
-                    ? 'var(--color-brand)'
-                    : null,
-          }"
           :value="
             (() => {
               switch (item[stateAttribute]) {
@@ -131,46 +126,35 @@ const printMode = usePrintMode();
           <LxLoader :loading="true" size="s" />
         </div>
 
-        <div class="lx-first-line-text">
-          <div
-            class="lx-steps-label"
-            v-if="kind === 'default' || (kind === 'compact' && item[idAttribute] === model)"
-          >
-            <strong>{{ item?.[nameAttribute] }} </strong>
+        <div v-if="kind === 'default' || item[idAttribute] === model" class="lx-first-line-text">
+          <div class="lx-steps-label">
+            {{ item?.[nameAttribute] }}
           </div>
           <div class="lx-steps-description" v-if="kind === 'default'">
-            <p class="lx-description">{{ item?.[descriptionAttribute] }}</p>
+            {{ item?.[descriptionAttribute] }}
           </div>
         </div>
       </div>
 
       <div
         class="lx-steps-data-block lx-steps-data-block-small"
-        :class="{ 'lx-selected': item[idAttribute] === model }"
+        :class="[
+          { 'lx-selected': item[idAttribute] === model },
+          { 'lx-steps-current': item[stateAttribute] === 'current' },
+          { 'lx-steps-complete': item[stateAttribute] === 'complete' },
+          { 'lx-steps-invalid': item[stateAttribute] === 'invalid' },
+        ]"
         v-for="item in items"
         :key="item[idAttribute]"
         :id="`${id}-step-small-${item[idAttribute]}`"
       >
         <LxInfoWrapper :id="`${id}-step-small-${item[idAttribute]}-info`">
-          <div
-            class="lx-steps-data-block-small-content"
-            :class="{ 'lx-aligned-row': kind === 'compact' }"
-          >
+          <div class="lx-steps-data-block-small-content">
             <LxIcon
               v-if="(busy && item[stateAttribute] !== 'current') || !busy"
               :customClass="
                 kind === 'compact' ? 'lx-steps-icon lx-first-line-icon' : 'lx-steps-icon'
               "
-              :style="{
-                fill:
-                  item[stateAttribute] === 'invalid'
-                    ? 'var(--color-bad)'
-                    : isDisabledLoadingBusy
-                      ? 'var(--color-disabled-background)'
-                      : item[stateAttribute] === 'current' || item[stateAttribute] === 'complete'
-                        ? 'var(--color-brand)'
-                        : null,
-              }"
               :value="
                 (() => {
                   switch (item[stateAttribute]) {
@@ -196,10 +180,10 @@ const printMode = usePrintMode();
 
             <div :class="{ 'lx-first-line-text': kind === 'compact' }">
               <div class="lx-steps-label">
-                <strong>{{ item?.[nameAttribute] }} </strong>
+                {{ item?.[nameAttribute] }}
               </div>
               <div class="lx-steps-description" v-if="kind === 'default'">
-                <p class="lx-description">{{ item?.[descriptionAttribute] }}</p>
+                {{ item?.[descriptionAttribute] }}
               </div>
             </div>
           </div>
@@ -229,10 +213,10 @@ const printMode = usePrintMode();
 
               <div>
                 <div class="lx-steps-label">
-                  <strong>{{ item?.[nameAttribute] }} </strong>
+                  {{ item?.[nameAttribute] }}
                 </div>
                 <div class="lx-steps-description">
-                  <p class="lx-description">{{ item?.[descriptionAttribute] }}</p>
+                  {{ item?.[descriptionAttribute] }}
                 </div>
               </div>
             </div>
