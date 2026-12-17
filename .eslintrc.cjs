@@ -67,5 +67,6 @@ module.exports = {
     defineEmits: 'readonly',
     defineExpose: 'readonly',
     withDefaults: 'readonly',
+    __LX_UI_VERSION__: 'readonly',
   },
 };

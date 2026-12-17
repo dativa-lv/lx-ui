@@ -6,6 +6,10 @@ import { shellModeLoaders } from '@/components/shell/shellModeLoaders';
 import { vTooltip } from '@/directives/tooltip';
 import { setupImportRecovery } from '@/utils/dynamicImportUtils';
 
+// Replaced with the package.json version at build time (vite `define`)
+// @ts-ignore
+const lxUiVersion = typeof __LX_UI_VERSION__ === 'undefined' ? undefined : __LX_UI_VERSION__;
+
 /**
  * Install function for Vue plugin (called by Vue.use() or app.use())
  *
@@ -46,6 +50,14 @@ import { setupImportRecovery } from '@/utils/dynamicImportUtils';
  *   setLxComponentTexts(...).
  */
 function install(Vue, options) {
+  // The lx-ui version the page runs, read by lx-testkit to compare with the version it targets
+  if (lxUiVersion) {
+    Object.defineProperty(globalThis, '__LX_UI_VERSION__', {
+      value: lxUiVersion,
+      configurable: true,
+    });
+  }
+
   // Don't install more than once
   // @ts-ignore
   if (install.installed) return;
