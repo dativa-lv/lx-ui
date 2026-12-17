@@ -255,6 +255,15 @@ const groupedItems = computed(() =>
   }, {})
 );
 
+// The panel is rendered only while open, so the action ids let tests find the menu holding an action
+const dataState = computed(() =>
+  JSON.stringify({
+    actionIds: Object.values(groupedItems.value).flatMap((group) =>
+      group.map((action) => action?.id)
+    ),
+  })
+);
+
 const mainButton = computed(() => {
   const mainButtons = actionsResolved.value?.filter((x) => x?.kind === 'main');
   if (mainButtons.length > 1) {
@@ -627,6 +636,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
     :class="[{ 'lx-selected': menuOpen }, customClass]"
     data-component="lx-drop-down-menu"
     :data-id="id"
+    :data-state="dataState"
   >
     <LxPopper
       :placement="placement"
