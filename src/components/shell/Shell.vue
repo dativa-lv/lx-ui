@@ -13,6 +13,7 @@ import {
   useMutationObserver,
   useMediaQuery,
   useWindowSize,
+  useStorage,
 } from '@vueuse/core';
 
 import useLx from '@/hooks/useLx';
@@ -76,6 +77,18 @@ const themeModel = useColorMode({
   },
 });
 provide('theme', themeModel);
+
+const baseTheme = useStorage(`${getSystemId()}-base-theme`, null);
+
+watch(
+  themeModel,
+  (value) => {
+    if (value !== 'contrast') baseTheme.value = value;
+  },
+  { immediate: true }
+);
+
+provide('baseTheme', baseTheme);
 
 const PRINT_REPLACED_THEMES = ['lx-theme-dark', 'lx-theme-contrast'];
 let printReplacedThemes = [];
@@ -407,27 +420,30 @@ const textsDefault = {
     themeAuto: 'Automātisks',
     themeLight: 'Gaišs',
     themeDark: 'Tumšs',
-    themeContrast: 'Kontrastains',
     themeAutoDescription: 'Automātiskais noformējums ņem vērā ierīces vai sistēmas iestatījumus.',
     themeLightDescription: 'Gaišs noformējums ar tumšu tekstu uz gaiša fona.',
     themeDarkDescription: 'Tumšs noformējums ar gaišu tekstu uz tumša fona.',
-    themeContrastDescription:
-      'Noformējums ar paaugstinātu krāsu kontrastu, kas uzlabo satura salasāmību. Īpaši piemērots lietotājiem ar redzes traucējumiem.',
     transparencyLinkLabel: 'Piekļūstamības standarti (WCAG Contrast (Minimum))',
     animationsLinkLabel: 'Piekļūstamības standarti (WCAG Animation from Interactions)',
-    reduceTransparencyOn: 'Jā',
-    reduceTransparencyOff: 'Nē',
-    reduceMotionOn: 'Jā',
-    reduceMotionOff: 'Nē',
-    systemFontsOn: 'Jā',
-    systemFontsOff: 'Nē',
-    touchModeOn: 'Jā',
-    touchModeOff: 'Nē',
+    reduceTransparencyOn: 'Ieslēgt',
+    reduceTransparencyOff: 'Izslēgt',
+    reduceMotionOn: 'Ieslēgt',
+    reduceMotionOff: 'Izslēgt',
+    systemFontsOn: 'Ieslēgt',
+    systemFontsOff: 'Izslēgt',
+    touchModeOn: 'Ieslēgt',
+    touchModeOff: 'Izslēgt',
     hotkeysDescription:
       'Īsinājumtaustiņi ļauj izpildīt biežāk lietotās darbības ar tastatūras taustiņu kombinācijām. Tos var izslēgt, ja tie traucē palīgtehnoloģiju vai pārlūka taustiņu kombinācijām.',
     hotkeysAvailable: 'Šajā skatā pieejamie īsinājumtaustiņi:',
-    hotkeysOn: 'Jā',
-    hotkeysOff: 'Nē',
+    hotkeysOn: 'Ieslēgt',
+    hotkeysOff: 'Izslēgt',
+    contrastOn: 'Ieslēgt',
+    contrastOff: 'Izslēgt',
+    contrastTitle: 'Kontrasts',
+    contrastDescription:
+      'Kontrasta režīms samazina izmantoto krāsu skaitu un paaugstina kontrastu, uzlabojot teksta salasāmību un ļaujot vieglāk atšķirt saskarnes elementus. Īpaši piemērots lietotājiem ar redzes traucējumiem vai krāsu uztveres problēmām.',
+    contrastLinkLabel: 'Piekļūstamības standarti (WCAG Technique G174)',
   },
 };
 

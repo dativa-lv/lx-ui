@@ -611,6 +611,7 @@
   --button-ghost-icon-only-padding: var(--button-icon-only-padding);
   --button-ghost-icon-only-width: var(--button-icon-only-width);
 
+  --popover-width: var(--aside-size);
   --popover-padding: var(--space-0250);
   --popover-border-width: var(--border-width-1);
   --popover-border-style: solid;

@@ -33,6 +33,7 @@
 | `--popover-item-padding-s`                    | `--space-0375` `--space-0750`           |
 | `--popover-item-padding-l`                    | `--space-0875` `--space-0750`           |
 | `--popover-item-set-gap`                      | `--space-0125`                          |
+| `--popover-width`                             | `--aside-size`                          |
 | `--popover-padding`                           | `--space-0250`                          |
 | `--popover-border-width`                      | `--border-width-1`                      |
 | `--popover-border-style`                      | solid                                   |

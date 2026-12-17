@@ -18,6 +18,7 @@ vi.mock('@vueuse/core', () => ({
   useDebounceFn: (fn) => fn,
   useMediaQuery: () => ref(false),
   useWindowSize: () => ({ width: mockedScreenWidth }),
+  useStorage: (key, initialValue) => ref(initialValue),
 }));
 
 vi.mock('@/hooks/useLx', () => ({

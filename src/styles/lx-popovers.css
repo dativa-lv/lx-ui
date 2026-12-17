@@ -7,7 +7,7 @@
 
 .lx-layout .popper .lx-dropdown-panel {
   position: static;
-  width: var(--aside-size);
+  width: var(--popover-width);
   box-shadow: var(--shadow-dropdown);
   border-width: var(--popover-border-width);
   border-style: var(--popover-border-style);

@@ -46,24 +46,27 @@ const textsDefault = {
   themeAuto: 'Automātisks',
   themeLight: 'Gaišs',
   themeDark: 'Tumšs',
-  themeContrast: 'Kontrastains',
   themeAutoDescription: 'Automātiskais noformējums ņem vērā ierīces vai sistēmas iestatījumus.',
   themeLightDescription: 'Gaišs noformējums ar tumšu tekstu uz gaiša fona.',
   themeDarkDescription: 'Tumšs noformējums ar gaišu tekstu uz tumša fona.',
-  themeContrastDescription:
-    'Noformējums ar paaugstinātu krāsu kontrastu, kas uzlabo satura salasāmību. Īpaši piemērots lietotājiem ar redzes traucējumiem.',
   transparencyLinkLabel: 'Piekļūstamības standarti (WCAG Contrast (Minimum))',
   animationsLinkLabel: 'Piekļūstamības standarti (WCAG Animation from Interactions)',
-  reduceTransparencyOn: 'Jā',
-  reduceTransparencyOff: 'Nē',
-  reduceMotionOn: 'Jā',
-  reduceMotionOff: 'Nē',
-  systemFontsOn: 'Jā',
-  systemFontsOff: 'Nē',
-  touchModeOn: 'Jā',
-  touchModeOff: 'Nē',
-  hotkeysOn: 'Jā',
-  hotkeysOff: 'Nē',
+  reduceTransparencyOn: 'Ieslēgt',
+  reduceTransparencyOff: 'Izslēgt',
+  reduceMotionOn: 'Ieslēgt',
+  reduceMotionOff: 'Izslēgt',
+  systemFontsOn: 'Ieslēgt',
+  systemFontsOff: 'Izslēgt',
+  touchModeOn: 'Ieslēgt',
+  touchModeOff: 'Izslēgt',
+  hotkeysOn: 'Ieslēgt',
+  hotkeysOff: 'Izslēgt',
+  contrastOn: 'Ieslēgt',
+  contrastOff: 'Izslēgt',
+  contrastTitle: 'Kontrasts',
+  contrastDescription:
+    'Kontrasta režīms samazina izmantoto krāsu skaitu un paaugstina kontrastu, uzlabojot teksta salasāmību un ļaujot vieglāk atšķirt saskarnes elementus. Īpaši piemērots lietotājiem ar redzes traucējumiem vai krāsu uztveres problēmām.',
+  contrastLinkLabel: 'Piekļūstamības standarti (WCAG Technique G174)',
 };
 
 const displayTexts = computed(() =>
@@ -81,6 +84,13 @@ const blocks = [
     id: 'theme',
     icon: 'theme',
     label: 'themeTitle',
+    section: 'appearance',
+  },
+  {
+    id: 'contrast',
+    icon: 'theme-contrast',
+    label: 'contrastTitle',
+    description: 'contrastDescription',
     section: 'appearance',
   },
   {
@@ -121,6 +131,7 @@ const blocks = [
 ];
 
 const toggleTextMap = {
+  contrast: { yes: 'contrastOn', no: 'contrastOff' },
   transparency: { yes: 'reduceTransparencyOn', no: 'reduceTransparencyOff' },
   animations: { yes: 'reduceMotionOn', no: 'reduceMotionOff' },
   fonts: { yes: 'systemFontsOn', no: 'systemFontsOff' },
@@ -129,8 +140,18 @@ const toggleTextMap = {
 };
 
 const guidelineLinks = {
-  transparency: 'https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html',
-  animations: 'https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html',
+  contrast: {
+    href: 'https://www.w3.org/WAI/WCAG22/Techniques/general/G174',
+    label: 'contrastLinkLabel',
+  },
+  transparency: {
+    href: 'https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html',
+    label: 'transparencyLinkLabel',
+  },
+  animations: {
+    href: 'https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html',
+    label: 'animationsLinkLabel',
+  },
 };
 
 const hotkeys = useHotkeys();
@@ -140,6 +161,7 @@ const shellModels = {
   transparency: inject('hasReducedTransparency'),
   fonts: inject('hasDeviceFonts'),
   theme: inject('theme'),
+  contrast: inject('theme'),
   touchMode: inject('isTouchMode'),
   hotkeys: hotkeys.enabled,
 };
@@ -165,12 +187,14 @@ const sections = computed(() => {
 
 const availableThemes = inject('availableThemes', ref([]));
 
-const themeOrder = new Set(['auto', 'light', 'dark', 'contrast']);
+const themeOrder = new Set(['auto', 'light', 'dark']);
+
+const hasContrastTheme = computed(() => availableThemes.value.includes('contrast'));
 
 const themeDisplayItems = computed(() =>
   [
     ...[...themeOrder].filter((id) => availableThemes.value.includes(id)),
-    ...availableThemes.value.filter((id) => !themeOrder.has(id)),
+    ...availableThemes.value.filter((id) => !themeOrder.has(id) && id !== 'contrast'),
   ].map((id) => {
     const capitalizedId = capitalizeFirstLetter(id);
 
@@ -187,22 +211,51 @@ function getShellModel(id) {
   return preferenceModels[id] ?? shellModels[id];
 }
 
+function isBlockVisible(id) {
+  if (id === 'theme') return themeDisplayItems.value.length > 0;
+  if (id === 'contrast') return hasContrastTheme.value;
+  return true;
+}
+
+const baseTheme = inject('baseTheme');
+const defaultBaseTheme = computed(() => themeDisplayItems.value[0]?.id ?? 'auto');
+const isContrastOn = computed(() => shellModels.theme.value === 'contrast');
+
+function getBaseTheme() {
+  return baseTheme.value ?? defaultBaseTheme.value;
+}
+
 function getIndicatorValue(id) {
   const { value } = getShellModel(id);
-  if (id === 'theme' || value === 'auto') {
-    return value;
+
+  switch (id) {
+    case 'theme':
+      return isContrastOn.value ? getBaseTheme() : value;
+    case 'contrast':
+      return isContrastOn.value ? 'on' : 'off';
+    default:
+      if (value === 'auto') return value;
+      return (isInverted(id) ? !value : value) ? 'on' : 'off';
   }
-  const isOn = isInverted(id) ? !value : value;
-  return isOn ? 'on' : 'off';
 }
 
 function setShellValue(id, value) {
-  if (id === 'theme' || value === 'auto') {
-    getShellModel(id).value = value;
-    return;
+  switch (id) {
+    case 'theme':
+      baseTheme.value = value;
+      if (!isContrastOn.value) shellModels.theme.value = value;
+      break;
+    case 'contrast':
+      shellModels.theme.value = value === 'on' ? 'contrast' : getBaseTheme();
+      break;
+    default:
+      if (value === 'auto') {
+        getShellModel(id).value = value;
+      } else {
+        const isOn = value === 'on';
+        getShellModel(id).value = isInverted(id) ? !isOn : isOn;
+      }
   }
-  const isOn = value === 'on';
-  getShellModel(id).value = isInverted(id) ? !isOn : isOn;
 }
 
 const blockToggleModels = ref(
@@ -256,7 +309,9 @@ function getOptionItems(id) {
 function getResetValue(id, initial) {
   switch (id) {
     case 'theme':
-      return initial.theme;
+      return initial.theme !== 'contrast' ? initial.theme : defaultBaseTheme.value;
+    case 'contrast':
+      return initial.theme === 'contrast' ? 'on' : 'off';
     case 'fonts':
       return initial.fonts ? 'on' : 'off';
     case 'hotkeys':
@@ -309,7 +364,7 @@ const headingAttrs = computed(() => {
         </component>
         <template v-for="block in blocksInSection" :key="block.id">
           <LxDataBlock
-            v-if="block.id !== 'theme' || themeDisplayItems.length > 0"
+            v-if="isBlockVisible(block.id)"
             :id="`${id}-${block.id}`"
             :size="blockSize"
             :expandable="true"
@@ -389,16 +444,11 @@ const headingAttrs = computed(() => {
                 </div>
               </div>
               <LxLink
-                v-if="block.id === 'transparency' || block.id === 'animations'"
+                v-if="guidelineLinks[block.id]"
                 :id="`${id}-${block.id}-guideline-link`"
-                :href="guidelineLinks[block.id]"
+                :href="guidelineLinks[block.id].href"
               >
-                <template v-if="block.id === 'transparency'">
-                  {{ displayTexts.transparencyLinkLabel }}
-                </template>
-                <template v-else>
-                  {{ displayTexts.animationsLinkLabel }}
-                </template>
+                {{ displayTexts[guidelineLinks[block.id].label] }}
               </LxLink>
             </template>
             <div v-else-if="block.id === 'theme'" class="lx-theme-item-wrapper">

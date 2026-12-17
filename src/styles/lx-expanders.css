@@ -871,6 +871,10 @@
   column-gap: var(--space-1500);
 }
 
+.lx-accessibility-settings-block .lx-data-block-custom-header .lx-value-picker-indicators {
+  width: calc(3 * var(--indicator-width) + 2 * var(--indicator-set-gap));
+}
+
 .lx-accessibility-settings-block .lx-data-block-custom-header .lx-primary {
   padding: var(--data-block-text-primary-padding);
 }
@@ -905,7 +909,7 @@
 
 .lx-accessibility-settings-block .lx-data-block-wrapper .lx-value-picker-tile-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   padding-bottom: var(--space-0250);
   gap: var(--space-0250);
   --tile-min-height: 100%;
