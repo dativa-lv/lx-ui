@@ -1223,6 +1223,7 @@
   background: var(--color-data-grid-footer-background);
   color: var(--color-data-grid-footer-text);
   align-items: center;
+  padding: var(--data-grid-footer-padding);
 }
 
 .lx-data-grid-wrapper .lx-statusbar .lx-group {
@@ -1243,7 +1244,7 @@
 }
 
 .lx-data-grid-wrapper .lx-statusbar .lx-group > span {
-  padding: var(--data-grid-cell-padding);
+  padding: var(--data-grid-footer-text-padding);
 }
 
 .lx-data-grid-wrapper .lx-statusbar .lx-group.count-display {

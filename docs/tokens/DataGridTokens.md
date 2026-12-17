@@ -39,6 +39,8 @@
 | `--data-grid-footer-button-outline-offset`      | `--button-outline-offset`                     |
 | `--data-grid-footer-grid-template-columns`      | auto 1fr auto                                 |
 | `--data-grid-footer-grid-areas`                 | 'count-selector count-display paging-buttons' |
+| `--data-grid-footer-padding`                    | `--space-0`                                   |
+| `--data-grid-footer-text-padding`               | `--space-0750`                                |
 | `--data-grid-column-header-icon-size`           | `--icon-size-s`                               |
 | `--data-grid-column-header-padding`             | `--space-0`                                   |
 | `--data-grid-column-header-cell-gap`            | `--space-0250`                                |
