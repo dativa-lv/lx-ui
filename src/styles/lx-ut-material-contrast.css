@@ -1,0 +1,189 @@
+.lx.lx-theme-contrast ::backdrop {
+  --color-cover-background: rgba(0, 0, 0, 0.75);
+}
+
+.lx.lx-theme-contrast {
+  --contrast-background: #000;
+  --contrast-foreground: #ffff00;
+  --contrast-interactive: #ffff00;
+  --contrast-hover: #00ffff;
+
+  --color-brand: var(--contrast-foreground);
+  --color-brand-secondary: var(--contrast-foreground);
+  --color-interactive-background: var(--contrast-interactive);
+  --color-interactive-foreground: var(--contrast-background);
+  --color-interactive-hover-background: var(--contrast-hover);
+  --color-interactive-hover-foreground: var(--contrast-background);
+  --color-interactive-secondary-background: var(--contrast-interactive);
+  --color-interactive-secondary-foreground: var(--contrast-background);
+  --color-interactive-secondary-hover-background: var(--contrast-hover);
+  --color-interactive-secondary-hover-foreground: var(--contrast-background);
+  --color-interactive-active-background: var(--contrast-hover);
+  --color-interactive-active-foreground: var(--contrast-background);
+  --color-disabled-background: var(--contrast-background);
+  --color-disabled-foreground: var(--contrast-background);
+  --color-focus-background: var(--contrast-hover);
+  --color-focus-foreground: var(--contrast-background);
+  --color-layout-background: var(--contrast-background);
+  --color-navbar-background: var(--contrast-background);
+  --color-nav-background: var(--color-layout-background);
+  --color-nav-foreground: var(--contrast-foreground);
+  --color-nav-chrome: var(--contrast-foreground);
+  --color-nav-hover-background: var(--contrast-hover);
+  --color-nav-hover-foreground: var(--contrast-background);
+  --color-tooltip-background: var(--contrast-interactive);
+  --color-tooltip-text-primary: var(--contrast-background);
+  --color-tooltip-text-secondary: var(--contrast-background);
+  --color-latvijalv-alert-background: var(--contrast-background);
+  --color-latvijalv-alert-foreground: var(--contrast-foreground);
+  --color-latvijalv-alert-hover-foreground: var(--contrast-background);
+  --color-latvijalv-alert-hover-background: var(--contrast-hover);
+  --color-nav-tile-background: var(--contrast-background);
+  --color-nav-tile-background-hover: var(--contrast-hover);
+  --color-highlight: var(--contrast-interactive);
+  --color-highlight-background: var(--color-highlight);
+  --color-highlight-foreground: var(--contrast-background);
+
+  --color-data-grid-column-header-background: var(--contrast-background);
+  --color-data-grid-column-header-background-hover: var(--contrast-background);
+  --color-data-grid-foreground-hover: var(--contrast-background);
+  --color-data-grid-background-hover: var(--contrast-hover);
+
+  --color-toggle-background-on: var(--contrast-foreground);
+  --color-toggle-border-off: var(--contrast-foreground);
+  --color-toggle-background-off: var(--contrast-background);
+
+  --color-cover-title: var(--contrast-foreground);
+
+  --color-button-active-mode: var(--contrast-background);
+  --color-background: var(--contrast-background);
+  --color-background-overlay: var(--contrast-background);
+  --color-foreground: var(--contrast-foreground);
+  --color-cover-background: var(--contrast-background);
+  --color-region: var(--contrast-background);
+  --color-region-hover: var(--contrast-hover);
+  --color-region-hover-background: var(--color-region-hover);
+  --color-region-hover-foreground: var(--contrast-background);
+  --color-tab-selected: transparent;
+  --color-tab-selected-background: var(--contrast-interactive);
+  --color-tab-selected-foreground: var(--contrast-background);
+  --color-region-2: var(--contrast-background);
+  --color-chrome: var(--contrast-foreground);
+  --color-footer-label: var(--contrast-foreground);
+  --color-label: var(--contrast-foreground);
+  --color-data: var(--color-foreground);
+  --color-disabled: var(--color-foreground);
+  --color-yellow-foreground: var(--color-region);
+
+  --color-green: var(--contrast-foreground);
+  --color-red: var(--contrast-foreground);
+  --color-orange: var(--contrast-foreground);
+  --color-purple: var(--contrast-foreground);
+  --color-blue: var(--contrast-foreground);
+  --color-teal: var(--contrast-foreground);
+  --color-yellow: var(--contrast-foreground);
+  --color-grey: var(--contrast-foreground);
+
+  --color-green-subtle: var(--contrast-background);
+  --color-red-subtle: var(--contrast-background);
+  --color-orange-subtle: var(--contrast-background);
+  --color-purple-subtle: var(--contrast-background);
+  --color-blue-subtle: var(--contrast-background);
+  --color-teal-subtle: var(--contrast-background);
+  --color-yellow-subtle: var(--contrast-background);
+  --color-grey-subtle: var(--contrast-background);
+
+  --color-green-light: var(--contrast-background);
+  --color-red-light: var(--contrast-background);
+  --color-orange-light: var(--contrast-background);
+  --color-purple-light: var(--contrast-background);
+  --color-blue-light: var(--contrast-background);
+  --color-teal-light: var(--contrast-background);
+  --color-yellow-light: var(--contrast-background);
+  --color-grey-light: var(--contrast-background);
+
+  --color-good: var(--contrast-foreground);
+  --color-bad: var(--contrast-foreground);
+  --color-warning: var(--contrast-foreground);
+  --color-neutral: var(--contrast-foreground);
+  --color-destructive: var(--contrast-foreground);
+
+  --color-notification-success-foreground: var(--contrast-foreground);
+  --color-notification-success-background: var(--contrast-background);
+  --color-notification-warning-foreground: var(--contrast-foreground);
+  --color-notification-warning-background: var(--contrast-background);
+  --color-notification-error-foreground: var(--contrast-foreground);
+  --color-notification-error-background: var(--contrast-background);
+
+  --color-shadow: transparent;
+
+  --color-placeholder: var(--contrast-background);
+  --color-placeholder-disabled: var(--contrast-background);
+
+  --region-border: var(--border-width-2) solid var(--color-chrome);
+
+  --card-border: var(--border-width-2) solid var(--color-foreground);
+
+  --color-nav-tile-text-secondary-hover: var(--contrast-background);
+
+  --color-list-item-border: var(--color-foreground);
+
+  --input-border-width: var(--border-width-2);
+  --color-input-border: var(--contrast-foreground);
+  --color-input-border-disabled: var(--contrast-foreground);
+  --color-input-text-disabled: var(--contrast-foreground);
+  --color-input-background-selected: var(--contrast-hover);
+  --color-input-slider-track-unfilled: var(--contrast-background);
+
+  --color-selected: var(--contrast-background);
+
+  --popover-border-width: var(--border-width-2);
+  --color-popover-checkmark: var(--contrast-background);
+  --color-popover-item-text: var(--contrast-interactive);
+  --color-popover-item-background: var(--contrast-background);
+  --color-popover-item-text-hover: var(--contrast-background);
+  --color-popover-item-icon-hover: var(--contrast-background);
+  --color-popover-item-text-active: var(--contrast-background);
+  --color-popover-item-icon-active: var(--contrast-background);
+
+  --color-form-index-item-text-selected: var(--color-highlight-foreground);
+  --color-form-index-item-background-selected: var(--color-highlight);
+  --color-form-index-item-border-selected: var(--color-highlight);
+
+  --color-nav-item-text: var(--contrast-foreground);
+  --color-nav-item-icon: var(--contrast-foreground);
+  --color-nav-item-text-focus: var(--contrast-foreground);
+  --color-nav-item-icon-focus: var(--contrast-foreground);
+  --color-nav-item-background-selected: var(--contrast-foreground);
+  --color-nav-public-item-text-hover: var(--contrast-background);
+  --color-nav-public-item-icon-hover: var(--contrast-background);
+
+  --color-nav-public-header-button-text-active: var(--contrast-background);
+  --color-nav-public-header-button-background-active: var(--contrast-hover);
+  --color-nav-public-header-button-border-active: var(--color-button-ghost-border-active);
+  --color-nav-public-header-button-text-hover: var(--contrast-background);
+  --color-nav-public-header-button-background-hover: var(--contrast-hover);
+  --color-nav-public-header-button-border-hover: var(--contrast-hover);
+  --color-nav-public-header-button-icon: var(--contrast-interactive);
+  --color-nav-public-header-button-icon-active: var(--contrast-background);
+  --color-nav-public-header-button-icon-focus: var(--contrast-interactive);
+  --color-nav-public-header-button-icon-hover: var(--contrast-background);
+
+  --color-indicator-icon-hover: var(--contrast-background);
+
+  --color-loader-track: var(--contrast-background);
+
+  --badge-border-s: var(--badge-border-width-s) solid transparent;
+
+  --color-sheet-handle-icon: var(--contrast-background);
+  --color-sheet-button-icon: var(--contrast-background);
+  --color-sheet-button-icon-focus: var(--contrast-background);
+  --color-sheet-button-icon-hover: var(--contrast-background);
+}
+
+/* Material color overrides */
+.lx.lx-theme-contrast {
+  --color-sheet-handle-icon: var(--contrast-foreground);
+  --color-sheet-button-icon: var(--contrast-foreground);
+  --color-sheet-button-icon-focus: var(--contrast-foreground);
+}

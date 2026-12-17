@@ -27,6 +27,9 @@ Check out our [🌐&nbsp;Demo](https://lx-ui.dev/) and [ℹ️&nbsp;List of Comp
 
 ## Read the docs
 - [ℹ️ Design Tokens](https://github.com/dativa-lv/lx-ui/blob/main/docs/DesignTokens.md)
+- [ℹ️ Design Systems](https://github.com/dativa-lv/lx-ui/blob/main/docs/DesignSystems.md)
+- [ℹ️ Product Themes](https://github.com/dativa-lv/lx-ui/blob/main/docs/ProductThemes.md)
+- [ℹ️ Component Styles](https://github.com/dativa-lv/lx-ui/blob/main/docs/ComponentStyles.md)
 - [ℹ️ CSS Bundling](https://github.com/dativa-lv/lx-ui/blob/main/docs/BUNDLES.md)
 - [ℹ️ Action Definitions](https://github.com/dativa-lv/lx-ui/blob/main/docs/ActionDefinitions.md)
 - [ℹ️ Progressive Web App](https://github.com/dativa-lv/lx-ui/blob/main/docs/PWA.md)

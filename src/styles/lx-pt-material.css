@@ -1,14 +1,1399 @@
 .lx {
+  font-size: var(--font-size);
+  --font-family: 'IBMPlexSansLX', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: 'IBMPlexMonoLX', 'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace;
+  --font-features-mono: 'ss04';
+  --font-smoothing-moz: grayscale;
+  --font-smoothing-wk: antialiased;
+  --text-rendering: optimizeLegibility;
+  --font-size: 16px;
+  --font-weight: 400;
+  --font-weight-interactive: 400;
+  --font-weight-data: 600;
+  --font-weight-bold: 600;
+  --font-weight-extra-bold: 700;
+
+  --icon-size-xs: 1rem;
+  --icon-size-s: 1.25rem;
+  --icon-size-m: 1.5rem;
+  --icon-size-l: 2rem;
+
+  --border-width-0: 0px;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-3: 3px;
+  --border-width-4: 4px;
+
+  --border-radius-0: 0;
+  --border-radius-0125: 0.125rem;
+  --border-radius-0250: 0.25rem;
+  --border-radius-0500: 0.5rem;
+  --border-radius-0750: 0.75rem;
+  --border-radius-1000: 1rem;
+  --border-radius-1500: 1.5rem;
+  --border-radius-2000: 2rem;
+  --border-radius-full: 100vh;
+
+  --border-radius-default: var(--border-radius-0);
+
+  --space-0: 0rem;
+  --space-0125: 0.125rem;
+  --space-0250: 0.25rem;
+  --space-0375: 0.375rem;
+  --space-0500: 0.5rem;
+  --space-0750: 0.75rem;
+  --space-0875: 0.875rem;
+  --space-1000: 1rem;
+  --space-1250: 1.25rem;
+  --space-1500: 1.5rem;
+  --space-1750: 1.75rem;
+  --space-2000: 2rem;
+  --space-2500: 2.5rem;
+  --space-3000: 3rem;
+  --space-4000: 4rem;
+  --space-5000: 5rem;
+
+  --color-preview-backdrop: rgba(0, 0, 0, 0.1);
+
+  --font-weight-description: 400;
+
+  --font-size-h1: 3.3rem;
+  --font-weight-h1: 300;
+  --font-size-h2: 1.5rem;
+  --font-weight-h2: 400;
+  --font-size-small: 0.875rem;
+  --font-size-label: 0.875rem;
+
+  --letter-spacing-1: 0.01rem;
+  --letter-spacing-2: 0.02rem;
+
+  --gap-buttons: var(--space-0500);
+
+  --row-size: 3rem;
+  --sticky-row-size: 3rem;
+  --row-dynamic: var(--row-size);
+  --nav-row-size: 3rem;
+  --sticky-nav-row-size: 3rem;
+  --public-nav-header-size: calc(var(--nav-row-size) + var(--row-size));
+  --body-column-size: 1300px;
+  --form-column-size: 30rem;
+  --aside-size: 16rem;
+
+  --indicator-width: 2.5rem;
+  --indicator-height: 2.5rem;
+  --indicator-border-radius: var(--border-radius-0);
+  --indicator-border-width: var(--border-width-2);
+  --indicator-border-style: solid;
+  --indicator-icon-size: var(--icon-size-m);
+  --indicator-set-gap: var(--space-0250);
+
+  --data-grid-text-default-font-weight: var(--font-weight);
+  --data-grid-text-primary-font-weight: var(--font-weight-bold);
+  --data-grid-text-secondary-font-weight: var(--font-weight);
+  --data-grid-cell-padding: var(--space-0750) var(--space-1000);
+  --data-grid-cell-min-height: 3rem;
+  --data-grid-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --data-grid-action-set-padding: var(--space-0);
+  --data-grid-action-set-gap: var(--space-0);
+  --data-grid-action-icon-size: var(--button-icon-size);
+  --data-grid-action-border: var(--button-ghost-border);
+  --data-grid-action-border-radius: var(--button-border-radius);
+  --data-grid-action-height: var(--row-size);
+  --data-grid-action-width: var(--row-size);
+  --data-grid-action-outline-offset: var(--button-outline-offset);
+  --data-grid-footer-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --data-grid-footer-divider-height: stretch;
+  --data-grid-footer-button-icon-size: var(--button-icon-size);
+  --data-grid-footer-button-border: var(--button-ghost-border);
+  --data-grid-footer-button-border-radius: var(--button-border-radius);
+  --data-grid-footer-button-height: var(--button-height);
+  --data-grid-footer-button-width: var(--button-width);
+  --data-grid-footer-button-min-width: 5.5rem;
+  --data-grid-footer-button-icon-only-width: var(--button-icon-only-width);
+  --data-grid-footer-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --data-grid-footer-button-outline-offset: var(--button-outline-offset);
+  --data-grid-footer-grid-template-columns: auto 1fr auto;
+  --data-grid-footer-grid-areas: 'count-selector count-display paging-buttons';
+  --data-grid-column-header-icon-size: var(--icon-size-s);
+  --data-grid-column-header-padding: var(--space-0);
+  --data-grid-column-header-cell-gap: var(--space-0250);
+  --data-grid-column-header-text-font-weight: var(--font-weight);
+  --data-grid-border-width: var(--border-width-0);
+  --data-grid-border-style: solid;
+  --data-grid-border-radius: var(--border-radius-0);
+  --data-grid-selecting-block-width: var(--row-size);
+  --data-grid-selecting-block-height: var(--row-size);
+  --data-grid-toolbar-gap-bottom: var(--space-0);
+  --data-grid-category-width: 0.25rem;
+  --data-grid-category-margin: var(--space-0250);
+  --data-grid-category-border-radius: var(--border-radius-0);
+
+  --selecting-block-margin: var(--space-0500) var(--space-0);
+  --selecting-block-text-primary-font-size: var(--font-size);
+  --selecting-block-text-primary-font-weight: var(--font-weight);
+  --selecting-block-text-primary-line-height: 1.25;
+  --selecting-block-text-secondary-font-size: var(--font-size);
+  --selecting-block-text-secondary-font-weight: var(--font-weight);
+  --selecting-block-text-secondary-line-height: 1.25;
+  --selecting-block-width: 1.5rem;
+  --selecting-block-height: 1.5rem;
+  --selecting-block-gap: var(--space-0500);
+  --selecting-block-horizontal-width: var(--row-size);
+  --selecting-block-horizontal-height: var(--row-size);
+  --selecting-block-horizontal-gap: var(--space-0500);
+  --selecting-block-horizontal-set-gap: var(--space-0500);
+
+  --radio-button-height: 1.25rem;
+  --radio-button-width: 1.25rem;
+  --radio-button-border-width: var(--border-width-1);
+  --radio-button-border-style: solid;
+  --radio-button-border-radius: var(--border-radius-full);
+  --radio-button-thumb-height: 0.625rem;
+  --radio-button-thumb-width: 0.625rem;
+  --radio-button-thumb-border-radius: var(--border-radius-full);
+
+  --checkbox-height: 1rem;
+  --checkbox-width: 1rem;
+  --checkbox-border-width: var(--border-width-1);
+  --checkbox-border-style: solid;
+  --checkbox-border-radius: var(--border-radius-0);
+  --checkbox-tick-size: var(--icon-size-m);
+
+  --aside-border: var(--border-width-0) solid var(--color-chrome);
+  --region-border: var(--border-width-0);
+
+  --tab-border: var(--border-width-4) solid transparent;
+
+  --padding-form: var(--space-3000) var(--space-2000);
+  --padding-default: var(--space-1000);
+  --padding-tab-body: var(--space-1000) var(--space-2000);
+
+  --shadow-1: 0 1px 2px 0 var(--color-shadow);
+  --shadow-dropdown: 0 4px 8px 0 var(--color-shadow);
+
+  --native-sticky-shadow-display: block;
+
+  --screen-xxxl: 2000px;
+  --screen-xxl: 1900px;
+  --screen-xl: 1784px;
+  --screen-l: 1584px;
+  --screen-m: 1312px;
+  --screen-s: 1056px;
+  --screen-xs: 800px;
+  --screen-xxs: 672px;
+  --screen-xxxs: 320px;
+
+  --selected-border: var(--border-width-2) solid var(--color-selected-border);
+
+  --card-min-height: 12rem;
+  --card-border: var(--border-width-2) solid var(--color-card-background);
+  --card-border-region: var(--border-width-2) solid var(--color-card-background-region);
+  --card-border-radius: var(--border-radius-0);
+  --card-padding: var(--space-1000);
+  --card-width: auto;
+
+  --list-button-outline-offset: var(--button-outline-offset);
+  --list-button-icon-size: var(--button-icon-size);
+  --list-button-border: var(--button-ghost-border);
+  --list-button-border-radius: var(--button-border-radius);
+  --list-button-max-height: var(--row-size);
+  --list-button-width: var(--row-size);
+  --list-category-border-radius: var(--border-radius-0);
+  --list-category-margin: var(--space-0250);
+  --list-category-width: 0.25rem;
+  --list-icon-size: var(--icon-size-m);
+  --list-icon-wrapper-max-height: var(--list-button-max-height);
+  --list-icon-wrapper-width: var(--list-button-width);
+  --list-item-min-height: var(--row-size);
+  --list-item-gap: var(--space-0500);
+  --list-item-header-padding: 0.25rem 0.35rem 0.2rem 0.25rem; /* TODO: use tokens instead */
+  --list-item-header-min-height: 2.75rem;
+  --list-item-inner-border-radius: var(--border-radius-0);
+  --list-item-outer-border-radius: var(--border-radius-0);
+  --list-item-header-inner-border-radius: var(--list-item-inner-border-radius);
+  --list-item-header-outer-border-radius: var(--list-item-outer-border-radius);
+  --list-item-inner-border-radius-selected: var(--border-radius-0);
+  --list-item-outer-border-radius-selected: var(--border-radius-0);
+  --list-item-header-inner-border-radius-selected: var(--list-item-inner-border-radius-selected);
+  --list-item-header-outer-border-radius-selected: var(--list-item-inner-border-radius-selected);
+  --list-item-border-width: var(--border-width-2);
+  --list-item-border-style: solid;
+  --list-item-loader-padding: var(--space-1000) var(--space-0) var(--space-0) var(--space-0);
+  --list-item-selecting-block-padding: var(--space-1000) var(--space-0) var(--space-0) var(--space-0);
+  --list-item-width: auto;
+  --list-grid-areas: 'category content invalid-icon icon loader actions selecting';
+  --list-grid-inner-column-span: 1 / span 4;
+  --list-grid-outer-column-span: 1 / span 6;
+  --list-grid-template-columns: auto 1fr auto auto auto auto auto;
+  --list-text-primary-font-size: var(--font-size);
+  --list-text-primary-font-weight: var(--font-weight-bold);
+  --list-text-primary-line-height: 1.2em;
+  --list-text-primary-margin: -0.1rem 0 0 0; /* TODO: use tokens instead*/
+  --list-text-primary-padding: 0.1rem 0 0.1rem 0;
+  --list-text-secondary-font-size: var(--font-size-small);
+  --list-text-secondary-font-weight: var(--font-weight-description);
+  --list-text-secondary-line-height: 1.2em;
+  --list-text-secondary-margin: -0.15rem 0 -0.05rem 0; /* TODO: use tokens instead*/
+  --list-text-secondary-padding: 0.1rem 0 0.05rem 0;
+  --list-draggable-grid-areas: 'handle category content icon actions';
+  --list-draggable-grid-inner-column-span: 1 / span 3;
+  --list-draggable-grid-outer-column-span: 2 / span 4;
+  --list-draggable-grid-template-columns: auto auto 1fr auto auto;
+  --list-draggable-handle-icon-size: var(--icon-size-l);
+  --list-draggable-handle-width: var(--row-size);
+  --list-treelist-expander-height: var(--row-size);
+  --list-treelist-expander-width: var(--row-size);
+  --list-treelist-expander-outline-offset: var(--list-button-outline-offset);
+  --list-treelist-grid-areas: 'expander treelist-content';
+  --list-treelist-grid-template-columns: auto 1fr;
+  --list-treelist-indent-left: var(--row-size);
+  --list-treelist-indent-right: var(--space-0);
+  --list-treelist-indent-child-left: var(--row-size);
+  --list-treelist-indent-child-right: var(--space-0);
+  --list-selecting-block-width: var(--row-size);
+  --list-selecting-block-height: var(--row-size);
+  --list-toolbar-gap-bottom: var(--list-item-gap);
+
+  --nav-tile-width: 20rem;
+  --nav-tile-min-height: 12rem;
+  --nav-tile-mini-min-height: 3rem;
+  --nav-tile-grid-areas: 'icon-loader' 'content' 'custom-content';
+  --nav-tile-grid-template-columns: 1fr;
+  --nav-tile-grid-template-rows: auto 1fr auto;
+  --nav-tile-mini-grid-areas: 'icon-loader content';
+  --nav-tile-mini-grid-template-columns: auto 1fr;
+  --nav-tile-mini-grid-template-rows: 1fr;
+  --nav-tile-header-min-height: var(--list-item-header-min-height);
+  --nav-tile-mini-header-min-height: 2.25rem;
+  --nav-tile-border-width: var(--list-item-border-width);
+  --nav-tile-border-style: var(--list-item-border-style);
+  --nav-tile-border-radius: var(--list-item-inner-border-radius);
+  --nav-tile-border-radius-inner: var(--nav-tile-border-radius);
+  --nav-tile-icon-padding: var(--space-0);
+  --nav-tile-mini-icon-padding: var(--nav-tile-icon-padding);
+  --nav-tile-icon-size: var(--icon-size-l);
+  --nav-tile-loader-padding: var(--space-0500) var(--space-0) var(--space-0250) var(--space-0);
+  --nav-tile-mini-loader-padding: var(--space-0) var(--space-0750) var(--space-0) var(--space-0);
+  --nav-tile-header-padding: var(--space-0);
+  --nav-tile-padding: var(--space-1000);
+  --nav-tile-text-primary-font-size: var(--list-text-primary-font-size);
+  --nav-tile-text-primary-line-height: var(--list-text-primary-line-height);
+  --nav-tile-text-primary-font-weight: var(--list-text-primary-font-weight);
+  --nav-tile-text-primary-padding: var(--space-0);
+  --nav-tile-text-primary-margin: var(--space-1500) var(--space-0) var(--space-0) var(--space-0);
+  --nav-tile-mini-text-margin: var(--space-0) var(--space-0) var(--space-0) var(--space-1000);
+  --nav-tile-text-secondary-font-size: var(--list-text-secondary-font-size);
+  --nav-tile-text-secondary-line-height: var(--list-text-secondary-line-height);
+  --nav-tile-text-secondary-font-weight: var(--list-text-secondary-font-weight);
+  --nav-tile-text-secondary-padding: var(--space-0);
+  --nav-tile-text-secondary-margin: var(--space-1250) var(--space-0) var(--space-0) var(--space-0);
+
+  --tile-height: 100%;
+  --tile-min-height: 12rem;
+  --tile-width: 20rem;
+  --tile-border-radius: var(--space-0);
+  --tile-set-gap: var(--space-0250);
+  --tile-row-gap: var(--space-1000);
+  --tile-column-gap: var(--space-1000);
+  --tile-text-primary-font-weight: var(--font-weight-bold);
+  --tile-text-primary-font-size: var(--font-size);
+  --tile-text-primary-line-height: 1.5;
+  --tile-text-secondary-font-weight: var(--font-weight);
+  --tile-text-secondary-font-size: var(--font-size-small);
+  --tile-text-secondary-line-height: 1.286;
+  --tile-padding: var(--space-1000);
+  --tile-border-width: var(--border-width-2);
+  --tile-border-style: solid;
+
+  --tag-height: auto;
+  --tag-width: auto;
+  --tag-border-radius: var(--space-0);
+  --tag-set-gap: var(--space-0500);
+  --tag-text-font-weight: var(--font-weight);
+  --tag-text-font-size: var(--font-size);
+  --tag-text-line-height: 1.5;
+  --tag-padding: var(--space-0250) var(--space-1000);
+  --tag-border-width: var(--border-width-2);
+  --tag-border-style: solid;
+
+  --value-picker-toolbar-gap-bottom: var(--space-0500);
+
+  --data-block-border-width: var(--list-item-border-width);
+  --data-block-border-style: var(--list-item-border-style);
+  --data-block-border-radius: var(--list-item-inner-border-radius);
+  --data-block-border-radius-expanded: var(--data-block-border-radius);
+  --data-block-header-border-radius: var(--data-block-border-radius);
+  --data-block-header-border-radius-expanded: var(--data-block-border-radius);
+  --data-block-button-border: var(--list-button-border);
+  --data-block-button-icon-size: var(--list-button-icon-size);
+  --data-block-button-outline-offset: var(--list-button-outline-offset);
+  --data-block-button-border-radius: var(--list-button-border-radius);
+  --data-block-button-border-radius-expanded: var(--list-button-border-radius);
+  --data-block-button-max-height-m: var(--row-size);
+  --data-block-button-max-height-l: 4rem;
+  --data-block-button-width-m: var(--row-size);
+  --data-block-button-width-l: 4rem;
+  --data-block-chevron-size: var(--icon-size-xs);
+  --data-block-chevron-wrapper-max-height-m: var(--row-size);
+  --data-block-chevron-wrapper-max-height-l: 4rem;
+  --data-block-chevron-wrapper-width-m: var(--row-size);
+  --data-block-chevron-wrapper-width-l: 4rem;
+  --data-block-content-padding-m: 1rem;
+  --data-block-content-padding-l: 2rem;
+  --data-block-grid-areas: 'icon-loader-selecting content chevron-invalid button';
+  --data-block-grid-template-columns: auto 1fr auto auto;
+  --data-block-height-m: var(--list-item-min-height);
+  --data-block-height-l: 4rem;
+  --data-block-icon-size: var(--icon-size-l);
+  --data-block-icon-wrapper-max-height-m: var(--row-size);
+  --data-block-icon-wrapper-max-height-l: 4rem;
+  --data-block-icon-wrapper-width-m: var(--row-size);
+  --data-block-icon-wrapper-width-l: 4rem;
+  --data-block-invalid-icon-size: var(--icon-size-xs);
+  --data-block-indent-left-m: var(--space-1000);
+  --data-block-indent-left-l: var(--space-2000);
+  --data-block-indent-right-m: var(--space-1000);
+  --data-block-indent-right-l: var(--space-2000);
+  --data-block-text-primary-font-size: var(--list-text-primary-font-size);
+  --data-block-text-primary-font-weight: var(--list-text-primary-font-weight);
+  --data-block-text-primary-line-height: var(--list-text-primary-line-height);
+  --data-block-text-primary-margin: var(--space-0);
+  --data-block-text-primary-padding: var(--space-0250) var(--space-0);
+  --data-block-text-secondary-font-size: var(--list-text-secondary-font-size);
+  --data-block-text-secondary-font-weight: var(--list-text-secondary-font-weight);
+  --data-block-text-secondary-line-height: var(--list-text-secondary-line-height);
+  --data-block-text-secondary-margin: calc(var(--space-0125) * -1) var(--space-0);
+  --data-block-text-secondary-padding: var(--space-0) var(--space-0) var(--space-0250) var(--space-0);
+  --data-block-selecting-block-width: var(--list-selecting-block-width);
+  --data-block-selecting-block-height: var(--list-selecting-block-height);
+
+  --appendable-list-toolbar-gap-bottom: var(--list-toolbar-gap-bottom);
+  --appendable-list-button-padding: var(--space-0250);
+  /* prettier-ignore */
+  --appendable-list-padding: var(--space-1000) 
+                             calc(var(--button-ghost-icon-only-min-width) + var(--space-0500)) 
+                             var(--space-1000) 
+                             var(--space-1000);
+  /* prettier-ignore */
+  --appendable-list-padding-compact: var(--space-0500) 
+                                    calc(var(--button-ghost-icon-only-min-width) + var(--space-0500)) 
+                                    var(--space-0500) 
+                                    var(--space-0500);
+  --appendable-list-padding-expandable: var(--space-1000);
+  --appendable-list-padding-expandable-compact: var(--space-0500);
+
+  --input-border-width: var(--border-width-2) var(--border-width-2) var(--border-width-1) var(--border-width-2);
+  --input-border-style: solid;
+  --input-border-radius: var(--border-radius-0);
+  --input-height: 2.5rem;
+  --input-padding-left: var(--space-1000);
+  --input-padding-right: var(--space-1000);
+  --input-width-s: 10.5rem;
+  --input-width-m: auto;
+  --input-width-l: 14rem;
+  --input-grid-areas: 'tag input invalid-icon icon button button-details';
+  --input-grid-template-columns: auto 1fr auto auto auto auto;
+  --input-icon-size: var(--icon-size-s);
+  --input-icon-indent-left: var(--space-0);
+  --input-icon-indent-right: var(--input-icon-wrapper-width);
+  --input-icon-wrapper-height: 100%;
+  --input-icon-wrapper-width: var(--input-button-width);
+  --input-icon-invalid-indent-left: var(--space-0);
+  --input-icon-invalid-indent-right: var(--input-icon-wrapper-width);
+  --input-text-font-size: var(--font-size);
+  --input-text-font-weight: var(--font-weight);
+  --input-text-line-height: 1.5;
+  --input-button-border: var(--button-ghost-border);
+  --input-button-outline-offset: var(--button-outline-offset);
+  --input-button-border-radius: var(--border-radius-0);
+  --input-button-height: 2.5rem;
+  --input-button-indent-left: var(--space-0);
+  --input-button-indent-right: var(--input-icon-wrapper-width);
+  --input-button-width: 2.5rem;
+  --input-button-icon-size: var(--button-ghost-icon-size);
+  --input-tag-height: 1.5rem;
+  --input-tag-width: 2.75rem;
+  --input-tag-indent-left: calc(var(--input-tag-width) + var(--space-1000));
+  --input-tag-indent-right: var(--space-0);
+  --input-tag-margin: var(--space-0) var(--space-0500);
+  --input-text-area-padding-y: var(--space-0500);
+  --input-text-area-min-height: 6rem;
+
+  --input-slider-max-width: 12.5rem;
+  --input-slider-min-width: 3rem;
+  --input-slider-track-gap: var(--space-0);
+  --input-slider-stop-indicator-margin-right: var(--space-0250);
+  --input-slider-stop-indicator-width: 0.25rem;
+  --input-slider-stop-indicator-height: 0.25rem;
+  --input-slider-thumb-width: 1rem;
+  --input-slider-thumb-height: 1rem;
+  --input-slider-thumb-width-active: 1rem;
+  --input-slider-thumb-height-active: 1rem;
+  --input-slider-thumb-width-hover: 1.25rem;
+  --input-slider-thumb-height-hover: 1.25rem;
+  --input-slider-thumb-width-active: 1.25rem;
+  --input-slider-thumb-height-active: 1.25rem;
+  --input-slider-thumb-border-radius: var(--border-radius-full);
+  --input-slider-thumb-border-width: var(--border-width-0);
+  --input-slider-thumb-border-style: solid;
+  --input-slider-track-height: 0.25rem;
+  --input-slider-track-border-radius-inner: var(--border-radius-0);
+  --input-slider-track-border-radius-outer: var(--border-radius-0);
+  --input-slider-text-font-size: var(--font-size);
+  --input-slider-text-font-weight: var(--font-weight);
+  --input-slider-text-line-height: 1.5;
+  --input-slider-gap: var(--space-0500);
+
+  --input-stepper-grid-areas: 'input button-decrease button-increase';
+  --input-stepper-grid-template-columns: 1fr auto auto;
+  --input-stepper-padding-right: calc(2 * var(--input-button-width) + var(--space-0250));
+  --input-stepper-padding-left: var(--input-padding-left);
+  --input-stepper-divider-height: 1.5rem;
+  --input-stepper-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --input-stepper-display-border-radius: var(--input-border-radius);
+  --input-stepper-display-border-width: var(--input-border-width);
+  --input-stepper-display-border-style: var(--input-border-style);
+  --input-stepper-display-text-font-weight: var(--font-weight-data);
+
+  --input-complex-row-gap: var(--space-0);
+  --input-complex-border-radius: var(--border-radius-0);
+  --input-complex-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-1) var(--border-width-0);
+  --input-complex-border-style: var(--input-border-style);
+  --input-complex-content-border-radius: var(--border-radius-0);
+  --input-complex-content-border-width: var(--border-width-0);
+  --input-complex-content-border-style: solid;
+
+  --displayer-complex-row-gap: var(--space-0);
+  --displayer-complex-border-radius: var(--border-radius-0);
+  --displayer-complex-border-width: var(--border-width-0);
+  --displayer-complex-border-style: solid;
+  --displayer-complex-content-border-radius: var(--border-radius-0);
+  --displayer-complex-content-border-width: var(--border-width-0);
+  --displayer-complex-content-border-style: solid;
+
+  --button-cursor: pointer;
+  --button-loader-margin: var(--space-0);
+  --button-set-gap: var(--space-0500);
+  --button-text-decoration: none;
+
+  --button-badge-icon-size: var(--icon-size-xs);
+  --button-badge-gap: var(--space-0250);
+  --button-badge-padding: var(--space-0125) var(--space-0375);
+  --button-badge-width: fit-content;
+  --button-badge-min-width: 1.5rem;
+  --button-badge-height: auto;
+  --button-badge-min-height: 1.5rem;
+  --button-badge-border-width: var(--border-width-2);
+  --button-badge-border-radius: var(--border-radius-1000);
+  --button-badge-inset: -0.625rem -0.625rem auto auto; /* TODO: replace with token (?) */
+  --button-badge-empty-inset: calc(var(--space-0500) * -1) calc(var(--space-0500) * -1) auto auto;
+  --button-border-width: var(--border-width-2);
+  --button-border-radius: var(--border-radius-default);
+  --button-text-font-size: inherit;
+  --button-text-font-weight: var(--font-weight-interactive);
+  --button-text-alignment: left;
+  --button-text-decoration: none;
+  --button-alignment: left;
+  --button-gap: var(--space-0750);
+  --button-grid-areas: 'content icon';
+  --button-grid-template-columns: 1fr auto;
+  --button-grid-template-rows: 1fr;
+  --button-height: var(--row-size);
+  --button-icon-size: var(--icon-size-m);
+  --button-min-width: var(--row-size);
+  --button-outline-offset: -2px; /* must include a unit (e.g. 0px, not 0) - outline offsets are used in calc() to size the inset focus border. Same rule applies to other button outline-offset tokens */
+  --button-padding: var(--space-0) calc(var(--space-1000) - var(--button-border-width)); /* padding - border so that icon is centered */
+  --button-width: auto;
+  --button-icon-only-height: var(--button-height);
+  --button-icon-only-min-width: var(--button-min-width);
+  --button-icon-only-padding: var(--space-0);
+  --button-icon-only-width: auto;
+
+  --button-primary-badge-inset: var(--button-badge-inset);
+  --button-primary-badge-empty-inset: var(--button-badge-empty-inset);
+  --button-primary-border-width: var(--button-border-width);
+  --button-primary-border: var(--button-primary-border-width) solid var(--color-interactive-background);
+  --button-primary-border-radius: var(--button-border-radius);
+  --button-primary-text-font-size: var(--button-text-font-size);
+  --button-primary-text-font-weight: var(--button-text-font-weight);
+  --button-primary-text-alignment: var(--button-text-alignment);
+  --button-primary-text-decoration: var(--button-text-decoration);
+  --button-primary-alignment: var(--button-alignment);
+  --button-primary-gap: var(--button-gap);
+  --button-primary-grid-areas: var(--button-grid-areas);
+  --button-primary-grid-template-columns: var(--button-grid-template-columns);
+  --button-primary-grid-template-rows: var(--button-grid-template-rows);
+  --button-primary-height: var(--button-height);
+  --button-primary-icon-size: var(--button-icon-size);
+  --button-primary-min-width: var(--button-min-width);
+  --button-primary-outline-offset: var(--button-outline-offset);
+  --button-primary-padding: var(--button-padding);
+  --button-primary-width: var(--button-width);
+  --button-primary-icon-only-height: var(--button-icon-only-height);
+  --button-primary-icon-only-min-width: var(--button-icon-only-min-width);
+  --button-primary-icon-only-padding: var(--button-icon-only-padding);
+  --button-primary-icon-only-width: var(--button-icon-only-width);
+
+  --button-secondary-badge-inset: var(--button-badge-inset);
+  --button-secondary-badge-empty-inset: var(--button-badge-empty-inset);
+  --button-secondary-border-width: var(--button-border-width);
+  --button-secondary-border: var(--button-secondary-border-width) solid var(--color-interactive-secondary-background);
+  --button-secondary-border-radius: var(--button-border-radius);
+  --button-secondary-text-font-size: var(--button-text-font-size);
+  --button-secondary-text-font-weight: var(--button-text-font-weight);
+  --button-secondary-text-alignment: var(--button-text-alignment);
+  --button-secondary-text-decoration: var(--button-text-decoration);
+  --button-secondary-alignment: var(--button-alignment);
+  --button-secondary-gap: var(--button-gap);
+  --button-secondary-grid-areas: var(--button-grid-areas);
+  --button-secondary-grid-template-columns: var(--button-grid-template-columns);
+  --button-secondary-grid-template-rows: var(--button-grid-template-rows);
+  --button-secondary-height: var(--button-height);
+  --button-secondary-icon-size: var(--button-icon-size);
+  --button-secondary-min-width: var(--button-min-width);
+  --button-secondary-outline-offset: var(--button-outline-offset);
+  --button-secondary-padding: var(--button-padding);
+  --button-secondary-width: var(--button-width);
+  --button-secondary-icon-only-height: var(--button-icon-only-height);
+  --button-secondary-icon-only-min-width: var(--button-icon-only-min-width);
+  --button-secondary-icon-only-padding: var(--button-icon-only-padding);
+  --button-secondary-icon-only-width: var(--button-icon-only-width);
+
+  --button-tertiary-badge-inset: var(--button-badge-inset);
+  --button-tertiary-badge-empty-inset: var(--button-badge-empty-inset);
+  --button-tertiary-border-width: var(--button-border-width);
+  --button-tertiary-border: var(--button-tertiary-border-width) solid var(--color-interactive-background);
+  --button-tertiary-border-radius: var(--button-border-radius);
+  --button-tertiary-text-font-size: var(--button-text-font-size);
+  --button-tertiary-text-font-weight: var(--button-text-font-weight);
+  --button-tertiary-text-alignment: var(--button-text-alignment);
+  --button-tertiary-text-decoration: var(--button-text-decoration);
+  --button-tertiary-alignment: var(--button-alignment);
+  --button-tertiary-gap: var(--button-gap);
+  --button-tertiary-grid-areas: var(--button-grid-areas);
+  --button-tertiary-grid-template-columns: var(--button-grid-template-columns);
+  --button-tertiary-grid-template-rows: var(--button-grid-template-rows);
+  --button-tertiary-height: var(--button-height);
+  --button-tertiary-icon-size: var(--button-icon-size);
+  --button-tertiary-min-width: var(--button-min-width);
+  --button-tertiary-outline-offset: var(--button-outline-offset);
+  --button-tertiary-padding: var(--button-padding);
+  --button-tertiary-width: var(--button-width);
+  --button-tertiary-icon-only-height: var(--button-icon-only-height);
+  --button-tertiary-icon-only-min-width: var(--button-icon-only-min-width);
+  --button-tertiary-icon-only-padding: var(--button-icon-only-padding);
+  --button-tertiary-icon-only-width: var(--button-icon-only-width);
+
+  --button-ghost-badge-inset: calc(var(--space-0125) * -1) calc(var(--space-0125) * -1) auto auto;
+  --button-ghost-badge-empty-inset: calc(var(--space-0125) * -1) calc(var(--space-0125) * -1) auto auto;
+  --button-ghost-border-width: var(--button-border-width);
+  --button-ghost-border: var(--button-ghost-border-width) solid transparent;
+  --button-ghost-border-radius: var(--button-border-radius);
+  --button-ghost-text-font-size: var(--button-text-font-size);
+  --button-ghost-text-font-weight: var(--button-text-font-weight);
+  --button-ghost-text-alignment: var(--button-text-alignment);
+  --button-ghost-text-decoration: var(--button-text-decoration);
+  --button-ghost-alignment: var(--button-alignment);
+  --button-ghost-gap: var(--button-gap);
+  --button-ghost-grid-areas: var(--button-grid-areas);
+  --button-ghost-grid-template-columns: var(--button-grid-template-columns);
+  --button-ghost-grid-template-rows: var(--button-grid-template-rows);
+  --button-ghost-height: var(--button-height);
+  --button-ghost-icon-size: var(--button-icon-size);
+  --button-ghost-min-width: var(--button-min-width);
+  --button-ghost-outline-offset: var(--button-outline-offset);
+  --button-ghost-padding: var(--button-padding);
+  --button-ghost-width: var(--button-width);
+  --button-ghost-icon-only-height: var(--button-icon-only-height);
+  --button-ghost-icon-only-min-width: var(--button-icon-only-min-width);
+  --button-ghost-icon-only-padding: var(--button-icon-only-padding);
+  --button-ghost-icon-only-width: var(--button-icon-only-width);
+
+  --popover-padding: var(--space-0250);
+  --popover-border-width: var(--border-width-1);
+  --popover-border-style: solid;
+  --popover-border-radius: var(--border-radius-0);
+  --popover-divider-margin: var(--space-0);
+  --popover-divider-height: var(--border-width-1);
+  --popover-item-set-gap: var(--space-0125);
+  --popover-item-border-width: var(--border-width-0) var(--border-width-2);
+  --popover-item-border-style: solid;
+  --popover-item-border-radius-outer: var(--border-radius-default);
+  --popover-item-border-radius-inner: var(--border-radius-default);
+  --popover-item-border-radius-selected: var(--border-radius-default);
+  --popover-item-text-font-size: var(--font-size);
+  --popover-item-text-font-weight: var(--font-weight);
+  --popover-item-text-line-height: 1.25;
+  --popover-item-text-alignment: left;
+  --popover-item-text-decoration: none;
+  --popover-item-alignment: left;
+  --popover-item-gap: var(--space-0500);
+  --popover-item-grid-areas: 'content icon-toggle';
+  --popover-item-grid-template-columns: 1fr auto;
+  --popover-item-grid-template-rows: var(--button-grid-template-rows);
+  --popover-item-toggle-grid-areas: var(--popover-item-grid-areas);
+  --popover-item-toggle-grid-template-columns: var(--popover-item-grid-template-columns);
+  --popover-item-toggle-grid-template-rows: var(--popover-item-grid-template-rows);
+  --popover-item-button-grid-areas: var(--popover-item-grid-areas);
+  --popover-item-button-grid-template-columns: var(--popover-item-grid-template-columns);
+  --popover-item-button-grid-template-rows: var(--popover-item-grid-template-rows);
+  --popover-item-height: var(--row-size-dynamic);
+  --popover-item-icon-size: var(--icon-size-s);
+  --popover-item-outline-offset: 0px;
+  --popover-item-padding-s: var(--space-0375) var(--space-0750);
+  --popover-item-padding-l: var(--space-0875) var(--space-0750);
+  --popover-label-padding: var(--space-0500) var(--space-0750);
+  --popover-label-font-size: var(--font-size-label);
+  --popover-checkmark-inset-s: var(--space-0375) var(--space-0750) auto auto;
+  --popover-checkmark-inset-l: var(--space-0750) var(--space-0750) auto auto;
+  --popover-checkmark-size: var(--icon-size-s);
+  --popover-checkmark-display: none;
+  --popover-item-tag-grid-areas: 'icon' 'text';
+  --popover-item-tag-grid-template-columns: 1fr;
+  --popover-item-tag-grid-template-rows: auto auto;
+  --popover-item-tag-set-margin: var(--space-0500) var(--space-0250);
+  --popover-item-tag-height: 4rem;
+  --popover-item-tag-icon-size: var(--icon-size-s);
+  --popover-item-tag-icon-alignment: start;
+  --popover-item-tag-text-alignment: start;
+  --popover-item-tag-padding: var(--space-0500);
+  --popover-item-tag-border-radius: var(--border-radius-0);
+  --popover-item-tag-border-width: var(--border-width-2);
+  --popover-item-tag-border-style: solid;
+  --popover-item-tag-gap: var(--space-0250);
+  --popover-selecting-block-height: 1.25rem;
+  --popover-selecting-block-width: 1.25rem;
+
+  --toolbar-box-shadow: none;
+  --toolbar-gap-top: var(--space-0);
+  --toolbar-row-gap: var(--space-0);
+  --toolbar-divider-height: 2rem;
+  --toolbar-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --toolbar-padding: var(--space-0);
+  --toolbar-border-radius: var(--border-radius-0);
+  --toolbar-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-1) var(--border-width-0);
+  --toolbar-border-style: solid;
+  --toolbar-button-group-gap: var(--space-0);
+  --toolbar-button-gap: var(--space-0);
+
+  --toolbar-button-primary-border: var(--button-primary-border);
+  --toolbar-button-primary-border-radius: var(--button-primary-border-radius);
+  --toolbar-button-primary-text-font-size: var(--button-primary-text-font-size);
+  --toolbar-button-primary-text-font-weight: var(--button-primary-text-font-weight);
+  --toolbar-button-primary-text-alignment: var(--button-primary-text-alignment);
+  --toolbar-button-primary-text-decoration: var(--button-primary-text-decoration);
+  --toolbar-button-primary-alignment: var(--button-primary-alignment);
+  --toolbar-button-primary-gap: var(--button-primary-gap);
+  --toolbar-button-primary-grid-areas: var(--button-primary-grid-areas);
+  --toolbar-button-primary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-button-primary-grid-template-rows: var(--button-primary-grid-template-rows);
+  --toolbar-button-primary-height: var(--button-primary-height);
+  --toolbar-button-primary-icon-size: var(--button-primary-icon-size);
+  --toolbar-button-primary-min-width: var(--button-primary-min-width);
+  --toolbar-button-primary-outline-offset: var(--button-primary-outline-offset);
+  --toolbar-button-primary-padding: var(--button-primary-padding);
+  --toolbar-button-primary-width: var(--button-primary-width);
+  --toolbar-button-primary-icon-only-height: var(--button-primary-icon-only-height);
+  --toolbar-button-primary-icon-only-min-width: var(--button-primary-icon-only-min-width);
+  --toolbar-button-primary-icon-only-padding: var(--button-primary-icon-only-padding);
+  --toolbar-button-primary-icon-only-width: var(--button-primary-icon-only-min-width);
+
+  --toolbar-button-secondary-border: var(--button-secondary-border);
+  --toolbar-button-secondary-border-radius: var(--button-secondary-border-radius);
+  --toolbar-button-secondary-text-font-size: var(--button-secondary-text-font-size);
+  --toolbar-button-secondary-text-font-weight: var(--button-secondary-text-font-weight);
+  --toolbar-button-secondary-text-alignment: var(--button-secondary-text-alignment);
+  --toolbar-button-secondary-text-decoration: var(--button-secondary-text-decoration);
+  --toolbar-button-secondary-alignment: var(--button-secondary-alignment);
+  --toolbar-button-secondary-gap: var(--button-secondary-gap);
+  --toolbar-button-secondary-grid-areas: var(--button-secondary-grid-areas);
+  --toolbar-button-secondary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-button-secondary-grid-template-rows: var(--button-secondary-grid-template-rows);
+  --toolbar-button-secondary-height: var(--button-secondary-height);
+  --toolbar-button-secondary-icon-size: var(--button-secondary-icon-size);
+  --toolbar-button-secondary-min-width: var(--button-secondary-min-width);
+  --toolbar-button-secondary-outline-offset: var(--button-secondary-outline-offset);
+  --toolbar-button-secondary-padding: var(--button-secondary-padding);
+  --toolbar-button-secondary-width: var(--button-secondary-width);
+  --toolbar-button-secondary-icon-only-height: var(--button-secondary-icon-only-height);
+  --toolbar-button-secondary-icon-only-min-width: var(--button-secondary-icon-only-min-width);
+  --toolbar-button-secondary-icon-only-padding: var(--button-secondary-icon-only-padding);
+  --toolbar-button-secondary-icon-only-width: var(--button-secondary-icon-only-min-width);
+
+  --toolbar-button-tertiary-border: var(--button-tertiary-border);
+  --toolbar-button-tertiary-border-radius: var(--button-tertiary-border-radius);
+  --toolbar-button-tertiary-text-font-size: var(--button-tertiary-text-font-size);
+  --toolbar-button-tertiary-text-font-weight: var(--button-tertiary-text-font-weight);
+  --toolbar-button-tertiary-text-alignment: var(--button-tertiary-text-alignment);
+  --toolbar-button-tertiary-text-decoration: var(--button-tertiary-text-decoration);
+  --toolbar-button-tertiary-alignment: var(--button-tertiary-alignment);
+  --toolbar-button-tertiary-gap: var(--button-tertiary-gap);
+  --toolbar-button-tertiary-grid-areas: var(--button-tertiary-grid-areas);
+  --toolbar-button-tertiary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-button-tertiary-grid-template-rows: var(--button-tertiary-grid-template-rows);
+  --toolbar-button-tertiary-height: var(--button-tertiary-height);
+  --toolbar-button-tertiary-icon-size: var(--button-tertiary-icon-size);
+  --toolbar-button-tertiary-min-width: var(--button-tertiary-min-width);
+  --toolbar-button-tertiary-outline-offset: var(--button-tertiary-outline-offset);
+  --toolbar-button-tertiary-padding: var(--button-tertiary-padding);
+  --toolbar-button-tertiary-width: var(--button-tertiary-width);
+  --toolbar-button-tertiary-icon-only-height: var(--button-tertiary-icon-only-height);
+  --toolbar-button-tertiary-icon-only-min-width: var(--button-tertiary-icon-only-min-width);
+  --toolbar-button-tertiary-icon-only-padding: var(--button-tertiary-icon-only-padding);
+  --toolbar-button-tertiary-icon-only-width: var(--button-tertiary-icon-only-min-width);
+
+  --toolbar-button-ghost-border: var(--button-ghost-border);
+  --toolbar-button-ghost-border-radius: var(--button-ghost-border-radius);
+  --toolbar-button-ghost-text-font-size: var(--button-ghost-text-font-size);
+  --toolbar-button-ghost-text-font-weight: var(--button-ghost-text-font-weight);
+  --toolbar-button-ghost-text-alignment: var(--button-ghost-text-alignment);
+  --toolbar-button-ghost-text-decoration: var(--button-ghost-text-decoration);
+  --toolbar-button-ghost-alignment: var(--button-ghost-alignment);
+  --toolbar-button-ghost-gap: var(--button-ghost-gap);
+  --toolbar-button-ghost-grid-areas: var(--button-ghost-grid-areas);
+  --toolbar-button-ghost-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-button-ghost-grid-template-rows: var(--button-ghost-grid-template-rows);
+  --toolbar-button-ghost-height: var(--button-ghost-height);
+  --toolbar-button-ghost-icon-size: var(--button-ghost-icon-size);
+  --toolbar-button-ghost-min-width: var(--button-ghost-min-width);
+  --toolbar-button-ghost-outline-offset: var(--button-ghost-outline-offset);
+  --toolbar-button-ghost-padding: var(--button-ghost-padding);
+  --toolbar-button-ghost-width: var(--button-ghost-width);
+  --toolbar-button-ghost-icon-only-height: var(--button-ghost-icon-only-height);
+  --toolbar-button-ghost-icon-only-min-width: var(--button-ghost-icon-only-min-width);
+  --toolbar-button-ghost-icon-only-padding: var(--button-ghost-icon-only-padding);
+  --toolbar-button-ghost-icon-only-width: var(--button-ghost-icon-only-min-width);
+
+  --toolbar-input-height: var(--row-size);
+  --toolbar-input-border-radius: var(--input-border-radius);
+  --toolbar-input-border-width: var(--input-border-width);
+  --toolbar-input-border-style: var(--input-border-style);
+
+  --toolbar-embedded-divider-height: 2rem;
+  --toolbar-embedded-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --toolbar-embedded-padding: var(--space-0);
+  --toolbar-embedded-border-radius: var(--border-radius-0);
+  --toolbar-embedded-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-1) var(--border-width-0);
+  --toolbar-embedded-border-style: solid;
+  --toolbar-embedded-button-group-gap: var(--space-0);
+  --toolbar-embedded-button-gap: var(--space-0);
+
+  --toolbar-embedded-button-primary-border: var(--button-primary-border);
+  --toolbar-embedded-button-primary-border-radius: var(--button-primary-border-radius);
+  --toolbar-embedded-button-primary-text-font-size: var(--button-primary-text-font-size);
+  --toolbar-embedded-button-primary-text-font-weight: var(--button-primary-text-font-weight);
+  --toolbar-embedded-button-primary-text-alignment: var(--button-primary-text-alignment);
+  --toolbar-embedded-button-primary-text-decoration: var(--button-primary-text-decoration);
+  --toolbar-embedded-button-primary-alignment: var(--button-primary-alignment);
+  --toolbar-embedded-button-primary-gap: var(--button-primary-gap);
+  --toolbar-embedded-button-primary-grid-areas: var(--button-primary-grid-areas);
+  --toolbar-embedded-button-primary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-embedded-button-primary-grid-template-rows: var(--button-primary-grid-template-rows);
+  --toolbar-embedded-button-primary-height: var(--button-primary-height);
+  --toolbar-embedded-button-primary-icon-size: var(--button-primary-icon-size);
+  --toolbar-embedded-button-primary-min-width: var(--button-primary-min-width);
+  --toolbar-embedded-button-primary-outline-offset: var(--button-primary-outline-offset);
+  --toolbar-embedded-button-primary-padding: var(--button-primary-padding);
+  --toolbar-embedded-button-primary-width: var(--button-primary-width);
+  --toolbar-embedded-button-primary-icon-only-height: var(--button-primary-icon-only-height);
+  --toolbar-embedded-button-primary-icon-only-min-width: var(--button-primary-icon-only-min-width);
+  --toolbar-embedded-button-primary-icon-only-padding: var(--button-primary-icon-only-padding);
+  --toolbar-embedded-button-primary-icon-only-width: var(--button-primary-icon-only-min-width);
+
+  --toolbar-embedded-button-secondary-border: var(--button-secondary-border);
+  --toolbar-embedded-button-secondary-border-radius: var(--button-secondary-border-radius);
+  --toolbar-embedded-button-secondary-text-font-size: var(--button-secondary-text-font-size);
+  --toolbar-embedded-button-secondary-text-font-weight: var(--button-secondary-text-font-weight);
+  --toolbar-embedded-button-secondary-text-alignment: var(--button-secondary-text-alignment);
+  --toolbar-embedded-button-secondary-text-decoration: var(--button-secondary-text-decoration);
+  --toolbar-embedded-button-secondary-alignment: var(--button-secondary-alignment);
+  --toolbar-embedded-button-secondary-gap: var(--button-secondary-gap);
+  --toolbar-embedded-button-secondary-grid-areas: var(--button-secondary-grid-areas);
+  --toolbar-embedded-button-secondary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-embedded-button-secondary-grid-template-rows: var(--button-secondary-grid-template-rows);
+  --toolbar-embedded-button-secondary-height: var(--button-secondary-height);
+  --toolbar-embedded-button-secondary-icon-size: var(--button-secondary-icon-size);
+  --toolbar-embedded-button-secondary-min-width: var(--button-secondary-min-width);
+  --toolbar-embedded-button-secondary-outline-offset: var(--button-secondary-outline-offset);
+  --toolbar-embedded-button-secondary-padding: var(--button-secondary-padding);
+  --toolbar-embedded-button-secondary-width: var(--button-secondary-width);
+  --toolbar-embedded-button-secondary-icon-only-height: var(--button-secondary-icon-only-height);
+  --toolbar-embedded-button-secondary-icon-only-min-width: var(--button-secondary-icon-only-min-width);
+  --toolbar-embedded-button-secondary-icon-only-padding: var(--button-secondary-icon-only-padding);
+  --toolbar-embedded-button-secondary-icon-only-width: var(--button-secondary-icon-only-min-width);
+
+  --toolbar-embedded-button-tertiary-border: var(--button-tertiary-border);
+  --toolbar-embedded-button-tertiary-border-radius: var(--button-tertiary-border-radius);
+  --toolbar-embedded-button-tertiary-text-font-size: var(--button-tertiary-text-font-size);
+  --toolbar-embedded-button-tertiary-text-font-weight: var(--button-tertiary-text-font-weight);
+  --toolbar-embedded-button-tertiary-text-alignment: var(--button-tertiary-text-alignment);
+  --toolbar-embedded-button-tertiary-text-decoration: var(--button-tertiary-text-decoration);
+  --toolbar-embedded-button-tertiary-alignment: var(--button-tertiary-alignment);
+  --toolbar-embedded-button-tertiary-gap: var(--button-tertiary-gap);
+  --toolbar-embedded-button-tertiary-grid-areas: var(--button-tertiary-grid-areas);
+  --toolbar-embedded-button-tertiary-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-embedded-button-tertiary-grid-template-rows: var(--button-tertiary-grid-template-rows);
+  --toolbar-embedded-button-tertiary-height: var(--button-tertiary-height);
+  --toolbar-embedded-button-tertiary-icon-size: var(--button-tertiary-icon-size);
+  --toolbar-embedded-button-tertiary-min-width: var(--button-tertiary-min-width);
+  --toolbar-embedded-button-tertiary-outline-offset: var(--button-tertiary-outline-offset);
+  --toolbar-embedded-button-tertiary-padding: var(--button-tertiary-padding);
+  --toolbar-embedded-button-tertiary-width: var(--button-tertiary-width);
+  --toolbar-embedded-button-tertiary-icon-only-height: var(--button-tertiary-icon-only-height);
+  --toolbar-embedded-button-tertiary-icon-only-min-width: var(--button-tertiary-icon-only-min-width);
+  --toolbar-embedded-button-tertiary-icon-only-padding: var(--button-tertiary-icon-only-padding);
+  --toolbar-embedded-button-tertiary-icon-only-width: var(--button-tertiary-icon-only-min-width);
+
+  --toolbar-embedded-button-ghost-border: var(--button-ghost-border);
+  --toolbar-embedded-button-ghost-border-radius: var(--button-ghost-border-radius);
+  --toolbar-embedded-button-ghost-text-font-size: var(--button-ghost-text-font-size);
+  --toolbar-embedded-button-ghost-text-font-weight: var(--button-ghost-text-font-weight);
+  --toolbar-embedded-button-ghost-text-alignment: var(--button-ghost-text-alignment);
+  --toolbar-embedded-button-ghost-text-decoration: var(--button-ghost-text-decoration);
+  --toolbar-embedded-button-ghost-alignment: var(--button-ghost-alignment);
+  --toolbar-embedded-button-ghost-gap: var(--button-ghost-gap);
+  --toolbar-embedded-button-ghost-grid-areas: var(--button-ghost-grid-areas);
+  --toolbar-embedded-button-ghost-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-embedded-button-ghost-grid-template-rows: var(--button-ghost-grid-template-rows);
+  --toolbar-embedded-button-ghost-height: var(--button-ghost-height);
+  --toolbar-embedded-button-ghost-icon-size: var(--button-ghost-icon-size);
+  --toolbar-embedded-button-ghost-min-width: var(--button-ghost-min-width);
+  --toolbar-embedded-button-ghost-outline-offset: var(--button-ghost-outline-offset);
+  --toolbar-embedded-button-ghost-padding: var(--button-ghost-padding);
+  --toolbar-embedded-button-ghost-width: var(--button-ghost-width);
+  --toolbar-embedded-button-ghost-icon-only-height: var(--button-ghost-icon-only-height);
+  --toolbar-embedded-button-ghost-icon-only-min-width: var(--button-ghost-icon-only-min-width);
+  --toolbar-embedded-button-ghost-icon-only-padding: var(--button-ghost-icon-only-padding);
+  --toolbar-embedded-button-ghost-icon-only-width: var(--button-ghost-icon-only-min-width);
+
+  --toolbar-selection-button-border: var(--button-border-width) solid transparent;
+  --toolbar-selection-button-border-radius: var(--button-border-radius);
+  --toolbar-selection-button-text-font-size: var(--button-text-font-size);
+  --toolbar-selection-button-text-font-weight: var(--button-text-font-weight);
+  --toolbar-selection-button-text-alignment: var(--button-text-alignment);
+  --toolbar-selection-button-text-decoration: var(--button-text-decoration);
+  --toolbar-selection-button-alignment: var(--button-alignment);
+  --toolbar-selection-button-gap: var(--button-gap);
+  --toolbar-selection-button-grid-areas: var(--button-grid-areas);
+  --toolbar-selection-button-grid-template-columns: minmax(max-content, 1fr) auto;
+  --toolbar-selection-button-grid-template-rows: var(--button-grid-template-rows);
+  --toolbar-selection-button-height: var(--button-height);
+  --toolbar-selection-button-icon-size: var(--button-icon-size);
+  --toolbar-selection-button-min-width: var(--button-min-width);
+  --toolbar-selection-button-outline-offset: var(--button-outline-offset);
+  --toolbar-selection-button-padding: var(--button-padding);
+  --toolbar-selection-button-width: var(--button-width);
+  --toolbar-selection-button-icon-only-height: var(--button-icon-only-height);
+  --toolbar-selection-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --toolbar-selection-button-icon-only-padding: var(--button-icon-only-padding);
+  --toolbar-selection-button-icon-only-width: var(--button-icon-only-width);
+
+  --nav-item-border: var(--nav-item-border-width) solid transparent;
+  --nav-item-border-width: var(--border-width-2);
+  --nav-item-border-radius: var(--border-radius-0);
+  --nav-item-text-font-size: inherit;
+  --nav-item-text-font-weight: var(--font-weight-interactive);
+  --nav-item-text-alignment: left;
+  --nav-item-text-decoration: none;
+  --nav-item-alignment: left;
+  --nav-item-gap: var(--space-0750);
+  --nav-item-grid-areas: 'icon content';
+  --nav-item-grid-template-columns: auto 1fr;
+  --nav-item-grid-template-rows: 1fr;
+  --nav-item-height: var(--row-size);
+  --nav-item-icon-size: var(--icon-size-m);
+  --nav-item-min-width: var(--row-size);
+  --nav-item-outline-offset: -2px;
+  --nav-item-padding: var(--space-0) calc(var(--space-0750) - var(--nav-item-border-width)); /* padding - border so that icon is centered */
+  --nav-item-width: 100%;
+
+  --nav-public-item-border: var(--nav-public-item-border-width);
+  --nav-public-item-border-width: var(--border-width-0);
+  --nav-public-item-border-radius: var(--border-radius-0);
+  --nav-public-item-text-font-size: inherit;
+  --nav-public-item-text-font-weight: var(--font-weight-interactive);
+  --nav-public-item-text-alignment: center;
+  --nav-public-item-text-decoration: none;
+  --nav-public-item-alignment: center;
+  --nav-public-item-gap: var(--space-1250);
+  --nav-public-item-grid-areas: 'content';
+  --nav-public-item-grid-template-columns: 1fr;
+  --nav-public-item-grid-template-rows: 1fr;
+  --nav-public-item-height: calc(var(--row-size) - 1.35px);
+  --nav-public-item-icon-size: var(--icon-size-m);
+  --nav-public-item-min-width: var(--row-size);
+  --nav-public-item-outline-offset: -2px;
+  --nav-public-item-padding: var(--space-0) calc(var(--space-1000) - var(--border-width-2)); /* padding - border so that icon is centered */
+  --nav-public-item-width: auto;
+
+  --nav-header-divider-border: var(--border-width-1) solid var(--color-nav-foreground);
+  --nav-header-divider-height: 2rem;
+  --nav-header-button-border: var(--nav-header-button-border-width) solid transparent;
+  --nav-header-button-border-width: var(--button-border-width);
+  --nav-header-button-border-radius: var(--button-border-radius);
+  --nav-header-button-text-font-size: var(--button-text-font-size);
+  --nav-header-button-text-font-weight: var(--button-text-font-weight);
+  --nav-header-button-text-alignment: var(--button-text-alignment);
+  --nav-header-button-text-decoration: var(--button-text-decoration);
+  --nav-header-button-alignment: var(--button-alignment);
+  --nav-header-button-gap: var(--button-gap);
+  --nav-header-button-grid-areas: var(--button-grid-areas);
+  --nav-header-button-grid-template-columns: var(--button-grid-template-columns);
+  --nav-header-button-grid-template-rows: var(--button-grid-template-rows);
+  --nav-header-button-height: var(--button-height);
+  --nav-header-button-icon-size: var(--button-icon-size);
+  --nav-header-button-min-width: var(--button-min-width);
+  --nav-header-button-outline-offset: var(--button-outline-offset);
+  --nav-header-button-padding: var(--button-padding);
+  --nav-header-button-width: var(--button-width);
+  --nav-header-button-icon-only-height: var(--button-icon-only-height);
+  --nav-header-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --nav-header-button-icon-only-padding: var(--button-icon-only-padding);
+  --nav-header-button-icon-only-width: var(--button-icon-only-width);
+
+  --nav-public-header-button-border: var(--nav-public-header-button-border-width) solid transparent;
+  --nav-public-header-button-border-width: var(--button-border-width);
+  --nav-public-header-button-border-radius: var(--button-border-radius);
+  --nav-public-header-button-text-font-size: var(--button-text-font-size);
+  --nav-public-header-button-text-font-weight: var(--button-text-font-weight);
+  --nav-public-header-button-text-alignment: var(--button-text-alignment);
+  --nav-public-header-button-text-decoration: var(--button-text-decoration);
+  --nav-public-header-button-alignment: var(--button-alignment);
+  --nav-public-header-button-gap: var(--button-gap);
+  --nav-public-header-button-grid-areas: var(--button-grid-areas);
+  --nav-public-header-button-grid-template-columns: var(--button-grid-template-columns);
+  --nav-public-header-button-grid-template-rows: var(--button-grid-template-rows);
+  --nav-public-header-button-height: var(--button-height);
+  --nav-public-header-button-icon-size: var(--button-icon-size);
+  --nav-public-header-button-min-width: var(--button-min-width);
+  --nav-public-header-button-outline-offset: var(--button-outline-offset);
+  --nav-public-header-button-padding: var(--button-padding);
+  --nav-public-header-button-width: var(--button-width);
+  --nav-public-header-button-icon-only-height: var(--button-icon-only-height);
+  --nav-public-header-button-icon-only-min-width: var(--button-icon-only-min-width);
+  --nav-public-header-button-icon-only-padding: var(--button-icon-only-padding);
+  --nav-public-header-button-icon-only-width: var(--button-icon-only-width);
+
+  --modal-header-grid-areas: 'content button';
+  --modal-header-grid-template-columns: 1fr auto;
+  --modal-header-content-gap: var(--space-1000);
+  --modal-button-header-icon-size: var(--button-ghost-icon-size);
+  --modal-illustration-size: 4rem;
+  --modal-shadow: 0 1px 2px 0 var(--color-shadow);
+  --modal-border: var(--region-border);
+  --modal-border-radius: var(--border-radius-0);
+  --modal-min-height: var(--row-size);
+  --modal-min-width: var(--aside-size);
+  --modal-content-padding: var(--space-1000) var(--space-1000) var(--space-2000) var(--space-1000);
+  --modal-header-content-padding: var(--space-0500) var(--space-0500) var(--space-0250) var(--space-1000);
+  --modal-header-content-alignment: left;
+  --modal-header-text-font-size: var(--font-size-h2);
+  --modal-header-text-font-weight: var(--font-weight-h2);
+  --modal-button-header-border-radius: var(--border-radius-0);
+  --modal-button-header-width: var(--button-width);
+  --modal-button-header-min-width: var(--button-min-width);
+  --modal-button-header-height: var(--button-height);
+  --modal-header-min-height: var(--row-size);
+  --modal-button-header-margin: var(--space-0);
+  --modal-width-s: 40rem;
+  --modal-width-m: 60rem;
+  --modal-width-l: var(--body-column-size);
+  --modal-width-xl: 100%;
+  --modal-footer-margin: var(--space-0);
+  --modal-footer-padding: var(--space-0);
+
+  --modal-button-primary-border: var(--button-primary-border);
+  --modal-button-primary-border-radius: var(--button-primary-border-radius);
+  --modal-button-primary-text-font-size: var(--button-primary-text-font-size);
+  --modal-button-primary-text-font-weight: var(--button-primary-text-font-weight);
+  --modal-button-primary-text-alignment: var(--button-primary-text-alignment);
+  --modal-button-primary-text-decoration: var(--button-primary-text-decoration);
+  --modal-button-primary-alignment: var(--button-primary-alignment);
+  --modal-button-primary-height: 4.5rem;
+  --modal-button-primary-min-width: var(--button-primary-min-width);
+  --modal-button-primary-outline-offset: var(--button-primary-outline-offset);
+  --modal-button-primary-padding: var(--space-0) calc(var(--space-1000) - var(--border-width-2)) var(--space-1250) calc(var(--space-1000) - var(--border-width-2)); /* padding - border so that icon is centered */
+  --modal-button-primary-width: 100%;
+
+  --modal-button-secondary-border: var(--button-secondary-border);
+  --modal-button-secondary-border-radius: var(--button-secondary-border-radius);
+  --modal-button-secondary-text-font-size: var(--button-secondary-text-font-size);
+  --modal-button-secondary-text-font-weight: var(--button-secondary-text-font-weight);
+  --modal-button-secondary-text-alignment: var(--button-secondary-text-alignment);
+  --modal-button-secondary-text-decoration: var(--button-secondary-text-decoration);
+  --modal-button-secondary-alignment: var(--button-secondary-alignment);
+  --modal-button-secondary-height: 4.5rem;
+  --modal-button-secondary-min-width: var(--button-secondary-min-width);
+  --modal-button-secondary-outline-offset: var(--button-secondary-outline-offset);
+  --modal-button-secondary-padding: var(--space-0) calc(var(--space-1000) - var(--border-width-2)) var(--space-1250) calc(var(--space-1000) - var(--border-width-2)); /* padding - border so that icon is centered */
+  --modal-button-secondary-width: 100%;
+  --modal-button-set-flex-direction: row-reverse;
+  --modal-button-set-gap: var(--space-0);
+  --modal-button-set-justification: stretch;
+
+  --stack-gap: var(--gap-buttons);
+  --stack-gap-compact: var(--space-0);
+
+  --badge-border-width-s: var(--border-width-2);
+  --badge-text-line-height: 1.25;
+  --badge-text-font-size: var(--font-size);
+  --badge-text-font-weight: var(--font-weight);
+  --badge-border-s: var(--badge-border-width-s) solid transparent;
+  --badge-border-radius-s: var(--border-radius-1000);
+  --badge-padding-s: var(--space-0) var(--space-0375);
+  --badge-padding-icon-only-s: var(--space-0) var(--space-0125);
+  --badge-width-s: fit-content;
+  --badge-height-s: auto;
+  --badge-height-empty: 1rem;
+  --badge-width-empty: 1rem;
+  --badge-min-width-s: 1.5rem;
+  --badge-min-height-s: 1.5rem;
+  --badge-gap-s: var(--space-0250);
+  --badge-icon-size-s: var(--icon-size-xs);
+  --badge-grid-template-columns: auto 1fr;
+  --badge-grid-areas: 'icon text';
+
+  --state-display-border-width: var(--badge-border-width-s);
+  --state-display-border: var(--badge-border-s);
+  --state-display-border-radius: var(--badge-border-radius-s);
+  --state-display-padding: var(--badge-padding-s);
+  --state-display-padding-icon-only: var(--badge-padding-icon-only-s);
+  --state-display-width: var(--badge-width-s);
+  --state-display-height: var(--badge-height-s);
+  --state-display-min-width: var(--badge-min-width-s);
+  --state-display-min-height: var(--badge-min-height-s);
+  --state-display-gap: var(--badge-gap-s);
+  --state-display-icon-size: var(--badge-icon-size-s);
+  --state-display-grid-template-columns: var(--badge-grid-template-columns);
+  --state-display-grid-areas: var(--badge-grid-areas);
+  --state-display-text-font-size: var(--badge-text-font-size);
+  --state-display-text-font-weight: var(--badge-text-font-weight);
+  --state-display-text-line-height: var(--badge-text-line-height);
+
+  --flag-height-s: 0.75rem;
+  --flag-height-m: 1.25rem;
+  --flag-height-l: 2.5rem;
+  --flag-padding-s: var(--space-0125) var(--space-0);
+  --flag-padding-m: var(--space-0);
+  --flag-padding-l: var(--space-0);
+  --flag-gap: var(--space-0500);
+  --flag-grid-template-columns: auto 1fr;
+  --flag-grid-areas: 'flag text';
+  --flag-text-font-size: var(--font-size);
+  --flag-text-font-weight: var(--font-weight);
+  --flag-text-line-height: 1.25;
+
+  --rating-padding: var(--space-0500);
+  --rating-border-radius: var(--info-wrapper-content-border-radius);
+  --rating-icon-size: var(--icon-size-l);
+  --rating-item-border-radius: var(--border-radius-0);
+
+  --person-display-border-radius: var(--info-wrapper-content-border-radius);
+  --person-display-padding-s: var(--space-0);
+  --person-display-padding-m: var(--space-0);
+  --person-display-padding-l: var(--space-0250) var(--space-0);
+  --person-display-gap-s: var(--space-0500);
+  --person-display-gap-m: var(--space-0500);
+  --person-display-gap-l: var(--space-0500);
+  --person-display-avatar-size-s: 1.5rem;
+  --person-display-avatar-size-m: 2rem;
+  --person-display-avatar-size-l: 2.5rem;
+  --person-display-text-primary-font-size: inherit;
+  --person-display-text-primary-font-weight: var(--font-weight-data);
+  --person-display-text-primary-line-height: 1.25;
+  --person-display-text-secondary-font-size: var(--font-size-small);
+  --person-display-text-secondary-font-weight: var(--font-weight);
+  --person-display-text-secondary-line-height: 1.25;
+
+  --info-box-grid-areas: var(--notification-grid-areas);
+  --info-box-grid-template-columns: var(--notification-grid-template-columns);
+  --info-box-grid-template-rows: var(--notification-grid-template-rows);
+  --info-box-padding: var(--notification-padding);
+  --info-box-border-width: var(--border-width-2);
+  --info-box-border-style: var(--notification-border-style);
+  --info-box-border-radius: var(--notification-border-radius);
+  --info-box-icon-size: var(--notification-icon-size);
+  --info-box-gap: var(--notification-gap);
+  --info-box-row-gap: var(--notification-row-gap);
+  --info-box-text-primary-font-size: var(--notification-text-primary-font-size);
+  --info-box-text-primary-font-weight: var(--notification-text-primary-font-weight);
+  --info-box-text-primary-line-height: var(--notification-text-primary-line-height);
+  --info-box-text-secondary-font-size: var(--notification-text-secondary-font-size);
+  --info-box-text-secondary-font-weight: var(--notification-text-secondary-font-weight);
+  --info-box-text-secondary-line-height: var(--notification-text-secondary-line-height);
+  --info-box-outline-offset: 0px;
+  --info-box-button-height: var(--button-ghost-icon-only-height);
+  --info-box-button-width: var(--button-ghost-icon-only-width);
+  --info-box-button-border: var(--button-ghost-border);
+  --info-box-button-border-radius: var(--border-radius-0);
+  --info-box-button-outline-offset: var(--button-outline-offset);
+  --info-box-button-icon-size: var(--button-ghost-icon-size);
+
+  --notification-width: 28rem;
+  --notification-item-gap: var(--space-0500);
+  --notification-grid-areas: 'icon content button';
+  --notification-grid-template-columns: auto 1fr auto;
+  --notification-grid-template-rows: 1fr;
+  --notification-gap: var(--space-0500);
+  --notification-padding: var(--space-0500);
+  --notification-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-0) var(--border-width-4);
+  --notification-border-style: solid;
+  --notification-border-radius: var(--border-radius-0);
+  --notification-row-gap: var(--space-0250);
+  --notification-text-primary-font-size: var(--font-size);
+  --notification-text-primary-font-weight: var(--font-weight-bold);
+  --notification-text-primary-line-height: 1.25;
+  --notification-text-secondary-font-size: var(--font-size-small);
+  --notification-text-secondary-font-weight: var(--font-weight);
+  --notification-text-secondary-line-height: 1.25;
+  --notification-icon-size: var(--icon-size-m);
+  --notification-icon-close-size: var(--icon-size-xs);
+
+  --info-wrapper-content-border-radius: var(--border-radius-0);
+  --info-wrapper-padding: var(--space-0500);
+  --info-wrapper-gap: var(--space-0500);
+  --info-wrapper-row-gap: var(--space-0);
+  --info-wrapper-border-width: var(--border-width-0);
+  --info-wrapper-border-style: solid;
+  --info-wrapper-border-radius: var(--border-radius-0);
+  --info-wrapper-shadow: none;
+  --info-wrapper-max-width: var(--aside-size);
+  --info-wrapper-min-width: 2.5rem;
+  --info-wrapper-text-primary-font-size: inherit;
+  --info-wrapper-text-primary-font-weight: var(--font-weight-data);
+  --info-wrapper-text-secondary-font-size: var(--font-size-label);
+  --info-wrapper-text-secondary-font-weight: inherit;
+  --sheet-border-radius: var(--info-wrapper-border-radius);
+  --sheet-padding: var(--space-0500) var(--space-1000) var(--space-1000) var(--space-1000);
+  --sheet-header-padding: var(--space-0);
+  --sheet-header-border-width: var(--border-width-1);
+  --sheet-handle-icon-size: var(--icon-size-l);
+  --sheet-button-height: var(--button-ghost-icon-only-height);
+  --sheet-button-width: var(--button-ghost-icon-only-width);
+  --sheet-button-min-width: var(--space-3000);
+  --sheet-button-border: var(--button-ghost-border);
+  --sheet-button-border-radius: var(--button-ghost-border-radius);
+  --sheet-button-outline-offset: var(--button-outline-offset);
+  --sheet-button-icon-size: var(--button-ghost-icon-size);
+
+  --tooltip-padding: var(--space-0250) var(--space-0500);
+  --tooltip-border-width: var(--border-width-0);
+  --tooltip-border-style: solid;
+  --tooltip-border-radius: var(--border-radius-0);
+  --tooltip-shadow: none;
+  --tooltip-max-width: var(--aside-size);
+  --tooltip-min-width: 2.5rem;
+  --tooltip-text-font-size: var(--font-size-label);
+
+  --loader-size-l: 5.5rem;
+  --loader-size-s: 1.25rem;
+  --loader-active-cap: butt;
+  --loader-active-width-s: 16;
+  --loader-active-width-l: 10;
+  --loader-bar-height-s: 0.25rem;
+  --loader-bar-height-l: 0.5rem;
+  --loader-bar-border-radius-s: var(--border-radius-0);
+  --loader-bar-border-radius-l: var(--border-radius-0);
+  --loader-bar-min-width: var(--aside-size);
+  --loader-bar-indicator-size: var(--icon-size-s);
+  --loader-bar-stop-indicator-margin-right-s: var(--space-0);
+  --loader-bar-stop-indicator-margin-right-l: var(--space-0125);
+  --loader-bar-stop-indicator-width-s: 0.25rem;
+  --loader-bar-stop-indicator-height-s: 0.25rem;
+  --loader-bar-stop-indicator-width-l: 0.25rem;
+  --loader-bar-stop-indicator-height-l: 0.25rem;
+  --loader-text-gap: var(--space-0250);
+  --loader-text-primary-font-size: var(--font-size);
+  --loader-text-primary-font-weight: var(--font-weight);
+  --loader-text-primary-line-height: 1.5;
+  --loader-text-secondary-font-size: var(--font-size-small);
+  --loader-text-secondary-font-weight: var(--font-weight);
+  --loader-text-secondary-line-height: 1.1em;
+  --loader-state-indicator-size-l: 4rem;
+  --loader-state-indicator-size-s: var(--icon-size-s);
+  --loader-row-gap: var(--space-0500);
+  --loader-column-gap: var(--space-1000);
+
+  --toggle-border-width-m: var(--border-width-1);
+  --toggle-border-width-s: var(--border-width-1);
+  --toggle-border-style: solid;
+  --toggle-width-m: 3rem;
+  --toggle-height-m: 1.5rem;
+  --toggle-width-s: 2rem;
+  --toggle-height-s: 1rem;
+  --toggle-checkmark-size: 1.5rem;
+  --toggle-thumb-width-off-m: 1rem;
+  --toggle-thumb-height-off-m: 1rem;
+  --toggle-thumb-width-off-s: 0.625rem;
+  --toggle-thumb-height-off-s: 0.625rem;
+  --toggle-thumb-width-on-m: 1rem;
+  --toggle-thumb-height-on-m: 1rem;
+  --toggle-thumb-width-on-s: 0.625rem;
+  --toggle-thumb-height-on-s: 0.625rem;
+  --toggle-thumb-border-radius-m: var(--border-radius-full);
+  --toggle-thumb-border-radius-s: var(--border-radius-full);
+  --toggle-border-radius-m: var(--border-radius-0750);
+  --toggle-border-radius-s: var(--border-radius-0750);
+  --toggle-padding-right-m: 0.1875rem;
+  --toggle-padding-left-m: 0.1875rem;
+  --toggle-padding-right-s: 0.1875rem;
+  --toggle-padding-left-s: 0.1875rem;
+  --toggle-text-font-weight: var(--font-weight);
+  --toggle-text-font-size: var(--font-size);
+  --toggle-text-line-height: 1.25;
+  --toggle-gap: var(--space-0500);
+
+  --content-switcher-container-border-width: var(--border-width-1);
+  --content-switcher-container-border: var(--content-switcher-container-border-width) solid var(--color-data);
+  --content-switcher-container-border-disabled: var(--content-switcher-container-border-width) solid var(--color-disabled-foreground);
+  --content-switcher-container-border-radius: var(--border-radius-0250);
+  --content-switcher-container-padding: var(--space-0);
+  --content-switcher-item-border-width: var(--border-width-1);
+  --content-switcher-item-border: var(--content-switcher-item-border-width) solid transparent;
+  --content-switcher-item-border-disabled: var(--content-switcher-item-border-width) solid transparent;
+  --content-switcher-inner-border-radius: var(--border-radius-0);
+  --content-switcher-outer-border-radius: var(--border-radius-0125); /* --content-switcher-container-border-radius - 2px*/
+  --content-switcher-item-height: 2.5rem;
+  --content-switcher-item-min-width: 3rem;
+  --content-switcher-item-padding: var(--space-0) var(--space-1000);
+  --content-switcher-item-gap: var(--space-0);
+  --content-switcher-border-selected: var(--content-switcher-item-border-width) solid var(--color-content-switcher-background-selected);
+  --content-switcher-inner-border-radius-selected: var(--content-switcher-inner-border-radius);
+  --content-switcher-outer-border-radius-selected: var(--content-switcher-outer-border-radius);
+  --content-switcher-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --content-switcher-divider-height: 1rem;
+  --content-switcher-content-gap: var(--space-0500);
+  --content-switcher-content-alignment: start;
+  --content-switcher-text-font-size: var(--font-size);
+  --content-switcher-text-font-weight: var(--font-weight);
+  --content-switcher-text-line-height: 1.2em;
+  --content-switcher-icon-size: var(--icon-size-s);
+
+  --form-border-radius: var(--border-radius-0);
+  --form-header-border-radius: var(--border-radius-0);
+  --form-header-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --form-header-divider-margin: var(--space-0);
+  --form-header-divider-display: block;
+  --form-header-padding-l: var(--space-0);
+  --form-header-padding-s: var(--space-0);
+  --form-compact-header-padding-l: var(--space-0);
+  --form-compact-header-padding-s: var(--space-0);
+  --form-header-leading-border-radius: var(--info-wrapper-content-border-radius);
+  --form-header-trailing-border-radius: var(--info-wrapper-content-border-radius);
+  --form-header-text-primary-font-size: var(--font-size);
+  --form-header-text-primary-font-weight: var(--font-weight-bold);
+  --form-header-text-primary-line-height: 1.25;
+  --form-header-text-primary-padding-l: var(--space-0) var(--space-2000);
+  --form-header-text-primary-padding-s: var(--space-0) var(--space-1000);
+  --form-header-text-secondary-font-size: var(--font-size);
+  --form-header-text-secondary-font-weight: var(--font-weight);
+  --form-header-text-secondary-line-height: 1.25;
+  --form-header-text-secondary-padding: var(--space-0) var(--space-1000);
+  --form-header-button-height: var(--button-ghost-icon-only-height);
+  --form-header-button-width: var(--button-ghost-icon-only-width);
+  --form-header-button-min-width: var(--button-ghost-icon-only-min-width);
+  --form-header-button-icon-size: var(--button-ghost-icon-size);
+  --form-header-button-border-radius: var(--button-ghost-border-radius);
+  --form-footer-border-radius: var(--border-radius-0);
+  --form-footer-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --form-footer-divider-margin: var(--space-0);
+  --form-footer-divider-display: block;
+  --form-footer-padding-l: var(--space-1000) var(--space-2000);
+  --form-footer-padding-s: var(--space-1000);
+  --form-compact-footer-padding-l: var(--space-1000) var(--space-2000);
+  --form-compact-footer-padding-s: var(--space-1000);
+  --form-footer-row-gap: var(--space-0250);
+  --form-footer-column-gap: var(--space-0500);
+  --form-footer-button-set-gap: var(--space-0500);
+  --form-footer-button-primary-height: var(--button-primary-height);
+  --form-footer-button-primary-min-width: 12rem;
+  --form-footer-button-primary-min-height: var(--row-size);
+  --form-footer-button-primary-icon-size: var(--button-primary-icon-size);
+  --form-footer-button-primary-border-radius: var(--button-primary-border-radius);
+  --form-footer-button-secondary-height: var(--button-secondary-height);
+  --form-footer-button-secondary-min-width: 12rem;
+  --form-footer-button-secondary-min-height: var(--row-size);
+  --form-footer-button-secondary-icon-size: var(--button-secondary-icon-size);
+  --form-footer-button-secondary-border-radius: var(--button-secondary-border-radius);
+  --form-footer-button-tertiary-height: var(--button-tertiary-height);
+  --form-footer-button-tertiary-min-width: 12rem;
+  --form-footer-button-tertiary-min-height: var(--row-size);
+  --form-footer-button-tertiary-icon-size: var(--button-tertiary-icon-size);
+  --form-footer-button-tertiary-border-radius: var(--button-tertiary-border-radius);
+  --form-section-divider-border: var(--border-width-1) solid var(--color-chrome);
+  --form-section-divider-margin: var(--space-0);
+  --form-section-padding-l: var(--space-2000) var(--space-2000) var(--space-3000);
+  --form-section-padding-s: var(--space-2000) var(--space-1000) var(--space-3000);
+  --form-section-row-gap-l: var(--space-2000);
+  --form-section-row-gap-s: var(--space-2000);
+  --form-section-column-gap-l: var(--space-2000);
+  --form-section-column-gap-s: var(--space-2000);
+  --form-compact-section-padding-l: var(--space-1000) var(--space-2000);
+  --form-compact-section-padding-s: var(--space-1000);
+  --form-compact-section-row-gap-l: var(--space-1000);
+  --form-compact-section-row-gap-s: var(--space-1000);
+  --form-compact-section-column-gap-l: var(--space-2000);
+  --form-compact-section-column-gap-s: var(--space-2000);
+  --form-section-button-height: var(--button-ghost-icon-only-height);
+  --form-section-button-width: var(--button-ghost-icon-only-width);
+  --form-section-button-min-width: var(--button-ghost-icon-only-min-width);
+  --form-section-button-icon-size: var(--button-ghost-icon-size);
+  --form-section-button-border-radius: var(--button-ghost-border-radius);
+  --form-row-padding: var(--space-0) var(--space-0125);
+  --form-row-text-font-size: var(--font-size-label);
+  --form-row-text-font-weight: var(--font-weight);
+  --form-row-text-line-height: 1.5;
+  --form-row-button-height: 1.5rem;
+  --form-row-button-width: var(--button-ghost-icon-only-width);
+  --form-row-button-min-width: var(--button-ghost-icon-only-min-width);
+  --form-row-button-icon-size: var(--icon-size-s);
+  --form-row-button-border-radius: var(--button-ghost-border-radius);
+  --form-index-item-height: var(--row-size-dynamic);
+  --form-index-item-border: var(--region-border);
+  --form-index-item-border-radius-inner: var(--border-radius-0);
+  --form-index-item-border-radius-outer: var(--border-radius-0);
+  --form-index-item-outline-offset: -2px;
+  --form-index-item-padding-l: var(--space-0500) var(--space-1000);
+  --form-index-item-padding-s: var(--space-0500) var(--space-1000);
+  --form-index-item-gap: var(--space-0250);
+  --form-index-item-set-gap: var(--space-0);
+  --form-index-icon-size-l: var(--icon-size-s);
+  --form-index-icon-size-s: var(--icon-size-s);
+
+  --link-inline-text-decoration: underline;
+  --link-inline-text-decoration-hover: none;
+  --link-standalone-text-decoration: none;
+  --link-standalone-text-decoration-hover: underline;
+  --link-border-radius: var(--border-radius-0);
+  --link-text-font-weight: var(--font-weight-interactive);
+  --link-text-font-size: var(--font-size);
+  --link-text-line-height: 1.5;
+  --link-text-decoration-offset: auto;
+}
+
+@media (pointer: coarse), (pointer: none) {
+  .lx {
+    --row-size-dynamic: var(--row-size);
+  }
+}
+
+@media (pointer: fine) {
+  .lx {
+    --row-size-dynamic: 2rem;
+  }
+}
+
+/* ---- Material overrides ---- */
+
+.lx {
   --font-family: 'RobotoLX', Arial, sans-serif;
   --font-family-mono: 'RobotoLX', monospace, sans-serif;
   --font-weight-data: 500;
   --font-weight-bold: 500;
   --font-weight-extra-bold: 600;
-
   --native-sticky-shadow-display: none;
   --sticky-row-size: 3.5rem;
   --sticky-nav-row-size: 3rem;
-
   /* LxModal */
   --modal-border-radius: var(--border-radius-1500);
   --modal-content-padding: var(--space-0250) var(--space-1500) var(--space-1500) var(--space-1500);
@@ -31,37 +1416,16 @@
   --modal-button-secondary-width: auto;
   --modal-button-primary-min-width: 8rem;
   --modal-button-secondary-min-width: 8rem;
-
-  --color-modal-button-secondary-text: var(--color-button-ghost-text);
-  --color-modal-button-secondary-background: var(--color-button-ghost-background);
-  --color-modal-button-secondary-text-focus: var(--color-button-ghost-text-focus);
-  --color-modal-button-secondary-background-focus: var(--color-button-ghost-background-focus);
-  --color-modal-button-secondary-border-focus: var(--color-button-ghost-border-focus);
-  --color-modal-button-secondary-text-active: var(--color-button-ghost-text-active);
-  --color-modal-button-secondary-background-active: var(--color-button-ghost-background-active);
-  --color-modal-button-secondary-border-active: var(--color-button-ghost-border-active);
-  --color-modal-button-secondary-text-disabled: var(--color-button-ghost-text-disabled);
-  --color-modal-button-secondary-background-disabled: var(--color-button-ghost-background-disabled);
-  --color-modal-button-secondary-border-disabled: var(--color-button-ghost-border-disabled);
-  --color-modal-button-secondary-text-hover: var(--color-button-ghost-text-hover);
-  --color-modal-button-secondary-background-hover: var(--color-button-ghost-background-hover);
-  --color-modal-button-secondary-border-hover: var(--color-button-ghost-border-hover);
-
   /* LxNotification */
   --notification-border-radius: var(--border-radius-0250);
   --notification-border-width: var(--border-width-1);
-
   /* LxInfoBox */
   --info-box-button-border-radius: var(--border-radius-0250);
   --info-box-border-width: var(--border-width-1);
-
   /* LxLoader */
   --loader-active-cap: round;
   --loader-bar-border-radius-s: var(--border-radius-0125);
   --loader-bar-border-radius-l: var(--border-radius-0250);
-
-  --color-loader-bar-stop-indicator: var(--color-interactive-background);
-
   /* LxToggle */
   --toggle-border-radius-m: var(--border-radius-full);
   --toggle-border-width-m: var(--border-width-2);
@@ -78,7 +1442,6 @@
   --toggle-thumb-height-on-s: 1rem;
   --toggle-thumb-width-on-s: 1rem;
   --toggle-checkmark-size: 0rem;
-
   /* LxContentSwitcher */
   --content-switcher-container-border-width: var(--border-width-0);
   --content-switcher-container-border-disabled: var(--content-switcher-container-border-width) solid var(--color-disabled-foreground);
@@ -93,16 +1456,12 @@
   --content-switcher-inner-border-radius-selected: var(--content-switcher-outer-border-radius);
   --content-switcher-divider-border: var(--border-width-0);
   --content-switcher-content-alignment: center;
-
   /* LxBadge */
   --badge-border-width-s: var(--border-width-1);
   --badge-border-s: var(--badge-border-width-s) solid var(--color-chrome);
   --badge-border-radius-s: var(--border-radius-0250);
   --badge-gap-s: var(--space-0375);
   --badge-padding-s: var(--badge-border-width-s) var(--space-0375);
-
-  --color-badge-icon: var(--color-brand);
-
   /* LxButton */
   --button-border-radius: var(--border-radius-full);
   --button-grid-areas: 'icon content';
@@ -113,7 +1472,6 @@
   --button-border-width: var(--border-width-1);
   --button-badge-empty-inset: calc(var(--space-0125) * -1) calc(var(--space-0125) * -1) auto auto;
   --button-text-font-weight: 500;
-
   /* Popovers */
   --popover-checkmark-display: block;
   --popover-padding: var(--space-0250);
@@ -130,21 +1488,11 @@
   --popover-item-grid-template-columns: auto 1fr;
   --popover-item-tag-set-margin: var(--space-0250) var(--space-0250) var(--space-0500) var(--space-0250);
   --popover-item-tag-border-radius: var(--border-radius-0750);
-
-  --color-popover-item-border-selected: transparent;
-
   /* Inputs */
   --input-border-radius: var(--border-radius-0250);
   --input-border-width: var(--border-width-1);
   --input-border-disabled: var(--border-width-1) solid var(--color-disabled-foreground);
   --input-button-border-radius: var(--border-radius-0125);
-
-  --color-input-border: var(--color-label);
-  --color-input-border-disabled: var(--color-disabled-foreground);
-  --color-input-background: transparent;
-  --color-input-stepper-display-border: var(--color-chrome);
-  --color-input-stepper-display-border-disabled: var(--color-disabled-foreground);
-
   --input-slider-track-height: 1rem;
   --input-slider-track-border-radius-outer: var(--border-radius-0500);
   --input-slider-track-border-radius-inner: var(--border-radius-0125);
@@ -155,19 +1503,12 @@
   --input-slider-thumb-width-hover: 0.25rem;
   --input-slider-thumb-height-active: 2.5rem;
   --input-slider-thumb-width-active: 0.125rem;
-
-  --color-input-slider-stop-indicator: var(--color-data);
-  --color-input-slider-stop-indicator-disabled: var(--color-disabled-foreground);
-
   /* Nav items */
   --nav-item-border-radius: var(--border-radius-full);
   --nav-header-divider-border: var(--border-width-0);
   --nav-public-item-border-radius: var(--border-radius-full);
   --nav-tile-border-radius: var(--border-radius-1500);
   --nav-tile-border-radius-inner: var(--border-radius-1500);
-
-  --color-nav-item-border-selected: transparent;
-
   /* LxDataGrid */
   --data-grid-toolbar-gap-bottom: var(--space-0500);
   --data-grid-border-radius: var(--space-0250);
@@ -181,10 +1522,6 @@
   --data-grid-footer-padding: var(--space-0250);
   --data-grid-category-margin: var(--space-0500) var(--space-0250);
   --data-grid-category-border-radius: var(--border-radius-full);
-
-  --color-data-grid-border: var(--color-chrome);
-  --color-data-grid-column-header-background: var(--color-region);
-
   /* LxList */
   --list-toolbar-gap-bottom: var(--space-0500);
   --list-item-outer-border-radius: var(--border-radius-1000);
@@ -194,10 +1531,8 @@
   --list-item-gap: var(--space-0250);
   --list-category-margin: var(--space-0500) var(--space-0250);
   --list-category-border-radius: var(--border-radius-full);
-
   /* LxRating */
   --rating-item-border-radius: var(--border-radius-full);
-
   /* LxTooltip, LxInfoWrapper */
   --tooltip-border-radius: var(--border-radius-0250);
   --info-wrapper-content-border-radius: var(--border-radius-0250);
@@ -209,20 +1544,11 @@
   --info-wrapper-text-primary-font-size: var(--font-size);
   --info-wrapper-text-primary-font-weight: var(--font-weight);
   --info-wrapper-text-secondary-font-weight: var(--font-weight-bold);
-
-  --color-info-wrapper-background: var(--color-region-2);
-  --color-info-wrapper-text-primary: var(--color-data);
-  --color-info-wrapper-text-secondary: var(--color-label);
-  --color-info-wrapper-border: var(--color-chrome);
-  --color-sheet-button-icon: var(--color-data);
-  --color-sheet-button-icon-focus: var(--color-data);
-
   /* LxDataBlock */
   --data-block-button-border-radius: var(--border-radius-0250);
   --data-block-button-border-radius-expanded: var(--border-radius-1000);
   --data-block-border-radius-expanded: var(--border-radius-1000);
   --data-block-header-border-radius-expanded: var(--border-radius-1000);
-
   /* LxForm */
   --form-border-radius: var(--border-radius-1500);
   --form-header-border-radius: var(--border-radius-1500) var(--border-radius-2000) var(--border-radius-0) var(--border-radius-0);
@@ -253,7 +1579,6 @@
   --form-compact-section-padding-l: var(--space-1000) var(--space-1750);
   --form-compact-section-padding-s: var(--space-1000) var(--space-1250);
   --form-index-item-border-radius-outer: var(--border-radius-0750);
-
   /* LxToolbar */
   --toolbar-box-shadow: var(--shadow-dropdown);
   --toolbar-input-border-radius: var(--border-radius-full);
@@ -277,24 +1602,16 @@
   --toolbar-embedded-button-tertiary-grid-template-columns: auto minmax(max-content, 1fr);
   --toolbar-embedded-button-ghost-grid-template-columns: auto minmax(max-content, 1fr);
   --toolbar-selection-button-grid-template-columns: auto minmax(max-content, 1fr);
-
-  --color-toolbar-background: var(--color-region);
-  --color-toolbar-input-background: var(--color-region);
-  --color-toolbar-toggle-background: var(--color-region);
-
   /* LxCard */
   --card-border-radius: var(--border-radius-1500);
-
   /* LxTile */
   --tile-border-radius: var(--border-radius-1500);
-
   /* Complex inputs & displayers */
   --input-complex-border-width: var(--border-width-1);
   --input-complex-border-radius: var(--border-radius-0250);
   --displayer-complex-border-width: var(--border-width-1);
   --displayer-complex-border-radius: var(--border-radius-0250);
   --displayer-complex-content-border-radius: var(--border-radius-0) var(--border-radius-0) var(--border-radius-0250) var(--border-radius-0250);
-
   --toolbar-embedded-border-radius: var(--border-radius-0250) var(--border-radius-0250) var(--border-radius-0) var(--border-radius-0);
   --toolbar-embedded-padding: var(--space-0250);
   --toolbar-embedded-button-group-gap: var(--space-0250);
@@ -302,247 +1619,42 @@
   --toolbar-embedded-button-secondary-border-radius: var(--border-radius-0250);
   --toolbar-embedded-button-tertiary-border-radius: var(--border-radius-0250);
   --toolbar-embedded-button-ghost-border-radius: var(--border-radius-0250);
-
-  --color-displayer-complex-background: transparent;
-  --color-input-complex-background: transparent;
-  --color-input-complex-border-disabled: var(--color-disabled-foreground);
-
   /* LxCheckBox */
   --checkbox-border-radius: var(--border-radius-0125);
   --checkbox-border-width: var(--border-width-2);
   --checkbox-width: 1.25rem;
   --checkbox-height: 1.25rem;
-
-  --color-checkbox-border-on: var(--color-brand);
-  --color-checkbox-background-on: var(--color-brand);
-
   /* LxRadioButton */
   --radio-button-border-width: var(--border-width-2);
-
-  --color-radio-button-border-on: var(--color-brand);
-  --color-radio-button-thumb: var(--color-brand);
-
   /* LxValuePicker tiles */
   --tile-border-radius: var(--border-radius-0750);
   --tile-border-width: var(--border-width-1);
   --tile-row-gap: var(--space-1250);
-
   /* LxValuePicker tags */
   --tag-border-radius: var(--border-radius-0500);
   --tag-border-width: var(--border-width-1);
   --tag-set-gap: var(--space-0250);
-
   /* LxValuePicker indicators */
   --indicator-border-radius: var(--border-radius-0500);
   --indicator-border-width: var(--border-width-1);
   --indicator-icon-size: var(--icon-size-s);
-
-  --color-indicator-border: var(--color-chrome);
-
   /* LxAppendableList */
   --appendable-list-toolbar-gap-bottom: var(--space-0500);
-
   /* Links */
   --link-border-radius: var(--border-radius-0250);
-}
-
-.lx.lx-theme-dark {
-  /* LxModal */
-  --color-modal-button-secondary-text: var(--color-button-ghost-text);
-  --color-modal-button-secondary-background: var(--color-button-ghost-background);
-  --color-modal-button-secondary-text-focus: var(--color-button-ghost-text-focus);
-  --color-modal-button-secondary-background-focus: var(--color-button-ghost-background-focus);
-  --color-modal-button-secondary-border-focus: var(--color-button-ghost-border-focus);
-  --color-modal-button-secondary-text-active: var(--color-button-ghost-text-active);
-  --color-modal-button-secondary-background-active: var(--color-button-ghost-background-active);
-  --color-modal-button-secondary-border-active: var(--color-button-ghost-border-active);
-  --color-modal-button-secondary-text-disabled: var(--color-button-ghost-text-disabled);
-  --color-modal-button-secondary-background-disabled: var(--color-button-ghost-background-disabled);
-  --color-modal-button-secondary-border-disabled: var(--color-button-ghost-border-disabled);
-  --color-modal-button-secondary-text-hover: var(--color-button-ghost-text-hover);
-  --color-modal-button-secondary-background-hover: var(--color-button-ghost-background-hover);
-  --color-modal-button-secondary-border-hover: var(--color-button-ghost-border-hover);
-
-  /* LxLoader */
-  --color-loader-bar-stop-indicator: var(--color-interactive-background);
-
-  /* lxBadge */
-  --color-badge-icon: var(--color-brand);
-
-  /* Popovers */
-  --color-popover-item-border-selected: transparent;
-
-  /* Inputs */
-  --color-input-border: var(--color-label);
-  --color-input-border-disabled: var(--color-disabled-foreground);
-  --color-input-background: transparent;
-  --color-input-stepper-display-border: var(--color-chrome);
-  --color-input-stepper-display-border-disabled: var(--color-disabled-foreground);
-
-  --color-input-slider-stop-indicator: var(--color-data);
-  --color-input-slider-stop-indicator-disabled: var(--color-disabled-foreground);
-
-  /* Nav */
-  --color-nav-item-border-selected: transparent;
-
-  /* LxDataGrid */
-  --color-data-grid-border: var(--color-chrome);
-  --color-data-grid-column-header-background: var(--color-region);
-
-  /* LxTooltip, LxInfoWrapper */
-  --color-info-wrapper-background: var(--color-region-2);
-  --color-info-wrapper-text-primary: var(--color-data);
-  --color-info-wrapper-text-secondary: var(--color-label);
-  --color-info-wrapper-border: var(--color-chrome);
-  --color-sheet-button-icon: var(--color-data);
-  --color-sheet-button-icon-focus: var(--color-data);
-
-  /* LxToolbar */
-  --color-toolbar-background: var(--color-region);
-  --color-toolbar-input-background: var(--color-region);
-  --color-toolbar-toggle-background: var(--color-region);
-
-  /* Complex inputs & displayers */
-  --color-displayer-complex-background: transparent;
-  --color-input-complex-background: transparent;
-  --color-input-complex-border-disabled: var(--color-disabled-foreground);
-
-  /* LxCheckBox */
-  --color-checkbox-border-on: var(--color-brand);
-  --color-checkbox-background-on: var(--color-brand);
-
-  /* LxRadioButton */
-  --color-radio-button-border-on: var(--color-brand);
-  --color-radio-button-thumb: var(--color-brand);
-
-  /* LxValuePicker indicators */
-  --color-indicator-border: var(--color-chrome);
 }
 
 .lx.lx-theme-contrast {
   --input-border-width: 1px;
   --toolbar-input-border-width: var(--input-border-width);
-
-  --color-sheet-handle-icon: var(--contrast-foreground);
-  --color-sheet-button-icon: var(--contrast-foreground);
-  --color-sheet-button-icon-focus: var(--contrast-foreground);
 }
 
-.lx .lx-region .lx-component-toolbar,
-.lx .lx-region-component .lx-component-toolbar {
-  --color-toolbar-background: var(--color-region-2);
-}
-
-.lx .lx-component-toolbar .lx-toggle-appearance {
-  --color-toggle-background-off: var(--color-region-2);
-}
-
-.lx .lx-region .lx-input-wrapper,
-.lx .lx-region-component .lx-input-wrapper {
-  background: transparent;
-}
-
-.lx .lx-region .lx-toggle-appearance,
-.lx .lx-region-component .lx-toggle-appearance {
-  --color-toggle-background-off: var(--color-region);
-}
-
-.lx .lx-region .lx-complex-input,
-.lx .lx-region-component .lx-complex-input,
-.lx .lx-region .lx-complex-displayer,
-.lx .lx-region-component .lx-complex-displayer {
-  background: transparent;
-}
 
 .lx .lx-complex-displayer.lx-map-fullscreen,
 .lx .lx-complex-displayer.lx-file-viewer-fullscreen {
-  background: var(--color-region);
   --displayer-complex-border-width: var(--border-width-0);
 }
 
-.lx .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
-.lx .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar {
-  --color-toolbar-embedded-background: var(--color-region);
-}
-
-.lx .lx-region .lx-complex-displayer.lx-map-fullscreen,
-.lx .lx-region .lx-complex-displayer.lx-file-viewer-fullscreen,
-.lx .lx-region-component .lx-complex-displayer.lx-map-fullscreen,
-.lx .lx-region-component .lx-complex-displayer.lx-file-viewer-fullscreen {
-  background: var(--color-region-2);
-}
-
-.lx .lx-region .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
-.lx .lx-region .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar,
-.lx .lx-region-component .lx-complex-displayer.lx-map-fullscreen .lx-component-toolbar,
-.lx .lx-region-component .lx-complex-displayer.lx-file-viewer-fullscreen .lx-component-toolbar {
-  --color-toolbar-embedded-background: var(--color-region-2);
-}
-
-.lx .lx-region .lx-embedded-toolbar,
-.lx .lx-region-component .lx-embedded-toolbar {
-  --color-toolbar-embedded-background: transparent;
-}
-
-.lx .lx-embedded-toolbar.lx-component-toolbar-sticky {
-  --color-toolbar-embedded-background: var(--color-background);
-}
-
-.lx .lx-region .lx-embedded-toolbar.lx-component-toolbar-sticky,
-.lx .lx-region-component .lx-embedded-toolbar.lx-component-toolbar-sticky {
-  --color-toolbar-embedded-background: var(--color-region);
-}
-
-.lx .lx-layout .lx-component-toolbar:not(.lx-embedded-toolbar),
-.lx .lx-layout .lx-region .lx-component-toolbar:not(.lx-embedded-toolbar),
-.lx .lx-layout .lx-region-component .lx-component-toolbar:not(.lx-embedded-toolbar) {
-  background: transparent;
-}
-
 .lx .lx-layout .lx-data-grid-wrapper .lx-component-toolbar-sticky {
-  background: var(--color-background);
   border-radius: var(--border-radius-0);
-}
-
-.lx .lx-region .lx-data-grid-wrapper .lx-component-toolbar-sticky,
-.lx .lx-region-component .lx-data-grid-wrapper .lx-component-toolbar-sticky {
-  background: var(--color-data-grid-background);
-}
-
-.lx-component-toolbar.lx-floating-toolbar .second-row,
-.lx-component-toolbar.lx-floating-toolbar .lx-toolbar-search-button-wrapper.is-expanded,
-.lx-data-grid-wrapper .lx-component-toolbar.lx-grid-toolbar .second-row,
-.lx-data-grid-wrapper .lx-component-toolbar.lx-grid-toolbar .lx-toolbar-search-button-wrapper.is-expanded {
-  --color-toolbar-button-ghost-background: transparent;
-  --color-toolbar-button-ghost-background-focus: transparent;
-  --color-toolbar-button-ghost-border: transparent;
-  --color-toolbar-button-ghost-border-focus: transparent;
-  --color-toolbar-selection-button-background: var(--color-region);
-  --color-toolbar-selection-button-background-focus: var(--color-region);
-  --color-toolbar-selection-button-border: var(--color-region);
-  --color-toolbar-selection-button-border-focus: var(--color-region);
-  --color-input-background: transparent;
-}
-
-.lx-region .lx-component-toolbar.lx-floating-toolbar .lx-toolbar-search-button-wrapper.is-expanded,
-.lx-region-component .lx-component-toolbar.lx-floating-toolbar .lx-toolbar-search-button-wrapper.is-expanded,
-.lx-region .lx-data-grid-wrapper .lx-component-toolbar.lx-grid-toolbar .lx-toolbar-search-button-wrapper.is-expanded,
-.lx-region-component .lx-data-grid-wrapper .lx-component-toolbar.lx-grid-toolbar .lx-toolbar-search-button-wrapper.is-expanded {
-  --color-toolbar-selection-button-background: var(--color-region-2);
-  --color-toolbar-selection-button-background-focus: var(--color-region-2);
-  --color-toolbar-selection-button-border: var(--color-region-2);
-  --color-toolbar-selection-button-border-focus: var(--color-region-2);
-}
-
-.lx .lx-layout .lx-component-toolbar.lx-floating-toolbar.lx-disabled .second-row {
-  background: var(--color-region);
-}
-
-.lx .lx-layout .lx-region .lx-component-toolbar.lx-floating-toolbar.lx-disabled .second-row,
-.lx .lx-layout .lx-region-component .lx-component-toolbar.lx-floating-toolbar.lx-disabled .second-row {
-  background: var(--color-region-2);
-}
-
-.lx .lx-layout .lx-component-toolbar.lx-disabled.lx-selection-toolbar.lx-floating-toolbar .second-row {
-  background: var(--color-toolbar-selection-button-background-disabled);
 }

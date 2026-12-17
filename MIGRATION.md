@@ -158,6 +158,28 @@ is missing from `items` is now shown as the id instead of an empty field.
 - Don't add new usages of `preloadedItems` or function `items`.
 - Update `customItem` templates to the `{ item, context }` slot props when switching to `mode="new"`.
 
+### Material theme: color files
+
+The Material colors now live in `lx-ut-material-light.css`, `lx-ut-material-dark.css` and `lx-ut-material-contrast.css`. `lx-pt-material.css` no longer needs `lx-pt-carbon.css`.
+
+Update the imports:
+
+```js
+// Before
+import '@dativa-lv/lx-ui/dist/styles/lx-pt-carbon.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-carbon-light.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-carbon-dark.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-carbon-contrast.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-pt-material.css';
+
+// After
+import '@dativa-lv/lx-ui/dist/styles/lx-pt-material.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-light.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-dark.css';
+import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
+```
+
+
 ## 2.3.16 → 2.3.17
 
 ### Breaking changes

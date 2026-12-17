@@ -1,5 +1,27 @@
 # CSS Bundling Guide
 
+A bundle is **one CSS file with everything an application needs** — base styles, a design system,
+component styles and, optionally, a product theme — in the right order. Applications import one
+bundle instead of many separate style files:
+
+```js
+// main.js
+import '@dativa-lv/lx-ui/dist/bundles/lx-bt-digimaks.css';
+```
+
+## Related Guides
+
+A bundle is built from four kinds of styles. Each has its own guide:
+
+- [Design Tokens](./DesignTokens.md) — how LX/UI styles are built: file types, tokens, layers and
+  load order.
+- [Design Systems](./DesignSystems.md) — the design systems LX/UI supports (Carbon, Material) and how
+  to add one.
+- [Product Themes](./ProductThemes.md) — each product's own overrides: colors, shapes, fonts, shell
+  layout.
+- [Component Styles](./ComponentStyles.md) — style files per component, which are required and which
+  you can leave out.
+
 ## Overview
 
 Bundle CSS files are generated dynamically during the Vite bundles build.
