@@ -479,6 +479,8 @@
   --color-popover-item-border-selected: transparent transparent transparent var(--color-selected-border);
   --color-popover-item-tag-border: var(--color-chrome);
   --color-popover-item-tag-border-selected: var(--color-selected-border);
+  --color-popover-item-key-tip: var(--color-label);
+  --color-popover-item-key-tip-hover: var(--color-popover-item-key-tip);
 
   --color-toolbar-input-text: var(--color-input-text);
   --color-toolbar-input-background: transparent;
@@ -886,6 +888,12 @@
   --color-person-display-text-primary: var(--color-data);
   --color-person-display-text-secondary: var(--color-label);
   --color-person-display-icon: var(--color-data);
+
+  --color-steps-bar-active: var(--color-loader-active);
+  --color-steps-bar-track: var(--color-loader-track);
+  --color-steps-icon: var(--color-data);
+  --color-steps-text-primary: var(--color-data);
+  --color-steps-text-secondary: var(--color-data);
 
   --color-info-box-background: var(--color-notification-background);
   --color-info-box-border: var(--color-notification-border);

@@ -114,6 +114,7 @@
   --data-grid-footer-button-outline-offset: var(--button-outline-offset);
   --data-grid-footer-grid-template-columns: auto 1fr auto;
   --data-grid-footer-grid-areas: 'count-selector count-display paging-buttons';
+  --data-grid-footer-text-padding: var(--space-0750);
   --data-grid-column-header-icon-size: var(--icon-size-s);
   --data-grid-column-header-padding: var(--space-0);
   --data-grid-column-header-cell-gap: var(--space-0250);
@@ -609,6 +610,7 @@
   --button-ghost-icon-only-padding: var(--button-icon-only-padding);
   --button-ghost-icon-only-width: var(--button-icon-only-width);
 
+  --popover-width: var(--aside-size);
   --popover-padding: var(--space-0250);
   --popover-border-width: var(--border-width-1);
   --popover-border-style: solid;
@@ -1104,6 +1106,20 @@
   --person-display-text-secondary-font-size: var(--font-size-small);
   --person-display-text-secondary-font-weight: var(--font-weight);
   --person-display-text-secondary-line-height: 1.25;
+
+  --steps-item-set-gap: var(--space-0250);
+  --steps-compact-item-set-gap: var(--space-1000);
+  --steps-item-gap: var(--space-0250);
+  --steps-icon-size: var(--icon-size-xs);
+  --steps-bar-height: var(--loader-bar-height-s);
+  --steps-bar-border-radius: var(--loader-bar-border-radius-s);
+  --steps-bar-margin: var(--space-0500) var(--space-0);
+  --steps-text-primary-font-size: var(--font-size);
+  --steps-text-primary-font-weight: var(--font-weight-bold);
+  --steps-text-primary-line-height: 1.25;
+  --steps-text-secondary-font-size: var(--font-size-small);
+  --steps-text-secondary-font-weight: var(--font-weight);
+  --steps-text-secondary-line-height: 1.25;
 
   --info-box-grid-areas: var(--notification-grid-areas);
   --info-box-grid-template-columns: var(--notification-grid-template-columns);
