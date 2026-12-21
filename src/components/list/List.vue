@@ -159,6 +159,7 @@ const textsDefault = {
   noItemsDescription: '',
   loadMore: 'Ielādēt vēl',
   search: 'Meklēt',
+  searchFor: 'Meklēt "{0}"',
   items: {
     singular: 'ieraksts',
     plural: 'ieraksti',

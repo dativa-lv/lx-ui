@@ -75,6 +75,7 @@ const isExpanded = shallowRef(false);
 const textsDefault = {
   clear: 'Notīrīt',
   search: 'Meklēt',
+  searchFor: 'Meklēt "{0}"',
   zoomIn: 'Pietuvināt',
   zoomOut: 'Attālināt',
   expand: 'Palielināt karti',

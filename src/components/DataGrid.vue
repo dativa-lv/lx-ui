@@ -258,6 +258,7 @@ const textsDefault = {
   },
   placeholder: 'Ievadiet nosaukuma vai apraksta daļu, lai sameklētu ierakstus',
   search: 'Meklēt',
+  searchFor: 'Meklēt "{0}"',
   close: 'Aizvērt',
   skipHeader: 'Pāriet uz tabulas datiem',
   overflowMenu: 'Atvērt papildu iespējas',

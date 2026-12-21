@@ -86,6 +86,7 @@ const textsDefault = {
   closeSearch: 'Aizvērt meklētāju',
   placeholder: 'Ievadiet nosaukuma vai apraksta daļu, lai sameklētu ierakstus',
   search: 'Meklēt',
+  searchFor: 'Meklēt "{0}"',
   clear: 'Notīrīt',
   selectAllRows: 'Izvēlēties visu',
   clearSelected: 'Attīrīt izvēles',
@@ -514,7 +515,10 @@ const searchBindings = computed(() => {
     items: isServer ? props.searchItems : [],
     placeholder: displayTexts.value.placeholder,
     disabled: props.disabled || props.loading || props.busy,
-    texts: { clear: displayTexts.value.clear },
+    texts: {
+      clear: displayTexts.value.clear,
+      searchFor: displayTexts.value.searchFor,
+    },
     ...(isServer ? { onSearch: confirmServerSearch } : {}),
   };
 });
