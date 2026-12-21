@@ -53,6 +53,11 @@ const textsDefault = {
     warning: 'brīdinājums',
     error: 'svarīgs paziņojums',
   },
+  dialogLabel: 'Vai tiešām gribat {0}?',
+  dialogDescription: null,
+  dialogPrimaryLabel: 'Jā, {0}',
+  dialogSecondaryLabel: 'Nē',
+  dialogClose: 'Aizvērt',
 };
 
 const emits = defineEmits(['click', 'cancel']);
@@ -260,7 +265,7 @@ defineExpose({
     :kind="dialogKind"
     :label="label"
     :destructive="destructive"
-    :texts="texts"
+    :texts="displayTexts"
     @confirm="dialogConfirm"
     @close="dialogClose"
   />
