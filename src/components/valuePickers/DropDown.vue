@@ -201,11 +201,7 @@ function clear(e) {
     itemsModel.value[item[props.idAttribute]?.toString()] = false;
   });
 
-  if (Array.isArray(model.value)) {
-    model.value?.splice(0, model.value?.length);
-  } else {
-    model.value = null;
-  }
+  model.value = Array.isArray(model.value) ? [] : null;
 }
 
 watch(
