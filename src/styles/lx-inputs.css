@@ -1,3 +1,18 @@
+/* How much room an input keeps for its icon on the left and right. 0px means there's no icon
+   The tab control checks this to know when to drop its text padding (see lx-tabs.css)
+   Without these lines the browser doesn't know these are sizes, so it can't tell that var(--space-0) is 0px */
+@property --input-icon-indent-left {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --input-icon-indent-right {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 .lx .lx-input-wrapper {
   display: grid;
   grid-template-areas: var(--input-grid-areas);
@@ -1906,6 +1921,8 @@ h2.lx-section-header + p.lx-invalidation-message,
   border-radius: var(--input-border-radius);
   font-size: var(--input-text-font-size);
   line-height: var(--input-text-line-height);
+  justify-content: var(--input-text-alignment);
+  text-align: var(--input-text-alignment);
 }
 
 .lx-input-wrapper.lx-number-stepper-no-input > .lx-number-stepper-value.lx-input-area {

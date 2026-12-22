@@ -3456,6 +3456,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   border-color: var(--color-input-border);
   border-radius: var(--input-border-radius);
   font-size: var(--input-text-font-size);
+  justify-content: var(--input-text-alignment);
+  text-align: var(--input-text-alignment);
 }
 
 .pseudo-input,

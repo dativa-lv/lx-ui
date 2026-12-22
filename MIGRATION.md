@@ -179,6 +179,21 @@ import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-dark.css';
 import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
 ```
 
+## 2.3.18 → 2.4
+
+### Breaking changes
+
+#### LxTabControl, LxForm
+
+**Token removals**
+
+- `--tab-border` (`--border-width-4` `solid` `transparent`; use `--form-tab-border-width` and `--color-form-tab-border` instead)
+- `--padding-tab-body` (`--space-1000` `--space-2000`)
+- `--color-tab-selected` (`transparent`)
+- `--color-tab-selected-background` (`transparent`; use `--color-form-tab-background-selected` instead)
+- `--color-tab-selected-foreground` (`--color-data`; use `--color-form-tab-text-selected` and `--color-form-tab-icon-selected` instead)
+- `--padding-form` (`--space-3000` `--space-2000`)
+
 ## 2.3.17 → 2.3.18
 
 ### Breaking changes

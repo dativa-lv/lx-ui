@@ -5,7 +5,7 @@ import LxButton from '@/components/Button.vue';
 import LxActionButton from '@/components/ActionButton.vue';
 import LxValuePicker from '@/components/ValuePicker.vue';
 import LxDropDownMenu from '@/components/DropDownMenu.vue';
-import { useElementBounding, useElementSize } from '@vueuse/core';
+import { useElementBounding } from '@vueuse/core';
 import { clampText, getDisplayTexts } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
 import { getStickyTopOffset, shadowOpacity } from '@/utils/shadowUtils';
@@ -37,7 +37,6 @@ const highlightedTabId = ref(null);
 const announcementMessage = ref('');
 
 const bounding = useElementBounding(tabControl);
-const headerSize = useElementSize(tabHeader);
 
 const model = computed({
   get() {
@@ -63,18 +62,23 @@ function setAnnouncementMessage() {
   });
 }
 
-function setActiveTab(itemCode) {
-  highlightedTabId.value = itemCode;
-  model.value = itemCode;
+function scrollToTab(itemCode) {
   itemRefs.value
     .find((o) => o.id === `${props.id}-tab-${itemCode}`)
     ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function setActiveTab(itemCode) {
+  highlightedTabId.value = itemCode;
+  model.value = itemCode;
+  scrollToTab(itemCode);
 }
 
 function setNextTab() {
   const nextActiveTabId = props.items[props.items.findIndex((o) => o.id === model.value) + 1]?.id;
   highlightedTabId.value = nextActiveTabId;
   model.value = nextActiveTabId;
+  scrollToTab(nextActiveTabId);
   setAnnouncementMessage();
 }
 
@@ -82,6 +86,7 @@ function setPreviousTab() {
   const prevActiveTabId = props.items[props.items.findIndex((o) => o.id === model.value) - 1]?.id;
   highlightedTabId.value = prevActiveTabId;
   model.value = prevActiveTabId;
+  scrollToTab(prevActiveTabId);
   setAnnouncementMessage();
 }
 
@@ -106,10 +111,9 @@ function focusNextTab() {
 }
 
 const topOutOfBounds = computed(() => {
-  if (!tabControl.value || !tabHeader.value)
-    return `--tab-control-shadow-opacity: 0; --tab-control-header-size: var(--row-size);`;
+  if (!tabControl.value || !tabHeader.value) return `--tab-control-shadow-opacity: 0;`;
   const v = bounding.top ? bounding.top.value - getStickyTopOffset(tabHeader.value) : 0;
-  return `--tab-control-shadow-opacity: ${shadowOpacity(-v)}; --tab-control-header-size: ${headerSize.height?.value}px;`;
+  return `--tab-control-shadow-opacity: ${shadowOpacity(-v)};`;
 });
 
 watch(

@@ -21,7 +21,6 @@
   --color-nav-foreground: #fff;
   --color-nav-hover-background: #bf4e2c;
   --color-nav-chrome: transparent;
-  --tab-border: var(--border-width-4) solid transparent;
 
   --region-border: var(--border-width-1) solid #edeef2;
   --list-item-border-width: var(--border-width-1);
@@ -114,7 +113,6 @@
   --color-nav-foreground: #fff;
   --color-nav-hover-background: #bf4e2c;
   --color-nav-chrome: transparent;
-  --tab-border: var(--border-width-4) solid transparent;
   --region-border: var(--border-width-1) solid var(--color-chrome);
   --color-list-item-border: var(--color-chrome);
   --color-input-border: var(--color-chrome) var(--color-chrome) var(--color-label) var(--color-chrome);

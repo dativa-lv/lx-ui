@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import LxSteps from '@/components/Steps.vue';
-import { useElementBounding, useElementSize } from '@vueuse/core';
+import { useElementBounding } from '@vueuse/core';
 import { generateUUID } from '@/utils/stringUtils';
 import { getStickyTopOffset, shadowOpacity } from '@/utils/shadowUtils';
 
@@ -26,24 +26,11 @@ const model = computed({
 const wizardHeader = ref();
 const wizard = ref();
 const bounding = useElementBounding(wizard);
-const headerSize = useElementSize(wizardHeader);
-
-const wizardHeaderSize = computed(() => {
-  const header = wizardHeader.value;
-  const measuredHeight = headerSize.height.value ?? 0;
-  if (!header) return measuredHeight;
-
-  const dividerWidth = getComputedStyle(header, '::before').borderBottomWidth;
-  return measuredHeight + Number.parseFloat(dividerWidth || '0');
-});
 
 const topOutOfBounds = computed(() => {
-  if (!wizard.value || !wizardHeader.value)
-    return `--wizard-shadow-opacity: 0; --wizard-header-size: var(--row-size);`;
+  if (!wizard.value || !wizardHeader.value) return `--wizard-shadow-opacity: 0;`;
   const v = bounding.top ? bounding.top.value - getStickyTopOffset(wizardHeader.value) : 0;
-  return `--wizard-shadow-opacity: ${shadowOpacity(-v)}; --wizard-header-size: ${
-    wizardHeaderSize.value
-  }px;`;
+  return `--wizard-shadow-opacity: ${shadowOpacity(-v)};`;
 });
 
 const modifiedItems = computed(() =>

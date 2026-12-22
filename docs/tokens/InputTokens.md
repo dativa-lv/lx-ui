@@ -45,6 +45,7 @@ LxMarkdownTextArea, LxQrScanner, LxDrawPad and LxCamera are considered complex i
 | `--input-text-font-size`            | `--font-size`                                                               |
 | `--input-text-font-weight`          | `--font-weight`                                                             |
 | `--input-text-line-height`          | 1.5                                                                         |
+| `--input-text-alignment`            | left                                                                        |
 | `--input-button-border`             | `--button-ghost-border`                                                     |
 | `--input-button-outline-offset`     | `--button-outline-offset`                                                   |
 | `--input-button-border-radius`      | `--border-radius-0`                                                         |

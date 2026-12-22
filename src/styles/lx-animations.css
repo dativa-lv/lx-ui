@@ -226,6 +226,8 @@
 }
 
 .lx:not(.lx-no-animations) .lx-button,
+.lx:not(.lx-no-animations) .lx-tab,
+.lx:not(.lx-no-animations) .lx-tab::after,
 .lx:not(.lx-no-animations) .lx-override button,
 .lx:not(.lx-no-animations) .lx-override input[type='button'],
 .lx:not(.lx-no-animations) .lx-override input[type='submit'],
@@ -280,6 +282,7 @@
 }
 
 .lx:not(.lx-no-animations) .lx-button svg,
+.lx:not(.lx-no-animations) .lx-tab svg,
 .lx:not(.lx-no-animations) .lx-user-button svg,
 .lx-layout-latvijalv .lx-latvijalv-alert-list .lx-alert-clickable svg {
   transition: fill 0.1s ease-in;

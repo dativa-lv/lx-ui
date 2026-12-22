@@ -164,11 +164,35 @@
   --aside-border: var(--border-width-0) solid var(--color-chrome);
   --region-border: var(--border-width-0);
 
-  --tab-border: var(--border-width-4) solid transparent;
+  --form-tab-height: var(--row-size);
+  --form-tab-input-height: var(--row-size);
+  --form-tab-input-border-radius: var(--input-border-radius);
+  --form-tab-input-border-width: var(--input-border-width);
+  --form-tab-input-border-style: var(--input-border-style);
+  --form-tab-padding: var(--space-0) var(--space-0875);
+  --form-tab-set-gap: var(--space-0500);
+  --form-tab-gap: var(--space-0750);
+  --form-tab-max-width: 14rem;
+  --form-tab-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-4) var(--border-width-0);
+  --form-tab-border-radius: var(--border-radius-0);
+  --form-tab-icon-size: var(--icon-size-s);
+  --form-tab-text-font-size: var(--font-size);
+  --form-tab-text-font-weight: var(--font-weight);
+  --form-tab-text-line-height: 1.25;
+  --form-tab-navigation-height: var(--button-ghost-icon-only-height);
+  --form-tab-navigation-width: var(--button-ghost-icon-only-min-width);
+  --form-tab-navigation-border: var(--button-ghost-border);
+  --form-tab-navigation-border-radius: var(--button-ghost-border-radius);
+  --form-tab-navigation-outline-offset: var(--button-ghost-outline-offset);
+  --form-tab-navigation-icon-size: var(--button-ghost-icon-size);
+  --form-tab-action-height: 3rem;
+  --form-tab-action-width: var(--button-ghost-icon-only-min-width);
+  --form-tab-action-border: var(--button-ghost-border);
+  --form-tab-action-border-radius: var(--button-ghost-border-radius);
+  --form-tab-action-outline-offset: var(--button-ghost-outline-offset);
+  --form-tab-action-icon-size: var(--button-ghost-icon-size);
 
-  --padding-form: var(--space-3000) var(--space-2000);
   --padding-default: var(--space-1000);
-  --padding-tab-body: var(--space-1000) var(--space-2000);
 
   --shadow-1: 0 1px 2px 0 var(--color-shadow);
   --shadow-dropdown: 0 4px 8px 0 var(--color-shadow);
@@ -405,6 +429,7 @@
   --input-text-font-size: var(--font-size);
   --input-text-font-weight: var(--font-weight);
   --input-text-line-height: 1.5;
+  --input-text-alignment: left;
   --input-button-border: var(--button-ghost-border);
   --input-button-outline-offset: var(--button-outline-offset);
   --input-button-border-radius: var(--border-radius-0);
@@ -1302,6 +1327,8 @@
   --form-header-text-primary-line-height: 1.25;
   --form-header-text-primary-padding-l: var(--space-0) var(--space-2000);
   --form-header-text-primary-padding-s: var(--space-0) var(--space-1000);
+  --form-header-text-primary-padding-compact-l: var(--form-header-text-primary-padding-l);
+  --form-header-text-primary-padding-compact-s: var(--form-header-text-primary-padding-s);
   --form-header-text-secondary-font-size: var(--font-size);
   --form-header-text-secondary-font-weight: var(--font-weight);
   --form-header-text-secondary-line-height: 1.25;

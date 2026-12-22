@@ -64,9 +64,6 @@
   --color-region-hover: var(--contrast-hover);
   --color-region-hover-background: var(--color-region-hover);
   --color-region-hover-foreground: var(--contrast-background);
-  --color-tab-selected: transparent;
-  --color-tab-selected-background: var(--contrast-interactive);
-  --color-tab-selected-foreground: var(--contrast-background);
   --color-region-2: var(--contrast-background);
   --color-chrome: var(--contrast-foreground);
   --color-footer-label: var(--contrast-foreground);

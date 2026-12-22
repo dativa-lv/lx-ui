@@ -26,7 +26,7 @@
 .lx .lx-form.lx-form-region {
   background: var(--color-region);
   border: var(--region-border);
-  padding: var(--padding-form);
+  padding: var(--space-3000) var(--space-2000);
 }
 
 .lx .lx-form .lx-button-set:not(.lx-dropdown-panel .lx-button-set):not(.lx-modal > footer.lx-button-set),
