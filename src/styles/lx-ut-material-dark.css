@@ -175,15 +175,6 @@
   --color-yellow-subtle: #2e2516;
   --color-grey-subtle: #0d0d0d;
 
-  --color-green-light: #112217;
-  --color-red-light: #32060a;
-  --color-orange-light: #302512;
-  --color-purple-light: #160f3c;
-  --color-blue-light: #0d233e;
-  --color-teal-light: #092b2f;
-  --color-yellow-light: #2e2516;
-  --color-grey-light: #0d0d0d;
-
   --color-good: var(--color-green);
   --color-success: var(--color-green);
   --color-bad: var(--color-red);

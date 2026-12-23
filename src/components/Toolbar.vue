@@ -23,7 +23,11 @@ import { generateUUID, foldToAscii } from '@/utils/stringUtils';
 import { getDisplayTexts } from '@/utils/generalUtils';
 import useLx from '@/hooks/useLx';
 import { logWarn } from '@/utils/devUtils';
-import { resolveActionGroups } from '@/utils/actionDefinitionsUtils';
+import {
+  getDefinedGroupIds,
+  getNestedGroupId,
+  resolveActionGroups,
+} from '@/utils/actionDefinitionsUtils';
 import { useToolbarResponsiveness } from '@/hooks/useToolbarResponsiveness';
 import { shadowOpacity } from '@/utils/shadowUtils';
 import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
@@ -167,7 +171,7 @@ const defaultAreaComputed = computed(() => {
 
 function getArea(action) {
   const parentAction = actionDefinitionsResolved.value.find(
-    (a) => action.groupId && a.nestedGroupId && a.nestedGroupId === action.groupId
+    (a) => action.groupId && getNestedGroupId(a) === action.groupId
   );
 
   return parentAction
@@ -175,7 +179,10 @@ function getArea(action) {
     : (action.area ?? defaultAreaComputed.value);
 }
 
+const definedGroupIds = computed(() => getDefinedGroupIds(props.actionGroupDefinitions));
+
 function applyDefaults(action, overrides = {}) {
+  const definedGroupId = definedGroupIds.value.has(action.groupId) ? action.groupId : null;
   const area = getArea(action);
   const defaultGroupId = area === 'right' ? GROUP_ID_DEFAULT_RIGHT : GROUP_ID_DEFAULT_LEFT;
 
@@ -191,7 +198,7 @@ function applyDefaults(action, overrides = {}) {
       area,
       kind: action.kind === 'toggle' ? 'toggle' : 'ghost',
       variant: 'icon-only',
-      groupId: action.groupId || GROUP_ID_EXTRA,
+      groupId: definedGroupId ?? GROUP_ID_EXTRA,
       disabled: action.disabled || props.disabled || props.loading || props.busy,
       ...overrides,
     };
@@ -201,7 +208,7 @@ function applyDefaults(action, overrides = {}) {
     return {
       ...action,
       area,
-      groupId: action.groupId || defaultGroupId,
+      groupId: definedGroupId ?? defaultGroupId,
       nonResponsive: true,
       ...overrides,
     };
@@ -213,7 +220,7 @@ function applyDefaults(action, overrides = {}) {
     area,
     kind: action.kind || 'ghost',
     variant: action.variant || 'icon-only',
-    groupId: action.groupId || defaultGroupId,
+    groupId: definedGroupId ?? defaultGroupId,
     disabled: action.disabled || props.disabled || props.loading || props.busy,
     ...overrides,
   };
@@ -290,11 +297,11 @@ const actionsProcessed = computed(() => {
 });
 
 const isActionButton = (action) =>
-  !action?.nestedGroupId && !ACTION_KINDS_SPECIAL.has(action?.kind);
+  !getNestedGroupId(action) && !ACTION_KINDS_SPECIAL.has(action?.kind);
 const isActionDropDown = (action) =>
-  !!action?.nestedGroupId && !ACTION_KINDS_SPECIAL.has(action?.kind);
-const isActionToggle = (action) => !action?.nestedGroupId && action?.kind === 'toggle';
-const isActionSlot = (action) => !action?.nestedGroupId && action?.kind === 'slot';
+  !!getNestedGroupId(action) && !ACTION_KINDS_SPECIAL.has(action?.kind);
+const isActionToggle = (action) => !getNestedGroupId(action) && action?.kind === 'toggle';
+const isActionSlot = (action) => !getNestedGroupId(action) && action?.kind === 'slot';
 
 const sortActionsByExtra = (actions, extraFirst) => {
   const extraWeight = extraFirst ? -1 : 1;
@@ -346,7 +353,7 @@ const hotkeyToggleActions = computed(() =>
   (actionsProcessed.value ?? []).filter(
     (action) =>
       isActionToggle(action) &&
-      (typeof action.hotkey === 'string' || action.hotkey?.name) &&
+      (typeof action.hotkey === 'string' || action.hotkey?.id) &&
       !isHotkeyDisplayOnly(action.hotkey)
   )
 );
@@ -363,7 +370,7 @@ function runToggleHotkey(id, detail) {
   // Clicked like by the user, as the switch shows the input's state and emits the action click
   input.click();
   emits('hotkeyToggle', {
-    name: detail.name,
+    hotkeyId: detail.id,
     id,
     label: action.name || action.label || null,
     value: input.checked,
@@ -374,14 +381,13 @@ watch(
   hotkeyToggleActions,
   (actions, _, onCleanup) => {
     const cleanups = actions.map((action) => {
-      const definition =
-        typeof action.hotkey === 'string' ? { name: action.hotkey } : action.hotkey;
+      const definition = typeof action.hotkey === 'string' ? { id: action.hotkey } : action.hotkey;
       const release = hotkeys.register({
         label: action.name || action.label,
         ...definition,
         target: () => getToggleElement(action.id),
       });
-      const off = hotkeys.on(definition.name, (detail) => runToggleHotkey(action.id, detail));
+      const off = hotkeys.on(definition.id, (detail) => runToggleHotkey(action.id, detail));
       return () => {
         off();
         release();
@@ -433,6 +439,22 @@ const {
   isSearchExpanded,
   getActionId,
   isActionDropDown,
+});
+
+// Groups of the component go after the groups of the app and keep the order of the hidden actions
+const overflowGroupDefinitions = computed(() => {
+  const definitions = props.actionGroupDefinitions || [];
+  const appDefinitions = definitions.filter((g) => !g?.builtIn);
+  const appGroupIds = getDefinedGroupIds(appDefinitions);
+  const builtInGroups = new Map(definitions.filter((g) => g?.builtIn).map((g) => [g.id, g]));
+  const otherGroupIds = new Set(
+    actionsOverflow.value.map((a) => a.groupId).filter((id) => !appGroupIds.has(id))
+  );
+
+  return [
+    ...appDefinitions.map((g) => (appGroupIds.has(g?.groupId) ? g : { ...g, groupId: undefined })),
+    ...[...otherGroupIds].map((id) => ({ ...builtInGroups.get(id), id, groupId: undefined })),
+  ];
 });
 
 const leftAreaHasSelectAll = computed(
@@ -586,7 +608,7 @@ function focusAction(actionId) {
   }
 
   const parentAction = actionsProcessed.value.find(
-    (a) => a.nestedGroupId && a.nestedGroupId === action.groupId
+    (a) => action.groupId && getNestedGroupId(a) === action.groupId
   );
   if (parentAction) {
     const parentDirect = document.getElementById(`${props.id}-action-${parentAction.id}`);
@@ -770,7 +792,7 @@ const dataState = computed(() =>
               :id="`${id}-overflow-left-menu`"
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
-              :actionGroupDefinitions="actionGroupDefinitions"
+              :actionGroupDefinitions="overflowGroupDefinitions"
               @actionClick="(id, value) => handleActionClick(id, { value })"
               @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >
@@ -819,7 +841,7 @@ const dataState = computed(() =>
                 v-else-if="isActionDropDown(action)"
                 :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
-                :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
+                :actionDefinitions="actionsByGroupId.get(getNestedGroupId(action)) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
                 @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
@@ -910,7 +932,7 @@ const dataState = computed(() =>
                 v-else-if="isActionDropDown(action)"
                 :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
-                :actionDefinitions="actionsByGroupId.get(action?.nestedGroupId) ?? []"
+                :actionDefinitions="actionsByGroupId.get(getNestedGroupId(action)) ?? []"
                 @actionClick="(id, value) => handleActionClick(id, { value })"
                 @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
@@ -946,7 +968,7 @@ const dataState = computed(() =>
               :id="`${id}-overflow-right-menu`"
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
-              :actionGroupDefinitions="actionGroupDefinitions"
+              :actionGroupDefinitions="overflowGroupDefinitions"
               @actionClick="(id, value) => handleActionClick(id, { value })"
               @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >

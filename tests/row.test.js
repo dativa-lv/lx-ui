@@ -610,15 +610,15 @@ test('LxRow required is overridden by required false on a value picker', () => {
   expect(groups[1].attributes('aria-required')).toBeUndefined();
 });
 
-test('LxRow renders the only child of a nested trigger as a button', () => {
+test('LxRow renders the only child of a nested group as a button', () => {
   wrapper = mount(LxForm, {
     slots: {
       default: h(LxRow, {
         id: 'row',
         label: 'Label',
-        actionDefinitions: [
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share', disabled: true },
-          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+        actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [
+          { id: 'share', name: 'Share', icon: 'share', nested: true, disabled: true },
         ],
       }),
     },

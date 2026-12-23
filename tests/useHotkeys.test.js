@@ -18,17 +18,17 @@ function press(init, target = document.body) {
   return event;
 }
 
-function capture(...names) {
+function capture(...ids) {
   const pressed = [];
   const hotkeys = useHotkeys();
-  names.forEach((name) => cleanups.push(hotkeys.on(name, (detail) => pressed.push(detail.name))));
+  ids.forEach((id) => cleanups.push(hotkeys.on(id, (detail) => pressed.push(detail.id))));
   return pressed;
 }
 
 function use() {
   const hotkeys = useHotkeys();
   cleanups.push(() => {
-    hotkeys.available.value.forEach(({ name }) => hotkeys.unregister(name));
+    hotkeys.available.value.forEach(({ id }) => hotkeys.unregister(id));
     hotkeys.enabled.value = true;
   });
   return hotkeys;
@@ -52,10 +52,10 @@ describe('hotkey signatures', () => {
 
 describe('useHotkeys', () => {
   test('a registered hotkey calls its handlers and blocks the browser default', () => {
-    const names = capture('help');
+    const ids = capture('help');
     use().register('help');
     const event = press({ key: 'F1', code: 'F1' });
-    expect(names).toEqual(['help']);
+    expect(ids).toEqual(['help']);
     expect(event.defaultPrevented).toBe(true);
   });
 
@@ -70,7 +70,7 @@ describe('useHotkeys', () => {
         order.push('first');
         throw new Error('broken');
       }),
-      hotkeys.on('help', (detail) => order.push(detail.name))
+      hotkeys.on('help', (detail) => order.push(detail.id))
     );
     press({ key: 'F1', code: 'F1' });
     expect(order).toEqual(['first', 'help']);
@@ -87,20 +87,20 @@ describe('useHotkeys', () => {
   });
 
   test('unregistered keys are left alone', () => {
-    const names = capture('help');
+    const ids = capture('help');
     use().register('help');
     const event = press({ key: 'F2', code: 'F2' });
-    expect(names).toEqual([]);
+    expect(ids).toEqual([]);
     expect(event.defaultPrevented).toBe(false);
   });
 
-  test('custom hotkeys need keys and resolve by name afterwards', () => {
-    const names = capture('archive');
+  test('custom hotkeys need keys and resolve by id afterwards', () => {
+    const ids = capture('archive');
     const hotkeys = use();
-    hotkeys.register({ name: 'archive', keys: ['alt', 'a'] });
+    hotkeys.register({ id: 'archive', keys: ['alt', 'a'] });
     expect(getHotkeyLabels('archive', { apple: false })).toEqual(['Alt', 'A']);
     press({ key: 'å', code: 'KeyA', altKey: true });
-    expect(names).toEqual(['archive']);
+    expect(ids).toEqual(['archive']);
 
     hotkeys.unregister('archive');
     expect(getHotkeyLabels('archive')).toEqual([]);
@@ -109,23 +109,23 @@ describe('useHotkeys', () => {
   test('custom hotkeys need a modifier and exactly one main key', () => {
     const hotkeys = use();
     hotkeys.register([
-      { name: 'plain', keys: ['a'] },
-      { name: 'chord', keys: ['ctrl', 'a', 'b'] },
-      { name: 'modifiers', keys: ['ctrl', 'shift'] },
+      { id: 'plain', keys: ['a'] },
+      { id: 'chord', keys: ['ctrl', 'a', 'b'] },
+      { id: 'modifiers', keys: ['ctrl', 'shift'] },
     ]);
     expect(hotkeys.available.value).toEqual([]);
   });
 
-  test('a custom name cannot be reused with other keys, nor a standard one redefined', () => {
+  test('a custom id cannot be reused with other keys, nor a standard one redefined', () => {
     const hotkeys = use();
-    hotkeys.register({ name: 'archive', keys: ['alt', 'a'] });
-    hotkeys.register({ name: 'archive', keys: ['alt', 'b'] });
-    hotkeys.register({ name: 'help', keys: ['alt', 'h'] });
-    const byName = Object.fromEntries(hotkeys.available.value.map((e) => [e.name, e.keys]));
-    expect(byName).toEqual({ archive: ['alt', 'a'], help: ['F1'] });
+    hotkeys.register({ id: 'archive', keys: ['alt', 'a'] });
+    hotkeys.register({ id: 'archive', keys: ['alt', 'b'] });
+    hotkeys.register({ id: 'help', keys: ['alt', 'h'] });
+    const byId = Object.fromEntries(hotkeys.available.value.map((e) => [e.id, e.keys]));
+    expect(byId).toEqual({ archive: ['alt', 'a'], help: ['F1'] });
   });
 
-  test('unknown names are not registered', () => {
+  test('unknown ids are not registered', () => {
     const hotkeys = use();
     hotkeys.register('doesNotExist');
     expect(hotkeys.available.value).toEqual([]);
@@ -146,7 +146,7 @@ describe('useHotkeys', () => {
     const shell = use();
     const button = use();
     shell.register('hotkeyList');
-    const release = button.register({ name: 'hotkeyList', label: 'Download game' });
+    const release = button.register({ id: 'hotkeyList', label: 'Download game' });
     expect(shell.available.value[0].label).toBe('Download game');
     release();
     expect(shell.available.value[0].label).toBe(null);
@@ -159,7 +159,7 @@ describe('useHotkeys', () => {
     host.inert = true;
     host.appendChild(inside);
     document.body.appendChild(host);
-    const release = hotkeys.register({ name: 'help', target: () => inside });
+    const release = hotkeys.register({ id: 'help', target: () => inside });
     expect(hotkeys.isUsable('help')).toBe(false);
 
     hotkeys.register('help');
@@ -178,8 +178,8 @@ describe('useHotkeys', () => {
     host.appendChild(second);
     document.body.append(first, host);
     hotkeys.register([
-      { name: 'shared', keys: ['alt', 'q'], target: () => first },
-      { name: 'shared', keys: ['alt', 'q'], target: () => second },
+      { id: 'shared', keys: ['alt', 'q'], target: () => first },
+      { id: 'shared', keys: ['alt', 'q'], target: () => second },
     ]);
     const pressAltQ = () => press({ key: 'œ', code: 'KeyQ', altKey: true });
     const sharedWarnings = () =>
@@ -198,19 +198,19 @@ describe('useHotkeys', () => {
   test('registrations from a component are released on unmount', async () => {
     const Child = defineComponent({
       setup() {
-        useHotkeys().register(['edit', { name: 'duplicate', keys: ['mod', 'd'] }]);
+        useHotkeys().register(['edit', { id: 'duplicate', keys: ['mod', 'd'] }]);
         return () => h('div');
       },
     });
     const hotkeys = use();
     const wrapper = mount(Child);
     await nextTick();
-    expect(hotkeys.available.value.map((e) => e.name)).toEqual(['edit', 'duplicate']);
+    expect(hotkeys.available.value.map((e) => e.id)).toEqual(['edit', 'duplicate']);
     wrapper.unmount();
     expect(hotkeys.available.value).toEqual([]);
   });
 
-  test('on() handles one name and is removed with its owner', async () => {
+  test('on() handles one id and is removed with its owner', async () => {
     const handler = vi.fn();
     const Child = defineComponent({
       setup() {
@@ -224,7 +224,7 @@ describe('useHotkeys', () => {
     press({ key: 'F2', code: 'F2' });
     press({ key: 'F1', code: 'F1' });
     expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler.mock.calls[0][0].name).toBe('help');
+    expect(handler.mock.calls[0][0].id).toBe('help');
 
     wrapper.unmount();
     use().register('help');
@@ -233,11 +233,11 @@ describe('useHotkeys', () => {
   });
 
   test('Shift combinations do not fire while typing, F-keys and other modifiers do', () => {
-    const names = capture('next', 'help', 'dup');
+    const ids = capture('next', 'help', 'dup');
     use().register([
-      { name: 'next', keys: ['shift', 'n'] },
+      { id: 'next', keys: ['shift', 'n'] },
       'help',
-      { name: 'dup', keys: ['ctrl', 'd'] },
+      { id: 'dup', keys: ['ctrl', 'd'] },
     ]);
     const input = document.createElement('input');
     document.body.appendChild(input);
@@ -246,34 +246,34 @@ describe('useHotkeys', () => {
     press({ key: 'F1', code: 'F1' }, input);
     press({ key: 'd', code: 'KeyD', ctrlKey: true }, input);
     press({ key: 'N', code: 'KeyN', shiftKey: true });
-    expect(names).toEqual(['help', 'dup', 'next']);
+    expect(ids).toEqual(['help', 'dup', 'next']);
   });
 
   test('repeats and already handled events are ignored', () => {
-    const names = capture('help');
+    const ids = capture('help');
     use().register('help');
     press({ key: 'F1', code: 'F1', repeat: true });
     const handled = new KeyboardEvent('keydown', { key: 'F1', code: 'F1', cancelable: true });
     handled.preventDefault();
     window.dispatchEvent(handled);
-    expect(names).toEqual([]);
+    expect(ids).toEqual([]);
   });
 
   test('can be switched off globally', () => {
-    const names = capture('help');
+    const ids = capture('help');
     const hotkeys = use();
     hotkeys.register('help');
     hotkeys.enabled.value = false;
     press({ key: 'F1', code: 'F1' });
-    expect(names).toEqual([]);
+    expect(ids).toEqual([]);
     hotkeys.enabled.value = true;
     press({ key: 'F1', code: 'F1' });
-    expect(names).toEqual(['help']);
+    expect(ids).toEqual(['help']);
   });
 });
 
 describe('several combinations', () => {
-  test('help runs on F1 and Alt+H, the detail names the pressed keys', () => {
+  test('help runs on F1 and Alt+H, the detail ids the pressed keys', () => {
     const details = [];
     const hotkeys = use();
     cleanups.push(hotkeys.on('help', (detail) => details.push(detail.keys.join('+'))));
@@ -281,17 +281,17 @@ describe('several combinations', () => {
     press({ key: 'F1', code: 'F1' });
     press({ key: 'h', code: 'KeyH', altKey: true });
     expect(details).toEqual(['F1', 'alt+h']);
-    const help = hotkeys.available.value.find((hk) => hk.name === 'help');
+    const help = hotkeys.available.value.find((hk) => hk.id === 'help');
     expect(help.keys).toEqual(['F1']);
     expect(help.combos).toEqual([['F1'], ['alt', 'h']]);
     expect(help.keyLabel).toBe('F1');
   });
 
   test('a custom hotkey can have several combinations, each with a modifier', () => {
-    const names = capture('archive');
+    const ids = capture('archive');
     const hotkeys = use();
     hotkeys.register({
-      name: 'archive',
+      id: 'archive',
       keys: [
         ['alt', 'a'],
         ['ctrl', 'shift', 'a'],
@@ -299,15 +299,15 @@ describe('several combinations', () => {
     });
     press({ key: 'a', code: 'KeyA', altKey: true });
     press({ key: 'A', code: 'KeyA', ctrlKey: true, shiftKey: true });
-    expect(names).toEqual(['archive', 'archive']);
+    expect(ids).toEqual(['archive', 'archive']);
 
     const warn = vi.spyOn(devUtils, 'logWarn').mockImplementation(() => {});
     cleanups.push(() => warn.mockRestore());
-    hotkeys.register({ name: 'broken', keys: [['alt', 'b'], ['b']] });
+    hotkeys.register({ id: 'broken', keys: [['alt', 'b'], ['b']] });
     expect(hotkeys.isRegistered('broken')).toBe(false);
 
     hotkeys.register({
-      name: 'many',
+      id: 'many',
       keys: [
         ['alt', '1'],
         ['alt', '2'],
@@ -315,17 +315,17 @@ describe('several combinations', () => {
       ],
     });
     expect(warn.mock.calls.some(([message]) => message.includes('more than 2'))).toBe(true);
-    expect(hotkeys.available.value.find((hk) => hk.name === 'many').combos).toEqual([
+    expect(hotkeys.available.value.find((hk) => hk.id === 'many').combos).toEqual([
       ['alt', '1'],
       ['alt', '2'],
     ]);
-    names.length = 0;
+    ids.length = 0;
     press({ key: '3', code: 'Digit3', altKey: true });
-    expect(names).toEqual([]);
+    expect(ids).toEqual([]);
   });
 
   test('copy, paste, cut, undo and redo are left to the browser in fields and on selected text', () => {
-    const names = capture('copy', 'undo');
+    const ids = capture('copy', 'undo');
     use().register(['copy', 'undo']);
     const input = document.createElement('input');
     const text = document.createElement('p');
@@ -342,6 +342,6 @@ describe('several combinations', () => {
 
     const elsewhere = press({ key: 'c', code: 'KeyC', ctrlKey: true });
     expect(elsewhere.defaultPrevented).toBe(true);
-    expect(names).toEqual(['copy']);
+    expect(ids).toEqual(['copy']);
   });
 });

@@ -11,15 +11,15 @@ afterEach(() => {
 });
 
 describe('LxErrorPage nested actions', () => {
-  test('places children of a nested trigger where the trigger would be', () => {
+  test('places children of a nested group where the group would be', () => {
     wrapper = mount(LxErrorPage, {
       props: {
         id: 'error',
         actionDefinitions: [
-          { id: 'home', name: 'Home', kind: 'secondary', nestedGroupId: 'home' },
           { id: 'homePortal', name: 'Portal home', groupId: 'home' },
           { id: 'back', name: 'Back', kind: 'tertiary' },
         ],
+        actionGroupDefinitions: [{ id: 'home', name: 'Home', kind: 'secondary', nested: true }],
       },
       global: { stubs: { RouterLink: RouterLinkStub } },
     });

@@ -48,6 +48,7 @@ const model = computed({
 });
 
 const getSectionActions = (tabId) => sectionActions?.value?.[tabId]?.actions || [];
+const getSectionActionGroups = (tabId) => sectionActions?.value?.[tabId]?.actionGroups;
 const getSectionActionHandler = (tabId) => sectionActions?.value?.[tabId]?.onActionClick;
 
 const activeItemName = computed(() => {
@@ -195,7 +196,7 @@ onMounted(() => {
             <LxActionButton
               v-if="getSectionActions(t.id).length === 1"
               :action="getSectionActions(t.id)[0]"
-              :id="getSectionActions(t.id)[0]?.id"
+              :id="`${id}-tab-${t.id}-action-${getSectionActions(t.id)[0]?.id}`"
               variant="icon-only"
               kind="ghost"
               @click.stop="getSectionActionHandler(t.id)?.(getSectionActions(t.id)[0]?.id)"
@@ -204,6 +205,7 @@ onMounted(() => {
               v-else
               :id="`${id}-tab-${t.id}-actions-menu`"
               :actionDefinitions="getSectionActions(t.id)"
+              :actionGroupDefinitions="getSectionActionGroups(t.id)"
               @actionClick="(actionId) => getSectionActionHandler(t.id)?.(actionId)"
             >
               <LxButton
@@ -252,7 +254,7 @@ onMounted(() => {
           <LxActionButton
             v-if="getSectionActions(model).length === 1"
             :action="getSectionActions(model)[0]"
-            :id="getSectionActions(model)[0]?.id"
+            :id="`${id}-dropdown-action-${getSectionActions(model)[0]?.id}`"
             variant="icon-only"
             kind="ghost"
             @click.stop="getSectionActionHandler(model)?.(getSectionActions(model)[0]?.id)"
@@ -261,6 +263,7 @@ onMounted(() => {
             v-else
             :id="`${id}-dropdown-actions-menu`"
             :actionDefinitions="getSectionActions(model)"
+            :actionGroupDefinitions="getSectionActionGroups(model)"
             @actionClick="(actionId) => getSectionActionHandler(model)?.(actionId)"
           >
             <LxButton

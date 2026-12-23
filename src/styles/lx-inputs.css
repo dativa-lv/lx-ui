@@ -1,5 +1,5 @@
 /* How much room an input keeps for its icon on the left and right. 0px means there's no icon
-   The tab control checks this to know when to drop its text padding (see lx-tabs.css)
+   The tab control checks this to know when to drop its text padding (see lx-forms-grid.css)
    Without these lines the browser doesn't know these are sizes, so it can't tell that var(--space-0) is 0px */
 @property --input-icon-indent-left {
   syntax: '<length>';

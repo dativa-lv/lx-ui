@@ -19,21 +19,23 @@ afterEach(() => {
 });
 
 describe('LxDialog nested actions', () => {
-  test('places children of a nested trigger where the trigger would be', async () => {
+  test('places children of a nested group where the group would be', async () => {
     wrapper = mount(LxDialog, {
       props: {
         id: 'dialog',
         label: 'Test',
         actionDefinitions: [
+          { id: 'confirmSave', name: 'Save and confirm', groupId: 'confirm' },
+          { id: 'cancel', name: 'Cancel', kind: 'secondary' },
+        ],
+        actionGroupDefinitions: [
           {
             id: 'confirm',
             name: 'Confirm',
             kind: 'primary',
-            nestedGroupId: 'confirm',
+            nested: true,
             disabled: true,
           },
-          { id: 'confirmSave', name: 'Save and confirm', groupId: 'confirm' },
-          { id: 'cancel', name: 'Cancel', kind: 'secondary' },
         ],
       },
       global: { stubs: { RouterLink: RouterLinkStub } },

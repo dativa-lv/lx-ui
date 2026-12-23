@@ -44,7 +44,7 @@ const KEY_ALIASES = {
   right: 'arrowright',
 };
 
-// name -> combinations, added through useLxHotkeys
+// id -> combinations, added through useLxHotkeys
 const customHotkeys = reactive(new Map());
 
 const APPLE_LABELS = {
@@ -115,12 +115,12 @@ function cleanCombo(combo) {
 
 export const MAX_HOTKEY_COMBOS = 2;
 
-export function getNavHotkeyName(index) {
+export function getNavHotkeyId(index) {
   return `navItem${index}`;
 }
 
 /**
- * @param {string | { name?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
+ * @param {string | { id?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
  * @returns {boolean} whether only the key tip is shown and something else runs the hotkey
  */
 export function isHotkeyDisplayOnly(hotkey) {
@@ -128,12 +128,12 @@ export function isHotkeyDisplayOnly(hotkey) {
 }
 
 /**
- * @param {string | { name?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
- * @returns {{ name?: string, keys?: string[] | string[][], displayOnly: true } | null} the same hotkey, only shown
+ * @param {string | { id?: string, keys?: string[] | string[][], displayOnly?: boolean } | null} hotkey
+ * @returns {{ id?: string, keys?: string[] | string[][], displayOnly: true } | null} the same hotkey, only shown
  */
 export function toDisplayOnlyHotkey(hotkey) {
   if (!hotkey) return null;
-  return { ...(typeof hotkey === 'string' ? { name: hotkey } : hotkey), displayOnly: true };
+  return { ...(typeof hotkey === 'string' ? { id: hotkey } : hotkey), displayOnly: true };
 }
 
 /**
@@ -148,13 +148,13 @@ export function toHotkeyCombos(keys, { limit = MAX_HOTKEY_COMBOS } = {}) {
 }
 
 /**
- * @param {string | string[] | string[][] | { name?: string, keys?: string[] | string[][] }} value
+ * @param {string | string[] | string[][] | { id?: string, keys?: string[] | string[][] }} value
  * @returns {string[][]} up to two combinations, the first is the one shown
  */
 export function resolveHotkeyCombos(value) {
   if (Array.isArray(value)) return toHotkeyCombos(value);
   if (value && typeof value === 'object') {
-    return Array.isArray(value.keys) ? toHotkeyCombos(value.keys) : resolveHotkeyCombos(value.name);
+    return Array.isArray(value.keys) ? toHotkeyCombos(value.keys) : resolveHotkeyCombos(value.id);
   }
   if (typeof value !== 'string' || !value) return [];
   if (standardHotkeys[value]) return toHotkeyCombos(standardHotkeys[value].keys);
@@ -162,27 +162,27 @@ export function resolveHotkeyCombos(value) {
 }
 
 /**
- * @param {string | string[] | string[][] | { name?: string, keys?: string[] | string[][] }} value
+ * @param {string | string[] | string[][] | { id?: string, keys?: string[] | string[][] }} value
  * @returns {string[]} the first combination
  */
 export function resolveHotkeyKeys(value) {
   return resolveHotkeyCombos(value)[0] ?? [];
 }
 
-export function isStandardHotkey(name) {
-  return Object.hasOwn(standardHotkeys, name);
+export function isStandardHotkey(id) {
+  return Object.hasOwn(standardHotkeys, id);
 }
 
-export function getCustomHotkeyKeys(name) {
-  return customHotkeys.get(name) ?? null;
+export function getCustomHotkeyKeys(id) {
+  return customHotkeys.get(id) ?? null;
 }
 
-export function setCustomHotkey(name, keys) {
-  customHotkeys.set(name, Object.freeze(toHotkeyCombos(keys).map((combo) => Object.freeze(combo))));
+export function setCustomHotkey(id, keys) {
+  customHotkeys.set(id, Object.freeze(toHotkeyCombos(keys).map((combo) => Object.freeze(combo))));
 }
 
-export function deleteCustomHotkey(name) {
-  customHotkeys.delete(name);
+export function deleteCustomHotkey(id) {
+  customHotkeys.delete(id);
 }
 
 function normalizeKey(key) {

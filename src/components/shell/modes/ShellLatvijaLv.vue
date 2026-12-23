@@ -214,8 +214,8 @@ const {
         :role="alert?.level === 'error' || alert?.level === 'warning' ? 'alert' : 'status'"
         aria-live="polite"
         :aria-label="alert?.name"
-        :aria-labelledby="alert?.name ? `${alert.id}-label` : null"
-        :aria-describedby="alert?.description ? `${alert.id}-desc` : null"
+        :aria-labelledby="alert?.name ? `lx-shell-alert-${alert.id}-label` : null"
+        :aria-describedby="alert?.description ? `lx-shell-alert-${alert.id}-desc` : null"
         :tabindex="alert?.clickable ? '0' : '-1'"
         @click="lvAlertItemClicked($event, alert)"
         @keydown.space.prevent="lvAlertItemClicked($event, alert)"
@@ -231,11 +231,17 @@ const {
             />
           </div>
           <div class="lx-latvijalv-alert-text">
-            <p class="lx-primary">{{ alert?.name }}</p>
-            <p v-if="alert?.description" class="lx-secondary">{{ alert?.description }}</p>
+            <p :id="`lx-shell-alert-${alert.id}-label`" class="lx-primary">{{ alert?.name }}</p>
+            <p
+              v-if="alert?.description"
+              :id="`lx-shell-alert-${alert.id}-desc`"
+              class="lx-secondary"
+            >
+              {{ alert?.description }}
+            </p>
           </div>
           <LxButton
-            :id="`${alert.id}-close`"
+            :id="`lx-shell-alert-${alert.id}-close`"
             icon="close"
             kind="ghost"
             variant="icon-only"

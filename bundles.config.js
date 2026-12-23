@@ -29,7 +29,6 @@ export const commonStyles = [
   'lx-loaders',
   'lx-lists',
   'lx-expanders',
-  'lx-tabs',
   'lx-animations',
   'lx-master-detail',
   'lx-ratings',

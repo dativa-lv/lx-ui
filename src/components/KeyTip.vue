@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { getHotkeyLabels } from '@/utils/hotkeyUtils';
 
 const props = defineProps({
-  value: { type: [String, Array, Object], default: null }, // hotkey name, keys array or { name, keys }
+  value: { type: [String, Array, Object], default: null }, // hotkey id, keys array or { id, keys }
 });
 
 const labels = computed(() => getHotkeyLabels(props.value));

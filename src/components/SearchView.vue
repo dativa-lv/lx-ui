@@ -27,6 +27,7 @@ const props = defineProps({
   iconSet: { type: String, default: () => useLx().getGlobals()?.iconSet },
   listType: { type: String, default: '1' }, // 1, 2, 3
   actionDefinitions: { type: Array, default: null },
+  actionGroupDefinitions: { type: Array, default: null },
   showLoadMore: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
   busy: { type: Boolean, default: false },
@@ -204,6 +205,7 @@ defineExpose({ focusToolbar });
       :iconSet="iconSet"
       :listType="listType"
       :actionDefinitions="actionDefinitions"
+      :actionGroupDefinitions="actionGroupDefinitions"
       :showLoadMore="showLoadMore"
       :loading="loading"
       :busy="busy"

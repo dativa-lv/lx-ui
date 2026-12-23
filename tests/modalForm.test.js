@@ -90,15 +90,17 @@ describe('LxModalForm focus trap provisioning', () => {
 });
 
 describe('LxModalForm nested actions', () => {
-  test('places children of a nested trigger where the trigger would be', async () => {
+  test('places children of a nested group where the group would be', async () => {
     wrapper = mount(LxModalForm, {
       props: {
         id: 'modal',
         label: 'Test modal',
         actionDefinitions: [
-          { id: 'save', name: 'Save', kind: 'primary', nestedGroupId: 'save', disabled: true },
           { id: 'saveDraft', name: 'Save draft', groupId: 'save' },
           { id: 'cancel', name: 'Cancel', kind: 'secondary' },
+        ],
+        actionGroupDefinitions: [
+          { id: 'save', name: 'Save', kind: 'primary', nested: true, disabled: true },
         ],
       },
       global: { stubs: { RouterLink: RouterLinkStub } },

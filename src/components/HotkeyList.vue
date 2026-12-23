@@ -11,7 +11,7 @@ import { capitalizeFirstLetter, generateUUID } from '@/utils/stringUtils';
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   hasSearch: { type: Boolean, default: true },
-  names: { type: Array, default: null }, // only these hotkeys, e.g. the ones usable when opened
+  ids: { type: Array, default: null }, // only these hotkeys, e.g. the ones usable when opened
   texts: { type: Object, default: () => ({}) },
 });
 
@@ -69,11 +69,10 @@ function keySpellings(combos) {
 // LxList searches `description`, which the custom item does not show, so it holds the keys
 const items = computed(() =>
   hotkeys.available.value
-    .filter((item) => !props.names || props.names.includes(item.name))
+    .filter((item) => !props.ids || props.ids.includes(item.id))
     .map((item) => ({
-      id: item.name,
-      name:
-        item.label || displayTexts.value[`hotkey${capitalizeFirstLetter(item.name)}`] || item.name,
+      id: item.id,
+      name: item.label || displayTexts.value[`hotkey${capitalizeFirstLetter(item.id)}`] || item.id,
       description: keySpellings(item.combos),
       combos: item.combos,
     }))

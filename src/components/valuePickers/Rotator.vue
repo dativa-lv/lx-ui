@@ -280,6 +280,9 @@ const keyedItemsArray = computed(() => {
   }));
 });
 
+// A short list repeats its items in the queue, so only the current one has the plain item id
+const QUEUE_ID_SUFFIXES = ['-previous', '', '-next'];
+
 const queueItems = computed(() => {
   const itemsLength = keyedItemsArray.value.length;
 
@@ -353,7 +356,7 @@ function onDown() {
   }
 
   nextTick(() => {
-    document.getElementById(`${highlightedItemId.value}-item-button`)?.focus();
+    document.getElementById(`${getItemId(highlightedItemId.value)}-button`)?.focus();
   });
 }
 
@@ -382,7 +385,7 @@ function onUp() {
   }
 
   nextTick(() => {
-    document.getElementById(`${highlightedItemId.value}-item-button`)?.focus();
+    document.getElementById(`${getItemId(highlightedItemId.value)}-button`)?.focus();
   });
 }
 
@@ -451,9 +454,9 @@ function onUp() {
             aria-live="polite"
           >
             <li
-              v-for="item in queueItems"
+              v-for="(item, index) in queueItems"
               :key="item.key"
-              :id="getItemId(item[idAttribute])"
+              :id="`${getItemId(item[idAttribute])}${QUEUE_ID_SUFFIXES[index]}`"
               class="lx-rotator-tag"
             >
               <template v-if="variant === 'rotator'"> {{ item[nameAttribute] }}</template>
@@ -503,12 +506,12 @@ function onUp() {
           >
             <LxButton
               v-for="item in rotatorItemsArray"
-              :id="`${item?.id}-item-button`"
-              :key="item?.id"
-              :label="item?.name"
+              :id="`${getItemId(item[idAttribute])}-button`"
+              :key="item[idAttribute]"
+              :label="item[nameAttribute]"
               kind="ghost"
               :active="isActive(item)"
-              @click="selectSingle(item?.id)"
+              @click="selectSingle(item[idAttribute])"
             />
           </div>
         </template>

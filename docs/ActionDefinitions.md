@@ -54,8 +54,7 @@ The prop `selectionActionDefinitions` is available for following components:
 | `variant` | All | String | Display variant for the action button. Controls whether the button shows both icon and label or just the icon. Allowed values: `default`, `icon-only`. |
 | `visibleByAttribute` | **B** | String | Attribute name from the data object. Action is only visible when this attribute evaluates to true. |
 | `enableByAttribute` | **B** | String | Attribute name from the data object. Action is only enabled when this attribute evaluates to true. |
-| `groupId` | All | String | Identifier for grouping related actions together. |
-| `nestedGroupId` | All | String | Identifier for turning this action into a dropdown menu trigger. Actions whose `groupId` matches this value will be rendered as items inside the dropdown menu. See [Nested actions](#nested-actions). |
+| `groupId` | All | String | Id of the group from `actionGroupDefinitions` that the action belongs to. |
 | `area` | **A** | String | Position where the action should be placed. Allowed values: `left`, `right`. |
 | `customClass` | All | String | Custom CSS class name(s) to apply to the action button for additional styling. Multiple classes can be separated by spaces (e.g., `class-1 class-2`). |
 | `badge` | All | String | Badge text or count to display on the action button. |
@@ -76,7 +75,7 @@ The prop `selectionActionDefinitions` is available for following components:
 | `requiresConfirmation` | All | Boolean | Asks for confirmation in a dialog before the action click is emitted, the same as `LxConfirmButton`. See [Confirmation](#confirmation). |
 | `dialogKind` | All | String | Kind of the confirmation dialog. Allowed values: `default`, `question`, `info`, `warning`, `error`, `success`. Defaults to `warning`. |
 | `texts` | All | Object | Texts of the confirmation dialog, the same as `texts` of `LxConfirmButton`: `dialogLabel`, `dialogDescription`, `dialogPrimaryLabel`, `dialogSecondaryLabel`, `dialogClose`. |
-| `hotkey` | All | String \| Object | Hotkey that runs the action like a click: a standard hotkey name (`'save'`, `'help'`…) or `{ name, keys, displayOnly }`, e.g. `{ name: 'archive', keys: ['alt', 'a'] }`. The key tip is shown next to the menu item or in the button's tooltip. See [Hotkeys](#hotkeys). |
+| `hotkey` | All | String \| Object | Hotkey that runs the action like a click: a standard hotkey id (`'save'`, `'help'`…) or `{ id, keys, displayOnly }`, e.g. `{ id: 'archive', keys: ['alt', 'a'] }`. The key tip is shown next to the menu item or in the button's tooltip. See [Hotkeys](#hotkeys). |
 
 Groups:
 
@@ -111,14 +110,9 @@ The event is handled via `@actionClick` and returns the same payload as regular 
 
 ### Action groups
 
-Actions are added to a group with `groupId`. Groups can be defined in two ways:
+Actions are added to a group with `groupId`. The group itself is defined only in `actionGroupDefinitions`. A `groupId` without a definition is ignored, and the action is shown with the actions that have no group.
 
-- with `actionGroupDefinitions`, described below;
-- inside `actionDefinitions`, with a trigger action that has `nestedGroupId` (see [Nested actions](#nested-actions)), and with `groupDefinitions` of `LxDropDownMenu` for group titles and kinds.
-
-Starting from version 2.4, groups will be defined only with `actionGroupDefinitions`, and trigger actions with `nestedGroupId` and `groupDefinitions` of `LxDropDownMenu` will be removed. Use `actionGroupDefinitions` for new code.
-
-Every component that accepts `actionDefinitions` also accepts `actionGroupDefinitions`. `LxDataGrid`, `LxList` and `LxAppendableList` also have `toolbarActionGroupDefinitions`, `LxDataGrid` and `LxList` have `selectionActionGroupDefinitions` and `emptyStateActionGroupDefinitions`. `LxChat` has `messageActionGroupDefinitions` and `typingActionGroupDefinitions`.
+Every component that accepts `actionDefinitions` also accepts `actionGroupDefinitions`. `LxDataGrid`, `LxList` and `LxAppendableList` also have `toolbarActionGroupDefinitions`, `LxDataGrid` and `LxList` have `selectionActionGroupDefinitions` and `emptyStateActionGroupDefinitions`. `LxChat` has `messageActionGroupDefinitions` and `typingActionGroupDefinitions`, and its messages with a form accept `actionGroupDefinitions` next to `actionDefinitions`.
 
 Each group definition can contain:
 
@@ -128,12 +122,13 @@ Each group definition can contain:
 | `name` | String | Group title, shown as the section label in dropdown menus. |
 | `area` | String | Toolbar area of the group: `left` or `right`. Actions with their own `area` keep it. |
 | `nested` | Boolean | Shows the group as a dropdown menu with its actions. Ignored when the group has no actions. |
-| `kind` | String | Group kind, the same as in `groupDefinitions` of `LxDropDownMenu`, for example `tags`. Button kinds are also used by the nested group trigger. |
+| `kind` | String | Group kind, for example `tags`, which shows the actions of the group as tags in dropdown menus. Button kinds are also used by the nested group trigger. |
 | `groupId` | String | Places the group inside another group, for example a nested group next to other actions. |
 
-A nested group is shown with its own `name`, `icon`, `iconSet`, `kind`, `title`, `disabled` and the other button properties, the same way as a trigger action with `nestedGroupId`.
+A nested group is shown with its own `name`, `icon`, `iconSet`, `kind`, `title`, `disabled`, `active` and the other button properties.
 
 - Groups follow the order of `actionGroupDefinitions`. Actions without a group, or with an unknown group, go last.
+- A nested group with `groupId` is ordered together with its parent group and takes the place of its first action there.
 - Group titles are shown in dropdown menus.
 - In toolbars, the group `area` places all of its actions.
 
@@ -179,33 +174,37 @@ const actionDefinitions = [
 
 ### Nested actions
 
-A nested group is defined with `nested: true` in `actionGroupDefinitions` (see [Action groups](#action-groups)), or with a trigger action that has `nestedGroupId`. Both work in every component that accepts actions:
+A nested group is defined with `nested: true` in `actionGroupDefinitions` (see [Action groups](#action-groups)). It works in every component that accepts actions:
 
 ```js
-[
-  { id: 'save', name: 'Save', icon: 'save', kind: 'primary' },
-  { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share' },
+const actionDefinitions = [
+  { id: 'save', name: 'Save', icon: 'save', kind: 'primary', groupId: 'main' },
   { id: 'shareEmail', name: 'Send by email', icon: 'email', groupId: 'share' },
   { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
-]
+];
+
+const actionGroupDefinitions = [
+  { id: 'main' },
+  { id: 'share', groupId: 'main', nested: true, name: 'Share', icon: 'share' },
+];
 ```
 
-`LxToolbar` renders the trigger as a dropdown menu with its children. Components that cannot render submenus skip the trigger and use its children instead:
+`LxToolbar` shows the group as a button (the trigger) that opens a dropdown menu with its actions (the children). Components that cannot render submenus skip the trigger and use its children instead:
 
 - In dropdown menus (for example `LxDropDownMenu`, row menus in `LxList` and `LxDataGrid`, `⋮` menus in `LxWidget` or `LxSection`) the children are shown as their own group, the same way `LxToolbar` shows nested actions in its overflow menu.
 - Components that show actions as separate buttons count the children instead of the trigger, so a trigger with a single child is shown as one button.
 - Children inherit the trigger's `disabled`, `visibleByAttribute` and `enableByAttribute` unless they define their own.
 - Components that place actions by `kind` (`LxForm`, `LxModal`, `LxModalForm`, `LxDialog`, `LxErrorPage`, `LxViewLayout`) also give the children the trigger's `kind`, so they appear where the trigger would be. Limits of the component still apply, for example `LxModal` shows only one primary and one secondary action.
 
-The trigger is skipped only when other actions have a matching `groupId`. An action with `nestedGroupId` and no matching actions is rendered as a regular action.
+A nested group without actions is not shown.
 
 ### Hotkeys
 
-`hotkey` takes a standard hotkey name, or an object:
+`hotkey` takes a standard hotkey id, or an object:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `name` | String | Unique hotkey name. A standard name (`save`, `help`, `edit`…) uses its standard keys. |
+| `id` | String | Unique hotkey id. A standard id (`save`, `help`, `edit`…) uses its standard keys. |
 | `keys` | Array | Keys of a custom hotkey: one combination (`['alt', 'a']`) or up to two (`[['alt', 'a'], ['mod', 'shift', 'a']]`). Each needs at least one modifier and exactly one other key. |
 | `displayOnly` | Boolean | Only shows the key tip, without registering or running the hotkey, for a hotkey handled elsewhere. |
 
@@ -216,8 +215,8 @@ The trigger is skipped only when other actions have a matching `groupId`. An act
 ```js
 const actionDefinitions = [
   { id: 'save', name: 'Saglabāt', icon: 'save', kind: 'primary', hotkey: 'save' },
-  { id: 'archive', name: 'Arhivēt', icon: 'archive', hotkey: { name: 'archive', keys: ['alt', 'a'] } },
-  { id: 'darkMode', name: 'Tumšais režīms', kind: 'toggle', hotkey: { name: 'darkMode', keys: ['alt', 'd'] } },
+  { id: 'archive', name: 'Arhivēt', icon: 'archive', hotkey: { id: 'archive', keys: ['alt', 'a'] } },
+  { id: 'darkMode', name: 'Tumšais režīms', kind: 'toggle', hotkey: { id: 'darkMode', keys: ['alt', 'd'] } },
 ];
 ```
 

@@ -12,6 +12,7 @@ import {
   checkActionDefinitionsButtonsMultiple,
 } from './helpers/actionDefinitionsHelpers';
 import { checkLoadingAnnouncement } from './helpers/loadingAnnouncementHelpers';
+import { getDuplicateIds } from './helpers/idHelpers';
 
 // LxToolbar loads LxAutoComplete with defineAsyncComponent; pre-warm it so suites that install
 // fake timers can still resolve the module.
@@ -164,14 +165,12 @@ describe('Action definitions', () => {
     checkActionDefinitionsButtonsMultiple(buttonElements, { wrapper });
   });
 
-  test('nested trigger with one child renders the child as a single button', () => {
+  test('nested group with one child renders the child as a single button', () => {
     wrapper = mountComponent({
       props: {
         ...props,
-        actionDefinitions: [
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share' },
-          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
-        ],
+        actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [{ id: 'share', name: 'Share', icon: 'share', nested: true }],
       },
     });
 
@@ -186,9 +185,9 @@ describe('Action definitions', () => {
     wrapper = mountComponent({
       props: {
         ...props,
-        actionDefinitions: [
-          { id: 'share', icon: 'share', nestedGroupId: 'share', visibleByAttribute: 'canShare' },
-          { id: 'shareLink', icon: 'link', groupId: 'share' },
+        actionDefinitions: [{ id: 'shareLink', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [
+          { id: 'share', icon: 'share', nested: true, visibleByAttribute: 'canShare' },
         ],
       },
     });
@@ -1138,5 +1137,105 @@ describe('Draggable', () => {
 
     expect(dataTransfer.setDragImage).toHaveBeenCalledWith(item, 12, 9);
     loadLibrarySpy.mockRestore();
+  });
+});
+
+describe('DOM ids', () => {
+  const items = [
+    { id: 'a', name: 'A', description: 'First', group: 'g1', clickable: true },
+    { id: 'b', name: 'B', group: 'g2' },
+    { id: 'c', name: 'C' },
+  ];
+  const treeItems = [{ id: 'a', name: 'A', group: 'g1', children: [{ id: 'b', name: 'B' }] }];
+  const groupDefinitions = [
+    { id: 'g1', name: 'G1', expanded: true },
+    { id: 'g2', name: 'G2', expanded: true },
+  ];
+  const actionDefinitions = [{ id: 'open', name: 'Open', icon: 'open' }];
+
+  function mountTwoLists(props) {
+    const lists = ['one', 'two'].map((id) =>
+      mountComponent({
+        attachTo: document.body,
+        props: {
+          id,
+          items,
+          actionDefinitions,
+          hasVirtualization: false,
+          includeUnspecifiedGroups: true,
+          ...structuredClone(props),
+        },
+      })
+    );
+    wrapper = { unmount: () => lists.forEach((list) => list.unmount()) };
+    return lists;
+  }
+
+  test.each([
+    ['default', { kind: 'default' }],
+    ['default with groups', { kind: 'default', groupDefinitions }],
+    ['draggable', { kind: 'draggable' }],
+    ['draggable with groups', { kind: 'draggable', groupDefinitions }],
+    ['treelist', { kind: 'treelist', items: treeItems }],
+    ['treelist with groups', { kind: 'treelist', items: treeItems, groupDefinitions }],
+  ])('are unique across two lists: %s', async (_, props) => {
+    const [one] = mountTwoLists({ hasSelecting: true, selectionKind: 'multiple', ...props });
+    await flushPromises();
+    await flushVirtualizationSetup();
+
+    expect(document.getElementById('one-item-a')).not.toBe(null);
+    expect(document.getElementById('two-item-a')).not.toBe(null);
+    expect(getDuplicateIds()).toEqual([]);
+
+    await one.find('[id="one-item-a-action-open"]').trigger('click');
+    expect(one.emitted('actionClick')).toEqual([['open', 'a']]);
+  });
+
+  test('draggable list places items by a custom groupAttribute', async () => {
+    mountTwoLists({
+      kind: 'draggable',
+      groupDefinitions,
+      groupAttribute: 'category',
+      items: [
+        { id: 'a', name: 'A', category: 'g1' },
+        { id: 'b', name: 'B', category: 'g2' },
+        { id: 'c', name: 'C', group: 'g1' },
+      ],
+    });
+    await flushPromises();
+
+    const inGroup = (group, item) =>
+      document.querySelector(`[id="one-${group}-draggable-list"] [id="one-item-${item}"]`);
+    expect(inGroup('g1', 'a')).not.toBe(null);
+    expect(inGroup('g2', 'b')).not.toBe(null);
+    expect(inGroup('g1', 'c')).toBe(null);
+    expect(document.getElementById('one-item-c')).not.toBe(null);
+  });
+
+  test('selection action buttons are unique across two lists', async () => {
+    const lists = mountTwoLists({
+      hasSelecting: true,
+      selectionKind: 'multiple',
+      selectionActionDefinitions: [
+        { id: 'delete', name: 'Delete', icon: 'delete' },
+        { id: 'archive', name: 'Archive', icon: 'archive' },
+      ],
+    });
+    await flushPromises();
+    lists.forEach((list) => list.vm.selectRows());
+    await flushPromises();
+
+    expect(document.getElementById('one-selection-action-delete')).not.toBe(null);
+    expect(getDuplicateIds()).toEqual([]);
+  });
+
+  test('moving an item by keyboard focuses the handle of its own list', async () => {
+    const [, two] = mountTwoLists({ kind: 'draggable' });
+    await flushPromises();
+
+    await two.find('[id="two-handle-a"]').trigger('keydown', { key: 'ArrowDown' });
+    await flushPromises();
+
+    expect(document.activeElement.id).toBe('two-handle-a');
   });
 });

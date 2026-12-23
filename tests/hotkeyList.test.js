@@ -33,7 +33,7 @@ async function search(value) {
 
 test('LxHotkeyList filters by label and by keys', async () => {
   hotkeys = useHotkeys();
-  hotkeys.register(['save', { name: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
+  hotkeys.register(['save', { id: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
   wrapper = mount(LxHotkeyList, { props: { id: 'list' }, attachTo: document.body });
   expect(labels()).toEqual(['Saglabāt', 'Arhivēt']);
 
@@ -62,16 +62,16 @@ test('LxHotkeyList can hide the search', () => {
   expect(wrapper.find('input').exists()).toBe(false);
 });
 
-test('LxHotkeyList shows only the given names', () => {
+test('LxHotkeyList shows only the given ids', () => {
   hotkeys = useHotkeys();
-  hotkeys.register(['save', { name: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
-  wrapper = mount(LxHotkeyList, { props: { id: 'list', names: ['archive'] } });
+  hotkeys.register(['save', { id: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
+  wrapper = mount(LxHotkeyList, { props: { id: 'list', ids: ['archive'] } });
   expect(labels()).toEqual(['Arhivēt']);
 });
 
 test('LxHotkeyList lists nav item hotkeys with the rest, without groups', async () => {
   hotkeys = useHotkeys();
-  hotkeys.register(['save', { name: 'navItem1', keys: ['alt', '1'], label: 'Sākums' }]);
+  hotkeys.register(['save', { id: 'navItem1', keys: ['alt', '1'], label: 'Sākums' }]);
   wrapper = mount(LxHotkeyList, { props: { id: 'list' }, attachTo: document.body });
   await nextTick();
 

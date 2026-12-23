@@ -16,7 +16,11 @@ import LxTabControl from '@/components/TabControl.vue';
 import LxWizard from '@/components/Wizard.vue';
 import LxIcon from '@/components/Icon.vue';
 import { generateUUID } from '@/utils/stringUtils';
-import { flattenNestedActions, resolveActionGroups } from '@/utils/actionDefinitionsUtils';
+import {
+  flattenNestedActions,
+  getDefinedGroupIds,
+  resolveActionGroups,
+} from '@/utils/actionDefinitionsUtils';
 import LxSkipLink from '@/components/SkipLink.vue';
 import {
   clampText,
@@ -601,14 +605,16 @@ const isIndexInMenu = computed(
 const headerActionIdPrefix = computed(() => `${props.id}-action-`);
 
 // Prefixes keep the form's own button and group ids
-const headerMenuActions = computed(() =>
-  additionalButtons.value.map((action) => {
+const headerMenuActions = computed(() => {
+  const definedGroupIds = getDefinedGroupIds(props.actionGroupDefinitions);
+
+  return additionalButtons.value.map((action) => {
     let groupId;
-    if (action.groupId) groupId = `${props.id}-${action.groupId}`;
+    if (definedGroupIds.has(action.groupId)) groupId = `${props.id}-${action.groupId}`;
     else if (isIndexInMenu.value) groupId = `${props.id}-additional`;
     return { ...action, id: `${headerActionIdPrefix.value}${action.id}`, groupId };
-  })
-);
+  });
+});
 
 const headerMenuGroups = computed(() => [
   ...(props.actionGroupDefinitions || []).map((group) => ({
@@ -1184,7 +1190,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
             <LxDropDownMenu
               :id="`${id}-header-actions-menu`"
               :actionDefinitions="headerMenuActions"
-              :groupDefinitions="headerMenuGroups"
+              :actionGroupDefinitions="headerMenuGroups"
               @actionClick="headerMenuClick"
             >
               <LxButton

@@ -10,6 +10,7 @@ import { generateUUID } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
 import { loadLibrary } from '@/utils/libLoader';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -263,6 +264,25 @@ const actionsDisabled = computed(
   () => loading.value || error.value || refreshError.value || accepted.value
 );
 
+const CAMERAS_GROUP_ID = 'changeCamera';
+
+const BUILT_IN_GROUPS = createBuiltInGroups(['flashlight', 'scanFile', 'switchCamera', 'cameras']);
+
+const toolbarActionGroups = computed(() => [
+  ...BUILT_IN_GROUPS,
+  {
+    builtIn: true,
+    id: CAMERAS_GROUP_ID,
+    nested: true,
+    name: displayTexts.value.changeCamera,
+    icon: 'menu',
+    groupId: 'cameras',
+    area: 'right',
+    disabled: actionsDisabled.value,
+  },
+  ...(props.actionGroupDefinitions || []),
+]);
+
 const toolbarActions = computed(() => {
   const actionsDefault = [];
 
@@ -301,27 +321,15 @@ const toolbarActions = computed(() => {
         disabled: actionsDisabled.value,
       });
     } else if (props.cameraSwitcherMode === 'list') {
-      const camerasGroupId = 'camerasList';
-
-      const mainButton = {
-        id: 'changeCamera',
-        name: displayTexts.value.changeCamera,
-        icon: 'menu',
-        groupId: 'changeCamera',
-        nestedGroupId: camerasGroupId,
-        area: 'right',
-        disabled: actionsDisabled.value,
-      };
-
       const cameras = camerasList.value.map((camera) => ({
         id: `camera-${camera.deviceId}`,
         name: camera.label || camera.deviceId,
-        groupId: camerasGroupId,
+        groupId: CAMERAS_GROUP_ID,
         active: selectedCamera.value?.deviceId === camera.deviceId,
         disabled: actionsDisabled.value,
       }));
 
-      actionsDefault.push(mainButton, ...cameras);
+      actionsDefault.push(...cameras);
     }
   }
 
@@ -374,7 +382,7 @@ const wrapperRef = ref();
         class="lx-embedded-toolbar"
         :disabled="loading"
         :actionDefinitions="toolbarActions"
-        :actionGroupDefinitions="actionGroupDefinitions"
+        :actionGroupDefinitions="toolbarActionGroups"
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"
@@ -402,7 +410,6 @@ const wrapperRef = ref();
             <div class="lx-qr-center" v-show="showScanner">
               <svg
                 version="1.1"
-                id="Layer_1"
                 xmlns="http://www.w3.org/2000/svg"
                 xmlns:xlink="http://www.w3.org/1999/xlink"
                 x="0px"

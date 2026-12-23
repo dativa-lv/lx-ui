@@ -18,7 +18,6 @@ const emits = defineEmits(['click', 'actionClick']);
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
-  parentId: { type: String, default: null },
   label: { type: String, required: true },
   description: { type: String, default: null },
   value: { type: Object, default: null },
@@ -62,10 +61,6 @@ function performClick() {
 
 function handleActionClick(actionId) {
   emits('actionClick', actionId, props.id);
-}
-
-function getItemId(id, parentId) {
-  return `${parentId}-item-${id}`;
 }
 
 const visibleActionDefinitions = computed(() => {
@@ -132,7 +127,7 @@ defineExpose({ focus });
       ref="itemRef"
       :tabindex="tabIndex"
       class="lx-list-item"
-      :id="getItemId(id, parentId)"
+      :id="`${id}-content`"
       @click="performClick"
       :role="clickable ? 'button' : null"
       :aria-labelledby="label && clickable ? `${id}-label` : null"

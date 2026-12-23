@@ -666,7 +666,7 @@ const dataState = computed(() =>
                 : null
             "
             v-model:selected="selectedValues[item?.[idAttribute]]"
-            :id="item[idAttribute]"
+            :id="`${id}-item-${item[idAttribute]}`"
             :name="item[nameAttribute]"
             :description="item[descriptionAttribute]"
             :icon="item[iconAttribute]"
@@ -730,7 +730,7 @@ const dataState = computed(() =>
                   (!hideRemoveAttribute || !item[hideRemoveAttribute]) &&
                   (!removeVisibleByAttribute || item[removeVisibleByAttribute])
                 "
-                :id="`${item[idAttribute]}-remove-button`"
+                :id="`${id}-item-${item[idAttribute]}-remove-button`"
                 icon="remove-item"
                 variant="icon-only"
                 :label="displayTexts.removeItem"

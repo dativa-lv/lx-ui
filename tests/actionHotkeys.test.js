@@ -20,7 +20,7 @@ import LxDialog from '@/components/Dialog.vue';
 import LxChat from '@/components/chat/Chat.vue';
 import LxMarkdownTextArea from '@/components/MarkdownTextArea.vue';
 
-const hotkey = { name: 'actionHotkey', keys: ['alt', 'q'] };
+const hotkey = { id: 'actionHotkey', keys: ['alt', 'q'] };
 const columns = [{ id: 'n', attributeName: 'n', name: 'N' }];
 
 // One action with a hotkey; `extra` adds more actions, as several actions often move into a menu
@@ -137,6 +137,10 @@ const cases = [
   ],
 ];
 
+// The first editor in the file can take over a second to load on CI
+const WAIT_TIMEOUT = 5000;
+vi.setConfig({ testTimeout: 10000 });
+
 let wrapper;
 
 // Lets the editor start and the toolbar finish measuring before the next step or unmount
@@ -182,7 +186,7 @@ describe('a hotkey on an action definition runs the action', () => {
         await flushPromises();
         const [first] = wrapper.emitted(event ?? 'actionClick') ?? [];
         expect(JSON.stringify(first)).toContain('run');
-      });
+      }, WAIT_TIMEOUT);
       await settle();
     });
   });
@@ -225,7 +229,7 @@ test('a hotkey on a toggle action in a toolbar switches the toggle and reports t
 
   expect(wrapper.emitted('actionClick')).toEqual([['dark', true]]);
   expect(wrapper.emitted('hotkeyToggle')).toEqual([
-    [{ name: 'actionHotkey', id: 'dark', label: 'Dark', value: true }],
+    [{ hotkeyId: 'actionHotkey', id: 'dark', label: 'Dark', value: true }],
   ]);
   expect(document.getElementById('tasks-action-dark').checked).toBe(true);
   expect(document.getElementById('tasks-action-dark').getAttribute('aria-keyshortcuts')).toBe(
@@ -256,8 +260,8 @@ test.each(cases.filter(([name]) => TOOLBAR_WRAPPERS.has(name)))(
       );
       await flushPromises();
       const [[detail]] = wrapper.emitted('hotkeyToggle') ?? [[{}]];
-      expect(detail).toMatchObject({ name: 'actionHotkey', id: 'run', value: true });
-    });
+      expect(detail).toMatchObject({ hotkeyId: 'actionHotkey', id: 'run', value: true });
+    }, WAIT_TIMEOUT);
     await settle();
   }
 );

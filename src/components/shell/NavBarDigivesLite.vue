@@ -480,6 +480,8 @@ const isSelectedInNavItems = computed(() => {
   return Object.keys(props.selectedNavItems).some((key) => navItemsNames.has(key));
 });
 
+const themeDisplayGroups = [{ id: 'theme' }, { id: 'animations-touch' }];
+
 const themeDisplayItems = computed(() => {
   const res = [];
   if (props.availableThemes?.length > 0) {
@@ -866,7 +868,7 @@ onClickOutside(navPanel, toggleNavBar);
     <ul class="lx-nav-group">
       <li v-if="hasSpotlight">
         <LxButton
-          id="lx-shell-spotlight-button"
+          id="lx-shell-nav-spotlight-button"
           customClass="lx-header-button"
           kind="ghost"
           icon="information"
@@ -878,7 +880,7 @@ onClickOutside(navPanel, toggleNavBar);
       </li>
       <li class="lx-help-button" v-if="props.hasHelp">
         <LxButton
-          id="lx-shell-help-button"
+          id="lx-shell-nav-help-button"
           customClass="lx-header-button"
           kind="ghost"
           icon="help"
@@ -895,7 +897,7 @@ onClickOutside(navPanel, toggleNavBar);
       >
         <LxButton
           v-if="customButtonKind === 'button'"
-          id="lx-shell-custom-button"
+          id="lx-shell-nav-custom-button"
           kind="ghost"
           :label="displayTexts.customButton"
           :icon="customButtonIcon"
@@ -908,7 +910,7 @@ onClickOutside(navPanel, toggleNavBar);
         />
         <LxDropDownMenu ref="customButton" v-else>
           <LxButton
-            id="lx-shell-custom-button"
+            id="lx-shell-nav-custom-button"
             kind="ghost"
             tabindex="-1"
             :label="displayTexts.customButton"
@@ -933,7 +935,7 @@ onClickOutside(navPanel, toggleNavBar);
       <li v-if="hasLanguagePicker" class="lx-language-menu">
         <LxDropDownMenu>
           <LxButton
-            id="lx-shell-language-button"
+            id="lx-shell-nav-language-button"
             customClass="lx-header-button"
             kind="ghost"
             icon="language"
@@ -946,7 +948,7 @@ onClickOutside(navPanel, toggleNavBar);
             <div class="lx-button-set">
               <LxButton
                 v-for="item in languages"
-                :id="`lx-shell-language-${item.id}`"
+                :id="`lx-shell-nav-language-${item.id}`"
                 kind="ghost"
                 :key="item?.languages"
                 :active="selectedLanguageModel.id === item.id ? true : false"
@@ -960,13 +962,15 @@ onClickOutside(navPanel, toggleNavBar);
       <li v-if="hasThemePicker" class="lx-theme-picker">
         <div class="lx-theme-menu">
           <LxDropDownMenu
+            id="lx-shell-nav-theme-menu"
             ref="themeMenu"
             :actionDefinitions="themeDisplayItems"
+            :actionGroupDefinitions="themeDisplayGroups"
             @actionClick="themeDropdownClicked"
           >
             <div class="lx-toolbar">
               <LxButton
-                id="lx-shell-theme-button"
+                id="lx-shell-nav-theme-button"
                 customClass="lx-header-button"
                 :label="displayTexts.themeLabel"
                 :title="displayTexts.themeTitle"
@@ -982,7 +986,7 @@ onClickOutside(navPanel, toggleNavBar);
       <li class="lx-alert-menu" v-if="hasAlerts">
         <LxDropDownMenu v-if="alertsKind === 'menu' || alertsKind === 'combo'">
           <LxButton
-            id="lx-shell-alerts-button"
+            id="lx-shell-nav-alerts-button"
             customClass="lx-header-button"
             kind="ghost"
             icon="notifications"
@@ -999,7 +1003,7 @@ onClickOutside(navPanel, toggleNavBar);
             <div class="lx-button-set" role="toolbar">
               <LxButton
                 v-if="alertsKind === 'combo'"
-                id="lx-shell-alerts-open-button"
+                id="lx-shell-nav-alerts-open-button"
                 kind="ghost"
                 :label="displayTexts.openAlerts"
                 :disabled="headerNavDisable"
@@ -1014,8 +1018,10 @@ onClickOutside(navPanel, toggleNavBar);
               v-if="alerts?.length > 0"
             >
               <li
-                :aria-labelledby="`alert-${item?.id}-name`"
-                :aria-describedby="`alert-${item?.id}-desc`"
+                :aria-labelledby="`lx-shell-nav-alert-menu-${item?.id}-label`"
+                :aria-describedby="
+                  item?.description ? `lx-shell-nav-alert-menu-${item?.id}-desc` : null
+                "
                 v-for="item in alerts"
                 :key="item?.id"
                 @click="alertItemClicked(item)"
@@ -1026,7 +1032,7 @@ onClickOutside(navPanel, toggleNavBar);
                   :variant="item?.level"
                   :label="item?.name"
                   :description="item?.description"
-                  :id="item?.id"
+                  :id="`lx-shell-nav-alert-menu-${item?.id}`"
                   :kind="item?.clickable ? 'clickable' : 'default'"
                 />
               </li>
@@ -1038,7 +1044,7 @@ onClickOutside(navPanel, toggleNavBar);
             <div class="lx-button-set" role="toolbar">
               <LxButton
                 v-if="alertsKind === 'combo'"
-                id="lx-shell-alerts-open-button"
+                id="lx-shell-nav-alerts-open-button"
                 kind="ghost"
                 :label="displayTexts.openAlerts"
                 :disabled="headerNavDisable"
@@ -1053,8 +1059,10 @@ onClickOutside(navPanel, toggleNavBar);
               v-if="alerts?.length > 0"
             >
               <li
-                :aria-labelledby="`alert-${item?.id}-name`"
-                :aria-describedby="`alert-${item?.id}-desc`"
+                :aria-labelledby="`lx-shell-nav-alert-menu-${item?.id}-label`"
+                :aria-describedby="
+                  item?.description ? `lx-shell-nav-alert-menu-${item?.id}-desc` : null
+                "
                 v-for="item in alerts"
                 :key="item?.id"
                 @click="alertItemClicked(item)"
@@ -1065,7 +1073,7 @@ onClickOutside(navPanel, toggleNavBar);
                   :variant="item?.level"
                   :label="item?.name"
                   :description="item?.description"
-                  :id="item?.id"
+                  :id="`lx-shell-nav-alert-menu-${item?.id}`"
                   :kind="item?.clickable ? 'clickable' : 'default'"
                 />
               </li>
@@ -1076,7 +1084,7 @@ onClickOutside(navPanel, toggleNavBar);
 
         <LxButton
           v-if="alertsKind === 'button'"
-          id="lx-shell-alerts-button"
+          id="lx-shell-nav-alerts-button"
           customClass="lx-header-button"
           variant="icon-only"
           kind="ghost"
@@ -1092,7 +1100,7 @@ onClickOutside(navPanel, toggleNavBar);
       </li>
       <li class="lx-logout-button" v-if="userInfo">
         <LxButton
-          id="lx-shell-logout-button"
+          id="lx-shell-nav-logout-button"
           kind="ghost"
           icon="logout"
           :label="displayTexts.logOut"

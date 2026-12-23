@@ -468,6 +468,8 @@ watch(
   }
 );
 
+const themeDisplayGroups = [{ id: 'theme' }, { id: 'animations-touch' }];
+
 const themeDisplayItems = computed(() => {
   const res = [];
   if (props.availableThemes?.length > 0) {
@@ -681,8 +683,10 @@ watch(
       </div>
       <div class="shell-buttons theme-menu" v-if="hasThemePicker">
         <LxDropDownMenu
+          id="lx-shell-theme-menu"
           ref="themeMenu"
           :actionDefinitions="themeDisplayItems"
+          :actionGroupDefinitions="themeDisplayGroups"
           :disabled="headerNavDisable"
           @actionClick="themeDropdownClicked"
         >
@@ -771,8 +775,10 @@ watch(
                 v-if="alerts?.length > 0"
               >
                 <li
-                  :aria-labelledby="`alert-${item?.id}-name`"
-                  :aria-describedby="`alert-${item?.id}-desc`"
+                  :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+                  :aria-describedby="
+                    item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null
+                  "
                   v-for="item in alerts"
                   :key="item?.id"
                   @click="alertItemClicked(item)"
@@ -783,7 +789,7 @@ watch(
                     :variant="item?.level"
                     :label="item?.name"
                     :description="item?.description"
-                    :id="item?.id"
+                    :id="`lx-shell-alert-menu-${item?.id}`"
                     :kind="item?.clickable ? 'clickable' : 'default'"
                   />
                 </li>
@@ -810,8 +816,10 @@ watch(
                 v-if="alerts?.length > 0"
               >
                 <li
-                  :aria-labelledby="`alert-${item?.id}-name`"
-                  :aria-describedby="`alert-${item?.id}-desc`"
+                  :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+                  :aria-describedby="
+                    item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null
+                  "
                   v-for="item in alerts"
                   :key="item?.id"
                   @click="alertItemClicked(item)"
@@ -822,7 +830,7 @@ watch(
                     :variant="item?.level"
                     :label="item?.name"
                     :description="item?.description"
-                    :id="item?.id"
+                    :id="`lx-shell-alert-menu-${item?.id}`"
                     :kind="item?.clickable ? 'clickable' : 'default'"
                   />
                 </li>

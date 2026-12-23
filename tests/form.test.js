@@ -420,14 +420,14 @@ test('LxForm indexes', () => {
   expect(aside.html()).toContain('li');
 });
 
-test('LxForm places children of a nested trigger where the trigger would be', () => {
+test('LxForm places children of a nested group where the group would be', () => {
   wrapper = mount(LxForm, {
     props: {
       actionDefinitions: [
-        { id: 'save', name: 'Save', kind: 'primary', nestedGroupId: 'save' },
         { id: 'saveDraft', name: 'Save draft', groupId: 'save' },
         { id: 'saveFinal', name: 'Save final', groupId: 'save' },
       ],
+      actionGroupDefinitions: [{ id: 'save', name: 'Save', kind: 'primary', nested: true }],
     },
     global: {
       stubs: ['router-link'],
@@ -621,7 +621,7 @@ test('LxForm header menu actions run their hotkeys and show key tips', async () 
           id: 'info',
           name: 'Info',
           kind: 'additional',
-          hotkey: { name: 'hkInfo', keys: ['alt', 'i'] },
+          hotkey: { id: 'hkInfo', keys: ['alt', 'i'] },
         },
         { id: 'download', name: 'Download', kind: 'additional' },
       ],
@@ -637,7 +637,7 @@ test('LxForm header menu actions run their hotkeys and show key tips', async () 
 
   await wrapper.find('#hk-header-actions-button').trigger('click');
   await flushPromises();
-  const item = document.getElementById('hk-action-info');
+  const item = document.getElementById('hk-header-actions-menu-action-hk-action-info');
   expect(item.querySelector('.lx-button-key-tip')).not.toBeNull();
   item.click();
   expect(wrapper.emitted('actionClick')[1]).toEqual(['info']);
@@ -669,12 +669,12 @@ test('LxForm header menu shows the table of contents only on narrow screens', as
 
   await mountWithIndex(600);
   expect(document.getElementById('toc-table-of-contents-group')).not.toBeNull();
-  expect(document.getElementById('toc-action-info')).not.toBeNull();
+  expect(document.getElementById('toc-header-actions-menu-action-toc-action-info')).not.toBeNull();
   wrapper.unmount();
 
   await mountWithIndex(1200);
   expect(document.getElementById('toc-table-of-contents-group')).toBeNull();
-  expect(document.getElementById('toc-action-info')).not.toBeNull();
+  expect(document.getElementById('toc-header-actions-menu-action-toc-action-info')).not.toBeNull();
   wrapper.unmount();
   wrapper = null;
   window.innerWidth = innerWidth;

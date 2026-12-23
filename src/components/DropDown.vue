@@ -611,7 +611,10 @@ const getSelectedItem = computed(
                         ]"
                         @click="selectSingle(item)"
                       >
-                        <label :for="item[idAttribute]" :id="getLabelId(item[idAttribute])">
+                        <label
+                          :for="getItemId(getIdAttributeString(item))"
+                          :id="getLabelId(item[idAttribute])"
+                        >
                           <template v-if="$slots.customItem">
                             <slot name="customItem" v-bind="item"></slot>
                           </template>

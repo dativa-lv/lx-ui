@@ -20,7 +20,7 @@ import {
 } from '@/utils/hotkeyUtils';
 
 const registry = reactive(new Map());
-// { name, handler } in the order they were added, so the first able owner acts
+// { id, handler } in the order they were added, so the first able owner acts
 const handlers = new Set();
 const enabled = ref(true);
 let listenerBound = false;
@@ -84,12 +84,12 @@ const warnedShared = new Set();
 
 // The first registered owner acts, so a second one that is reachable at the same time never runs
 function warnIfShared(entry) {
-  if (warnedShared.has(entry.name)) return;
+  if (warnedShared.has(entry.id)) return;
   const reachable = entry.owners.filter(({ target }) => !target || isHotkeyTarget(target()));
   if (reachable.length < 2) return;
-  warnedShared.add(entry.name);
+  warnedShared.add(entry.id);
   warn(
-    `"${entry.name}" is used by ${reachable.length} components at once; only the first registered one acts.`
+    `"${entry.id}" is used by ${reachable.length} components at once; only the first registered one acts.`
   );
 }
 
@@ -105,7 +105,7 @@ function onKeydown(event) {
   const matches = [...registry.values()].filter(
     (entry) =>
       getHotkeySignatures(entry.combos).includes(signature) &&
-      !(leaveToBrowser && NATIVE_EDITING.has(entry.name))
+      !(leaveToBrowser && NATIVE_EDITING.has(entry.id))
   );
   if (!matches.length) return;
 
@@ -114,13 +114,13 @@ function onKeydown(event) {
   matches.forEach(warnIfShared);
   matches.forEach((entry) => {
     const detail = {
-      name: entry.name,
+      id: entry.id,
       keys: [...entry.combos.find((combo) => getHotkeySignatures(combo).includes(signature))],
       originalEvent: event,
       handled: false,
     };
     [...handlers]
-      .filter((item) => item.name === entry.name)
+      .filter((item) => item.id === entry.id)
       .forEach(({ handler }) => {
         try {
           handler(detail);
@@ -149,26 +149,26 @@ function isValidCombo(combo) {
   return mainKeys.length === 1 && mainKeys.length < combo.length;
 }
 
-function resolveCustomDefinition(name, keys, label, target) {
-  const existing = getCustomHotkeyKeys(name);
+function resolveCustomDefinition(id, keys, label, target) {
+  const existing = getCustomHotkeyKeys(id);
   if (!keys) {
-    if (existing) return { name, combos: resolveHotkeyCombos(name), custom: true, label, target };
-    warn(`"${name}" is not a standard hotkey. Custom hotkeys need { name, keys }.`);
+    if (existing) return { id, combos: resolveHotkeyCombos(id), custom: true, label, target };
+    warn(`"${id}" is not a standard hotkey. Custom hotkeys need { id, keys }.`);
     return null;
   }
   if (existing && !sameKeys(keys, existing)) {
-    warn(`"${name}" is already registered with other keys. Hotkey names must be unique.`);
+    warn(`"${id}" is already registered with other keys. Hotkey ids must be unique.`);
     return null;
   }
   if (!keys.length || !keys.every(isValidCombo)) {
-    warn(`"${name}" needs at least one modifier and exactly one other key in each combination.`);
+    warn(`"${id}" needs at least one modifier and exactly one other key in each combination.`);
     return null;
   }
-  return { name, combos: keys, custom: true, label, target };
+  return { id, combos: keys, custom: true, label, target };
 }
 
 function resolveDefinition(value) {
-  const name = typeof value === 'string' ? value : value?.name;
+  const id = typeof value === 'string' ? value : value?.id;
   let keys =
     typeof value === 'object' && Array.isArray(value?.keys)
       ? toHotkeyCombos(value.keys, { limit: Infinity })
@@ -176,32 +176,30 @@ function resolveDefinition(value) {
   const label = typeof value?.label === 'string' && value.label.trim() ? value.label : null;
   const target = typeof value?.target === 'function' ? value.target : null;
 
-  if (typeof name !== 'string' || !name) {
-    warn('a hotkey needs a name.');
+  if (typeof id !== 'string' || !id) {
+    warn('a hotkey needs an id.');
     return null;
   }
   if (keys?.length > MAX_HOTKEY_COMBOS) {
     warn(
-      `"${name}" has more than ${MAX_HOTKEY_COMBOS} key combinations, only the first ${MAX_HOTKEY_COMBOS} are used.`
+      `"${id}" has more than ${MAX_HOTKEY_COMBOS} key combinations, only the first ${MAX_HOTKEY_COMBOS} are used.`
     );
     keys = keys.slice(0, MAX_HOTKEY_COMBOS);
   }
 
-  if (isStandardHotkey(name)) {
-    if (keys && !sameKeys(keys, name)) {
-      warn(
-        `"${name}" is a standard hotkey and cannot be redefined. Give the custom one its own name.`
-      );
+  if (isStandardHotkey(id)) {
+    if (keys && !sameKeys(keys, id)) {
+      warn(`"${id}" is a standard hotkey and cannot be redefined. Give the custom one its own id.`);
     }
-    return { name, combos: resolveHotkeyCombos(name), custom: false, label, target };
+    return { id, combos: resolveHotkeyCombos(id), custom: false, label, target };
   }
 
-  return resolveCustomDefinition(name, keys, label, target);
+  return resolveCustomDefinition(id, keys, label, target);
 }
 
 function acquire(definition) {
   const owner = { label: definition.label, target: definition.target };
-  const entry = registry.get(definition.name);
+  const entry = registry.get(definition.id);
   if (entry) {
     entry.owners.push(owner);
   } else {
@@ -210,11 +208,11 @@ function acquire(definition) {
       getHotkeySignatures(e.combos).some((sig) => signatures.includes(sig))
     );
     if (clash) {
-      warn(`"${definition.name}" uses the same keys as "${clash.name}", both will be triggered.`);
+      warn(`"${definition.id}" uses the same keys as "${clash.id}", both will be triggered.`);
     }
-    if (definition.custom) setCustomHotkey(definition.name, definition.combos);
-    registry.set(definition.name, {
-      name: definition.name,
+    if (definition.custom) setCustomHotkey(definition.id, definition.combos);
+    registry.set(definition.id, {
+      id: definition.id,
       combos: definition.combos,
       custom: definition.custom,
       // One per registration, so a label leaves with its owner
@@ -227,28 +225,28 @@ function acquire(definition) {
   return () => {
     if (released) return;
     released = true;
-    const current = registry.get(definition.name);
+    const current = registry.get(definition.id);
     if (!current) return;
     current.owners.splice(current.owners.indexOf(owner), 1);
     if (current.owners.length) return;
-    registry.delete(definition.name);
-    if (current.custom) deleteCustomHotkey(definition.name);
+    registry.delete(definition.id);
+    if (current.custom) deleteCustomHotkey(definition.id);
     syncListener();
   };
 }
 
-function isRegistered(name) {
-  return registry.has(name);
+function isRegistered(id) {
+  return registry.has(id);
 }
 
 // Not reactive: inert and visibility are read from the DOM at call time
-function isUsable(name) {
-  const owners = registry.get(name)?.owners ?? [];
+function isUsable(id) {
+  const owners = registry.get(id)?.owners ?? [];
   return owners.some(({ target }) => !target || isHotkeyTarget(target()));
 }
 
 export default function useHotkeys() {
-  // name -> release functions of this caller's registrations
+  // id -> release functions of this caller's registrations
   const own = new Map();
   const ownHandlers = new Set();
 
@@ -257,16 +255,16 @@ export default function useHotkeys() {
     const definition = resolveDefinition(value);
     if (!definition) return () => {};
     const release = acquire(definition);
-    if (!own.has(definition.name)) own.set(definition.name, new Set());
-    own.get(definition.name).add(release);
+    if (!own.has(definition.id)) own.set(definition.id, new Set());
+    own.get(definition.id).add(release);
     return () => {
       release();
-      own.get(definition.name)?.delete(release);
+      own.get(definition.id)?.delete(release);
     };
   }
 
   /**
-   * @param {string | { name: string, keys?: string[] | string[][], label?: string, target?: () => Element | null } | Array<string | { name: string, keys?: string[] | string[][], label?: string, target?: () => Element | null }>} value
+   * @param {string | { id: string, keys?: string[] | string[][], label?: string, target?: () => Element | null } | Array<string | { id: string, keys?: string[] | string[][], label?: string, target?: () => Element | null }>} value
    * @returns {() => void}
    */
   function register(value) {
@@ -274,19 +272,19 @@ export default function useHotkeys() {
     return () => releases.forEach((release) => release());
   }
 
-  function unregister(name) {
-    own.get(name)?.forEach((release) => release());
-    own.delete(name);
+  function unregister(id) {
+    own.get(id)?.forEach((release) => release());
+    own.delete(id);
   }
 
   /**
-   * @param {string} name
-   * @param {(detail: { name: string, keys: string[], originalEvent: KeyboardEvent }) => void} handler
+   * @param {string} id
+   * @param {(detail: { id: string, keys: string[], originalEvent: KeyboardEvent }) => void} handler
    * @returns {() => void}
    */
-  function on(name, handler) {
+  function on(id, handler) {
     if (!isClient) return () => {};
-    const item = { name, handler };
+    const item = { id, handler };
     handlers.add(item);
     ownHandlers.add(item);
     return () => {
@@ -304,8 +302,8 @@ export default function useHotkeys() {
   if (getCurrentScope()) onScopeDispose(dispose);
 
   const available = computed(() =>
-    [...registry.values()].map(({ name, combos, custom, owners }) => ({
-      name,
+    [...registry.values()].map(({ id, combos, custom, owners }) => ({
+      id,
       keys: [...combos[0]],
       combos: combos.map((combo) => [...combo]),
       custom,

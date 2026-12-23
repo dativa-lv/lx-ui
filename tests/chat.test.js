@@ -904,7 +904,6 @@ describe('LxChat', () => {
             { id: 'user-ai', isAi: true },
           ],
           messageActionDefinitions: [
-            { ...reasoningAction, nestedGroupId: 'reasoning' },
             {
               id: 'reasoningShow',
               name: 'Show reasoning',
@@ -912,6 +911,7 @@ describe('LxChat', () => {
               groupId: 'reasoning',
             },
           ],
+          messageActionGroupDefinitions: [{ ...reasoningAction, nested: true }],
           items: [
             { id: 'm1', userId: 'user-ai', userName: 'AI', text: 'answer', createdAt: day },
             { id: 'm2', userId: 'user-other', userName: 'Other', text: 'hi', createdAt: day },

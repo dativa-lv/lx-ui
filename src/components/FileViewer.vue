@@ -14,6 +14,7 @@ import { lxDevUtils } from '@/utils';
 import useLx from '@/hooks/useLx';
 import { MIME_TYPES } from '@/constants';
 import { loadLibrary } from '@/utils/libLoader';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -26,7 +27,7 @@ const props = defineProps({
   showFullScreenButton: { type: Boolean, default: true },
   primaryDownloadButton: { type: Boolean, default: false },
   stickyToolbar: { type: Boolean, default: true },
-  zoomLevel: { type: Number, default: null }, //  50, 75, 100, 125, 150, 175, 200, 250, 300
+  zoom: { type: Number, default: null }, //  50, 75, 100, 125, 150, 175, 200, 250, 300
   /** @description PDF page to show; applied when a file is loaded and whenever it changes; clamped to the document's page range */
   page: { type: Number, default: 1 },
   downloadType: { type: String, default: 'default' }, // "default" - component will start download, "emit" - component will emit download event
@@ -1024,6 +1025,21 @@ const isZoomOutDisabled = computed(() => {
   return Math.round(imgScale.value * 100) / 100 <= MIN_ZOOM.img;
 });
 
+const BUILT_IN_GROUPS = createBuiltInGroups([
+  'pagination',
+  'grabToScroll',
+  'fit',
+  'zoom',
+  'print',
+  'download',
+  'fullscreen',
+]);
+
+const toolbarActionGroups = computed(() => [
+  ...BUILT_IN_GROUPS,
+  ...(props.actionGroupDefinitions || []),
+]);
+
 const toolbarActions = computed(() => {
   const actionsDefault = [];
 
@@ -1679,7 +1695,7 @@ watch(
   () => props.modelValue,
   async (newValue) => {
     if (newValue?.startsWith(base64PdfPrefix)) {
-      if (!props.zoomLevel) {
+      if (!props.zoom) {
         initializeFitScale.value = true;
       }
 
@@ -1714,7 +1730,7 @@ watch(
 );
 
 watch(
-  () => props.zoomLevel,
+  () => props.zoom,
   async (newZoomLevel) => {
     if (newZoomLevel) {
       await setZoomLevel(newZoomLevel);
@@ -1729,7 +1745,7 @@ onMounted(() => {
   if (props.preloadLibs?.includes(MIME_TYPES.PDF)) {
     loadPdfLib();
   }
-  if (!props.zoomLevel) {
+  if (!props.zoom) {
     initializeFitScale.value = true;
   }
 });
@@ -1767,7 +1783,7 @@ onUnmounted(() => {
       class="lx-embedded-toolbar"
       :loading="renderingInProgress"
       :actionDefinitions="toolbarActions"
-      :actionGroupDefinitions="actionGroupDefinitions"
+      :actionGroupDefinitions="toolbarActionGroups"
       defaultArea="right"
       :sticky="stickyToolbar"
       :texts="displayTexts"

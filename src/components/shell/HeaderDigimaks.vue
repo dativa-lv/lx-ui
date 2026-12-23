@@ -430,6 +430,8 @@ const navItemsUserMenu = computed(() =>
 
 const userInfoMenu = ref(false);
 
+const themeDisplayGroups = [{ id: 'theme' }, { id: 'animations-touch' }];
+
 const themeDisplayItems = computed(() => {
   const res = [];
   if (props.availableThemes?.length > 0) {
@@ -586,8 +588,10 @@ provide('insideHeader', insideHeader);
                     v-if="alerts?.length > 0"
                   >
                     <li
-                      :aria-labelledby="`alert-${item?.id}-name`"
-                      :aria-describedby="`alert-${item?.id}-desc`"
+                      :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+                      :aria-describedby="
+                        item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null
+                      "
                       v-for="item in alerts"
                       :key="item?.id"
                       @click="alertItemClicked(item)"
@@ -598,7 +602,7 @@ provide('insideHeader', insideHeader);
                         :variant="item?.level"
                         :label="item?.name"
                         :description="item?.description"
-                        :id="item?.id"
+                        :id="`lx-shell-alert-menu-${item?.id}`"
                         :kind="item?.clickable ? 'clickable' : 'default'"
                       />
                     </li>
@@ -624,8 +628,10 @@ provide('insideHeader', insideHeader);
                     v-if="alerts?.length > 0"
                   >
                     <li
-                      :aria-labelledby="`alert-${item?.id}-name`"
-                      :aria-describedby="`alert-${item?.id}-desc`"
+                      :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+                      :aria-describedby="
+                        item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null
+                      "
                       v-for="item in alerts"
                       :key="item?.id"
                       @click="alertItemClicked(item)"
@@ -636,7 +642,7 @@ provide('insideHeader', insideHeader);
                         :variant="item?.level"
                         :label="item?.name"
                         :description="item?.description"
-                        :id="item?.id"
+                        :id="`lx-shell-alert-menu-${item?.id}`"
                         :kind="item?.clickable ? 'clickable' : 'default'"
                       />
                     </li>
@@ -767,6 +773,7 @@ provide('insideHeader', insideHeader);
           <ul v-if="hasLanguagePicker || hasThemePicker">
             <li v-if="hasLanguagePicker" class="lx-user-menu-item language-picker">
               <LxDropDownMenu
+                id="lx-shell-language-menu"
                 ref="languageMenu"
                 :actionDefinitions="languagesDisplayItems"
                 @actionClick="languageChange"
@@ -783,8 +790,10 @@ provide('insideHeader', insideHeader);
             </li>
             <li v-if="hasThemePicker" class="lx-user-menu-item theme-picker">
               <LxDropDownMenu
+                id="lx-shell-theme-menu"
                 ref="themeMenu"
                 :actionDefinitions="themeDisplayItems"
+                :actionGroupDefinitions="themeDisplayGroups"
                 @actionClick="themeDropdownClicked"
               >
                 <LxButton

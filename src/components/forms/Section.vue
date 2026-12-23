@@ -269,14 +269,21 @@ watch(
     if (newVal === oldVal) return;
     if (sectionActions && props.id) {
       const clonedActions = objectClone(newVal ?? []);
-      const currentActions = objectClone(sectionActions.value?.[props.id]?.actions ?? []);
+      const actionGroups = objectClone(props.actionGroupDefinitions ?? []);
+      const current = sectionActions.value?.[props.id];
 
-      if (JSON.stringify(currentActions) === JSON.stringify(clonedActions)) return;
+      if (
+        JSON.stringify([current?.actions ?? [], current?.actionGroups ?? []]) ===
+        JSON.stringify([clonedActions, actionGroups])
+      ) {
+        return;
+      }
 
       sectionActions.value = {
         ...sectionActions.value,
         [props.id]: {
           actions: clonedActions,
+          actionGroups,
           onActionClick: handleActionClick,
         },
       };
@@ -507,7 +514,7 @@ onBeforeUnmount(() => {
         <LxActionButton
           v-if="actionDefinitionsResolved?.length === 1"
           :action="actionDefinitionsResolved?.[0]"
-          :id="actionDefinitionsResolved?.[0]?.id"
+          :id="`${sectionUUID}-action-${actionDefinitionsResolved?.[0]?.id}`"
           variant="icon-only"
           kind="ghost"
           @click="handleActionClick(actionDefinitionsResolved?.[0]?.id)"

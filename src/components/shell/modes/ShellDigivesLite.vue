@@ -269,7 +269,7 @@ const {
             :variant="alert?.level"
             :label="alert?.name"
             :description="alert?.description"
-            :id="alert?.id"
+            :id="`lx-shell-alert-${alert?.id}`"
             :kind="alert?.clickable ? 'button' : 'default'"
             :actionDefinitions="
               alert?.clickable

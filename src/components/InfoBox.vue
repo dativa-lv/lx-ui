@@ -112,10 +112,10 @@ function handleClick(event) {
       <LxIcon :value="iconName" />
     </div>
     <div class="lx-info-box-content-wrapper lx-first-line-text">
-      <div class="lx-primary">
+      <div :id="`${id}-label`" class="lx-primary">
         {{ label }}
       </div>
-      <div class="lx-secondary" v-if="description">
+      <div :id="`${id}-desc`" class="lx-secondary" v-if="description">
         {{ description }}
       </div>
     </div>
@@ -129,7 +129,7 @@ function handleClick(event) {
       <LxActionButton
         v-if="actionDefinitionsResolved.length === 1"
         :action="actionDefinitionsResolved[0]"
-        :id="actionDefinitionsResolved[0].id"
+        :id="`${id}-action-${actionDefinitionsResolved[0].id}`"
         kind="ghost"
         variant="icon-only"
         @click="handleActionClick(actionDefinitionsResolved[0].id, props.id)"

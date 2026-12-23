@@ -22,7 +22,7 @@ import {
   getDisplayTexts,
 } from '@/utils/generalUtils';
 import { generateUUID } from '@/utils/stringUtils';
-import { resolveActionGroups } from '@/utils/actionDefinitionsUtils';
+import { getNestedGroupId, resolveActionGroups } from '@/utils/actionDefinitionsUtils';
 import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
 import { isHotkeyDisplayOnly } from '@/utils/hotkeyUtils';
 
@@ -36,7 +36,6 @@ const props = defineProps({
   tabindex: { type: [String, Number], default: null },
   datePickerType: { type: String, default: null },
   actionDefinitions: { type: Array, default: () => [] },
-  groupDefinitions: { type: Array, default: null },
   actionGroupDefinitions: { type: Array, default: null },
   texts: { type: Object, default: () => ({}) },
 });
@@ -209,15 +208,7 @@ const actionsResolved = computed(
 );
 
 const groupMap = computed(() =>
-  [
-    ...(props.groupDefinitions || []),
-    ...(props.actionGroupDefinitions || []).map(({ id, name, label, kind }) => ({
-      id,
-      name,
-      label,
-      kind,
-    })),
-  ].reduce((acc, group) => {
+  (props.actionGroupDefinitions || []).reduce((acc, group) => {
     acc[group.id] = group;
     return acc;
   }, {})
@@ -227,7 +218,7 @@ function getGroupLabel(groupName) {
   return groupMap?.value[groupName]?.name || groupMap?.value[groupName]?.label || null;
 }
 
-const nestedGroupIdsWithChildren = computed(
+const usedGroupIds = computed(
   () => new Set(actionsResolved.value.map((action) => action?.groupId).filter(Boolean))
 );
 
@@ -235,15 +226,13 @@ const groupedItems = computed(() =>
   actionsResolved.value.reduce((acc, action) => {
     if (action?.kind === 'main') return acc; // skip 'main' items
     // Submenus are not supported: a trigger with children is skipped, its children render as their own group
-    if (action?.nestedGroupId && nestedGroupIdsWithChildren.value.has(action.nestedGroupId)) {
-      return acc;
-    }
+    if (usedGroupIds.value.has(getNestedGroupId(action))) return acc;
 
-    const groupId = action?.groupId || 'lx_group';
+    const groupId = groupMap.value[action?.groupId] ? action.groupId : 'lx_group';
     if (!acc[groupId]) acc[groupId] = [];
     acc[groupId].push(action);
 
-    if (action?.groupId && groupMap?.value[groupId]?.kind === 'tags') {
+    if (groupMap.value[groupId]?.kind === 'tags') {
       const selectedItem = acc[groupId].find((a) => a.selected);
       if (selectedItem) acc[groupId][0].value = selectedItem.id;
     }
@@ -436,8 +425,8 @@ function handleActionClick(id, { value = undefined, close = false, event = undef
 
 const hotkeys = useHotkeys();
 
-function hotkeyName(hotkey) {
-  return typeof hotkey === 'string' ? hotkey : hotkey?.name;
+function getHotkeyId(hotkey) {
+  return typeof hotkey === 'string' ? hotkey : hotkey?.id;
 }
 
 function shownHotkey(action) {
@@ -448,7 +437,7 @@ function shownHotkey(action) {
 const hotkeyActions = computed(() =>
   actionsResolved.value.filter(
     (action) =>
-      hotkeyName(action?.hotkey) &&
+      getHotkeyId(action?.hotkey) &&
       !isHotkeyDisplayOnly(action.hotkey) &&
       action.kind !== 'main' &&
       !action.href &&
@@ -469,7 +458,7 @@ function runActionHotkey(id, detail) {
     action.value = !action.value;
     handleActionClick(id, { value: action.value });
     emits('hotkeyToggle', {
-      name: detail.name,
+      hotkeyId: detail.id,
       id,
       label: action.name || action.label || null,
       value: action.value,
@@ -496,14 +485,13 @@ watch(
   hotkeyActions,
   (actions, _, onCleanup) => {
     const cleanups = actions.map((action) => {
-      const definition =
-        typeof action.hotkey === 'string' ? { name: action.hotkey } : action.hotkey;
+      const definition = typeof action.hotkey === 'string' ? { id: action.hotkey } : action.hotkey;
       const release = hotkeys.register({
         label: action.name || action.label,
         ...definition,
         target: () => togglerRef.value,
       });
-      const off = hotkeys.on(hotkeyName(action.hotkey), (detail) =>
+      const off = hotkeys.on(getHotkeyId(action.hotkey), (detail) =>
         runActionHotkey(action.id, detail)
       );
       return () => {
@@ -604,6 +592,10 @@ function onClickOutsideHandler() {
   }
 }
 
+function getActionDomId(action) {
+  return `${props.id}-action-${action?.id}`;
+}
+
 function toggleAction(action, event) {
   event?.stopPropagation();
 
@@ -688,7 +680,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
           :action="mainButton"
           :confirmable="false"
           :omit="['href']"
-          :id="mainButton?.id"
+          :id="`${id}-main-button`"
           :disabled="disabled || mainButton?.disabled"
           kind="ghost"
           variant="icon-only"
@@ -764,11 +756,11 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
               :key="groupName"
               class="lx-button-set lx-dropdown-menu-group"
               role="group"
-              :aria-labelledby="`${groupName}-group`"
+              :aria-labelledby="getGroupLabel(groupName) ? `${id}-${groupName}-group` : null"
             >
               <div
                 v-if="getGroupLabel(groupName)"
-                :id="`${groupName}-group`"
+                :id="`${id}-${groupName}-group`"
                 v-tooltip="getGroupLabel(groupName)"
                 class="lx-label"
               >
@@ -786,7 +778,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                     variant="tags-custom"
                     selectionKind="single"
                     :standalone="false"
-                    :id="groupName"
+                    :id="`${id}-${groupName}`"
                     @update:modelValue="
                       (newValue) => {
                         handleActionClick(groupName, { value: newValue });
@@ -812,8 +804,8 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                 >
                   <label
                     class="lx-dropdown-toggle-label"
-                    :id="`${action.id}-label`"
-                    :for="action?.id"
+                    :id="`${getActionDomId(action)}-label`"
+                    :for="getActionDomId(action)"
                     aria-hidden="true"
                     @click.stop
                   >
@@ -828,7 +820,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                   </label>
                   <LxToggle
                     role="menuitem"
-                    :id="action?.id"
+                    :id="getActionDomId(action)"
                     :label="action?.name || action?.label"
                     :disabled="action?.disabled"
                     v-model="action.value"
@@ -850,7 +842,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                   <LxActionButton
                     :action="action"
                     :omit="['variant']"
-                    :id="action?.id"
+                    :id="getActionDomId(action)"
                     kind="menuitem"
                     :href="action?.href || action?.to"
                     @click="handleActionClick(action?.id)"
@@ -883,11 +875,11 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                 { 'lx-dropdown-menu-no-panel': !$slots.panel && actionDefinitions?.length > 0 },
               ]"
               role="group"
-              :aria-labelledby="`${groupName}-group`"
+              :aria-labelledby="getGroupLabel(groupName) ? `${id}-${groupName}-group` : null"
             >
               <div
                 v-if="getGroupLabel(groupName)"
-                :id="`${groupName}-group`"
+                :id="`${id}-${groupName}-group`"
                 v-tooltip="getGroupLabel(groupName)"
                 class="lx-label"
               >
@@ -904,7 +896,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                     variant="tags-custom"
                     selectionKind="single"
                     :standalone="false"
-                    :id="groupName"
+                    :id="`${id}-${groupName}`"
                     @update:modelValue="
                       (newValue) => {
                         handleActionClick(groupName, { value: newValue });
@@ -930,8 +922,8 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                 >
                   <label
                     class="lx-dropdown-toggle-label"
-                    :id="`${action.id}-label`"
-                    :for="action?.id"
+                    :id="`${getActionDomId(action)}-label`"
+                    :for="getActionDomId(action)"
                     aria-hidden="true"
                     @click.stop
                   >
@@ -946,7 +938,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                   </label>
                   <LxToggle
                     role="menuitem"
-                    :id="action?.id"
+                    :id="getActionDomId(action)"
                     :label="action?.name || action?.label"
                     :disabled="action?.disabled"
                     v-model="action.value"
@@ -969,7 +961,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                   <LxActionButton
                     :action="action"
                     :omit="['variant']"
-                    :id="action?.id"
+                    :id="getActionDomId(action)"
                     kind="menuitem"
                     :href="action?.href || action?.to"
                     :customClass="

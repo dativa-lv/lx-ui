@@ -99,3 +99,15 @@ test('LxStateDisplay keeps custom numbered icons', () => {
   });
   expect(wrapper.find('.lx-state svg desc').text()).toContain('StatusThreeOutline');
 });
+
+test('LxStateDisplay keeps its root with and without a value', async () => {
+  const dictionary = [{ value: 'a', displayName: 'New', displayType: 'new' }];
+  wrapper = mount(LxStateDisplay, { props: { id: 'state', value: 'a', dictionary } });
+  const root = wrapper.element;
+  await wrapper.setProps({ value: null });
+  expect(wrapper.element).toBe(root);
+  expect(wrapper.attributes()).toMatchObject({ id: 'state', 'data-component': 'lx-state-display' });
+  expect(wrapper.find('[data-component="lx-empty-value"]').attributes('data-id')).toBe(
+    'state-empty-value'
+  );
+});

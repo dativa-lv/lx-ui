@@ -785,7 +785,7 @@ const columnDef = computed(() => {
       name: ' ',
       attributeName: 'icon',
       title: displayTexts.value?.iconColumn,
-      type: 'icon',
+      type: 'badge',
       size: 'xs',
     }
   );

@@ -594,7 +594,7 @@ const gridColumnsDisplay = computed(() => {
 function cellNotDelegated(row, col) {
   const isClickableTextCell =
     col?.kind === 'clickable' &&
-    !['state', 'rating', 'array', 'flag', 'country', 'person', 'icon'].includes(col?.type);
+    !['state', 'rating', 'array', 'flag', 'country', 'person', 'badge'].includes(col?.type);
 
   if (isClickableTextCell) {
     return true;
@@ -604,7 +604,7 @@ function cellNotDelegated(row, col) {
     col,
     (isObject(row?.[col?.attributeName]) &&
       !isValueEmpty(row?.[col?.attributeName]) &&
-      col.type === 'icon') ||
+      col.type === 'badge') ||
       (row[col.attributeName] &&
         row[col.attributeName].length >
           (col.options?.displayItemsCount ? col.options?.displayItemsCount : 1) &&
@@ -1274,7 +1274,7 @@ function compare(ascending) {
       case 'person':
         ret = comparePersons(a, b, colCode, ascending);
         break;
-      case 'icon':
+      case 'badge':
         ret = compareIcons(a, b, colCode, ascending);
         break;
       case 'number':
@@ -1703,7 +1703,7 @@ function emptyStateActionClicked(actionName) {
 
 // Icon columns shown in the responsive icons row
 const visibleIconColumns = computed(
-  () => columnsComputed.value?.filter((col) => col.type === 'icon' && col.kind !== 'extra') || []
+  () => columnsComputed.value?.filter((col) => col.type === 'badge' && col.kind !== 'extra') || []
 );
 
 // The responsive icons row is shown only if the item has at least one icon to display
@@ -2055,7 +2055,7 @@ const manyRowsSelected = computed(
 const isDateType = (type) => type === 'date' || type === 'dateTime' || type === 'dateTimeFull';
 
 const isRenderableTextType = (type) =>
-  !['state', 'rating', 'array', 'flag', 'country', 'person', 'icon'].includes(type);
+  !['state', 'rating', 'array', 'flag', 'country', 'person', 'badge'].includes(type);
 
 const handleClick = (col, row) => {
   if (props.defaultActionName && col.kind === 'clickable' && !isDisabled.value) {
@@ -2225,7 +2225,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
         <LxBadge
           v-for="badge in badgeDefinitions"
           :key="badge?.id"
-          :id="badge?.id"
+          :id="`${id}-badge-${badge?.id}`"
           :icon="badge?.icon"
           :iconSet="badge?.iconSet"
           :value="badge?.name || badge?.label || badge?.value"
@@ -2298,7 +2298,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               :key="selectAction.id"
               :action="selectAction"
               :omit="['href', 'variant']"
-              :id="selectAction.id"
+              :id="`${id}-selection-action-${selectAction.id}`"
               :disabled="selectAction.disabled || busy || loading"
               kind="ghost"
               :variant="isResponsiveLayout && hasSingleSelectionAction ? 'icon-only' : undefined"
@@ -2515,7 +2515,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                 { 'lx-selected': selectedRowsRaw[row[idAttribute]] && hasSelecting },
                 getRowCategoryClass(row),
               ]"
-              :id="`row-${row[idAttribute]}`"
+              :id="`${id}-row-${row[idAttribute]}`"
               :style="style"
               :ref="shouldVirtualizeDataGrid ? measureDataGridVirtualElement : null"
               :tabindex="-1"
@@ -2682,7 +2682,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                   :texts="{ ...displayTexts.rating, emptyValue: displayTexts.emptyValue }"
                 />
 
-                <template v-if="col.type === 'icon'">
+                <template v-if="col.type === 'badge'">
                   <template
                     v-if="
                       isObject(row?.[col?.attributeName]) &&
@@ -3182,7 +3182,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
           <template v-else>
             <LxRow
               :label="col.name"
-              v-for="col in columnsComputed?.filter((col) => col.type !== 'icon')"
+              v-for="col in columnsComputed?.filter((col) => col.type !== 'badge')"
               :key="col.id"
               :data-col-id="col.id"
               columnSpan="2"
@@ -3337,7 +3337,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                     "
                     :action="col.options.actionDefinitions[0]"
                     :omit="['href']"
-                    :id="`${id}-${item[idAttribute]}-action-${col.options.actionDefinitions[0]?.id}`"
+                    :id="`${id}-${item[idAttribute]}-action-${col.options.actionDefinitions[0]?.id}-responsive`"
                     variant="icon-only"
                     kind="ghost"
                     :disabled="
@@ -3444,7 +3444,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
             <div v-if="showSelecting && isSelectable(item)" class="lx-icons" @click.stop>
               <LxCheckbox
                 v-if="selectionKind === 'multiple'"
-                :id="`select-${id}-${item[idAttribute]}`"
+                :id="`select-${id}-${item[idAttribute]}-responsive`"
                 v-model="selectedRowsRaw[item[idAttribute]]"
                 :value="item[idAttribute]?.toString()"
                 :disabled="isDisabled"
@@ -3452,7 +3452,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               />
               <LxRadioButton
                 v-else-if="selectionKind === 'single'"
-                :id="`select-${id}-${item[idAttribute]}`"
+                :id="`select-${id}-${item[idAttribute]}-responsive`"
                 v-model="selectedRowsRaw[item[idAttribute]]"
                 :value="item[idAttribute]?.toString()"
                 :disabled="isDisabled"

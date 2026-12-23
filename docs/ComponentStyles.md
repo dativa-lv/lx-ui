@@ -50,11 +50,11 @@ Optional:
 Many components are built from other components. **Import the styles of every component inside the
 one you use**, or those parts will be unstyled.
 
-| Component    | Style files it needs                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `LxForm`     | `lx-forms-grid`, `lx-buttons`, `lx-popovers`, `lx-info-wrappers`, `lx-tabs`; with a wizard also `lx-steps`, `lx-value-pickers`             |
-| `LxDataGrid` | `lx-data-grid`, `lx-buttons`, `lx-toolbars`, `lx-popovers`, `lx-value-pickers`, `lx-badges`, `lx-state-displays`, `lx-info-wrappers`       |
-| `LxModal`    | `lx-modals`, `lx-buttons`                                                                                                                  |                                                    |
+| Component    | Style files it needs                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `LxForm`     | `lx-forms-grid`, `lx-buttons`, `lx-popovers`, `lx-info-wrappers`; with a wizard also `lx-steps`, `lx-value-pickers`                  |
+| `LxDataGrid` | `lx-data-grid`, `lx-buttons`, `lx-toolbars`, `lx-popovers`, `lx-value-pickers`, `lx-badges`, `lx-state-displays`, `lx-info-wrappers` |
+| `LxModal`    | `lx-modals`, `lx-buttons`                                                                                                            |     |
 
 Notes:
 

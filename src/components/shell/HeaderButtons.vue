@@ -916,7 +916,7 @@ const themeDisplayItems = computed(() => {
             id: 'hotkeyList',
             name: displayTexts.value.hotkeysList,
             icon: 'hotkey',
-            hotkey: { name: 'hotkeyList', displayOnly: true }, // LxShell runs it
+            hotkey: { id: 'hotkeyList', displayOnly: true }, // LxShell runs it
             groupId: 'customizeSettings',
           },
         ]
@@ -925,7 +925,7 @@ const themeDisplayItems = computed(() => {
       id: 'customizeSettings',
       name: displayTexts.value.customizeSettings,
       icon: 'open',
-      hotkey: { name: 'accessibilitySettings', displayOnly: true }, // LxShell runs it
+      hotkey: { id: 'accessibilitySettings', displayOnly: true }, // LxShell runs it
       groupId: 'customizeSettings',
     }
   );
@@ -944,6 +944,9 @@ const accessibilityDisplayGroups = computed(() => [
   {
     id: 'animations-touch',
     label: displayTexts.value.accessibilityTools,
+  },
+  {
+    id: 'customizeSettings',
   },
 ]);
 
@@ -1098,7 +1101,7 @@ const loginButtonKind = computed(() => {
         :label="helpLabel || displayTexts.helpTitle"
         :variant="mode === 'cover' || mode === 'cover-digives-lite' ? 'default' : buttonVariant"
         :disabled="headerNavDisable"
-        :hotkey="{ name: 'help', displayOnly: true }"
+        :hotkey="{ id: 'help', displayOnly: true }"
         @click="helpClicked"
       />
     </div>
@@ -1158,9 +1161,10 @@ const loginButtonKind = computed(() => {
       class="lx-theme-menu"
     >
       <LxDropDownMenu
+        id="lx-shell-theme-menu"
         ref="themeMenu"
         :actionDefinitions="themeDisplayItems"
-        :groupDefinitions="accessibilityDisplayGroups"
+        :actionGroupDefinitions="accessibilityDisplayGroups"
         :disabled="headerNavDisable"
         @actionClick="themeDropdownClicked"
       >
@@ -1200,7 +1204,7 @@ const loginButtonKind = computed(() => {
           :ariaLabel="ariaLabel"
           :disabled="headerNavDisable"
           :tabindex="-1"
-          :hotkey="{ name: 'alerts', displayOnly: true }"
+          :hotkey="{ id: 'alerts', displayOnly: true }"
         />
 
         <template v-if="clickSafeAlerts" v-slot:clickSafePanel>
@@ -1217,8 +1221,8 @@ const loginButtonKind = computed(() => {
           <ol v-if="alerts?.length > 0" class="lx-alert-menu-list" role="group" aria-live="polite">
             <li
               v-for="item in alerts"
-              :aria-labelledby="`alert-${item?.id}-name`"
-              :aria-describedby="`alert-${item?.id}-desc`"
+              :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+              :aria-describedby="item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null"
               :key="item?.id"
               @click="alertItemClicked(item)"
               @keyup.enter.prevent="alertItemClicked(item)"
@@ -1228,7 +1232,7 @@ const loginButtonKind = computed(() => {
                 :variant="item?.level"
                 :label="item?.name"
                 :description="item?.description"
-                :id="item?.id"
+                :id="`lx-shell-alert-menu-${item?.id}`"
                 :kind="item?.clickable ? 'clickable' : 'default'"
               />
             </li>
@@ -1250,8 +1254,8 @@ const loginButtonKind = computed(() => {
           <ol v-if="alerts?.length > 0" class="lx-alert-menu-list" role="group" aria-live="polite">
             <li
               v-for="item in alerts"
-              :aria-labelledby="`alert-${item?.id}-name`"
-              :aria-describedby="`alert-${item?.id}-desc`"
+              :aria-labelledby="`lx-shell-alert-menu-${item?.id}-label`"
+              :aria-describedby="item?.description ? `lx-shell-alert-menu-${item?.id}-desc` : null"
               :key="item?.id"
               @click="alertItemClicked(item)"
               @keyup.enter.prevent="alertItemClicked(item)"
@@ -1261,7 +1265,7 @@ const loginButtonKind = computed(() => {
                 :variant="item?.level"
                 :label="item?.name"
                 :description="item?.description"
-                :id="item?.id"
+                :id="`lx-shell-alert-menu-${item?.id}`"
                 :kind="item?.clickable ? 'clickable' : 'default'"
               />
             </li>
@@ -1283,7 +1287,7 @@ const loginButtonKind = computed(() => {
         :badgeType="alertLevelToBadgeType"
         :badge-title="displayTexts.alertsTitle"
         :ariaLabel="ariaLabel"
-        :hotkey="{ name: 'alerts', displayOnly: true }"
+        :hotkey="{ id: 'alerts', displayOnly: true }"
         @click="alertsClicked"
       />
     </div>
@@ -1294,9 +1298,10 @@ const loginButtonKind = computed(() => {
       class="lx-language-menu"
     >
       <LxDropDownMenu
+        id="lx-shell-language-menu"
         ref="languageMenu"
         :actionDefinitions="languagesDisplayItems"
-        :groupDefinitions="accessibilityDisplayGroups"
+        :actionGroupDefinitions="accessibilityDisplayGroups"
         :disabled="headerNavDisable"
         @actionClick="languageChange"
       >
@@ -1458,9 +1463,10 @@ const loginButtonKind = computed(() => {
       >
         <div class="lx-language-menu">
           <LxDropDownMenu
+            id="lx-shell-language-menu"
             ref="languageMenu"
             :actionDefinitions="languagesDisplayItems"
-            :groupDefinitions="accessibilityDisplayGroups"
+            :actionGroupDefinitions="accessibilityDisplayGroups"
             :disabled="headerNavDisable"
             :tabindex="overflowTabindex"
             @actionClick="languageChange"
@@ -1482,9 +1488,10 @@ const loginButtonKind = computed(() => {
       <li v-if="buttonsEligibility.theme && !buttonsVisibility.theme" class="lx-theme-picker">
         <div class="lx-theme-menu">
           <LxDropDownMenu
+            id="lx-shell-theme-menu"
             ref="themeMenu"
             :actionDefinitions="themeDisplayItems"
-            :groupDefinitions="accessibilityDisplayGroups"
+            :actionGroupDefinitions="accessibilityDisplayGroups"
             :disabled="headerNavDisable"
             :tabindex="overflowTabindex"
             @actionClick="themeDropdownClicked"

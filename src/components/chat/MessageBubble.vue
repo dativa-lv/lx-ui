@@ -181,6 +181,10 @@ const showForm = computed(() => Boolean(props.message.schema) && Boolean(builder
 const formModel = ref({});
 const formBuilderRef = ref(null);
 
+function primaryToSecondary(definition) {
+  return definition.kind === 'primary' ? { ...definition, kind: 'secondary' } : definition;
+}
+
 function getFormActionDefinitions(message) {
   if (!message.actionDefinitions || !Array.isArray(message.actionDefinitions)) {
     return [
@@ -194,9 +198,7 @@ function getFormActionDefinitions(message) {
     ];
   }
 
-  return message.actionDefinitions.map((action) =>
-    action.kind === 'primary' ? { ...action, kind: 'secondary' } : action
-  );
+  return message.actionDefinitions.map(primaryToSecondary);
 }
 
 function sanitizeForm(value) {
@@ -295,6 +297,7 @@ defineExpose({ focus });
                 :showHeader="false"
                 :stickyFooter="false"
                 :actionDefinitions="getFormActionDefinitions(message)"
+                :actionGroupDefinitions="message.actionGroupDefinitions?.map(primaryToSecondary)"
                 @actionClick="onFormAction"
               >
                 <component

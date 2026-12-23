@@ -1,13 +1,13 @@
 // LxShell's own hotkeys: header buttons and Alt + 1…9 for nav items. See docs/Hotkeys.md
 import { computed, getCurrentInstance, provide, watch } from 'vue';
 import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
-import { getNavHotkeyName } from '@/utils/hotkeyUtils';
+import { getNavHotkeyId } from '@/utils/hotkeyUtils';
 
 const NAV_HOTKEY_COUNT = 9;
 
 const BUTTON_SELECTORS = {
-  help: '#lx-shell-help-button',
-  alerts: '#lx-shell-alerts-button',
+  help: '#lx-shell-help-button, #lx-shell-nav-help-button',
+  alerts: '#lx-shell-alerts-button, #lx-shell-nav-alerts-button',
   megaMenu: '#lx-shell-mega-menu-button, .lx-mega-menu-nav-item .lx-nav-header-button',
 };
 
@@ -64,20 +64,20 @@ export default function useShellHotkeys(props, shell) {
 
   // Clicks the shell's own button, so every shell mode behaves as on a click
   // `closesMenus` for buttons that open a modal, so no menu is left over it
-  function useButtonHotkey(name, isShown, getFallback = () => null, { closesMenus = false } = {}) {
+  function useButtonHotkey(id, isShown, getFallback = () => null, { closesMenus = false } = {}) {
     watch(
       [isShown, () => Boolean(getFallback())],
       ([shown, hasFallback], _, onCleanup) => {
         if (!shown) return;
-        const selector = BUTTON_SELECTORS[name];
+        const selector = BUTTON_SELECTORS[id];
         const target = hasFallback
           ? undefined
           : () =>
               findVisible(selector) ||
               (findInClosedNav(selector) ? findVisible(NAV_TOGGLE_SELECTOR) : null);
-        onCleanup(hotkeys.register({ name, target }));
+        onCleanup(hotkeys.register({ id, target }));
         onCleanup(
-          hotkeys.on(name, (detail) => {
+          hotkeys.on(id, (detail) => {
             const button = findVisible(selector);
             const inNav = button ? null : findInClosedNav(selector);
             const fallback = getFallback();
@@ -139,7 +139,7 @@ export default function useShellHotkeys(props, shell) {
     const index = navHotkeyItems.value.findIndex(
       (navItem) => navItem === item || (item?.id && navItem?.id === item.id)
     );
-    return index === -1 ? null : { name: getNavHotkeyName(index + 1), displayOnly: true };
+    return index === -1 ? null : { id: getNavHotkeyId(index + 1), displayOnly: true };
   });
 
   function runNavItem(item) {
@@ -158,10 +158,10 @@ export default function useShellHotkeys(props, shell) {
     navHotkeyItems,
     (items, _, onCleanup) => {
       items.forEach((item, index) => {
-        const name = getNavHotkeyName(index + 1);
-        onCleanup(hotkeys.register({ name, keys: ['alt', String(index + 1)], label: item.label }));
+        const id = getNavHotkeyId(index + 1);
+        onCleanup(hotkeys.register({ id, keys: ['alt', String(index + 1)], label: item.label }));
         onCleanup(
-          hotkeys.on(name, (detail) => {
+          hotkeys.on(id, (detail) => {
             if (claim(detail)) runNavItem(item);
           })
         );

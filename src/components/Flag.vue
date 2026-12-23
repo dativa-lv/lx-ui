@@ -118,23 +118,27 @@ useBuilderRegistration('LxFlag', props, { texts: textsDefault });
 </script>
 <template>
   <div
-    v-if="hasFlag"
     :id="id"
     :data-id="id"
-    class="lx-flag"
-    :class="[`lx-flag-${sizeClass}`, { 'lx-flag-image-only': !hasName }]"
+    :class="hasFlag && ['lx-flag', `lx-flag-${sizeClass}`, { 'lx-flag-image-only': !hasName }]"
     data-component="lx-flag"
   >
-    <div
-      class="lx-flag-image lx-first-line-icon"
-      role="img"
-      :aria-label="flagTitle"
-      :aria-hidden="!meaningful"
-      v-tooltip="flagTitle"
-    >
-      <CountryFlag :country="flagCode" size="big" />
-    </div>
-    <div v-if="hasName" class="lx-data lx-flag-text lx-first-line-text">{{ flagName }}</div>
+    <template v-if="hasFlag">
+      <div
+        class="lx-flag-image lx-first-line-icon"
+        role="img"
+        :aria-label="flagTitle"
+        :aria-hidden="!meaningful"
+        v-tooltip="flagTitle"
+      >
+        <CountryFlag :country="flagCode" size="big" />
+      </div>
+      <div v-if="hasName" class="lx-data lx-flag-text lx-first-line-text">{{ flagName }}</div>
+    </template>
+    <LxEmptyValue
+      v-else
+      :id="`${id}-empty-value`"
+      :texts="{ emptyValue: displayTexts.emptyValue }"
+    />
   </div>
-  <LxEmptyValue v-else :id="id" :texts="{ emptyValue: displayTexts.emptyValue }" />
 </template>

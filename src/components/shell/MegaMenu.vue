@@ -150,10 +150,11 @@ const safeShowAllHref = computedAsync(() => computeSafeTo(props.showAllHref), nu
 </script>
 <template>
   <LxDropDownMenu
+    :id="`${id}-menu`"
     ref="menu"
     :disabled="disabled"
     :actionDefinitions="megaMenuActionsDefinitons"
-    :groupDefinitions="groupDefinitions"
+    :actionGroupDefinitions="groupDefinitions"
     :tabindex="tabindex"
     @actionClick="updateSelectedMegaMenuItem"
   >
@@ -167,7 +168,7 @@ const safeShowAllHref = computedAsync(() => computeSafeTo(props.showAllHref), nu
         :tabindex="-1"
         :disabled="disabled"
         :label="displayTexts.megaMenuTitle"
-        :hotkey="{ name: 'megaMenu', displayOnly: true }"
+        :hotkey="{ id: 'megaMenu', displayOnly: true }"
       />
     </div>
 

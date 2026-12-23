@@ -209,6 +209,8 @@ const fastFilterDisplay = computed(() => {
   return fastFilters;
 });
 
+const fastFilterGroups = [{ id: 'savedFilters' }];
+
 defineExpose({ toggleExpander, focus });
 
 useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: false });
@@ -267,6 +269,7 @@ useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: fa
             v-if="(fastFilters && fastFilters.length > 1) || enableFilterEditing"
             :id="`${id}-fast-filters-menu`"
             :actionDefinitions="fastFilterDisplay"
+            :actionGroupDefinitions="fastFilterGroups"
             :disabled="disabled"
             @actionClick="(id) => fastFilterClick(id)"
           >

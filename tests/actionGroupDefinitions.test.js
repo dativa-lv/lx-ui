@@ -38,7 +38,7 @@ async function openMenu(toggler) {
 const menuSections = (panel) =>
   [...panel.querySelectorAll('.lx-dropdown-menu-group')].map((group) => ({
     title: group.querySelector('.lx-label')?.textContent.trim() ?? null,
-    ids: [...group.querySelectorAll('button')].map((b) => b.id),
+    ids: [...group.querySelectorAll('button')].map((b) => b.id.replace(/^.*-action-/, '')),
   }));
 
 beforeEach(() => {
@@ -70,7 +70,9 @@ describe('actionGroupDefinitions', () => {
       .findAll('.lx-dropdown-toggler')
       .find((t) => t.find('#t-action-share').exists());
     const panel = await openMenu(shareToggler);
-    expect([...panel.querySelectorAll('button')].map((b) => b.id)).toEqual(['email']);
+    expect([...panel.querySelectorAll('button')].map((b) => b.id)).toEqual([
+      't-action-share-menu-action-email',
+    ]);
   });
 
   test('LxToolbar applies the group area', async () => {
@@ -162,7 +164,7 @@ describe('actionGroupDefinitions', () => {
       .find((t) => t.find('#f-header-actions-button').exists());
     await openMenu(toggler);
 
-    const title = document.getElementById('f-files-group');
+    const title = document.getElementById('f-header-actions-menu-f-files-group');
     expect(title?.textContent.trim()).toBe('Files');
   });
 
@@ -186,6 +188,6 @@ describe('actionGroupDefinitions', () => {
     const ids = [...document.body.querySelectorAll('.selection-action-buttons button')].map(
       (b) => b.id
     );
-    expect(ids).toEqual(['delete', 'archive']);
+    expect(ids).toEqual(['g-selection-action-delete', 'g-selection-action-archive']);
   });
 });

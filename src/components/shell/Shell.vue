@@ -1633,7 +1633,7 @@ const settingsModalMounted = ref(false);
 const hotkeyListModal = ref();
 const hotkeyListModalMounted = ref(false);
 
-const hotkeyListNames = ref(null);
+const hotkeyListIds = ref(null);
 const hotkeyListOpen = ref(false);
 
 function openHotkeyList() {
@@ -1641,8 +1641,8 @@ function openHotkeyList() {
   if (hotkeyListOpen.value) return;
   hotkeyListOpen.value = true;
   closeMenus();
-  hotkeyListNames.value = hotkeys.available.value
-    .filter(({ name }) => hotkeys.isUsable(name))
+  hotkeyListIds.value = hotkeys.available.value
+    .filter(({ id }) => hotkeys.isUsable(id))
     .map(({ name }) => name);
   hotkeyListModalMounted.value = true;
   nextTick(() => hotkeyListModal.value?.open());
@@ -1881,7 +1881,7 @@ defineExpose({ spotlightStart, spotlightEnd, closeEverything });
     <LxHotkeyList
       v-if="hotkeyListModalMounted"
       id="lx-hotkey-list-modal-content"
-      :names="hotkeyListNames"
+      :ids="hotkeyListIds"
     />
   </LxModal>
 </template>

@@ -12,6 +12,7 @@ import LxIcon from '@/components/Icon.vue';
 import LxInfoWrapper from '@/components/InfoWrapper.vue';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 import { generateUUID } from '@/utils/stringUtils';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -316,6 +317,24 @@ const getPng = () => {
   return canvas.value.toDataURL('image/png');
 };
 
+const colorGroupId = computed(() => `${props.id}-action-color`);
+
+const BUILT_IN_GROUPS = createBuiltInGroups(['brush', 'color', 'clear']);
+
+const toolbarActionGroups = computed(() => [
+  ...BUILT_IN_GROUPS,
+  {
+    builtIn: true,
+    id: colorGroupId.value,
+    nested: true,
+    name: displayTexts.value.color,
+    icon: 'color',
+    groupId: 'color',
+    area: 'left',
+  },
+  ...(props.actionGroupDefinitions || []),
+]);
+
 const toolbarActions = computed(() => {
   const actionsDefault = [];
 
@@ -332,22 +351,13 @@ const toolbarActions = computed(() => {
   }
 
   if (props.showColorPicker) {
-    const colorGroupId = 'colorPicker';
-    actionsDefault.push({
-      id: `${props.id}-action-color`,
-      name: displayTexts.value.color,
-      icon: 'color',
-      groupId: 'color',
-      nestedGroupId: colorGroupId,
-      area: 'left',
-    });
     colorsList.value.forEach((color) => {
       actionsDefault.push({
         id: `${props.id}-color-${color.label}`,
         name: displayTexts.value[color.label],
         icon: 'color-swatch',
         customClass: `lx-color-item ${color.label}`,
-        groupId: colorGroupId,
+        groupId: colorGroupId.value,
         active: selectedColorVariable.value === color.variable,
       });
     });
@@ -498,7 +508,7 @@ useBuilderRegistration('LxDrawPad', props, { texts: textsDefault });
         class="lx-embedded-toolbar"
         :disabled="props.disabled"
         :actionDefinitions="toolbarActions"
-        :actionGroupDefinitions="actionGroupDefinitions"
+        :actionGroupDefinitions="toolbarActionGroups"
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"

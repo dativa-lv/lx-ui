@@ -6,7 +6,7 @@ vi.mock('@vueuse/core', async (original) => ({ ...(await original()), isClient: 
 test('hotkeys register nothing outside the browser', () => {
   const add = vi.spyOn(globalThis, 'addEventListener');
   const hotkeys = useHotkeys();
-  hotkeys.register(['save', { name: 'ssr-custom', keys: ['mod', 'j'] }]);
+  hotkeys.register(['save', { id: 'ssr-custom', keys: ['mod', 'j'] }]);
   hotkeys.on('save', () => {});
   expect(add).not.toHaveBeenCalled();
   expect(useHotkeys().available.value).toEqual([]);

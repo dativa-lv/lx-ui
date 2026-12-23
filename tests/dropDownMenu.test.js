@@ -135,7 +135,7 @@ describe('Action definitions', () => {
     const togglerElement = wrapper.find('.lx-dropdown-toggler');
     const togglerButtonElement = togglerElement.find('.lx-button');
 
-    expect(togglerButtonElement.attributes('id')).toBe(mainButton.id);
+    expect(togglerButtonElement.attributes('id')).toMatch(/-main-button$/);
     expect(togglerButtonElement.attributes('data-lx-tooltip')).toBe(mainButton.title);
     expect(togglerButtonElement.attributes('aria-label')).toContain(mainButton.name);
 
@@ -164,7 +164,7 @@ describe('Action definitions', () => {
     wrapper = mountComponent({ props: { actionDefinitions } });
 
     const panelElement = await openMenu();
-    const help = panelElement.querySelector('#help');
+    const help = panelElement.querySelector('[id$="-action-help"]');
     const keyTip = help.querySelector('.lx-button-content > .lx-button-key-tip');
 
     expect(keyTip.textContent).toBe('F1');
@@ -193,7 +193,7 @@ describe('Action definitions', () => {
 
   test('a display-only action hotkey shows the key tip but is not run', async () => {
     const actionDefinitions = [
-      { id: 'help', name: 'Palīdzība', hotkey: { name: 'help', displayOnly: true } },
+      { id: 'help', name: 'Palīdzība', hotkey: { id: 'help', displayOnly: true } },
     ];
     wrapper = mountComponent({ props: { actionDefinitions } });
 
@@ -202,7 +202,9 @@ describe('Action definitions', () => {
     expect(useHotkeys().isRegistered('help')).toBe(false);
 
     const panelElement = await openMenu();
-    expect(panelElement.querySelector('#help .lx-button-key-tip').textContent).toBe('F1');
+    expect(panelElement.querySelector('[id$="-action-help"] .lx-button-key-tip').textContent).toBe(
+      'F1'
+    );
   });
 
   test('shows the key tip of a toggle and switches it by hotkey', async () => {
@@ -211,7 +213,7 @@ describe('Action definitions', () => {
         id: 'dark',
         name: 'Tumšais režīms',
         kind: 'toggle',
-        hotkey: { name: 'dark', keys: ['alt', 'd'] },
+        hotkey: { id: 'dark', keys: ['alt', 'd'] },
       },
     ];
     wrapper = mount(LxDropDownMenu, {
@@ -232,8 +234,8 @@ describe('Action definitions', () => {
       ['dark', false],
     ]);
     expect(wrapper.emitted('hotkeyToggle')).toEqual([
-      [{ name: 'dark', id: 'dark', label: 'Tumšais režīms', value: true }],
-      [{ name: 'dark', id: 'dark', label: 'Tumšais režīms', value: false }],
+      [{ hotkeyId: 'dark', id: 'dark', label: 'Tumšais režīms', value: true }],
+      [{ hotkeyId: 'dark', id: 'dark', label: 'Tumšais režīms', value: false }],
     ]);
 
     const panelElement = await openMenu();
@@ -261,7 +263,7 @@ describe('Action definitions', () => {
       const wrapperElement = toggle.querySelector('.lx-toggle-wrapper');
       const inputElement = wrapperElement.querySelector('.lx-toggle');
 
-      expect(inputElement.getAttribute('id')).toBe(toggles[i].id);
+      expect(inputElement.getAttribute('id')).toMatch(new RegExp(`-action-${toggles[i].id}$`));
       expect(labelElement.textContent).toBe(toggles[i].name);
       expect(inputElement.getAttribute('aria-label')).toContain(toggles[i].name);
 
@@ -302,7 +304,10 @@ describe('Action definitions', () => {
     const { actionDefinitions } = createActionDefinitions();
 
     wrapper = mountComponent({
-      props: { actionDefinitions: [...actionDefinitions, ...actionsWithGroups] },
+      props: {
+        actionDefinitions: [...actionDefinitions, ...actionsWithGroups],
+        actionGroupDefinitions: groupIds.map((id) => ({ id })),
+      },
     });
 
     const panelElement = await openMenu();
@@ -317,37 +322,62 @@ describe('Action definitions', () => {
       props: {
         actionDefinitions: [
           { id: 'save', name: 'Save', icon: 'save' },
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share' },
           { id: 'shareEmail', name: 'Send by email', icon: 'email', groupId: 'share' },
           { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
         ],
+        actionGroupDefinitions: [{ id: 'share', name: 'Share', icon: 'share', nested: true }],
       },
     });
 
     const panelElement = await openMenu();
     const groupElements = panelElement.querySelectorAll('.lx-dropdown-menu-group');
-    const buttonIds = [...panelElement.querySelectorAll('button')].map((b) => b.id);
+    const buttonIds = [...panelElement.querySelectorAll('button')].map((b) =>
+      b.id.replace(/^.*-action-/, '')
+    );
 
     expect(groupElements.length).toBe(2);
     expect(buttonIds).not.toContain('share');
     expect(buttonIds).toEqual(expect.arrayContaining(['save', 'shareEmail', 'shareLink']));
   });
 
-  test('renders an action with nestedGroupId as a regular item when it has no children', async () => {
+  test('does not turn an action with nestedGroupId into a group trigger', async () => {
     wrapper = mountComponent({
       props: {
         actionDefinitions: [
           { id: 'save', name: 'Save', icon: 'save' },
           { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share' },
+          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
         ],
       },
     });
 
     const panelElement = await openMenu();
-    const buttonIds = [...panelElement.querySelectorAll('button')].map((b) => b.id);
+    const buttonIds = [...panelElement.querySelectorAll('button')].map((b) =>
+      b.id.replace(/^.*-action-/, '')
+    );
 
-    expect(buttonIds).toEqual(expect.arrayContaining(['save', 'share']));
+    expect(buttonIds).toEqual(expect.arrayContaining(['save', 'share', 'shareLink']));
   });
+});
+
+test('groupId without a definition does not make a group', async () => {
+  wrapper = mountComponent({
+    props: {
+      actionDefinitions: [
+        { id: 'one', name: 'One', groupId: 'unknown' },
+        { id: 'two', name: 'Two' },
+        { id: 'three', name: 'Three', groupId: 'known' },
+        { id: 'four', name: 'Four', groupId: 'other' },
+      ],
+      actionGroupDefinitions: [{ id: 'known', name: 'Known' }],
+    },
+  });
+
+  const panelElement = await openMenu();
+  const groups = [...panelElement.querySelectorAll('.lx-dropdown-menu-group')].map((group) =>
+    [...group.querySelectorAll('.lx-button-label')].map((label) => label.textContent.trim())
+  );
+  expect(groups).toEqual([['Three'], ['One', 'Two', 'Four']]);
 });
 
 describe('Group definitions', () => {
@@ -372,7 +402,7 @@ describe('Group definitions', () => {
   ];
 
   test('renders tags in groups', async () => {
-    const groupDefinitions = [
+    const actionGroupDefinitions = [
       {
         id: groupIds[0],
         kind: 'tags',
@@ -383,12 +413,12 @@ describe('Group definitions', () => {
       },
     ];
 
-    wrapper = mountComponent({ props: { actionDefinitions, groupDefinitions } });
+    wrapper = mountComponent({ props: { actionDefinitions, actionGroupDefinitions } });
 
     const panelElement = await openMenu();
     const groups = panelElement.querySelectorAll('.lx-dropdown-menu-tag-wrapper');
 
-    expect(groups.length).toBe(groupDefinitions.length);
+    expect(groups.length).toBe(actionGroupDefinitions.length);
 
     const action1 = groups[0].querySelector(`[id*="${actionDefinitions[0].id}"]`);
     const action2 = groups[0].querySelector(`[id*="${actionDefinitions[1].id}"]`);
@@ -411,7 +441,7 @@ describe('Group definitions', () => {
   });
 
   test('renders groups with labels', async () => {
-    const groupDefinitions = [
+    const actionGroupDefinitions = [
       {
         id: groupIds[0],
         label: 'Label 1',
@@ -422,17 +452,17 @@ describe('Group definitions', () => {
       },
     ];
 
-    wrapper = mountComponent({ props: { actionDefinitions, groupDefinitions } });
+    wrapper = mountComponent({ props: { actionDefinitions, actionGroupDefinitions } });
 
     const panelElement = await openMenu();
     const groups = panelElement.querySelectorAll('.lx-dropdown-menu-group');
 
-    expect(groups.length).toBe(groupDefinitions.length);
-    expect(groups[0].querySelector(`[id*="${groupDefinitions[0].id}"]`).textContent).toBe(
-      groupDefinitions[0].label
+    expect(groups.length).toBe(actionGroupDefinitions.length);
+    expect(groups[0].querySelector(`[id*="${actionGroupDefinitions[0].id}"]`).textContent).toBe(
+      actionGroupDefinitions[0].label
     );
-    expect(groups[1].querySelector(`[id*="${groupDefinitions[1].id}"]`).textContent).toBe(
-      groupDefinitions[1].label
+    expect(groups[1].querySelector(`[id*="${actionGroupDefinitions[1].id}"]`).textContent).toBe(
+      actionGroupDefinitions[1].label
     );
 
     const action1 = groups[0].querySelector(`[id*="${actionDefinitions[0].id}"]`);
@@ -507,7 +537,7 @@ describe('requiresConfirmation', () => {
     wrapper.vm.openMenu();
     await nextTick();
 
-    document.querySelector('#delete').click();
+    document.querySelector('[id$="-action-delete"]').click();
     await nextTick();
     await nextTick();
 
@@ -534,7 +564,7 @@ describe('requiresConfirmation', () => {
     wrapper.vm.openMenu();
     await nextTick();
 
-    document.querySelector('#delete').click();
+    document.querySelector('[id$="-action-delete"]').click();
     await nextTick();
     await nextTick();
     document.querySelector('#menu-confirm-dialog-action-secondary').click();

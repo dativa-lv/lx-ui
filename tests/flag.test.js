@@ -66,3 +66,14 @@ test('LxFlag renders empty value for an empty string', () => {
   wrapper = mount(LxFlag, { props: { value: '' } });
   expect(wrapper.find('.lx-flag').exists()).toBe(false);
 });
+
+test('LxFlag keeps its root with and without a value', async () => {
+  wrapper = mount(LxFlag, { props: { id: 'flag', value: 'lv' } });
+  const root = wrapper.element;
+  await wrapper.setProps({ value: null });
+  expect(wrapper.element).toBe(root);
+  expect(wrapper.attributes()).toMatchObject({ id: 'flag', 'data-component': 'lx-flag' });
+  expect(wrapper.find('[data-component="lx-empty-value"]').attributes('data-id')).toBe(
+    'flag-empty-value'
+  );
+});

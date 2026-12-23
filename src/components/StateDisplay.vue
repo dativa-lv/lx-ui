@@ -7,6 +7,11 @@ import { generateUUID } from '@/utils/stringUtils';
 import { useBuilderRegistration } from '@/utils/builderUtils';
 import { isOutlinedDisplayType } from '@/utils/displayTypeUtils';
 
+// displayTypes:
+// draft, new, editing, edited, disabling, disabled, inactive, finishing, finished, deleting, deleted, ongoing, incomplete, waiting, signed, error, default
+// red, green, blue, black, purple, orange, yellow, teal,
+// red-full, green-full, blue-full, black-full, purple-full, orange-full, yellow-full, teal-full;
+// displayShapes: circle, diamond, icon, custom;
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
   value: { type: [Object, String, Number], default: null },
@@ -115,37 +120,35 @@ const stateIcon = computed(() => {
 useBuilderRegistration('LxStateDisplay', props, { texts: textsDefault });
 </script>
 <template>
-  <!--
-    displayTypes: 
-        draft, new, editing, edited, disabling, disabled, inactive, finishing, finished, deleting, deleted, ongoing, incomplete, waiting, signed, error, default
-        red, green, blue, black, purple, orange, yellow, teal,
-        red-full, green-full, blue-full, black-full, purple-full, orange-full, yellow-full, teal-full;
-    displayShapes: circle, diamond, icon, custom;
-  -->
-
   <div
-    v-if="definition"
     :data-id="id"
-    class="lx-state"
-    :class="[
-      `lx-state-${definition?.displayType} ${
-        definition?.displayShape ? `lx-state-shape-${definition?.displayShape}` : ''
-      }`,
-      { 'lx-tooltip-state': definition?.title, 'lx-state-icon-only': isIconOnly },
-    ]"
+    :class="
+      definition && [
+        'lx-state',
+        `lx-state-${definition.displayType}`,
+        definition.displayShape && `lx-state-shape-${definition.displayShape}`,
+        { 'lx-tooltip-state': definition.title, 'lx-state-icon-only': isIconOnly },
+      ]
+    "
     v-tooltip="definition?.title"
     data-component="lx-state-display"
     :id="id"
   >
-    <LxIcon
-      class="lx-state-icon lx-first-line-icon"
-      :value="stateIcon"
-      :title="definition?.title"
-      :iconSet="definition?.iconSet"
+    <template v-if="definition">
+      <LxIcon
+        class="lx-state-icon lx-first-line-icon"
+        :value="stateIcon"
+        :title="definition.title"
+        :iconSet="definition.iconSet"
+      />
+      <div v-if="!isIconOnly" class="lx-state-text lx-first-line-text">
+        {{ definition.displayName }}
+      </div>
+    </template>
+    <LxEmptyValue
+      v-else
+      :id="`${id}-empty-value`"
+      :texts="{ emptyValue: displayTexts.emptyValue }"
     />
-    <div v-if="!isIconOnly" class="lx-state-text lx-first-line-text">
-      {{ definition?.displayName }}
-    </div>
   </div>
-  <LxEmptyValue v-else :id="id" :texts="{ emptyValue: displayTexts.emptyValue }" />
 </template>

@@ -54,7 +54,7 @@ const props = defineProps({
   customClass: { type: String, default: '' },
   openInNewTab: { type: Boolean, default: false },
   texts: { type: Object, default: () => ({}) },
-  hotkey: { type: [String, Object], default: null }, // hotkey name or { name, keys, displayOnly }
+  hotkey: { type: [String, Object], default: null }, // hotkey id or { id, keys, displayOnly }
 });
 
 const textsDefault = {
@@ -210,15 +210,15 @@ function getElement() {
 const ownHotkey = computed(() =>
   props.kind === 'menuitem' || isHotkeyDisplayOnly(props.hotkey) ? null : props.hotkey
 );
-const ownHotkeyName = computed(() =>
-  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name
+const ownHotkeyId = computed(() =>
+  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.id
 );
 
 watch(
   [ownHotkey, () => props.label],
   ([hotkey, label], _, onCleanup) => {
-    if (!ownHotkeyName.value) return;
-    const definition = typeof hotkey === 'string' ? { name: hotkey } : hotkey;
+    if (!ownHotkeyId.value) return;
+    const definition = typeof hotkey === 'string' ? { id: hotkey } : hotkey;
     onCleanup(hotkeys.register({ label, ...definition, target: getElement }));
   },
   { immediate: true }
@@ -226,11 +226,11 @@ watch(
 
 // Separate from the label, so a label change does not move the listener behind later ones
 watch(
-  ownHotkeyName,
-  (name, _, onCleanup) => {
-    if (!name) return;
+  ownHotkeyId,
+  (hotkeyId, _, onCleanup) => {
+    if (!hotkeyId) return;
     onCleanup(
-      hotkeys.on(name, (detail) => {
+      hotkeys.on(hotkeyId, (detail) => {
         const el = getElement();
         if (detail.handled || isDisabled.value || !isHotkeyTarget(el)) return;
         // eslint-disable-next-line no-param-reassign

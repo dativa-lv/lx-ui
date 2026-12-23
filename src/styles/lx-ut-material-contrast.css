@@ -90,15 +90,6 @@
   --color-yellow-subtle: var(--contrast-background);
   --color-grey-subtle: var(--contrast-background);
 
-  --color-green-light: var(--contrast-background);
-  --color-red-light: var(--contrast-background);
-  --color-orange-light: var(--contrast-background);
-  --color-purple-light: var(--contrast-background);
-  --color-blue-light: var(--contrast-background);
-  --color-teal-light: var(--contrast-background);
-  --color-yellow-light: var(--contrast-background);
-  --color-grey-light: var(--contrast-background);
-
   --color-good: var(--contrast-foreground);
   --color-bad: var(--contrast-foreground);
   --color-warning: var(--contrast-foreground);

@@ -107,10 +107,10 @@ const viewBoxType = computed(() => {
 
 const gradientComputed = computed(() => {
   if (props.variant === 'gradient-brand') {
-    return 'fill: url(#gradient)';
+    return `fill: url("#${props.id}-gradient")`;
   }
   if (props.variant === 'gradient-brand-vertical') {
-    return 'fill: url(#gradient-vertical)';
+    return `fill: url("#${props.id}-gradient-vertical")`;
   }
   return null;
 });
@@ -133,11 +133,11 @@ useBuilderRegistration('LxIcon', props, { texts: defaultTexts });
   >
     <desc>{{ props.desc ? props.desc : `${displayTexts.iconLabel} "${icon}"` }}</desc>
     <defs v-if="variant !== 'default'">
-      <linearGradient id="gradient">
+      <linearGradient :id="`${id}-gradient`">
         <stop offset="0%" stop-color="var(--color-brand)" />
         <stop offset="50%" stop-color="var(--color-brand-secondary)" />
       </linearGradient>
-      <linearGradient id="gradient-vertical" x1="0" x2="0" y1="0" y2="1">
+      <linearGradient :id="`${id}-gradient-vertical`" x1="0" x2="0" y1="0" y2="1">
         <stop offset="0%" stop-color="var(--color-brand)" />
         <stop offset="100%" stop-color="var(--color-brand-secondary)" />
       </linearGradient>

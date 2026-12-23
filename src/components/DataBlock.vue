@@ -264,7 +264,7 @@ const dataState = computed(() =>
         <LxActionButton
           v-if="actionDefinitionsResolved.length === 1"
           :action="actionDefinitionsResolved[0]"
-          :id="actionDefinitionsResolved[0].id"
+          :id="`${id}-action-${actionDefinitionsResolved[0].id}`"
           kind="ghost"
           :disabled="isDisabled || actionDefinitionsResolved[0].disabled"
           variant="icon-only"

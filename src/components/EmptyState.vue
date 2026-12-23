@@ -51,7 +51,7 @@ function handleActionClick(actionName) {
           :key="action?.id"
           :action="action"
           :omit="['variant']"
-          :id="action?.id"
+          :id="`${id}-action-${action?.id}`"
           kind="tertiary"
           @click="handleActionClick(action?.id)"
         />

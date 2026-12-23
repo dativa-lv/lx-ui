@@ -68,7 +68,9 @@ describe('Action definitions', () => {
   test('no actions - only default delete action', () => {
     wrapper = mountComponent({ props });
 
-    expect(wrapper.find(`.additional-buttons #${defaultDeleteAction.id}`).exists()).toBe(true);
+    expect(
+      wrapper.find(`.additional-buttons [id$="-action-${defaultDeleteAction.id}"]`).exists()
+    ).toBe(true);
   });
 
   test('renders one action: in dropdown after default delete action', async () => {

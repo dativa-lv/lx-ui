@@ -16,32 +16,34 @@ afterEach(() => {
 });
 
 describe('LxExpander nested actions', () => {
-  test('renders the only child of a nested trigger as a button', () => {
+  test('renders the only child of a nested group as a button', () => {
     wrapper = mount(LxExpander, {
       props: {
         label: 'Expander',
-        actionDefinitions: [
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share', disabled: true },
-          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+        actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [
+          { id: 'share', name: 'Share', icon: 'share', nested: true, disabled: true },
         ],
       },
     });
 
-    expect(wrapper.find('#share').exists()).toBe(false);
-    const button = wrapper.find('#shareLink');
+    expect(wrapper.find('[id$="-action-share"]').exists()).toBe(false);
+    const button = wrapper.find('[id$="-action-shareLink"]');
     expect(button.exists()).toBe(true);
     expect(button.attributes('disabled')).toBeDefined();
     expect(wrapper.find('.lx-dropdown-toggler').exists()).toBe(false);
   });
 
-  test('keeps a nested trigger without children as a regular action', () => {
+  test('does not show a nested group without actions', () => {
     wrapper = mount(LxExpander, {
       props: {
         label: 'Expander',
-        actionDefinitions: [{ id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share' }],
+        actionDefinitions: [{ id: 'save', name: 'Save', icon: 'save' }],
+        actionGroupDefinitions: [{ id: 'share', name: 'Share', icon: 'share', nested: true }],
       },
     });
 
-    expect(wrapper.find('#share').exists()).toBe(true);
+    expect(wrapper.find('[id$="-action-share"]').exists()).toBe(false);
+    expect(wrapper.find('[id$="-action-save"]').exists()).toBe(true);
   });
 });

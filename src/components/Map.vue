@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef, watch, nextTick, onMounted, onUnmounted, provide } from 'vue';
 import { useStorage } from '@vueuse/core';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 import { generateUUID } from '@/utils/stringUtils';
 import { getDisplayTexts, remToPx } from '@/utils/generalUtils';
@@ -59,7 +60,7 @@ const props = defineProps({
   zoom: { type: Number, default: 2 },
   center: { type: Object, default: () => ({ lat: 0, lng: 0 }) },
   objectDefinitions: { type: Array, default: () => [] },
-  showSearch: { type: Boolean, default: false },
+  hasSearch: { type: Boolean, default: false },
   showToolbar: { type: Boolean, default: false },
   ignoreThemeChange: { type: Boolean, default: false },
   hasUserLocation: { type: Boolean, default: false },
@@ -332,6 +333,13 @@ watch(
   }
 );
 
+const BUILT_IN_GROUPS = createBuiltInGroups(['misc', 'zoom', 'fullscreen']);
+
+const toolbarActionGroups = computed(() => [
+  ...BUILT_IN_GROUPS,
+  ...(props.actionGroupDefinitions || []),
+]);
+
 const toolbarActions = computed(() => {
   const actionsDefault = [
     {
@@ -517,9 +525,9 @@ const additionalOptionsGroups = computed(() => [
         :id="`${id}-toolbar`"
         class="lx-embedded-toolbar"
         :actionDefinitions="toolbarActions"
-        :actionGroupDefinitions="actionGroupDefinitions"
+        :actionGroupDefinitions="toolbarActionGroups"
         defaultArea="right"
-        :hasSearch="showSearch"
+        :hasSearch="hasSearch"
         searchSide="server"
         :texts="displayTexts"
         :sticky="stickyToolbar"
@@ -532,7 +540,7 @@ const additionalOptionsGroups = computed(() => [
           <LxDropDownMenu
             :id="`${id}-actions-menu`"
             :actionDefinitions="additionalOptions"
-            :groupDefinitions="additionalOptionsGroups"
+            :actionGroupDefinitions="additionalOptionsGroups"
             @actionClick="handleOptionClick"
           >
             <LxButton

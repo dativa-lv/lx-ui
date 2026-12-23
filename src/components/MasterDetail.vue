@@ -111,7 +111,7 @@ watch([navSize.height, detailSize.height], ([navHeight, detailHeight]) => {
           <li v-for="item in items" :key="item?.[idAttribute]">
             <LxListItem
               :ref="(el) => setItemRef(el, item?.[idAttribute])"
-              :id="item?.[idAttribute]"
+              :id="`${id}-item-${item?.[idAttribute]}`"
               :label="item?.[nameAttribute]"
               :description="item?.[descriptionAttribute]"
               :category="item[categoryAttribute]"

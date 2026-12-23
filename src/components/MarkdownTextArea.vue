@@ -25,6 +25,7 @@ import { getDisplayTexts, clampText, isNil } from '@/utils/generalUtils';
 import { formatUrl } from '@/utils/format/string';
 import { loadLibrary } from '@/utils/libLoader';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -837,6 +838,48 @@ function onError(id, error) {
   emitNotification(error);
 }
 
+const HEADINGS_GROUP_ID = 'heading';
+const colorGroupId = computed(() => `${props.id}-action-color`);
+
+const BUILT_IN_GROUPS = createBuiltInGroups([
+  'undoRedo',
+  'format1',
+  'format2',
+  'insertion',
+  'placeholder',
+]);
+
+const toolbarActionGroups = computed(() => {
+  if (!editor.value) return props.actionGroupDefinitions;
+
+  return [
+    ...BUILT_IN_GROUPS,
+    {
+      builtIn: true,
+      id: colorGroupId.value,
+      nested: true,
+      name: displayTexts.value.color,
+      icon: 'color',
+      groupId: 'format1',
+      area: 'left',
+      disabled: isSelectionEmpty.value,
+      active: editor.value.isActive('textStyle'),
+    },
+    {
+      builtIn: true,
+      id: HEADINGS_GROUP_ID,
+      nested: true,
+      name: displayTexts.value.heading,
+      icon: 'text-heading',
+      groupId: 'format2',
+      area: 'left',
+      disabled: isSelectionEmpty.value,
+      active: isHeadingSelected.value,
+    },
+    ...(props.actionGroupDefinitions || []),
+  ];
+});
+
 const toolbarActions = computed(() => {
   const actionsDefault = [];
 
@@ -869,53 +912,27 @@ const toolbarActions = computed(() => {
   );
 
   if (props.showColorPicker) {
-    const colorGroupId = 'colorPicker';
-
-    actionsDefault.push({
-      id: `${props.id}-action-color`,
-      name: displayTexts.value.color,
-      icon: 'color',
-      groupId: 'format1',
-      nestedGroupId: colorGroupId,
-      area: 'left',
-      disabled: isSelectionEmpty.value,
-      active: editor.value.isActive('textStyle'),
-    });
-
     colorPickerColors.forEach((color) => {
       actionsDefault.push({
         id: `${props.id}-color-${color.name}`,
         name: displayTexts.value[color.name],
         icon: 'color-swatch',
         customClass: `lx-color-item ${color.name}`,
-        groupId: colorGroupId,
+        groupId: colorGroupId.value,
         active: editor.value.isActive('textStyle', { color: color.var }),
       });
     });
   }
 
   if (props.showHeadingPicker) {
-    const headingsGroupId = 'headings';
-
-    const mainButton = {
-      id: 'heading',
-      name: displayTexts.value.heading,
-      icon: 'text-heading',
-      groupId: 'format2',
-      nestedGroupId: headingsGroupId,
-      area: 'left',
-      disabled: isSelectionEmpty.value,
-      active: isHeadingSelected.value,
-    };
-
     const headings = headingDefinitions.value.map((heading) => ({
       id: heading.id,
       name: heading.name,
-      groupId: headingsGroupId,
+      groupId: HEADINGS_GROUP_ID,
       active: heading.active,
     }));
 
-    actionsDefault.push(mainButton, ...headings);
+    actionsDefault.push(...headings);
   }
 
   listActionsButtons.value.forEach((button) => {
@@ -1088,7 +1105,7 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
           ref="toolbarRef"
           :disabled="isDisabled"
           :actionDefinitions="toolbarActions"
-          :actionGroupDefinitions="actionGroupDefinitions"
+          :actionGroupDefinitions="toolbarActionGroups"
           defaultArea="left"
           :sticky="stickyToolbar"
           :wrapperRef="markdownWrapper"
@@ -1272,10 +1289,10 @@ defineExpose({ removeImageLoader, removeAllImageLoaders, repleaceImageLoader, ge
       </div>
     </div>
 
-    <article id="test-id-loader" v-if="loading" class="lx-article">
+    <article :id="`${props.id}-loader`" v-if="loading" class="lx-article">
       <LxLoader :loading="loading" />
     </article>
 
-    <LxRichTextDisplay v-if="readOnly" :id="props.id" :value="model" />
+    <LxRichTextDisplay v-if="readOnly" :id="`${props.id}-display`" :value="model" />
   </div>
 </template>

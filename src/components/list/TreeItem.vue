@@ -57,6 +57,10 @@ const emits = defineEmits([
   'update:selectedChildren',
 ]);
 
+function getItemId(item) {
+  return `${props.id}-item-${item[props.idAttribute]}`;
+}
+
 function handleActionClick(actionName, rowCode) {
   emits('actionClick', actionName, rowCode);
 }
@@ -192,7 +196,7 @@ watch(
     >
       <LxButton
         v-if="isExpandable(item)"
-        :id="`${item[idAttribute]}-expand-toggle`"
+        :id="`${getItemId(item)}-expand-toggle`"
         kind="ghost"
         :icon="isExpanded(item?.[idAttribute]) ? 'chevron-up' : 'chevron-down'"
         variant="icon-only"
@@ -202,7 +206,7 @@ watch(
       />
       <div class="lx-list-item-container lx-region-component" data-container="list-item">
         <LxListItem
-          :id="item[idAttribute]"
+          :id="getItemId(item)"
           :label="item[nameAttribute]"
           :description="item[descriptionAttribute]"
           :href="item[hrefAttribute]"
@@ -219,7 +223,7 @@ watch(
           :value="item"
           :selected="isItemSelected(item[idAttribute])"
           :searchString="query"
-          @action-click="handleActionClick"
+          @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
           @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
         >
           <template #customItem="item" v-if="$slots.customItem">
@@ -262,7 +266,7 @@ watch(
         {{ texts?.loadingError }}
       </div>
       <LxButton
-        :id="`${item[idAttribute]}-reload`"
+        :id="`${getItemId(item)}-reload`"
         kind="ghost"
         icon="refresh"
         variant="icon-only"
@@ -273,6 +277,7 @@ watch(
     </div>
     <LxTreeItem
       v-if="hasChildren(item)"
+      :id="id"
       :items="item[childrenAttribute]"
       :idAttribute="idAttribute"
       :nameAttribute="nameAttribute"

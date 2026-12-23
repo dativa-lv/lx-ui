@@ -11,6 +11,7 @@ import { generateUUID } from '@/utils/stringUtils';
 import { clampText, getDisplayTexts, isDefined } from '@/utils/generalUtils';
 import useLx from '@/hooks/useLx';
 import { useBuilderRegistration } from '@/utils/builderUtils';
+import { createBuiltInGroups } from '@/utils/actionDefinitionsUtils';
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -290,6 +291,25 @@ const labelledBy = computed(() => props.labelId || rowId.value);
 
 const cameraUnavailable = computed(() => error.value);
 
+const CAMERAS_GROUP_ID = 'changeCamera';
+
+const BUILT_IN_GROUPS = createBuiltInGroups(['flashlight', 'switchCamera', 'cameras']);
+
+const toolbarActionGroups = computed(() => [
+  ...BUILT_IN_GROUPS,
+  {
+    builtIn: true,
+    id: CAMERAS_GROUP_ID,
+    nested: true,
+    name: displayTexts.value.changeCamera,
+    icon: 'menu',
+    groupId: 'cameras',
+    area: 'right',
+    disabled: cameraUnavailable.value,
+  },
+  ...(props.actionGroupDefinitions || []),
+]);
+
 const toolbarActions = computed(() => {
   const actionsDefault = [];
 
@@ -316,27 +336,15 @@ const toolbarActions = computed(() => {
         disabled: cameraUnavailable.value,
       });
     } else if (props.cameraSwitcherMode === 'list') {
-      const camerasGroupId = 'camerasList';
-
-      const mainButton = {
-        id: 'changeCamera',
-        name: displayTexts.value.changeCamera,
-        icon: 'menu',
-        groupId: 'changeCamera',
-        nestedGroupId: camerasGroupId,
-        area: 'right',
-        disabled: cameraUnavailable.value,
-      };
-
       const cameras = camerasList.value.map((camera) => ({
         id: `camera-${camera.deviceId}`,
         name: camera.label || camera.deviceId,
-        groupId: camerasGroupId,
+        groupId: CAMERAS_GROUP_ID,
         active: selectedCamera.value?.deviceId === camera.deviceId,
         disabled: cameraUnavailable.value,
       }));
 
-      actionsDefault.push(mainButton, ...cameras);
+      actionsDefault.push(...cameras);
     }
   }
 
@@ -468,7 +476,7 @@ const wrapperRef = ref();
         :id="`${id}-toolbar`"
         :disabled="loading"
         :actionDefinitions="toolbarActions"
-        :actionGroupDefinitions="actionGroupDefinitions"
+        :actionGroupDefinitions="toolbarActionGroups"
         :sticky="stickyToolbar"
         :wrapperRef="wrapperRef"
         @actionClick="toolbarActionClick"

@@ -8,7 +8,7 @@ Keyboard shortcuts with one shared vocabulary, so apps do not invent their own.
 two combinations; either one runs it. Key tips and tooltips show the first one (`F1`), the
 hotkey list shows both as separate key tips.
 
-| Name                    | Keys                  |
+| Id                      | Keys                  |
 | ----------------------- | --------------------- |
 | `save`                  | `mod` `S`             |
 | `help`                  | `F1`, `alt` `H`       |
@@ -35,7 +35,7 @@ selected; elsewhere a registered one runs instead.
 
 ### Standard hotkey
 
-Pass its name – no registration or keys needed.
+Pass its id – no registration or keys needed.
 
 ```vue
 <!-- Button: the hotkey clicks it, so @click runs -->
@@ -62,37 +62,37 @@ disabled, busy, hidden, behind a modal, or hotkeys are switched off.
 
 ### Custom combination
 
-Give it a unique `name` and the `keys`. A button or action registers it by itself, the same as a
+Give it a unique `id` and the `keys`. A button or action registers it by itself, the same as a
 standard hotkey.
 
 ```vue
 <LxButton
   label="Archive"
   icon="archive"
-  :hotkey="{ name: 'archive', keys: ['alt', 'a'] }"
+  :hotkey="{ id: 'archive', keys: ['alt', 'a'] }"
   @click="archive"
 />
 ```
 
 ```js
 // Action definition
-{ id: 'archive', name: 'Archive', icon: 'archive', hotkey: { name: 'archive', keys: ['alt', 'a'] } }
+{ id: 'archive', name: 'Archive', icon: 'archive', hotkey: { id: 'archive', keys: ['alt', 'a'] } }
 ```
 
 Only without a button or action do you register it yourself; `label` names it in the hotkey list.
 
 ```js
-hotkeys.register({ name: 'archive', keys: ['alt', 'a'], label: 'Archive' });
+hotkeys.register({ id: 'archive', keys: ['alt', 'a'], label: 'Archive' });
 hotkeys.on('archive', () => archive());
 ```
 
-While `archive` is registered, other places can refer to it by name alone (`hotkey="archive"`).
+While `archive` is registered, other places can refer to it by id alone (`hotkey="archive"`).
 
 Two combinations are a list of key lists. The first one is shown in key tips and tooltips, the
 hotkey list shows both. Combinations past the second are ignored with a warning:
 
 ```js
-{ name: 'archive', keys: [['alt', 'a'], ['mod', 'shift', 'a']] }
+{ id: 'archive', keys: [['alt', 'a'], ['mod', 'shift', 'a']] }
 ```
 
 Keys:
@@ -121,19 +121,19 @@ import { useLxHotkeys } from '@dativa-lv/lx-ui';
 const hotkeys = useLxHotkeys();
 
 hotkeys.register('save');
-hotkeys.register({ name: 'archive', keys: ['alt', 'a'] }); // custom, valid only while registered
+hotkeys.register({ id: 'archive', keys: ['alt', 'a'] }); // custom, valid only while registered
 hotkeys.register(['help', 'edit']);
 
 hotkeys.on('save', () => saveForm());
 ```
 
 A pressed hotkey prevents the browser's own action (Ctrl+S, F1, F3…) and calls the `on` handlers of
-its name, in the order they were added, with `detail`:
+its id, in the order they were added, with `detail`:
 
 ```js
 hotkeys.on('save', (detail) => {
   // keys: the combination pressed. handled: a handler before this one already acted on it
-  const { name, keys, originalEvent, handled } = detail;
+  const { id, keys, originalEvent, handled } = detail;
 });
 ```
 
@@ -141,24 +141,24 @@ Nothing is dispatched on `window`; components that act on a hotkey tell the app 
 events (`actionClick`, [`hotkeyToggle`](#hotkeytoggle)…).
 
 Registrations and `on` handlers made during a component's setup are released when it unmounts.
-Outside a component, call the function `register` / `on` returns, or `unregister(name)`.
+Outside a component, call the function `register` / `on` returns, or `unregister(id)`.
 
-| Member               | Description                                                                |
-| -------------------- | -------------------------------------------------------------------------- |
-| `register(value)`    | Name, `{ name, keys?, label? }`, or a list. Returns a release function     |
-| `isUsable(name)`     | Whether an owner of `name` can act now (visible, not `inert`)              |
-| `unregister(name)`   | Releases this caller's registrations of `name`                             |
-| `on(name, handler)`  | Calls `handler(detail)` when `name` is pressed. Returns a release function |
-| `isRegistered(name)` | Whether anyone has `name` registered                                       |
-| `available`          | Computed list of `{ name, keys, combos, custom, label, keyLabel }` now     |
-| `enabled`            | Writable computed; `false` switches all hotkeys off globally               |
+| Member             | Description                                                              |
+| ------------------ | ------------------------------------------------------------------------ |
+| `register(value)`  | Id, `{ id, keys?, label? }`, or a list. Returns a release function       |
+| `isUsable(id)`     | Whether an owner of `id` can act now (visible, not `inert`)              |
+| `unregister(id)`   | Releases this caller's registrations of `id`                             |
+| `on(id, handler)`  | Calls `handler(detail)` when `id` is pressed. Returns a release function |
+| `isRegistered(id)` | Whether anyone has `id` registered                                       |
+| `available`        | Computed list of `{ id, keys, combos, custom, label, keyLabel }` now     |
+| `enabled`          | Writable computed; `false` switches all hotkeys off globally             |
 
 Rules:
 
-- Names are unique. A standard name cannot be given other keys, and a custom name cannot be
+- Ids are unique. A standard id cannot be given other keys, and a custom id cannot be
   registered again with different keys – both log a warning and keep the first keys.
-- The same name may be registered by several owners; it stays until the last one releases it.
-- Two names on the same keys log a warning; both are triggered.
+- The same id may be registered by several owners; it stays until the last one releases it.
+- Two ids on the same keys log a warning; both are triggered.
 - In text fields only F-keys and combinations with Ctrl, ⌘ or (not on Apple) Alt work, so typing is
   not hijacked.
 - Key repeats and events a component already handled (`preventDefault`) are ignored.
@@ -177,17 +177,18 @@ useful when the toggle is in a closed menu.
 ```
 
 ```js
-// id: the action id of a toggle action – the same in the toolbar and in its overflow menu – or
-// the id of a standalone LxToggle. label: action name, or LxToggle label (or tooltip). value: new state
-function onHotkeyToggle({ name, id, label, value }) {
+// hotkeyId: the hotkey id. id: the action id of a toggle action – the same in the toolbar and in its
+// overflow menu – or the id of a standalone LxToggle. label: action name, or LxToggle label (or
+// tooltip). value: new state
+function onHotkeyToggle({ hotkeyId, id, label, value }) {
   notify.pushInfo(`${value ? 'Ieslēgts' : 'Izslēgts'}: ${label}`);
 }
 ```
 
 ## Components
 
-`hotkey` takes a hotkey name, or `{ name, keys }` for a custom one. `displayOnly: true` in it
-(`{ name: 'save', displayOnly: true }`) shows the key tip without registering or running the hotkey,
+`hotkey` takes a hotkey id, or `{ id, keys }` for a custom one. `displayOnly: true` in it
+(`{ id: 'save', displayOnly: true }`) shows the key tip without registering or running the hotkey,
 for a hotkey that is handled elsewhere (the shell's "View keyboard shortcuts" item shows
 `hotkeyList` this way).
 
@@ -250,7 +251,7 @@ page button with the same hotkey (see above). Nothing runs while `headerNavDisab
 `LxHotkeyList` lists `available` in a two-column `LxList`, with its search (`hasSearch`) that matches
 the label or the keys ("⌘S", "ctrl s"). Each hotkey is shown by `label`: `LxButton` and
 `LxDropDownMenu` pass their own label, the shell passes the nav item's label, standard hotkeys fall
-back to the `hotkeySave`, `hotkeyHelp`… texts, anything else to its name. All hotkeys, the shell's
+back to the `hotkeySave`, `hotkeyHelp`… texts, anything else to its id. All hotkeys, the shell's
 nav item hotkeys (`alt` `1`…`9`) included, are listed together, without groups. Its texts (`empty`,
 `disabled`, `searchPlaceholder`, `search`, `clear`, `overflowMenu`, `notFound`, `hotkey…`) are set
 globally with

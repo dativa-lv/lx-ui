@@ -6,6 +6,7 @@ import LxDateTimePicker from '@/components/datePicker/DateTimePicker.vue';
 import LxDayMonthPicker from '@/components/datePicker/DayMonthPicker.vue';
 import { ARIA_LIVE_ANNOUNCEMENT_CONSTANTS, DATE_VALIDATION_RESULT } from '@/constants';
 import { isSingleChoiceKind } from '@/components/datePicker/helpers';
+import { getMonthYearString } from '@/utils/date/intl';
 
 let wrapper;
 
@@ -2583,7 +2584,7 @@ describe('LxDateTimePicker', () => {
       ['date-time-full', '2026-02-05T13:50:15', '05.02.2026. 13:50:15'],
       ['month', '2', 'Februāris'],
       ['year', '2026', '2026'],
-      ['month-year', '2026-02', '2026. g. februāris'],
+      ['month-year', '2026-02', getMonthYearString('lv-LV', 1, 2026)],
       ['quarters', '2026-Q1', '2026-Q1'],
     ])('%s', (kind, modelValue, readOnlyDate) => {
       test(`kind ${kind} readOnly date formatting`, async () => {

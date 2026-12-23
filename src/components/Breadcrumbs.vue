@@ -61,6 +61,7 @@ const trailingCrumbs = computed(() =>
     </li>
     <li v-if="collapsed" class="lx-breadcrumb lx-breadcrumb-overflow">
       <LxDropDownMenu
+        :id="`${id}-overflow-menu`"
         :actionDefinitions="overflowActions"
         placement="bottom-start"
         :texts="displayTexts"

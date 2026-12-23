@@ -219,7 +219,7 @@ watch(
   [hasGlobalSearch, () => shellContext.displayTexts?.value?.globalSearch?.open],
   ([inNav, label], _, onCleanup) => {
     if (!inNav) return;
-    const release = hotkeys.register({ name: 'globalSearch', label, target: getSearchTarget });
+    const release = hotkeys.register({ id: 'globalSearch', label, target: getSearchTarget });
     const off = hotkeys.on('globalSearch', (detail) => {
       const target = getSearchTarget();
       if (detail.handled || !isHotkeyTarget(target)) return;
@@ -496,6 +496,7 @@ provide('insideNavBar', insideNavBar);
           <LxDropDownMenu
             :ref="(el) => (dropdownRefs[index] = el)"
             v-else-if="canShowChildren(item) && props.layoutMode === 'public'"
+            :id="`lx-shell-nav-${item?.id}-menu`"
             placement="bottom-end"
             :actionDefinitions="
               item?.children?.map((child) => ({
@@ -546,6 +547,7 @@ provide('insideNavBar', insideNavBar);
         ]"
       >
         <LxDropDownMenu
+          id="lx-shell-nav-overflow-menu"
           ref="overflowMenu"
           :actionDefinitions="overflowNavItems"
           @action-click="(id) => navClick(id)"

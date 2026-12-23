@@ -33,7 +33,7 @@ const props = defineProps({
   labelId: { type: String, default: null, group: 'additional', sequence: 3 },
   texts: { type: Object, default: () => ({}), group: 'additional', sequence: 2 },
   role: { type: String, default: 'switch', group: 'additional', sequence: 4 },
-  hotkey: { type: [String, Object], default: null }, // hotkey name or { name, keys, displayOnly }
+  hotkey: { type: [String, Object], default: null }, // hotkey id or { id, keys, displayOnly }
   builderOptions: {
     type: Object,
     default: () => ({
@@ -173,16 +173,16 @@ const tooltipBinding = computed(() => ({
 }));
 
 const ownHotkey = computed(() => (isHotkeyDisplayOnly(props.hotkey) ? null : props.hotkey));
-const ownHotkeyName = computed(() =>
-  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.name
+const ownHotkeyId = computed(() =>
+  typeof ownHotkey.value === 'string' ? ownHotkey.value : ownHotkey.value?.id
 );
 const hotkeyLabel = computed(() => props.label || props.tooltip || null);
 
 watch(
   [ownHotkey, hotkeyLabel],
   ([hotkey, label], _, onCleanup) => {
-    if (!ownHotkeyName.value) return;
-    const definition = typeof hotkey === 'string' ? { name: hotkey } : hotkey;
+    if (!ownHotkeyId.value) return;
+    const definition = typeof hotkey === 'string' ? { id: hotkey } : hotkey;
     onCleanup(hotkeys.register({ label, ...definition, target: () => wrapperRef.value }));
   },
   { immediate: true }
@@ -190,18 +190,18 @@ watch(
 
 // Separate from the label, so a label change does not move the listener behind later ones
 watch(
-  ownHotkeyName,
-  (name, _, onCleanup) => {
-    if (!name) return;
+  ownHotkeyId,
+  (hotkeyId, _, onCleanup) => {
+    if (!hotkeyId) return;
     onCleanup(
-      hotkeys.on(name, (detail) => {
+      hotkeys.on(hotkeyId, (detail) => {
         const blocked = detail.handled || props.disabled || innerReadOnly.value;
         if (blocked || !input.value || !isHotkeyTarget(wrapperRef.value)) return;
         // eslint-disable-next-line no-param-reassign
         detail.handled = true;
         input.value.click();
         emits('hotkeyToggle', {
-          name,
+          hotkeyId,
           id: props.id,
           label: hotkeyLabel.value,
           value: input.value.checked,

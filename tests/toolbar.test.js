@@ -115,11 +115,11 @@ describe('Action definitions', () => {
     test('renders one parent with two children', async () => {
       const parentGroupId = 'parentGroup';
 
-      const parentAction = {
-        id: 'parent',
+      const parentGroup = {
+        id: parentGroupId,
         name: 'Parent button',
         icon: 'menu',
-        nestedGroupId: parentGroupId,
+        nested: true,
       };
 
       const childrenActions = [
@@ -138,14 +138,14 @@ describe('Action definitions', () => {
       ];
 
       wrapper = await mountComponent({
-        props: { actionDefinitions: [parentAction, ...childrenActions] },
+        props: { actionDefinitions: childrenActions, actionGroupDefinitions: [parentGroup] },
       });
 
       const parents = wrapper.findAll('.right-area .action-definitions-group .lx-button');
 
       expect(parents.length).toBe(1);
-      expect(parents[0].attributes('id')).toContain(parentAction.id);
-      expect(parents[0].attributes('aria-label')).toContain(parentAction.name);
+      expect(parents[0].attributes('id')).toContain(parentGroup.id);
+      expect(parents[0].attributes('aria-label')).toContain(parentGroup.name);
 
       await parents[0].trigger('click');
 
@@ -165,19 +165,19 @@ describe('Action definitions', () => {
       const parentGroupIds = ['parentGroup1', 'parentGroup2'];
       const groupIds = ['group1', 'group2'];
 
-      const parentActions = [
+      const parentGroups = [
         {
-          id: 'parent1',
+          id: parentGroupIds[0],
           name: 'Parent button 1',
           icon: 'menu',
-          nestedGroupId: parentGroupIds[0],
+          nested: true,
           groupId: groupIds[0],
         },
         {
-          id: 'parent2',
+          id: parentGroupIds[1],
           name: 'Parent button 2',
           icon: 'menu',
-          nestedGroupId: parentGroupIds[1],
+          nested: true,
           groupId: groupIds[1],
         },
       ];
@@ -198,7 +198,7 @@ describe('Action definitions', () => {
       ];
 
       wrapper = await mountComponent({
-        props: { actionDefinitions: [...parentActions, ...childrenActions] },
+        props: { actionDefinitions: childrenActions, actionGroupDefinitions: parentGroups },
       });
 
       const parents = wrapper.findAll('.right-area .action-definitions-group .lx-button');
@@ -206,8 +206,8 @@ describe('Action definitions', () => {
       expect(parents.length).toBe(2);
 
       parents.forEach((parent, i) => {
-        expect(parent.attributes('id')).toContain(parentActions[i].id);
-        expect(parent.attributes('aria-label')).toContain(parentActions[i].name);
+        expect(parent.attributes('id')).toContain(parentGroups[i].id);
+        expect(parent.attributes('aria-label')).toContain(parentGroups[i].name);
       });
     });
   });
@@ -232,11 +232,11 @@ describe('Action definitions', () => {
     test('renders toggle as nested action', async () => {
       const parentGroupId = 'parentGroup';
 
-      const parentAction = {
-        id: 'parent',
+      const parentGroup = {
+        id: parentGroupId,
         name: 'Parent button',
         icon: 'menu',
-        nestedGroupId: parentGroupId,
+        nested: true,
       };
 
       const childAction = {
@@ -246,13 +246,15 @@ describe('Action definitions', () => {
         groupId: parentGroupId,
       };
 
-      wrapper = await mountComponent({ props: { actionDefinitions: [parentAction, childAction] } });
+      wrapper = await mountComponent({
+        props: { actionDefinitions: [childAction], actionGroupDefinitions: [parentGroup] },
+      });
 
       const parent = wrapper.find('.right-area .action-definitions-group .lx-button');
 
       expect(parent.exists()).toBe(true);
-      expect(parent.attributes('id')).toContain(parentAction.id);
-      expect(parent.attributes('aria-label')).toContain(parentAction.name);
+      expect(parent.attributes('id')).toContain(parentGroup.id);
+      expect(parent.attributes('aria-label')).toContain(parentGroup.name);
 
       await parent.trigger('click');
 
@@ -414,4 +416,19 @@ describe('Layout state classes', () => {
       rectSpy.mockRestore();
     }
   });
+});
+
+test('only defined groups split the actions', async () => {
+  const actionDefinitions = [
+    { id: 'one', name: 'One', icon: 'ai', groupId: 'first' },
+    { id: 'two', name: 'Two', icon: 'ai', groupId: 'second' },
+  ];
+  const getGroups = () => wrapper.findAll('.right-area .action-definitions-group');
+
+  wrapper = await mountComponent({ props: { actionDefinitions } });
+  expect(getGroups().length).toBe(1);
+
+  await wrapper.setProps({ actionGroupDefinitions: [{ id: 'first' }, { id: 'second' }] });
+  await flushPromises();
+  expect(getGroups().length).toBe(2);
 });

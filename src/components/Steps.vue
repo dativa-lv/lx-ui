@@ -39,8 +39,7 @@ const model = computed({
 });
 
 const myElement = computed(
-  // TODO: Replace 'code' with props.idAttribute with breaking changes version
-  () => props.items?.findIndex((element) => element.code === model.value) + 1
+  () => (props.items?.findIndex((item) => item[props.idAttribute] === model.value) ?? -1) + 1
 );
 
 const isDisabledLoadingBusy = computed(() => {
@@ -63,7 +62,9 @@ const printStep = computed(() => {
   };
 });
 
-const fillingUp = computed(() => (myElement.value / props.items?.length) * 100);
+const fillingUp = computed(() =>
+  props.items?.length ? (myElement.value / props.items.length) * 100 : 0
+);
 
 const printMode = usePrintMode();
 </script>

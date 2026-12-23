@@ -308,6 +308,10 @@ function isFiltered(item) {
   return wordSearch(searchStringClient.value, text);
 }
 
+function getItemId(item) {
+  return `${props.id}-item-${item[props.idAttribute]}`;
+}
+
 function handleActionClick(actionName, rowCode) {
   emits('actionClick', actionName, rowCode);
 }
@@ -548,7 +552,7 @@ function fillItemsArray() {
 
   const array = props.groupDefinitions.reduce((acc, group) => {
     const groupItems = listItems
-      .filter((item) => item.group?.toString() === group.id?.toString())
+      .filter((item) => prepareCode(item[props.groupAttribute]) === prepareCode(group.id))
       .sort((a, b) => a[props.orderAttribute] - b[props.orderAttribute]);
     acc[group.id.toString()] = groupItems;
     return acc;
@@ -557,7 +561,9 @@ function fillItemsArray() {
   if (props.includeUnspecifiedGroups) {
     const nullGroupItems = listItems?.filter(
       (item) =>
-        !props.groupDefinitions.some((group) => item.group?.toString() === group.id?.toString())
+        !props.groupDefinitions.some(
+          (group) => prepareCode(item[props.groupAttribute]) === prepareCode(group.id)
+        )
     );
     array[UNSPECIFIED_GROUP_CODE] = nullGroupItems;
   }
@@ -806,7 +812,7 @@ function setDragImage(event) {
 
 function focusHandle(element) {
   nextTick(() => {
-    document.getElementById(`handleId-${element[props.idAttribute]}`)?.focus();
+    document.getElementById(`${props.id}-handle-${element[props.idAttribute]}`)?.focus();
   });
   onMoveItem();
 }
@@ -995,7 +1001,8 @@ const filteredUngroupedItems = computed(() => {
   }
   return listItems?.filter((item) =>
     Object.values(filteredGroupedItems.value).every(
-      (group) => !group?.some((groupedItem) => groupedItem.id === item.id)
+      (group) =>
+        !group?.some((groupedItem) => groupedItem[props.idAttribute] === item[props.idAttribute])
     )
   );
 });
@@ -1261,7 +1268,7 @@ function groupSelectActionDefinitions(group) {
   }
   return [
     {
-      id: 'selectGroup',
+      id: 'select-group',
       icon,
       label:
         status === 'none' ? displayTexts.value.selectWholeGroup : displayTexts.value.clearSelected,
@@ -1615,7 +1622,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 :key="selectAction.id"
                 :action="selectAction"
                 :omit="['variant']"
-                :id="selectAction.id"
+                :id="`${id}-selection-action-${selectAction.id}`"
                 :disabled="selectAction.disabled || busy || loading"
                 kind="ghost"
                 :variant="isNarrow && hasSingleSelectionAction ? 'icon-only' : undefined"
@@ -1675,7 +1682,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   :key="selectAction.id"
                   :action="selectAction"
                   :omit="['variant']"
-                  :id="selectAction.id"
+                  :id="`${id}-selection-action-${selectAction.id}`"
                   :disabled="selectAction.disabled || busy || loading"
                   kind="ghost"
                   :variant="isNarrow && hasSingleSelectionAction ? 'icon-only' : undefined"
@@ -1737,8 +1744,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             data-container="list-item"
           >
             <LxListItem
-              :id="item[idAttribute]"
-              :parentId="props.id"
+              :id="getItemId(item)"
               :label="item[nameAttribute]"
               :description="item[descriptionAttribute]"
               :value="item"
@@ -1756,7 +1762,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               :selected="isItemSelected(item[idAttribute])"
               :texts="displayTexts"
               @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-              @action-click="handleActionClick"
+              @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -1802,7 +1808,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
           ]"
         >
           <draggable
-            :id="`draggable-list-${id}`"
+            :id="`${id}-draggable-list`"
             class="list-draggable-area"
             v-model="itemsArray[prepareCode(UNSPECIFIED_GROUP_CODE)]"
             handle=".lx-handle"
@@ -1839,7 +1845,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                       >
                         <div
                           class="lx-handle"
-                          :id="`handleId-${element[props.idAttribute]}`"
+                          :id="`${props.id}-handle-${element[props.idAttribute]}`"
                           :tabindex="draggableIsDisabledByQuery || loading || busy ? -1 : 0"
                           :aria-label="displayTexts.draggableItem"
                           :class="[
@@ -1859,8 +1865,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                       </LxDropDownMenu>
 
                       <LxListItem
-                        :id="element[idAttribute]"
-                        :parentId="props.id"
+                        :id="getItemId(element)"
                         :label="element[nameAttribute]"
                         :description="element[descriptionAttribute]"
                         :value="element"
@@ -1881,7 +1886,9 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                             ? null
                             : handleActionClick('click', element[idAttribute])
                         "
-                        @action-click="handleActionClick"
+                        @action-click="
+                          (actionId) => handleActionClick(actionId, element[idAttribute])
+                        "
                       >
                         <template #customItem="item" v-if="$slots.customItem">
                           <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -1912,7 +1919,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             :badge-type="group?.badgeType"
             :badge-title="group?.badgeTitle"
             :label="group.name"
-            :id="group.id"
+            :id="`${id}-${prepareCode(group.id)}-group`"
             :actionDefinitions="groupSelectActionDefinitions(group)"
             @action-click="() => selectSection(group)"
           >
@@ -1944,8 +1951,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 data-container="list-item"
               >
                 <LxListItem
-                  :id="item[idAttribute]"
-                  :parentId="props.id"
+                  :id="getItemId(item)"
                   :label="item[nameAttribute]"
                   :description="item[descriptionAttribute]"
                   :value="item"
@@ -1965,7 +1971,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   @click="
                     item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])
                   "
-                  @action-click="handleActionClick"
+                  @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
                 >
                   <template #customItem="item" v-if="$slots.customItem">
                     <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2013,6 +2019,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
       >
         <LxTreeList
           v-if="searchStringClient?.length === 0"
+          :id="id"
           :items="itemsArray[prepareCode(UNSPECIFIED_GROUP_CODE)]"
           :idAttribute="idAttribute"
           :nameAttribute="nameAttribute"
@@ -2059,8 +2066,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               data-container="list-item"
             >
               <LxListItem
-                :id="item[idAttribute]"
-                :parentId="props.id"
+                :id="getItemId(item)"
                 :label="item[nameAttribute]"
                 :description="item[descriptionAttribute]"
                 :value="item"
@@ -2078,7 +2084,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 :selected="isItemSelected(item[idAttribute])"
                 :texts="displayTexts"
                 @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-                @action-click="handleActionClick"
+                @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
               >
                 <template #customItem="item" v-if="$slots.customItem">
                   <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2129,11 +2135,12 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             :badge-type="group?.badgeType"
             :badge-title="group?.badgeTitle"
             :label="group.name"
-            :id="group.id"
+            :id="`${id}-${prepareCode(group.id)}-group`"
             :actionDefinitions="groupSelectActionDefinitions(group)"
             @action-click="() => selectSection(group)"
           >
             <LxTreeList
+              :id="id"
               :items="filteredGroupedItems[prepareCode(group.id)]"
               :idAttribute="idAttribute"
               :nameAttribute="nameAttribute"
@@ -2187,7 +2194,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             :badge-type="group?.badgeType"
             :badge-title="group?.badgeTitle"
             :label="group.name"
-            :id="group.id"
+            :id="`${id}-${prepareCode(group.id)}-group`"
             :actionDefinitions="groupSelectActionDefinitions(group)"
             @action-click="() => selectSection(group)"
           >
@@ -2201,8 +2208,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   data-container="list-item"
                 >
                   <LxListItem
-                    :id="item[idAttribute]"
-                    :parentId="props.id"
+                    :id="getItemId(item)"
                     :label="item[nameAttribute]"
                     :description="item[descriptionAttribute]"
                     :value="item"
@@ -2222,7 +2228,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                     @click="
                       item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])
                     "
-                    @action-click="handleActionClick"
+                    @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
                   >
                     <template #customItem="item" v-if="$slots.customItem">
                       <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2285,8 +2291,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             }"
           >
             <LxListItem
-              :id="row.item[idAttribute]"
-              :parentId="props.id"
+              :id="getItemId(row.item)"
               :label="row.item[nameAttribute]"
               :description="row.item[descriptionAttribute]"
               :value="row.item"
@@ -2306,7 +2311,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               @click="
                 row.item[hrefAttribute] ? null : handleActionClick('click', row.item[idAttribute])
               "
-              @action-click="handleActionClick"
+              @action-click="(actionId) => handleActionClick(actionId, row.item[idAttribute])"
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2358,8 +2363,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             data-container="list-item"
           >
             <LxListItem
-              :id="item[idAttribute]"
-              :parentId="props.id"
+              :id="getItemId(item)"
               :label="item[nameAttribute]"
               :description="item[descriptionAttribute]"
               :value="item"
@@ -2377,7 +2381,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               :selected="isItemSelected(item[idAttribute])"
               :texts="displayTexts"
               @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-              @action-click="handleActionClick"
+              @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2422,7 +2426,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
           ]"
         >
           <draggable
-            :id="`draggable-list-${id}`"
+            :id="`${id}-draggable-list`"
             class="list-draggable-area"
             v-model="ungroupedItemsArray"
             handle=".lx-handle"
@@ -2459,7 +2463,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                       >
                         <div
                           class="lx-handle"
-                          :id="`handleId-${element[props.idAttribute]}`"
+                          :id="`${props.id}-handle-${element[props.idAttribute]}`"
                           :tabindex="draggableIsDisabledByQuery || loading || busy ? -1 : 0"
                           :aria-label="displayTexts.draggableItem"
                           :class="[
@@ -2479,8 +2483,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                       </LxDropDownMenu>
 
                       <LxListItem
-                        :id="element[idAttribute]"
-                        :parentId="props.id"
+                        :id="getItemId(element)"
                         :label="element[nameAttribute]"
                         :description="element[descriptionAttribute]"
                         :value="element"
@@ -2501,7 +2504,9 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                             ? null
                             : handleActionClick('click', element[idAttribute])
                         "
-                        @action-click="handleActionClick"
+                        @action-click="
+                          (actionId) => handleActionClick(actionId, element[idAttribute])
+                        "
                       >
                         <template #customItem="item" v-if="$slots.customItem">
                           <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2553,7 +2558,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
           >
             <draggable
               class="list-draggable-area"
-              :id="`draggable-list-${id}`"
+              :id="`${id}-${prepareCode(group.id)}-draggable-list`"
               v-model="itemsArray[prepareCode(group.id)]"
               handle=".lx-handle"
               drag-class="drag"
@@ -2589,7 +2594,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                         >
                           <div
                             class="lx-handle"
-                            :id="`handleId-${element[props.idAttribute]}`"
+                            :id="`${props.id}-handle-${element[props.idAttribute]}`"
                             :tabindex="draggableIsDisabledByQuery || loading || busy ? -1 : 0"
                             :aria-label="displayTexts.draggableItem"
                             :class="[
@@ -2609,8 +2614,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                         </LxDropDownMenu>
 
                         <LxListItem
-                          :id="element[idAttribute]"
-                          :parentId="props.id"
+                          :id="getItemId(element)"
                           :label="element[nameAttribute]"
                           :description="element[descriptionAttribute]"
                           :value="element"
@@ -2632,7 +2636,9 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                               ? null
                               : handleActionClick('click', element[idAttribute])
                           "
-                          @action-click="handleActionClick"
+                          @action-click="
+                            (actionId) => handleActionClick(actionId, element[idAttribute])
+                          "
                         >
                           <template #customItem="item" v-if="$slots.customItem">
                             <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2656,6 +2662,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
         "
       >
         <LxTreeList
+          :id="id"
           :items="items"
           :idAttribute="idAttribute"
           :nameAttribute="nameAttribute"
@@ -2708,8 +2715,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
           data-container="list-item"
         >
           <LxListItem
-            :id="element[idAttribute]"
-            :parentId="props.id"
+            :id="getItemId(element)"
             :label="element[nameAttribute]"
             :description="element[descriptionAttribute]"
             :value="element"
@@ -2729,7 +2735,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             @click="
               element[hrefAttribute] ? null : handleActionClick('click', element[idAttribute])
             "
-            @action-click="handleActionClick"
+            @action-click="(actionId) => handleActionClick(actionId, element[idAttribute])"
           >
             <template #customItem="item" v-if="$slots.customItem">
               <slot name="customItem" v-bind="item" />

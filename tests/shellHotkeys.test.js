@@ -171,7 +171,7 @@ describe('nav items', () => {
     press({ key: '2', code: 'Digit2', altKey: true });
     press({ key: '3', code: 'Digit3', altKey: true });
     expect(clicks).toEqual(['first', 'second', 'other']);
-    expect(useHotkeys().available.value.find((hk) => hk.name === 'navItem2').label).toBe('Second');
+    expect(useHotkeys().available.value.find((hk) => hk.id === 'navItem2').label).toBe('Second');
   });
 
   test('an item without its element emits the nav click', () => {

@@ -109,18 +109,18 @@ describe('Action definitions', () => {
 });
 
 describe('Nested actions', () => {
-  test('renders the only child of a nested trigger as a button', () => {
+  test('renders the only child of a nested group as a button', () => {
     wrapper = mountComponent({
       props: {
-        actionDefinitions: [
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share', disabled: true },
-          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+        actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [
+          { id: 'share', name: 'Share', icon: 'share', nested: true, disabled: true },
         ],
       },
     });
 
-    expect(wrapper.find('#share').exists()).toBe(false);
-    const button = wrapper.find('#shareLink');
+    expect(wrapper.find('[id$="-action-share"]').exists()).toBe(false);
+    const button = wrapper.find('[id$="-action-shareLink"]');
     expect(button.exists()).toBe(true);
     expect(button.attributes('disabled')).toBeDefined();
     expect(wrapper.find('.lx-dropdown-toggler').exists()).toBe(false);

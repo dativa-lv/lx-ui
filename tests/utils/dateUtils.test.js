@@ -214,7 +214,8 @@ describe('Date Utils', () => {
 
   describe('getMonthYearString', () => {
     it('returns localized month + year', () => {
-      expect(getMonthYearString('lv-LV', 10, 2025)).toBe('2025. g. novembris');
+      // The word for "year" between them depends on the ICU version
+      expect(getMonthYearString('lv-LV', 10, 2025)).toMatch(/^2025\. .+ novembris$/);
       expect(getMonthYearString('en-US', 0, 2025)).toBe('January 2025');
     });
   });

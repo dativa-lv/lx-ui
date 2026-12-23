@@ -836,6 +836,7 @@ useBuilderRegistration('LxFileUploader', props, { texts: textsDefault });
           }"
         >
           <FileUploaderItem
+            :id="`${props.id}-file-${id}`"
             :customItem="{
               id,
               name,

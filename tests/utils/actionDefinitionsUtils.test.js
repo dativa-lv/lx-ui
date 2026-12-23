@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import {
   flattenNestedActions,
+  getNestedGroupId,
   limitPrimaryActions,
   resolveActionGroups,
 } from '@/utils/actionDefinitionsUtils';
@@ -11,33 +12,47 @@ describe('flattenNestedActions', () => {
     expect(flattenNestedActions(actions)).toBe(actions);
   });
 
-  test('keeps a trigger without children', () => {
-    const actions = [{ id: 'share', nestedGroupId: 'share' }];
+  test('ignores nestedGroupId of the actions', () => {
+    const actions = [
+      { id: 'share', nestedGroupId: 'share' },
+      { id: 'shareEmail', groupId: 'share' },
+    ];
     expect(flattenNestedActions(actions)).toBe(actions);
   });
 
-  test('removes triggers that have children and keeps order', () => {
-    const result = flattenNestedActions([
-      { id: 'save' },
-      { id: 'share', nestedGroupId: 'share' },
-      { id: 'shareEmail', groupId: 'share' },
-      { id: 'shareLink', groupId: 'share' },
-    ]);
-    expect(result.map((a) => a.id)).toEqual(['save', 'shareEmail', 'shareLink']);
+  test('removes triggers and keeps order', () => {
+    const result = flattenNestedActions(
+      resolveActionGroups(
+        [
+          { id: 'save', groupId: 'main' },
+          { id: 'shareEmail', groupId: 'share' },
+          { id: 'shareLink', groupId: 'share' },
+          { id: 'edit', groupId: 'main' },
+        ],
+        [{ id: 'main' }, { id: 'share', groupId: 'main', nested: true }]
+      )
+    );
+    expect(result.map((a) => a.id)).toEqual(['save', 'shareEmail', 'shareLink', 'edit']);
   });
 
   test('children inherit trigger state unless they define their own', () => {
-    const result = flattenNestedActions([
-      {
-        id: 'share',
-        nestedGroupId: 'share',
-        visibleByAttribute: 'canShare',
-        enableByAttribute: 'shareEnabled',
-        disabled: true,
-      },
-      { id: 'shareEmail', groupId: 'share' },
-      { id: 'shareLink', groupId: 'share', visibleByAttribute: 'hasLink' },
-    ]);
+    const result = flattenNestedActions(
+      resolveActionGroups(
+        [
+          { id: 'shareEmail', groupId: 'share' },
+          { id: 'shareLink', groupId: 'share', visibleByAttribute: 'hasLink' },
+        ],
+        [
+          {
+            id: 'share',
+            nested: true,
+            visibleByAttribute: 'canShare',
+            enableByAttribute: 'shareEnabled',
+            disabled: true,
+          },
+        ]
+      )
+    );
     expect(result[0]).toMatchObject({
       visibleByAttribute: 'canShare',
       enableByAttribute: 'shareEnabled',
@@ -47,21 +62,27 @@ describe('flattenNestedActions', () => {
   });
 
   test('resolves multiple nesting levels', () => {
-    const result = flattenNestedActions([
-      { id: 'more', nestedGroupId: 'more', visibleByAttribute: 'canMore' },
-      { id: 'export', groupId: 'more', nestedGroupId: 'export' },
-      { id: 'exportPdf', groupId: 'export' },
-    ]);
+    const result = flattenNestedActions(
+      resolveActionGroups(
+        [{ id: 'exportPdf', groupId: 'export' }],
+        [
+          { id: 'more', nested: true, visibleByAttribute: 'canMore' },
+          { id: 'export', groupId: 'more', nested: true },
+        ]
+      )
+    );
     expect(result.map((a) => a.id)).toEqual(['exportPdf']);
     expect(result[0].visibleByAttribute).toBe('canMore');
   });
 
   test('children inherit the trigger kind only when asked', () => {
-    const actions = [
-      { id: 'save', kind: 'primary', nestedGroupId: 'save' },
-      { id: 'saveDraft', groupId: 'save' },
-      { id: 'saveFinal', groupId: 'save', kind: 'secondary' },
-    ];
+    const actions = resolveActionGroups(
+      [
+        { id: 'saveDraft', groupId: 'save' },
+        { id: 'saveFinal', groupId: 'save', kind: 'secondary' },
+      ],
+      [{ id: 'save', kind: 'primary', nested: true }]
+    );
     expect(flattenNestedActions(actions)[0].kind).toBeUndefined();
     expect(flattenNestedActions(actions, { inheritKind: true }).map((a) => a.kind)).toEqual([
       'primary',
@@ -145,11 +166,11 @@ describe('resolveActionGroups', () => {
         },
       ]
     );
-    expect(result).toEqual([
+    expect(getNestedGroupId(result[1])).toBe('share');
+    expect(result.map((a) => ({ ...a }))).toMatchObject([
       { id: 'save', groupId: 'main' },
       {
         id: 'share',
-        nestedGroupId: 'share',
         groupId: 'main',
         name: 'Share',
         icon: 'share',
@@ -164,25 +185,45 @@ describe('resolveActionGroups', () => {
       [{ id: 'a', groupId: 'g' }],
       [{ id: 'g', nested: true, kind: 'tags', icon: 'filter' }]
     );
-    expect(resolved.find((a) => a.id === 'g')).toEqual({
-      id: 'g',
-      nestedGroupId: 'g',
-      icon: 'filter',
-    });
+    const trigger = resolved.find((a) => a.id === 'g');
+    expect(getNestedGroupId(trigger)).toBe('g');
+    expect(trigger.icon).toBe('filter');
+    expect(trigger.kind).toBeUndefined();
   });
 
-  test('skips nested groups without actions and existing triggers', () => {
+  test('skips nested groups without actions and does not repeat triggers', () => {
+    const groups = [
+      { id: 'empty', nested: true, name: 'Empty' },
+      { id: 'more', nested: true, name: 'More' },
+    ];
+    const result = resolveActionGroups([{ id: 'print', groupId: 'more' }], groups);
+    expect(result.map((a) => a.id)).toEqual(['print', 'more']);
+    expect(resolveActionGroups(result, groups).map((a) => a.id)).toEqual(['print', 'more']);
+  });
+
+  test('places the trigger where the first action of its group is', () => {
     const result = resolveActionGroups(
       [
-        { id: 'more', nestedGroupId: 'more' },
-        { id: 'print', groupId: 'more' },
+        { id: 'bold', groupId: 'format' },
+        { id: 'h1', groupId: 'heading' },
+        { id: 'h2', groupId: 'heading' },
+        { id: 'list', groupId: 'format' },
       ],
-      [
-        { id: 'empty', nested: true, name: 'Empty' },
-        { id: 'more', nested: true, name: 'More' },
-      ]
+      [{ id: 'heading', groupId: 'format', nested: true }]
     );
-    expect(result.map((a) => a.id)).toEqual(['print', 'more']);
+    expect(result.map((a) => a.id)).toEqual(['bold', 'heading', 'h1', 'h2', 'list']);
+  });
+
+  test('marks the trigger as extra only when all its actions are extra', () => {
+    const groups = [{ id: 'g', nested: true }];
+    const trigger = (items) => resolveActionGroups(items, groups).find((a) => a.id === 'g');
+    expect(trigger([{ id: 'a', groupId: 'g', extra: true }]).extra).toBe(true);
+    expect(
+      trigger([
+        { id: 'a', groupId: 'g', extra: true },
+        { id: 'b', groupId: 'g' },
+      ]).extra
+    ).toBeUndefined();
   });
 
   test('works with flattenNestedActions for components without submenus', () => {

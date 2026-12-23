@@ -10,6 +10,7 @@ import LxBadge from '@/components/Badge.vue';
 import usePrintMode from '@/hooks/usePrintMode';
 
 const props = defineProps({
+  id: { type: String, required: true },
   customItem: { type: Object, default: () => ({}) },
   mode: { type: String, default: 'default' }, // default, compact
   disabled: { type: Boolean, default: false },
@@ -59,7 +60,7 @@ const isDisabled = computed(
 const isDownloadInteractive = computed(() => props.hasDownloadButton && !isDisabled.value);
 const invalidationMessageId = computed(() =>
   !isCompact.value && isInvalid.value && props.customItem.invalidDescription
-    ? `${props.customItem.id}-invalidation-message`
+    ? `${props.id}-invalidation-message`
     : null
 );
 const printMode = usePrintMode();
@@ -146,7 +147,7 @@ const additionalInfoTitle = computed(() => {
       'lx-disabled': isDisabled,
     }"
     data-container="file-uploader-item"
-    :id="customItem.id"
+    :id="id"
     ref="wrapperContainer"
   >
     <!-- Mirrors the LxListItem structure, so the row is laid out and styled by the LxList tokens -->
@@ -222,7 +223,7 @@ const additionalInfoTitle = computed(() => {
       <div class="lx-list-item-actions" v-if="!props.readOnly">
         <LxButton
           v-if="isCompact && props.showMeta"
-          :id="`${customItem.id}-info-button`"
+          :id="`${id}-info-button`"
           kind="ghost"
           variant="icon-only"
           icon="info"
@@ -232,7 +233,7 @@ const additionalInfoTitle = computed(() => {
           @click="openModal(props.customItem.id)"
         />
         <LxButton
-          :id="`${customItem.id}-remove-button`"
+          :id="`${id}-remove-button`"
           kind="ghost"
           variant="icon-only"
           icon="remove"
@@ -253,7 +254,7 @@ const additionalInfoTitle = computed(() => {
         <div
           class="lx-invalidation-message"
           v-if="props.customItem.invalidDescription"
-          :id="`${props.customItem.id}-invalidation-message`"
+          :id="`${id}-invalidation-message`"
         >
           {{ props.customItem.invalidDescription }}
         </div>
@@ -296,7 +297,7 @@ const additionalInfoTitle = computed(() => {
               v-if="props.showMeta && reactiveContainerElementWidth < 280"
             >
               <LxButton
-                :id="`${customItem.id}-info-button`"
+                :id="`${id}-info-button`"
                 kind="ghost"
                 :label="displayTexts.infoButton"
                 :disabled="props.disabled || props.busy || isItemBusy"
@@ -334,7 +335,7 @@ const additionalInfoTitle = computed(() => {
           >
             <LxButton
               v-if="props.showMeta"
-              :id="`${customItem.id}-info-button`"
+              :id="`${id}-info-button`"
               kind="ghost"
               :label="displayTexts.infoButton"
               :disabled="props.disabled || props.busy || isItemBusy"

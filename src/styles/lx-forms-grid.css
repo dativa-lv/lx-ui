@@ -1,3 +1,356 @@
+/*** LxTabControl and shared LxWizard styles ***/
+
+.lx-tab-wizard-toolbar .lx-tab-container,
+.lx-tab-wizard-toolbar .lx-group,
+.lx-tab-wizard-toolbar {
+  display: flex;
+}
+
+.lx-tab-wizard {
+  display: block;
+  position: relative;
+}
+
+.lx-tab-wizard-container {
+  display: flex;
+  z-index: 10;
+  background-color: var(--color-background);
+  min-height: var(--row-size);
+  width: 100%;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow-x: scroll;
+}
+
+.lx-tab-container {
+  column-gap: var(--form-tab-set-gap);
+  min-height: var(--form-tab-height);
+  background-color: transparent;
+}
+
+.lx-tab-wizard .lx-tab-wizard-container::-webkit-scrollbar {
+  display: none;
+}
+
+.lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
+  position: sticky;
+  top: calc(var(--sticky-nav-row-size) + var(--sticky-row-size));
+}
+
+.lx-layout-public-shell .lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
+  top: calc(var(--public-nav-header-size) + var(--sticky-row-size));
+}
+
+.lx-layout-digives .lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
+  top: calc(var(--digives-nav-header-size) + var(--sticky-row-size));
+}
+
+.lx-layout-digives-lite .lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
+  top: calc(var(--nav-row-size) + var(--sticky-row-size));
+}
+
+#modals .lx-form-grid-header-sticky + .lx-tab-wizard .lx-tab-wizard-toolbar {
+  top: calc(var(--sticky-row-size) - var(--lx-modal-top-padding, 0rem));
+}
+
+.lx-modal .lx-form-grid-content > .lx-tab-control > .lx-tab-control-default .lx-dropdown-default-panel .lx-input-text {
+  margin-left: var(--space-0);
+}
+
+.lx-tab-control .lx-dropdown-container {
+  display: none;
+  position: sticky;
+  z-index: 10;
+}
+
+.lx-tab-wizard .lx-dropdown-container {
+  --lx-shadow-display: block;
+  --lx-shadow-bottom-opacity: var(--tab-control-shadow-opacity, 0);
+}
+
+.lx-tab-control-default .lx-dropdown-container {
+  --input-height: var(--form-tab-input-height);
+  --input-padding-left: var(--space-0);
+  --input-padding-right: var(--space-0);
+  --input-icon-invalid-indent-left: var(--space-0);
+  --input-icon-invalid-indent-right: var(--space-0);
+  --input-button-indent-left: var(--space-0);
+  --input-button-indent-right: var(--space-0);
+  --input-tag-indent-left: var(--space-0);
+  --input-tag-indent-right: var(--space-0);
+
+  --input-border-radius: var(--form-tab-input-border-radius);
+  --input-border-width: var(--form-tab-input-border-width);
+  --input-border-style: var(--form-tab-input-border-style);
+  --color-input-border: var(--color-form-tab-input-border);
+  --color-input-background: var(--color-form-tab-input-background);
+  --color-input-text: var(--color-form-tab-input-text);
+}
+
+.lx-tab-wizard .lx-tab-wizard-toolbar .lx-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.lx-tab-wizard .lx-tab-wizard-body {
+  z-index: 1;
+}
+
+.lx-tab-container .lx-tab {
+  height: var(--form-tab-height);
+  display: flex;
+  padding: var(--form-tab-padding);
+  background: var(--color-form-tab-background);
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--form-tab-border-radius);
+  max-width: var(--form-tab-max-width);
+  flex-shrink: 0;
+  gap: var(--form-tab-gap);
+  color: var(--color-form-tab-text);
+  font-size: var(--form-tab-text-font-size);
+  font-weight: var(--form-tab-text-font-weight);
+  line-height: var(--form-tab-text-line-height);
+}
+
+.lx-tab-container .lx-tab::after {
+  content: '';
+  position: absolute;
+  inset: var(--space-0);
+  border-width: var(--form-tab-border-width);
+  border-style: solid;
+  border-color: var(--color-form-tab-border);
+  border-radius: var(--form-tab-border-radius);
+  pointer-events: none;
+}
+
+.lx-tab-container .lx-tab:has(.additional-buttons) {
+  padding-right: var(--space-0);
+}
+
+.lx-tab .lx-primary {
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lx-tab:focus {
+  outline: 2px solid var(--color-focus-background);
+  outline-offset: -2px;
+}
+
+.lx-tab-wizard-toolbar {
+  height: auto;
+  z-index: 3;
+
+  --lx-shadow-display: block;
+  --lx-shadow-bottom-opacity: var(--tab-control-shadow-opacity, 0);
+  --lx-shadow-bottom-size: var(--row-size);
+}
+
+.lx-tab .lx-icon {
+  width: var(--form-tab-icon-size);
+  height: var(--form-tab-icon-size);
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+.lx-tab .lx-tab-icon {
+  fill: var(--color-form-tab-icon);
+}
+
+.lx-tab.lx-selected {
+  background: var(--color-form-tab-background-selected);
+  color: var(--color-form-tab-text-selected);
+}
+
+.lx-tab.lx-selected .lx-tab-icon {
+  fill: var(--color-form-tab-icon-selected);
+}
+
+.lx-tab:hover:not(:has(.additional-buttons:hover)) {
+  background: var(--color-form-tab-background-hover);
+  color: var(--color-form-tab-text-hover);
+}
+
+.lx-tab:hover:not(:has(.additional-buttons:hover))::after {
+  border-color: var(--color-form-tab-border-hover);
+}
+
+.lx-tab:hover:not(:has(.additional-buttons:hover)) .lx-tab-icon {
+  fill: var(--color-form-tab-icon-hover);
+}
+
+.lx-tab.lx-selected::after,
+.lx-tab-container .lx-tab.lx-selected:hover::after {
+  border-color: var(--color-form-tab-border-selected);
+}
+
+.lx-tab.lx-invalid,
+.lx-tab-container .lx-tab.lx-invalid:hover {
+  color: var(--color-bad);
+}
+
+.lx-tab .lx-invalidation-icon {
+  visibility: hidden;
+  fill: var(--color-bad);
+}
+
+.lx-tab.lx-invalid .lx-invalidation-icon {
+  visibility: visible;
+}
+
+.lx-theme-contrast .lx-tab.lx-invalid:hover:not(:has(.additional-buttons:hover)) {
+  color: var(--contrast-background);
+}
+
+.lx-theme-contrast .lx-tab:hover:not(:has(.additional-buttons:hover)) .lx-invalidation-icon {
+  fill: var(--contrast-background);
+}
+
+.lx-tab .additional-buttons {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  margin-left: auto;
+}
+
+.lx-tab-control > .lx-tab-wizard-toolbar > .lx-group .lx-button.lx-button-ghost {
+  --button-ghost-icon-only-height: var(--form-tab-navigation-height);
+  --button-ghost-icon-only-width: var(--form-tab-navigation-width);
+  --button-ghost-icon-only-min-width: var(--form-tab-navigation-width);
+  --button-ghost-border: var(--form-tab-navigation-border);
+  --button-ghost-border-radius: var(--form-tab-navigation-border-radius);
+  --button-ghost-outline-offset: var(--form-tab-navigation-outline-offset);
+  --button-ghost-icon-size: var(--form-tab-navigation-icon-size);
+  --color-button-ghost-background: var(--color-form-tab-navigation-background);
+  --color-button-ghost-background-focus: var(--color-form-tab-navigation-background-focus);
+  --color-button-ghost-background-hover: var(--color-form-tab-navigation-background-hover);
+  --color-button-ghost-background-active: var(--color-form-tab-navigation-background-active);
+  --color-button-ghost-background-disabled: var(--color-form-tab-navigation-background-disabled);
+  --color-button-ghost-border-focus: var(--color-form-tab-navigation-border-focus);
+  --color-button-ghost-border-focus-hover: var(--color-form-tab-navigation-border-focus-hover);
+  --color-button-ghost-border-hover: var(--color-form-tab-navigation-border-hover);
+  --color-button-ghost-border-active: var(--color-form-tab-navigation-border-active);
+  --color-button-ghost-border-disabled: var(--color-form-tab-navigation-border-disabled);
+  --color-button-ghost-icon: var(--color-form-tab-navigation-icon);
+  --color-button-ghost-icon-focus: var(--color-form-tab-navigation-icon-focus);
+  --color-button-ghost-icon-hover: var(--color-form-tab-navigation-icon-hover);
+  --color-button-ghost-icon-active: var(--color-form-tab-navigation-icon-active);
+  --color-button-ghost-icon-disabled: var(--color-form-tab-navigation-icon-disabled);
+}
+
+.lx-tab-control .additional-buttons .lx-button.lx-button-ghost {
+  --button-ghost-icon-only-height: var(--form-tab-action-height);
+  --button-ghost-icon-only-width: var(--form-tab-action-width);
+  --button-ghost-icon-only-min-width: var(--form-tab-action-width);
+  --button-ghost-border: var(--form-tab-action-border);
+  --button-ghost-border-radius: var(--form-tab-action-border-radius);
+  --button-ghost-outline-offset: var(--form-tab-action-outline-offset);
+  --button-ghost-icon-size: var(--form-tab-action-icon-size);
+  --color-button-ghost-background: var(--color-form-tab-action-background);
+  --color-button-ghost-background-focus: var(--color-form-tab-action-background-focus);
+  --color-button-ghost-background-hover: var(--color-form-tab-action-background-hover);
+  --color-button-ghost-background-active: var(--color-form-tab-action-background-active);
+  --color-button-ghost-background-disabled: var(--color-form-tab-action-background-disabled);
+  --color-button-ghost-border-focus: var(--color-form-tab-action-border-focus);
+  --color-button-ghost-border-focus-hover: var(--color-form-tab-action-border-focus-hover);
+  --color-button-ghost-border-hover: var(--color-form-tab-action-border-hover);
+  --color-button-ghost-border-active: var(--color-form-tab-action-border-active);
+  --color-button-ghost-border-disabled: var(--color-form-tab-action-border-disabled);
+  --color-button-ghost-icon: var(--color-form-tab-action-icon);
+  --color-button-ghost-icon-focus: var(--color-form-tab-action-icon-focus);
+  --color-button-ghost-icon-hover: var(--color-form-tab-action-icon-hover);
+  --color-button-ghost-icon-active: var(--color-form-tab-action-icon-active);
+  --color-button-ghost-icon-disabled: var(--color-form-tab-action-icon-disabled);
+}
+
+.lx-theme-contrast .lx-tab:hover:not(:has(.additional-buttons:hover)) .additional-buttons .lx-button.lx-button-ghost {
+  --color-button-ghost-icon: var(--contrast-background);
+  --color-button-ghost-icon-focus: var(--contrast-background);
+}
+
+@media (max-width: 700px) {
+  .lx-tab-control-default .lx-dropdown-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .lx-tab-control .lx-dropdown-container .additional-buttons {
+    display: flex;
+  }
+
+  .lx-tab-control .lx-dropdown-container .lx-field-wrapper {
+    flex: 1;
+  }
+}
+
+.lx-tab-control-default .lx-dropdown-container {
+  --tab-input-wrapper-padding: var(--form-header-padding-l);
+  --tab-input-text-padding: var(--form-header-text-primary-padding-l);
+}
+
+.lx-form-grid-compact .lx-tab-control-default .lx-dropdown-container {
+  --tab-input-wrapper-padding: var(--form-compact-header-padding-l);
+  --tab-input-text-padding: var(--form-header-text-primary-padding-compact-l);
+}
+
+@media (max-width: 550px) {
+  .lx-tab-control-default .lx-dropdown-container {
+    --tab-input-wrapper-padding: var(--form-header-padding-s);
+    --tab-input-text-padding: var(--form-header-text-primary-padding-s);
+  }
+
+  .lx-form-grid-compact .lx-tab-control-default .lx-dropdown-container {
+    --tab-input-wrapper-padding: var(--form-compact-header-padding-s);
+    --tab-input-text-padding: var(--form-header-text-primary-padding-compact-s);
+  }
+}
+
+.lx-tab-control-default .lx-input-wrapper {
+  padding: var(--tab-input-wrapper-padding);
+  padding-block: var(--space-0);
+  background: var(--color-form-tab-input-background);
+}
+
+.lx-tab-control-default .lx-input-text {
+  padding: var(--tab-input-text-padding);
+  padding-block: var(--space-0);
+}
+
+/* When the dropdown has an icon on a side, the icon already makes room for it, so the text there needs no extra padding.
+   Works because the icon indents are declared as sizes at the top of lx-inputs.css */
+@container not style(--input-icon-indent-left: 0px) {
+  .lx-tab-control-default .lx-input-text {
+    padding-left: var(--space-0);
+  }
+}
+
+@container not style(--input-icon-indent-right: 0px) {
+  .lx-tab-control-default .lx-input-text {
+    padding-right: var(--space-0);
+  }
+}
+
+.lx-form .lx-tab-wizard {
+  margin-left: calc(var(--space-2000) * -1);
+  margin-right: calc(var(--space-2000) * -1);
+}
+
+.lx-form .lx-tab-wizard .lx-tab-wizard-container {
+  background-color: transparent;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-left: var(--space-1500);
+  width: 100%;
+}
+
+/*** LxForm ***/
+
 svg .lx-shade {
   opacity: 0;
 }
@@ -675,7 +1028,6 @@ svg .lx-shade {
   margin-bottom: var(--space-0);
 }
 
-.lx-form.lx-form-region ul.lx-tag-set .lx-tag,
 .lx-form-grid-content > .lx-main .lx-row ul.lx-tag-set .lx-tag,
 .lx-form-grid-content > .lx-main > .lx-form-section ul.lx-tag-set .lx-tag,
 .lx-form-grid-content > .lx-main .lx-row > div.lx-vertical ul.lx-tag-set .lx-tag,

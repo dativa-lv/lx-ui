@@ -41,7 +41,7 @@ async function expandHotkeys() {
 
 test('lists the hotkeys registered in the view', async () => {
   hotkeys = useHotkeys();
-  hotkeys.register(['help', { name: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
+  hotkeys.register(['help', { id: 'archive', keys: ['alt', 'a'], label: 'Arhivēt' }]);
   wrapper = mountSettings();
   await expandHotkeys();
 

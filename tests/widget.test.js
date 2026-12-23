@@ -92,14 +92,18 @@ describe('LxWidget', () => {
   });
 
   describe('Nested actions', () => {
-    const nestedActions = [
-      { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share', disabled: true },
-      { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+    const nestedActions = [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }];
+    const nestedGroups = [
+      { id: 'share', name: 'Share', icon: 'share', nested: true, disabled: true },
     ];
 
-    test('renders the only child of a nested trigger as a button', () => {
+    test('renders the only child of a nested group as a button', () => {
       wrapper = mount(LxWidget, {
-        props: { id: 'widget', actionDefinitions: nestedActions },
+        props: {
+          id: 'widget',
+          actionDefinitions: nestedActions,
+          actionGroupDefinitions: nestedGroups,
+        },
         global: { stubs: ['router-link'] },
       });
 

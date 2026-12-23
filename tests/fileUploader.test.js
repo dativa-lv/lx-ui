@@ -110,14 +110,14 @@ describe('Test locator contract', () => {
   // LxList does not lay items out in jsdom, so the item contract is checked on the item itself
   test('should mark a file item with its id', () => {
     wrapper = mount(LxFileUploaderItem, {
-      props: { customItem: files[0] },
+      props: { id: 'uploader-file-file-1', customItem: files[0] },
       global: { stubs: { 'router-link': routerLinkStub } },
     });
 
     const item = wrapper.find('[data-container="file-uploader-item"]');
 
     expect(item.element).toBe(wrapper.element);
-    expect(item.attributes('id')).toBe('file-1');
+    expect(item.attributes('id')).toBe('uploader-file-file-1');
     expect(item.text()).toContain('notes.txt');
   });
 });

@@ -183,6 +183,199 @@ import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
 
 ### Breaking changes
 
+#### Renamed props and values
+
+| Component        | Before                | After                    |
+| ---------------- | --------------------- | ------------------------ |
+| `LxMap`          | `showSearch`          | `hasSearch`              |
+| `LxFileViewer`   | `zoomLevel`           | `zoom`                   |
+| `LxDataGrid`     | column `type: 'icon'` | column `type: 'badge'`   |
+| `LxDropDownMenu` | `groupDefinitions`    | `actionGroupDefinitions` |
+| `LxHotkeyList`   | `names`               | `ids`                    |
+
+#### LxDropDownMenu
+
+**`groupDefinitions` removed**
+
+`actionGroupDefinitions` takes the same groups (`id`, `name`, `kind`), so renaming the prop is enough:
+
+```vue
+<!-- Before -->
+<LxDropDownMenu :actionDefinitions="actions" :groupDefinitions="groups" />
+<!-- After -->
+<LxDropDownMenu :actionDefinitions="actions" :actionGroupDefinitions="groups" />
+```
+
+`groupDefinitions` only gave the groups titles and kinds. `actionGroupDefinitions` also sets their
+order: actions are shown in the order of their groups, and actions without a defined group go last.
+The mega menu of `LxShell` follows the same order; its `megaMenuGroupDefinitions` prop is unchanged.
+
+#### Nested actions: `nestedGroupId` removed
+
+Groups are defined only in `actionGroupDefinitions` (and `toolbarActionGroupDefinitions`,
+`selectionActionGroupDefinitions` and the other matching props). An action with `nestedGroupId` is now a
+regular action. Move it to the group definitions, with `nested: true` and the group id as `id`:
+
+**Before:**
+
+```js
+const actionDefinitions = [
+  { id: 'save', name: 'Save', icon: 'save', groupId: 'main' },
+  { id: 'shareMenu', name: 'Share', icon: 'share', groupId: 'main', nestedGroupId: 'share' },
+  { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+];
+```
+
+**After:**
+
+```js
+const actionDefinitions = [
+  { id: 'save', name: 'Save', icon: 'save', groupId: 'main' },
+  { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+];
+const actionGroupDefinitions = [
+  { id: 'main' },
+  { id: 'share', groupId: 'main', nested: true, name: 'Share', icon: 'share' },
+];
+```
+
+- The menu button gets the id of the group, so its DOM id can change (`…-action-share` instead of
+  `…-action-shareMenu`).
+- The button takes the place of the first action of its group. Before 2.4, nested groups went after the
+  other actions of the parent group.
+- Actions without a defined group go last.
+- A nested group without actions is not shown.
+
+#### Action groups must be defined
+
+`groupId` groups actions only when `actionGroupDefinitions` has a group with this id. Before, any
+`groupId` split the actions of `LxToolbar` and dropdown menus into groups. Now actions with an undefined
+group are shown together with the actions that have no group.
+
+**Before:**
+
+```vue
+<LxToolbar :actionDefinitions="actions" />
+```
+
+**After:**
+
+```vue
+<LxToolbar
+  :actionDefinitions="actions"
+  :actionGroupDefinitions="[{ id: 'edit' }, { id: 'share' }]"
+/>
+```
+
+The mega menu of `LxShell` works the same way: `group` of its items needs a definition in
+`megaMenuGroupDefinitions`.
+
+#### Hotkeys
+
+**`name` is now `id`**
+
+Hotkeys are identified by `id`, like actions. The ids themselves (`save`, `help`…) are the same.
+
+```vue
+<!-- Before -->
+<LxButton label="Archive" :hotkey="{ name: 'archive', keys: ['alt', 'a'] }" />
+<!-- After -->
+<LxButton label="Archive" :hotkey="{ id: 'archive', keys: ['alt', 'a'] }" />
+```
+
+```js
+// Before
+register({ name: 'archive', keys: ['alt', 'a'], label: 'Archive' });
+on('archive', ({ name }) => {});
+available.value.map((hotkey) => hotkey.name);
+// After
+register({ id: 'archive', keys: ['alt', 'a'], label: 'Archive' });
+on('archive', ({ id }) => {});
+available.value.map((hotkey) => hotkey.id);
+```
+
+| Where                                            | Before                | After               |
+| ------------------------------------------------ | --------------------- | ------------------- |
+| `hotkey` prop and `hotkey` of action definitions | `name`                | `id`                |
+| `useLxHotkeys()`: `register`, `on`, `available`  | `name`                | `id`                |
+| `hotkeyToggle` event                             | `name`                | `hotkeyId`          |
+| `lxHotkeyUtils`                                  | `getNavHotkeyName(1)` | `getNavHotkeyId(1)` |
+
+In the `hotkeyToggle` event, `id` is still the id of the action or toggle.
+
+#### LxList, LxDataGrid and LxAppendableList: DOM ids
+
+Element ids now start with the id of their list or grid, so several of them on one page no longer
+have duplicate ids. Only selectors that use these ids are affected (tests, `getElementById`, CSS).
+Events, slots and models still use the plain item, row and action ids.
+
+| `LxList`                  | Before                          | After                                          |
+| ------------------------- | ------------------------------- | ---------------------------------------------- |
+| Item                      | `{itemId}`                      | `{listId}-item-{itemId}`                       |
+| Item action, menu         | `{itemId}-action-{actionId}`, … | `{listId}-item-{itemId}-action-{actionId}`, …  |
+| Drag handle               | `handleId-{itemId}`             | `{listId}-handle-{itemId}`                     |
+| Draggable list            | `draggable-list-{listId}`       | `{listId}-draggable-list`                      |
+| Draggable list in a group | `draggable-list-{listId}`       | `{listId}-{groupId}-draggable-list`            |
+| Group expander            | `{groupId}`                     | `{listId}-{groupId}-group`                     |
+| Group select button       | `selectGroup`                   | `{listId}-{groupId}-group-action-select-group` |
+| Selection action          | `{actionId}`                    | `{listId}-selection-action-{actionId}`         |
+
+| `LxDataGrid`                      | Before                               | After                                           |
+| --------------------------------- | ------------------------------------ | ----------------------------------------------- |
+| Row                               | `row-{rowId}`                        | `{gridId}-row-{rowId}`                          |
+| Selection action                  | `{actionId}`                         | `{gridId}-selection-action-{actionId}`          |
+| Header badge                      | `{badgeId}`                          | `{gridId}-badge-{badgeId}`                      |
+| Row selection, narrow view        | `select-{gridId}-{rowId}`            | `select-{gridId}-{rowId}-responsive`            |
+| Person column action, narrow view | `{gridId}-{rowId}-action-{actionId}` | `{gridId}-{rowId}-action-{actionId}-responsive` |
+
+`LxAppendableList` changed the same way, as the narrow view of `LxDataGrid` uses it: the data block of
+an item is `{listId}-item-{itemId}` (was `{itemId}`), and the remove button is
+`{listId}-item-{itemId}-remove-button` (was `{itemId}-remove-button`).
+
+#### Other components: DOM ids
+
+The ids of actions, items and other inner elements also start with the id of their component now.
+Actions in a menu start with the id of the menu, for example `{id}-actions-menu-action-{actionId}`.
+Events, slots and models still use the plain ids.
+
+| Component                                                          | Element                   | Before                          | After                                        |
+| ------------------------------------------------------------------ | ------------------------- | ------------------------------- | -------------------------------------------- |
+| `LxDropDownMenu`                                                   | Action, toggle            | `{actionId}`                    | `{menuId}-action-{actionId}`                 |
+|                                                                    | Main button               | `{actionId}`                    | `{menuId}-main-button`                       |
+|                                                                    | Group title               | `{groupId}-group`               | `{menuId}-{groupId}-group`                   |
+|                                                                    | Group with `kind: 'tags'` | `{groupId}`                     | `{menuId}-{groupId}`                         |
+| `LxDataBlock`, `LxExpander`, `LxInfoBox`, `LxAppendableList` items | Single action             | `{actionId}`                    | `{id}-action-{actionId}`                     |
+| `LxEmptyState`, `LxViewLayout`                                     | Action                    | `{actionId}`                    | `{id}-action-{actionId}`                     |
+| `LxSection`                                                        | Single action             | `{actionId}`                    | `{formId}-{sectionId}-action-{actionId}`     |
+| `LxTabControl` (`LxForm` with tabs)                                | Single section action     | `{actionId}`                    | `{id}-tab-{tabId}-action-{actionId}`         |
+|                                                                    | The same, narrow view     | `{actionId}`                    | `{id}-dropdown-action-{actionId}`            |
+| `LxMasterDetail`                                                   | Item                      | `{itemId}`                      | `{id}-item-{itemId}`                         |
+| `LxFileUploader`                                                   | File                      | `{fileId}`                      | `{id}-file-{fileId}`                         |
+|                                                                    | File buttons              | `{fileId}-info-button`, …       | `{id}-file-{fileId}-info-button`, …          |
+| `LxValuePicker`, `rotator` variants                                | Menu item                 | `{itemId}-item-button`          | `{id}-item-{itemId}-button`                  |
+|                                                                    | Previous, next item       | `{id}-item-{itemId}`            | `{id}-item-{itemId}-previous`, `…-next`      |
+| `LxMarkdownTextArea`                                               | Loader                    | `test-id-loader`                | `{id}-loader`                                |
+|                                                                    | Text with `readOnly`      | `{id}`                          | `{id}-display`                               |
+| `LxIcon`                                                           | Gradients                 | `gradient`, `gradient-vertical` | `{id}-gradient`, `{id}-gradient-vertical`    |
+| `LxShell`                                                          | Theme menu item           | `theme-item-{theme}`            | `lx-shell-theme-menu-theme-item-{theme}`     |
+|                                                                    | Language menu item        | `{languageId}`                  | `lx-shell-language-menu-action-{languageId}` |
+|                                                                    | Alert in the header menu  | `{alertId}`                     | `lx-shell-alert-menu-{alertId}`              |
+| `LxShell`, digives modes                                           | Alert on the page         | `{alertId}`                     | `lx-shell-alert-{alertId}`                   |
+| `LxShell`, latvijalv mode                                          | Alert close button        | `{alertId}-close`               | `lx-shell-alert-{alertId}-close`             |
+| `LxShell`, digives-lite mode                                       | Nav bar button            | `lx-shell-{name}-button`        | `lx-shell-nav-{name}-button`                 |
+|                                                                    | Alert in the nav bar menu | `{alertId}`                     | `lx-shell-nav-alert-menu-{alertId}`          |
+
+If `LxSpotlight` items point to one of these elements, update their `elementId`.
+
+#### LxFlag, LxStateDisplay
+
+The root element with `id` and `data-component` is now always rendered. Without a value,
+`LxEmptyValue` is inside it (id `{id}-empty-value`) instead of replacing it.
+
+#### LxSteps
+
+Steps are matched by `idAttribute` everywhere. Items no longer need a `code` attribute.
+
 #### LxTextInput maxlength in decimal mask
 
 For `mask="decimal"`, `maxlength` now limits the total number of digits instead of the formatted
@@ -202,6 +395,39 @@ contains five digits, regardless of how the value is formatted for display.
 - `--color-tab-selected-background` (`transparent`; use `--color-form-tab-background-selected` instead)
 - `--color-tab-selected-foreground` (`--color-data`; use `--color-form-tab-text-selected` and `--color-form-tab-icon-selected` instead)
 - `--padding-form` (`--space-3000` `--space-2000`)
+
+#### Styles
+
+**`lx-tabs.css` removed**
+
+`LxTabControl` is meant to be used with `LxForm`, so its styles are now in `lx-forms-grid.css`. Remove
+the `lx-tabs.css` import. If you use `LxTabControl` without `LxForm`, you need to import
+`lx-forms-grid.css`:
+
+```js
+// Before
+import '@dativa-lv/lx-ui/dist/styles/lx-tabs.css';
+// After
+import '@dativa-lv/lx-ui/dist/styles/lx-forms-grid.css';
+```
+
+**`lx-form-region` styles removed**
+
+The class has not been used by LX/UI components. If your portal still uses it, use `LxForm` or
+`LxSection` instead, or keep the styles in the portal.
+
+**`*-light` status color tokens removed**
+
+Use the `*-subtle` tokens:
+
+| Before                                                                 | After                |
+| ---------------------------------------------------------------------- | -------------------- |
+| `--color-{green, red, orange, purple, blue, teal, yellow, grey}-light` | `--color-{…}-subtle` |
+
+### Other changes
+
+- `LxSearchView` accepts `actionGroupDefinitions`.
+- `LxChat` messages with a form accept `actionGroupDefinitions` next to `actionDefinitions`.
 
 ## 2.3.17 → 2.3.18
 

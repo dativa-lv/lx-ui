@@ -256,7 +256,7 @@ defineExpose({ focus });
           <LxActionButton
             v-if="actionDefinitionsResolved.length === 1"
             :action="actionDefinitionsResolved[0]"
-            :id="actionDefinitionsResolved[0]?.id"
+            :id="`${id}-action-${actionDefinitionsResolved[0]?.id}`"
             :disabled="actionDefinitionsResolved[0]?.disabled || disabled"
             variant="icon-only"
             kind="ghost"

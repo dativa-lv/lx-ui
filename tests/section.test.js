@@ -319,23 +319,23 @@ test('LxSection requiredMode "optional"', () => {
   expect(rows[2].find('label').text()).not.toContain('(neobligāts)');
 });
 
-test('LxSection renders the only child of a nested trigger as a button', () => {
+test('LxSection renders the only child of a nested group as a button', () => {
   wrapper = mount(LxForm, {
     slots: {
       sections: h(LxSection, {
         id: 'section',
         label: 'Section',
-        actionDefinitions: [
-          { id: 'share', name: 'Share', icon: 'share', nestedGroupId: 'share', disabled: true },
-          { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
+        actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+        actionGroupDefinitions: [
+          { id: 'share', name: 'Share', icon: 'share', nested: true, disabled: true },
         ],
       }),
     },
     global: { components: { LxSection } },
   });
 
-  expect(wrapper.find('#share').exists()).toBe(false);
-  const button = wrapper.find('#shareLink');
+  expect(wrapper.find('[id$="-section-action-share"]').exists()).toBe(false);
+  const button = wrapper.find('[id$="-section-action-shareLink"]');
   expect(button.exists()).toBe(true);
   expect(button.attributes('disabled')).toBeDefined();
 });

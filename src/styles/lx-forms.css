@@ -23,12 +23,6 @@
   width: calc(50% - 1rem);
 }
 
-.lx .lx-form.lx-form-region {
-  background: var(--color-region);
-  border: var(--region-border);
-  padding: var(--space-3000) var(--space-2000);
-}
-
 .lx .lx-form .lx-button-set:not(.lx-dropdown-panel .lx-button-set):not(.lx-modal > footer.lx-button-set),
 .lx .lx-form .lx-button-set .lx-group {
   display: flex;
@@ -44,16 +38,6 @@
 .lx .lx-form .lx-button-set {
   flex-grow: 1;
   width: 100%;
-}
-
-.lx .lx-form-region .lx-button-set.lx-sticky {
-  position: sticky;
-  bottom: var(--space-0);
-  padding-bottom: var(--space-1000);
-  padding-top: var(--space-1000);
-  width: 100%;
-  border-top: var(--border-width-2) solid var(--color-chrome);
-  background-color: var(--color-region);
 }
 
 .lx-sticky-header .lx-tab-control > header {
@@ -315,10 +299,6 @@
 
   .lx-form-flex {
     flex-direction: column;
-  }
-
-  .lx .lx-form.lx-form-region .lx-row {
-    width: 100%;
   }
 }
 

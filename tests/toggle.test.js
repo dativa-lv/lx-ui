@@ -85,7 +85,7 @@ test('LxToggle required', () => {
 });
 
 describe('LxToggle hotkey', () => {
-  const hotkey = { name: 'toggleDark', keys: ['alt', 'd'] };
+  const hotkey = { id: 'toggleDark', keys: ['alt', 'd'] };
   const press = () =>
     window.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'd', code: 'KeyD', altKey: true, cancelable: true })
@@ -116,8 +116,8 @@ describe('LxToggle hotkey', () => {
 
     expect(wrapper.emitted('update:modelValue')).toEqual([[true], [false]]);
     expect(wrapper.emitted('hotkeyToggle')).toEqual([
-      [{ name: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: true }],
-      [{ name: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: false }],
+      [{ hotkeyId: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: true }],
+      [{ hotkeyId: 'toggleDark', id: 'dark', label: 'Tumšais režīms', value: false }],
     ]);
   });
 

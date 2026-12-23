@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "description": "LX/UI",
   "sideEffects": ["**/*.css", "**/*.vue"],
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.5.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dativa-lv/lx-ui.git"
@@ -98,7 +98,7 @@
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "6.1.1",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vue/eslint-config-airbnb": "8.0.0",
     "@vue/test-utils": "2.5.1",
     "@zzdats/prettier-config": "^1.0.0",
@@ -112,10 +112,10 @@
     "eslint-plugin-vue": "^9.20.1",
     "happy-dom": "21.0.4",
     "prettier": "3.10.2",
-    "vite": "8.3.4",
+    "vite": "8.4.5",
     "vite-plugin-dts": "4.5.4",
     "vitest": "5.1.2",
-    "vue": "^3.5.17"
+    "vue": "^3.5.48"
   },
   "overrides": {
     "markdown-it": "15.0.3",

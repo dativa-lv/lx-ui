@@ -54,6 +54,10 @@ const emits = defineEmits([
   'loadChildren',
 ]);
 
+function getItemId(item) {
+  return `${props.id}-item-${item[props.idAttribute]}`;
+}
+
 function handleActionClick(actionName, rowCode) {
   emits('actionClick', actionName, rowCode);
 }
@@ -204,6 +208,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
   <div class="tree-list-wrapper">
     <div v-if="!isNarrow" class="tree-list" role="list">
       <LxTreeItem
+        :id="id"
         :items="items"
         :idAttribute="idAttribute"
         :nameAttribute="nameAttribute"
@@ -248,7 +253,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
       >
         <LxButton
           v-if="isExpandable(parent)"
-          :id="`${id}-go-back`"
+          :id="`${getItemId(parent)}-go-back`"
           kind="ghost"
           icon="collapse-left"
           variant="icon-only"
@@ -258,7 +263,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
         />
         <div class="lx-list-item-container lx-region-component" data-container="list-item">
           <LxListItem
-            :id="parent[idAttribute]"
+            :id="getItemId(parent)"
             :label="parent[nameAttribute]"
             :description="parent[descriptionAttribute]"
             :href="parent[hrefAttribute]"
@@ -275,7 +280,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
             :value="parent"
             :selected="isItemSelected(parent[idAttribute])"
             :search-string="query"
-            @action-click="handleActionClick"
+            @action-click="(actionId) => handleActionClick(actionId, parent[idAttribute])"
             @click="parent[hrefAttribute] ? null : handleActionClick('click', parent[idAttribute])"
           >
             <template #customItem="item" v-if="$slots.customItem">
@@ -318,7 +323,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
           {{ texts?.loadingError }}
         </div>
         <LxButton
-          :id="`${parent[idAttribute]}-reload`"
+          :id="`${getItemId(parent)}-reload`"
           kind="ghost"
           icon="refresh"
           variant="icon-only"
@@ -340,7 +345,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
       >
         <LxButton
           v-if="isExpandable(item)"
-          :id="`${item[idAttribute]}-expand`"
+          :id="`${getItemId(item)}-expand`"
           kind="ghost"
           icon="collapse-right"
           variant="icon-only"
@@ -350,7 +355,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
         />
         <div class="lx-list-item-container lx-region-component" data-container="list-item">
           <LxListItem
-            :id="item[idAttribute]"
+            :id="getItemId(item)"
             :label="item[nameAttribute]"
             :description="item[descriptionAttribute]"
             :href="item[hrefAttribute]"
@@ -366,7 +371,7 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
             :busy="states?.[item[idAttribute]]?.busy"
             :value="item"
             :selected="isItemSelected(item[idAttribute])"
-            @action-click="handleActionClick"
+            @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
             @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
           >
             <template #customItem="item" v-if="$slots.customItem">

@@ -52,7 +52,7 @@ useBuilderRegistration('LxViewLayout', props);
         v-for="action in actionDefinitionsResolved"
         :key="action?.id"
         :action="action"
-        :id="action?.id"
+        :id="`${id}-action-${action?.id}`"
         :variant="action?.variant || 'icon-only'"
         :kind="action?.kind || 'ghost'"
         @click="emits('actionClick', action?.id)"

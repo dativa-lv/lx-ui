@@ -1,10 +1,11 @@
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { useWindowSize } from '@vueuse/core';
 import { remToPx } from '@/utils/generalUtils';
+import { getNestedGroupId } from '@/utils/actionDefinitionsUtils';
 import { hasOverflow, getClosestExceededParent } from '@/utils/overflowUtils';
 
 function toActionGroups(actions = []) {
-  const nestedGroupIds = new Set(actions?.map((a) => a.nestedGroupId).filter(Boolean));
+  const nestedGroupIds = new Set(actions?.map(getNestedGroupId).filter(Boolean));
   const groupMap = new Map();
 
   actions.forEach((action) => {
@@ -228,7 +229,7 @@ export function useToolbarResponsiveness({
     { name: 'regular', test: () => true }, // fallback - always matches
   ];
   const ACTION_TYPE_PRIORITY = [
-    { name: 'dropdown', test: (action) => action?.nestedGroupId },
+    { name: 'dropdown', test: (action) => !!getNestedGroupId(action) },
     { name: 'toggle', test: (action) => action?.kind === 'toggle' },
     { name: 'regular', test: () => true }, // fallback - always matches
   ];
@@ -463,7 +464,7 @@ export function useToolbarResponsiveness({
     return overflow.reduce(
       (acc, action) => {
         if (isActionDropDown(action)) {
-          const children = actionsByGroupId.value.get(action.nestedGroupId) ?? [];
+          const children = actionsByGroupId.value.get(getNestedGroupId(action)) ?? [];
 
           if (defaultAreaComputed.value === 'right') {
             acc.nested.unshift(...children);

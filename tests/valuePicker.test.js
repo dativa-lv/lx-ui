@@ -1909,8 +1909,8 @@ test('LxValuePicker rotator menu opens, selects and closes', async () => {
   const menu = getRotatorMenu();
   expect(menu.querySelectorAll('[data-component="lx-button"]').length).toBe(2);
 
-  const selectedButton = menu.querySelector('[id="one-item-button"]');
-  const otherButton = menu.querySelector('[id="two-item-button"]');
+  const selectedButton = menu.querySelector('[id$="-item-one-button"]');
+  const otherButton = menu.querySelector('[id$="-item-two-button"]');
   expect(selectedButton.classList).toContain('lx-active');
   expect(otherButton.classList).not.toContain('lx-active');
 
@@ -1924,7 +1924,9 @@ test('LxValuePicker rotator menu opens, selects and closes', async () => {
 
   await wrapper.find('.lx-rotator-dropdown-wrapper').trigger('contextmenu');
   await flushPromises();
-  expect(getRotatorMenu().querySelector('[id="two-item-button"]').classList).toContain('lx-active');
+  expect(getRotatorMenu().querySelector('[id$="-item-two-button"]').classList).toContain(
+    'lx-active'
+  );
 });
 
 test('LxValuePicker rotator menu opens with arrow keys', async () => {
@@ -1965,7 +1967,7 @@ test('LxValuePicker rotator nullable without value shows not selected item', asy
 
   const menu = getRotatorMenu();
   expect(menu.querySelectorAll('[data-component="lx-button"]').length).toBe(3);
-  expect(menu.querySelector('[id="notSelected-item-button"]')).toBeTruthy();
+  expect(menu.querySelector('[id$="-item-notSelected-button"]')).toBeTruthy();
 });
 
 test('LxValuePicker rotator nullable with empty items shows only not selected item', async () => {
@@ -1986,7 +1988,7 @@ test('LxValuePicker rotator nullable with empty items shows only not selected it
 
   const menu = getRotatorMenu();
   expect(menu.querySelectorAll('[data-component="lx-button"]').length).toBe(1);
-  expect(menu.querySelector('[id="notSelected-item-button"]')).toBeTruthy();
+  expect(menu.querySelector('[id$="-item-notSelected-button"]')).toBeTruthy();
 });
 
 test('LxValuePicker rotator invalid', () => {

@@ -1,6 +1,6 @@
 /* eslint-disable no-restricted-imports */
 import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
-import { mount, RouterLinkStub } from '@vue/test-utils';
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils';
 import { h, nextTick, ref } from 'vue';
 import LxDataGrid from '@/components/DataGrid.vue';
 import LxForm from '@/components/forms/Form.vue';
@@ -12,6 +12,7 @@ import {
   checkActionDefinitionsButtonsMultiple,
 } from './helpers/actionDefinitionsHelpers';
 import { checkLoadingAnnouncement } from './helpers/loadingAnnouncementHelpers';
+import { getDuplicateIds } from './helpers/idHelpers';
 
 const tanstackVirtual = vi.hoisted(() => ({
   useVirtualizer: undefined,
@@ -1116,7 +1117,7 @@ describe('Badge definitions', () => {
 describe('Icon column', () => {
   const columnDefinitions = [
     { id: 'name', name: 'Name', attributeName: 'name' },
-    { id: 'icon', name: 'Icon', attributeName: 'icon', type: 'icon' },
+    { id: 'icon', name: 'Icon', attributeName: 'icon', type: 'badge' },
   ];
 
   function mountIcons(icon, row = {}) {
@@ -1232,6 +1233,7 @@ describe('Virtualization', () => {
     try {
       wrapper = mountComponent({
         props: {
+          id: 'grid',
           hasVirtualization: true,
           idAttribute: 'id',
           items: [
@@ -1246,7 +1248,7 @@ describe('Virtualization', () => {
 
       const renderedRows = wrapper.findAll('.lx-grid-content .lx-grid-row');
       expect(renderedRows.length).toBe(1);
-      expect(renderedRows[0].attributes('id')).toBe('row-row-2');
+      expect(renderedRows[0].attributes('id')).toBe('grid-row-row-2');
 
       const content = wrapper.find('.lx-grid-content');
       expect(content.attributes('class')).toContain('lx-grid-content-virtualized');
@@ -1292,6 +1294,7 @@ describe('Virtualization', () => {
     try {
       wrapper = mountComponent({
         props: {
+          id: 'grid',
           hasVirtualization: true,
           idAttribute: 'id',
           items: Array.from({ length: 50 }, (_, i) => ({
@@ -1305,7 +1308,7 @@ describe('Virtualization', () => {
 
       // The active row (row 0) is far outside the scroll window but must still be
       // rendered so the grid keeps a tabindex="0" entry point for Tab/Shift+Tab.
-      expect(wrapper.find('#row-row-1').exists()).toBe(true);
+      expect(wrapper.find('#grid-row-row-1').exists()).toBe(true);
       expect(wrapper.findAll('.lx-grid-content [tabindex="0"]').length).toBe(1);
     } finally {
       requestAnimationFrameSpy.mockRestore();
@@ -1329,11 +1332,11 @@ describe('Virtualization', () => {
     const getBoundingClientRectSpy = vi
       .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
       .mockImplementation(function mockGetBoundingClientRect() {
-        if (this?.id === 'row-row-1') {
+        if (this?.id === 'grid-row-row-1') {
           return makeRect({ height: 48 });
         }
 
-        if (this?.id === 'row-row-2') {
+        if (this?.id === 'grid-row-row-2') {
           return makeRect({ height: 80 });
         }
 
@@ -1797,6 +1800,7 @@ describe('Virtualization', () => {
     try {
       wrapper = mountComponent({
         props: {
+          id: 'grid',
           hasVirtualization: true,
           idAttribute: 'id',
           items: [
@@ -2091,6 +2095,7 @@ describe('Virtualization', () => {
     try {
       wrapper = mountComponent({
         props: {
+          id: 'grid',
           hasVirtualization: true,
           idAttribute: 'id',
           items: [
@@ -2216,15 +2221,15 @@ describe('Nested row actions', () => {
       { id: 'two', name: 'Item two', canShare: false },
     ],
     columnDefinitions: [{ id: 'name', attributeName: 'name', name: 'Name' }],
-    actionDefinitions: [
+    actionDefinitions: [{ id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' }],
+    actionGroupDefinitions: [
       {
         id: 'share',
         name: 'Share',
         icon: 'share',
-        nestedGroupId: 'share',
+        nested: true,
         enableByAttribute: 'canShare',
       },
-      { id: 'shareLink', name: 'Copy link', icon: 'link', groupId: 'share' },
     ],
     hasVirtualization: false,
   };
@@ -2238,5 +2243,64 @@ describe('Nested row actions', () => {
     expect(wrapper.find('#grid-one-action-shareLink').exists()).toBe(true);
     expect(wrapper.find('#grid-one-action-shareLink').attributes('disabled')).toBeUndefined();
     expect(wrapper.find('#grid-two-action-shareLink').attributes('disabled')).toBeDefined();
+  });
+});
+
+describe('DOM ids', () => {
+  const originalWidth = window.innerWidth;
+
+  afterEach(() => {
+    window.innerWidth = originalWidth;
+    window.dispatchEvent(new Event('resize'));
+  });
+
+  test.each([
+    ['wide', 1400],
+    ['narrow', 800],
+  ])('are unique across two grids: %s', async (_, width) => {
+    window.innerWidth = width;
+    window.dispatchEvent(new Event('resize'));
+
+    const grids = ['one', 'two'].map((id) =>
+      mountComponent({
+        attachTo: document.body,
+        props: {
+          id,
+          label: 'Grid',
+          showHeader: true,
+          hasVirtualization: false,
+          hasSelecting: true,
+          selectionKind: 'multiple',
+          badgeDefinitions: [{ id: 'new', name: 'New' }],
+          selectionActionDefinitions: [
+            { id: 'delete', name: 'Delete', icon: 'delete' },
+            { id: 'archive', name: 'Archive', icon: 'archive' },
+          ],
+          columnDefinitions: [
+            { id: 'name', name: 'Name', attributeName: 'name', kind: 'primary' },
+            {
+              id: 'person',
+              name: 'Person',
+              attributeName: 'person',
+              type: 'person',
+              options: { actionDefinitions: [{ id: 'call', name: 'Call', icon: 'phone' }] },
+            },
+          ],
+          items: [{ id: 'a', name: 'A', person: { name: 'Anna', surname: 'Ozola' } }],
+        },
+      })
+    );
+    wrapper = { unmount: () => grids.forEach((grid) => grid.unmount()) };
+    await flushPromises();
+    grids.forEach((grid) => grid.vm.selectRows());
+    await flushPromises();
+
+    const suffix = width > 800 ? '' : '-responsive';
+    ['one-row-a', 'one-badge-new', 'one-selection-action-delete'].forEach((id) =>
+      expect(document.getElementById(id), id).not.toBe(null)
+    );
+    expect(document.getElementById(`select-one-a${suffix}`)).not.toBe(null);
+    expect(document.getElementById(`one-a-action-call${suffix}`)).not.toBe(null);
+    expect(getDuplicateIds()).toEqual([]);
   });
 });

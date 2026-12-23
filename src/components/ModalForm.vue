@@ -222,6 +222,7 @@ defineExpose({ open, close });
               :id="`${id}-form`"
               :showFooter="false"
               :actionDefinitions="additionalButtons"
+              :actionGroupDefinitions="actionGroupDefinitions"
               :columnCount="columnCount"
               :showPreHeaderInfo="showPreHeaderInfo"
               :showPostHeaderInfo="showPostHeaderInfo"

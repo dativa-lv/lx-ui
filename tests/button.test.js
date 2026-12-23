@@ -491,7 +491,7 @@ test('LxButton hides its keys while hotkeys are off', async () => {
   const { enabled } = useHotkeys();
   enabled.value = false;
   wrapper = mount(LxButton, {
-    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { name: 'refresh', keys: ['F5'] } },
+    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { id: 'refresh', keys: ['F5'] } },
     global: { stubs: { RouterLink: RouterLinkStub } },
   });
   expect(wrapper.find('.lx-button-key-tip').exists()).toBe(false);
@@ -503,7 +503,7 @@ test('LxButton hides its keys while hotkeys are off', async () => {
 
 test('LxButton hotkey in a menu item', () => {
   wrapper = mount(LxButton, {
-    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { name: 'refresh', keys: ['F5'] } },
+    props: { label: 'Atjaunot', kind: 'menuitem', hotkey: { id: 'refresh', keys: ['F5'] } },
     global: { stubs: { RouterLink: RouterLinkStub } },
   });
   const button = wrapper.find('button');
@@ -570,12 +570,12 @@ describe('LxButton hotkey click', () => {
   });
 
   test('a custom hotkey works without registering it first', () => {
-    wrapper = mountHotkeyButton({ hotkey: { name: 'archive', keys: ['alt', 'a'] } });
+    wrapper = mountHotkeyButton({ hotkey: { id: 'archive', keys: ['alt', 'a'] } });
     window.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'a', code: 'KeyA', altKey: true, cancelable: true })
     );
     expect(wrapper.emitted('click')).toHaveLength(1);
-    expect(useHotkeys().available.value.find((h) => h.name === 'archive').label).toBe('Palīdzība');
+    expect(useHotkeys().available.value.find((h) => h.id === 'archive').label).toBe('Palīdzība');
   });
 
   test('stops listening after unmount', () => {
@@ -590,13 +590,13 @@ describe('LxButton hotkey click', () => {
   test('the hotkey list follows a label change', async () => {
     wrapper = mountHotkeyButton({ label: 'Lejupielādēt' });
     const { available } = useHotkeys();
-    expect(available.value.find((h) => h.name === 'help').label).toBe('Lejupielādēt');
+    expect(available.value.find((h) => h.id === 'help').label).toBe('Lejupielādēt');
     await wrapper.setProps({ label: 'Saglabāt failu' });
-    expect(available.value.find((h) => h.name === 'help').label).toBe('Saglabāt failu');
+    expect(available.value.find((h) => h.id === 'help').label).toBe('Saglabāt failu');
   });
 
   test('a display-only hotkey keeps aria-keyshortcuts but is not registered or run', () => {
-    wrapper = mountHotkeyButton({ hotkey: { name: 'help', displayOnly: true } });
+    wrapper = mountHotkeyButton({ hotkey: { id: 'help', displayOnly: true } });
     pressF1();
     expect(wrapper.emitted('click')).toBeUndefined();
     expect(useHotkeys().isRegistered('help')).toBe(false);
