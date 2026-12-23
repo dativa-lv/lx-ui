@@ -301,17 +301,34 @@ describe('LxTextInput', () => {
         expect(props.modelValue).toBe('123');
       });
 
-      test('leaves room for thousands separators in integer and decimal masks', () => {
+      test('leaves room for thousands separators in integer masks', () => {
         wrapper = mount(LxTextInput, { props: { mask: 'integer', maxlength: 4 } });
         expect(wrapper.find('.lx-text-input').attributes('maxlength')).toBe('4');
         wrapper.unmount();
 
-        wrapper = mount(LxTextInput, { props: { mask: 'decimal', maxlength: 10 } });
-        expect(wrapper.find('.lx-text-input').attributes('maxlength')).toBe('13');
-        wrapper.unmount();
-
         wrapper = mount(LxTextInput, { props: { maxlength: 10 } });
         expect(wrapper.find('.lx-text-input').attributes('maxlength')).toBe('10');
+      });
+
+      test('decimal - maxlength counts digits only, enforced by the mask', async () => {
+        wrapper = mount(LxTextInput, {
+          props: {
+            mask: 'decimal',
+            maxlength: 5,
+            scale: 2,
+            modelValue: null,
+            'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
+          },
+        });
+
+        const input = wrapper.find('.lx-text-input');
+        expect(input.attributes('maxlength')).toBeUndefined();
+
+        await input.setValue('123,45');
+        expect(input.element.value).toBe('123,45');
+
+        await input.setValue('12345');
+        expect(input.element.value).toBe(nbsp('12 345'));
       });
     });
 

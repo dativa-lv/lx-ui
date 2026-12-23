@@ -47,6 +47,8 @@ class GroupedNumber extends IMask.MaskedNumber {
   }
 }
 
+const countDigits = (value) => String(value ?? '').replace(/\D/g, '').length;
+
 const LxFlag = lxDefineAsyncComponent(() => import('@/components/Flag.vue'));
 const LxAutoCompleteNew = lxDefineAsyncComponent(
   () => import('@/components/autoComplete/AutoCompleteNew.vue')
@@ -228,7 +230,8 @@ const maxLengthValue = computed(() => {
     const resultingLength = PHONE_MAX_LENGTH_BY_PREFIX.get(findBestPrefix(valueRaw.value));
     return resultingLength ?? null;
   }
-  if ((props.mask === 'integer' || props.mask === 'decimal') && props.signed) {
+  if (props.mask === 'decimal') return null;
+  if (props.mask === 'integer' && props.signed) {
     if (baseMax == null) {
       return null;
     }
@@ -649,13 +652,12 @@ watch(
   }
 );
 
-function isDecimalOrInteger() {
-  return props.mask === 'decimal' || props.mask === 'integer';
-}
-
 function isInvalidSignedLength(newValue) {
+  if (props.mask === 'decimal') {
+    return isDefined(props.maxlength) && countDigits(newValue) > Number(props.maxlength);
+  }
   return (
-    isDecimalOrInteger() &&
+    props.mask === 'integer' &&
     props.maxlength &&
     props.signed &&
     ((newValue?.toString()?.charAt(0) === '-' &&

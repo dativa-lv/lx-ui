@@ -183,6 +183,15 @@ import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
 
 ### Breaking changes
 
+#### LxTextInput maxlength in decimal mask
+
+For `mask="decimal"`, `maxlength` now limits the total number of digits instead of the formatted
+input's character count. Fractional digits count toward the limit; the sign, decimal separator and
+thousands separators do not.
+
+For example, with `maxlength="5"` and `scale="2"`, both `100.25` and `12300` are allowed: each
+contains five digits, regardless of how the value is formatted for display.
+
 #### LxTabControl, LxForm
 
 **Token removals**
