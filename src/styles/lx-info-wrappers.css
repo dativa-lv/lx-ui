@@ -353,8 +353,3 @@
   font-weight: var(--badge-text-font-weight);
   line-height: var(--badge-text-line-height);
 }
-
-.lx-hotkey-list.lx-hotkey-list-disabled .lx-hotkey-list-item,
-.lx-hotkey-list.lx-hotkey-list-disabled .lx-key-tip {
-  color: var(--color-disabled-foreground);
-}

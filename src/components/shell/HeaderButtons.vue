@@ -910,7 +910,7 @@ const themeDisplayItems = computed(() => {
       value: hotkeys.enabled.value,
       size: props.isTouchSensitive ? 'm' : 's',
     },
-    ...(openHotkeyList && hotkeys.available.value.length
+    ...(openHotkeyList && hotkeys.enabled.value && hotkeys.available.value.length
       ? [
           {
             id: 'hotkeyList',

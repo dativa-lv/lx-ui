@@ -78,11 +78,16 @@ test('the indicator switches hotkeys off globally and reset turns them back on',
   expect(hotkeys.enabled.value).toBe(true);
 });
 
-test('a switched off list is greyed out', async () => {
+test('a switched off list is hidden', async () => {
   hotkeys = useHotkeys();
   hotkeys.register('help');
   hotkeys.enabled.value = false;
   wrapper = mountSettings();
   await expandHotkeys();
-  expect(wrapper.find('.lx-hotkey-list').classes()).toContain('lx-hotkey-list-disabled');
+  expect(wrapper.find('.lx-accessibility-settings-hotkeys').exists()).toBe(false);
+  expect(wrapper.find('.lx-hotkey-list').exists()).toBe(false);
+
+  hotkeys.enabled.value = true;
+  await nextTick();
+  expect(wrapper.find('.lx-hotkey-list-item').exists()).toBe(true);
 });

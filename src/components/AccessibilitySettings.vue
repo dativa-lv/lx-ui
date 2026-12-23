@@ -436,7 +436,10 @@ const headingAttrs = computed(() => {
                 <div class="lx-data">
                   {{ displayTexts[block.description] }}
                 </div>
-                <div v-if="block.id === 'hotkeys'" class="lx-accessibility-settings-hotkeys">
+                <div
+                  v-if="block.id === 'hotkeys' && hotkeys.enabled.value"
+                  class="lx-accessibility-settings-hotkeys"
+                >
                   <div :id="`${id}-hotkeys-available`" class="lx-primary">
                     {{ displayTexts.hotkeysAvailable }}
                   </div>

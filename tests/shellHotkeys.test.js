@@ -192,7 +192,7 @@ describe('nav items', () => {
     expect(isRegistered('navItem1')).toBe(false);
   });
 
-  test('a nested item opens its children and focuses the first one', async () => {
+  test('a nested item opens the item itself, not its children', () => {
     const nested = [
       {
         id: 'parent',
@@ -204,13 +204,11 @@ describe('nav items', () => {
       },
     ];
     const parentClick = vi.fn();
+    const toggleClick = vi.fn();
     mountShellHotkeys({ navItems: nested }, () =>
-      h('li', { id: 'parent-li' }, [
+      h('li', [
         h('a', { id: 'nav-item-parent', onClick: parentClick }),
-        h('button', {
-          class: 'lx-nested-nav-toggle',
-          onClick: () => document.getElementById('parent-li').classList.add('lx-nested-nav-open'),
-        }),
+        h('button', { class: 'lx-nested-nav-toggle', onClick: toggleClick }),
         h('ul', { class: 'lx-nested-nav' }, [
           h('li', [h('a', { id: 'nav-item-child', href: '#child' })]),
           h('li', [h('a', { id: 'nav-item-child2', href: '#child2' })]),
@@ -218,11 +216,9 @@ describe('nav items', () => {
       ])
     );
     press({ key: '1', code: 'Digit1', altKey: true });
-    expect(document.getElementById('parent-li').classList.contains('lx-nested-nav-open')).toBe(
-      true
-    );
-    expect(parentClick).not.toHaveBeenCalled();
-    await vi.waitFor(() => expect(document.activeElement?.id).toBe('nav-item-child'));
+    expect(parentClick).toHaveBeenCalledTimes(1);
+    expect(toggleClick).not.toHaveBeenCalled();
+    expect(document.activeElement?.id).not.toBe('nav-item-child');
   });
 
   test('nav item buttons get their keys through lxNavItemHotkey', async () => {
@@ -264,20 +260,17 @@ describe('nav items', () => {
     expect(overrides.openNav).not.toHaveBeenCalled();
   });
 
-  test('a nested item in a collapsed nav opens the nav before its children', async () => {
+  test('a nested item in a collapsed nav is opened without opening the nav or its children', () => {
     const nested = [{ id: 'parent', label: 'Parent', children: [{ id: 'child', label: 'Child' }] }];
+    const toggleClick = vi.fn();
     const { overrides, render } = closedNav();
-    mountShellHotkeys(
+    const { shell } = mountShellHotkeys(
       { navItems: nested },
       () =>
         render([
-          h('li', { id: 'parent-li' }, [
+          h('li', [
             h('a', { id: 'nav-item-parent' }),
-            h('button', {
-              class: 'lx-nested-nav-toggle',
-              onClick: () =>
-                document.getElementById('parent-li').classList.add('lx-nested-nav-open'),
-            }),
+            h('button', { class: 'lx-nested-nav-toggle', onClick: toggleClick }),
             h('ul', { class: 'lx-nested-nav' }, [
               h('li', [h('a', { id: 'nav-item-child', href: '#' })]),
             ]),
@@ -286,10 +279,8 @@ describe('nav items', () => {
       overrides
     );
     press({ key: '1', code: 'Digit1', altKey: true });
-    expect(overrides.openNav).toHaveBeenCalledTimes(1);
-    await vi.waitFor(() => expect(document.activeElement?.id).toBe('nav-item-child'));
-    expect(document.getElementById('parent-li').classList.contains('lx-nested-nav-open')).toBe(
-      true
-    );
+    expect(shell.navClick).toHaveBeenCalledWith('parent');
+    expect(overrides.openNav).not.toHaveBeenCalled();
+    expect(toggleClick).not.toHaveBeenCalled();
   });
 });

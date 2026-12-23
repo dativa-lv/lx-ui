@@ -1,5 +1,5 @@
 // LxShell's own hotkeys: header buttons and Alt + 1…9 for nav items. See docs/Hotkeys.md
-import { computed, getCurrentInstance, nextTick, provide, watch } from 'vue';
+import { computed, getCurrentInstance, provide, watch } from 'vue';
 import useHotkeys, { isHotkeyTarget } from '@/hooks/useHotkeys';
 import { getNavHotkeyName } from '@/utils/hotkeyUtils';
 
@@ -29,10 +29,6 @@ function whenShown(getEl, run, tries = 10) {
     if (el && isHotkeyTarget(el)) run(el);
     else if (tries > 1) setTimeout(() => whenShown(getEl, run, tries - 1), 50);
   });
-}
-
-function focusWhenShown(getEl) {
-  whenShown(getEl, (el) => el.focus());
 }
 
 /**
@@ -146,38 +142,9 @@ export default function useShellHotkeys(props, shell) {
     return index === -1 ? null : { name: getNavHotkeyName(index + 1), displayOnly: true };
   });
 
-  function openNested(item, el) {
-    const wrapper = el.closest('li');
-    const firstChild = () =>
-      (item.children[0]?.id && document.getElementById(`nav-item-${item.children[0].id}`)) ||
-      wrapper?.querySelector('.lx-nested-nav a, .lx-nested-nav button') ||
-      document.querySelector('#poppers [role="menuitem"]');
-    const toggle = wrapper?.querySelector('.lx-nested-nav-toggle');
-    if (!toggle) return false;
-    const isOpen = wrapper.classList.contains('lx-nested-nav-open');
-    if (!isOpen) toggle.click();
-    focusWhenShown(firstChild);
-    return true;
-  }
-
   function runNavItem(item) {
     const el = item.id ? document.getElementById(`nav-item-${item.id}`) : null;
     if (el && !isActive(el) && !isInClosedNav(el)) return;
-
-    // Nested items are only shown in an open nav, a collapsed one would stay half open
-    if (item.children?.length && el) {
-      if (shell.isNavCollapsed()) {
-        shell.openNav();
-        nextTick(() =>
-          whenShown(
-            () => el,
-            () => openNested(item, el)
-          )
-        );
-        return;
-      }
-      if (openNested(item, el)) return;
-    }
 
     if (el && isActive(el)) {
       el.click();

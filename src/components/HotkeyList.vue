@@ -80,12 +80,7 @@ const items = computed(() =>
 );
 </script>
 <template>
-  <div
-    :id="id"
-    class="lx-hotkey-list"
-    :class="{ 'lx-hotkey-list-disabled': !hotkeys.enabled.value }"
-    data-component="lx-hotkey-list"
-  >
+  <div v-if="hotkeys.enabled.value" :id="id" class="lx-hotkey-list" data-component="lx-hotkey-list">
     <LxList
       :id="`${id}-list`"
       :items="items"

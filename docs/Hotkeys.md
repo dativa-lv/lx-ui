@@ -232,10 +232,9 @@ The shell registers hotkeys for what it shows, so apps get them without code:
 - `hotkeyList` opens the hotkey list.
 - `alt` `1` … `alt` `9` run the nav items in order, primary items first, then secondary ones – if
   there are four primary items, `alt` `5` is the first secondary one. An item with nested items
-  opens them and focuses the first one. No nav hotkeys while `hideNavBar` is set.
+  opens the item itself, as a click on it does. No nav hotkeys while `hideNavBar` is set.
 
-When the nav is closed (small screens), a hotkey for something inside it opens the nav first; a
-nested item in a collapsed nav opens the nav too. The header buttons and nav items show these as key tips and `aria-keyshortcuts`. The shell registers before the page, so it wins over a
+When the nav is closed (small screens), a hotkey for something inside it opens the nav first. The header buttons and nav items show these as key tips and `aria-keyshortcuts`. The shell registers before the page, so it wins over a
 page button with the same hotkey (see above). Nothing runs while `headerNavDisable` is set or a modal is open.
 
 ## Accessibility settings
