@@ -476,17 +476,20 @@
 /* lx-expanders */
 
 .lx:not(.lx-no-animations) .lx-expander .lx-head {
-  -webkit-transition:
-    background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
-    outline 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
   transition:
     background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9),
     outline 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
 }
 
-.lx:not(.lx-no-animations) .lx-expander .lx-head label::before {
+.lx:not(.lx-no-animations) .lx-expander-indicator {
   transition:
-    opacity 0.1s ease-in-out,
+    opacity 0.5s ease-in-out,
+    transform 0.5s ease-in-out;
+}
+
+.lx:not(.lx-no-animations) .lx-expander-highlighted > .lx-expander-head .lx-expander-indicator {
+  transition:
+    opacity 0.2s ease-in-out,
     transform 0.2s ease-in-out;
 }
 
@@ -529,18 +532,6 @@
 
 .lx:not(.lx-no-animations) .lx-data-block header .lx-primary.lx-title {
   transition: font-size ease-out 0.1s;
-}
-
-.lx:not(.lx-no-animations) .lx-expander > .lx-expander-head > header .lx-modifier-icon + .lx-indicator {
-  transition:
-    opacity 0.5s ease-in-out,
-    transform 0.5s ease-in-out;
-}
-
-.lx:not(.lx-no-animations) .lx-expander.lx-expander-highlighted > .lx-expander-head > header .lx-icon-wrapper .lx-modifier-icon + .lx-indicator {
-  transition:
-    opacity 0.2s ease-in-out,
-    transform 0.2s ease-in-out;
 }
 
 .lx-loader-progress .lx-loader-active {

@@ -375,7 +375,7 @@ svg .lx-shade {
   position: inherit;
 }
 
-.lx-modal-form .lx-form-grid {
+.lx-modal-form > .lx-main > .lx-form-grid {
   border: var(--border-width-0);
 }
 
@@ -385,9 +385,9 @@ svg .lx-shade {
   border: var(--border-width-0);
 }
 
-.lx-data-block-content .lx-form-grid,
-.lx-filter .lx-form-grid {
+.lx-data-block-content > .lx-main > .lx-form-grid {
   border: var(--border-width-0);
+  border-radius: var(--border-radius-0);
 }
 
 .lx-form-grid .lx-form-grid-header {
@@ -418,7 +418,7 @@ svg .lx-shade {
   height: var(--row-size);
 }
 
-.lx-form-grid .lx-form-grid-header::before,
+.lx-form-grid .lx-form-grid-header-sticky::before,
 .lx-form-grid .lx-tab-wizard-toolbar::before {
   display: var(--form-header-divider-display);
   content: '';
@@ -431,11 +431,11 @@ svg .lx-shade {
   position: absolute;
 }
 
-.lx-header-scrolled .lx-form-grid-header::before {
+.lx-header-scrolled .lx-form-grid-header-sticky::before {
   display: block;
 }
 
-.lx-form-with-tabs-steps .lx-form-grid-header::before {
+.lx-form-with-tabs-steps .lx-form-grid-header-sticky::before {
   display: none;
 }
 
@@ -613,7 +613,7 @@ svg .lx-shade {
   padding: var(--form-compact-footer-padding-l);
 }
 
-.lx-form-grid .lx-form-grid-footer::after {
+.lx-form-grid .lx-form-grid-footer-sticky::after {
   content: '';
   top: var(--space-0);
   left: var(--space-0);
@@ -625,7 +625,7 @@ svg .lx-shade {
   display: var(--form-footer-divider-display);
 }
 
-.lx-footer-scrolled .lx-form-grid-footer::after {
+.lx-footer-scrolled .lx-form-grid-footer-sticky::after {
   display: block;
 }
 
@@ -742,7 +742,7 @@ svg .lx-shade {
   padding: var(--form-section-padding-l);
   min-height: var(--row-size);
   display: grid;
-  grid-template-columns: var(--form-column-size);
+  grid-template-columns: minmax(0, var(--form-column-size));
   row-gap: var(--form-section-row-gap-l);
   column-gap: var(--form-section-column-gap-l);
   align-items: baseline;
@@ -839,33 +839,33 @@ svg .lx-shade {
   color: var(--color-label);
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.edocBadgeIcon > .lx-expander-head > .lx-head > .lx-group > .lx-icon-wrapper {
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.edocBadgeIcon > .lx-expander-head > .lx-head > .lx-expander-icons > .lx-icon-wrapper {
   position: static;
   font-family: var(--font-family-mono);
   font-feature-settings: var(--font-features-mono);
   font-size: var(--font-size-small);
   background: var(--color-blue);
   border-radius: var(--border-radius-1000);
-  margin-right: var(--space-0500);
+  min-width: var(--icon-size-m);
+  min-height: var(--icon-size-m);
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.c2paBadgeIcon > .lx-expander-head > .lx-head > .lx-group > .lx-icon-wrapper {
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.c2paBadgeIcon > .lx-expander-head > .lx-head > .lx-expander-icons > .lx-icon-wrapper {
   background: var(--color-region);
   border-radius: var(--border-radius-1000);
-  margin-right: var(--space-0500);
+  min-width: var(--icon-size-m);
+  min-height: var(--icon-size-m);
   border: var(--border-width-2) solid var(--color-blue);
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.edocBadgeIcon > .lx-expander-head > .lx-head > .lx-group > .lx-icon-wrapper svg {
-  margin: var(--space-0);
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.edocBadgeIcon > .lx-expander-head > .lx-head > .lx-expander-icons > .lx-icon-wrapper svg {
   padding: var(--space-0);
   fill: var(--color-interactive-foreground);
   height: var(--icon-size-xs);
   width: var(--icon-size-xs);
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.c2paBadgeIcon > .lx-expander-head > .lx-head > .lx-group > .lx-icon-wrapper svg {
-  margin: var(--space-0);
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section.c2paBadgeIcon > .lx-expander-head > .lx-head > .lx-expander-icons > .lx-icon-wrapper svg {
   padding: var(--space-0);
   fill: var(--color-blue);
   height: var(--icon-size-xs);
@@ -1207,10 +1207,9 @@ svg .lx-shade {
   max-height: var(--input-height);
 }
 
-.lx-curtain .lx-modal:not(.lx-modal-form) > .lx-main .lx-form-section,
-.lx-modal:not(.lx-modal-form) > .lx-main .lx-form-grid .lx-form-grid-footer-sticky,
-.lx-modal:not(.lx-modal-form) > .lx-main .lx-form-grid .lx-tab-wizard > .lx-tab-wizard-body > .lx-main > .lx-form-section,
-.lx-curtain .lx-modal:not(.lx-modal-form) > .lx-main .lx-form-grid-content > .lx-main > .lx-expander > .lx-body > .lx-form-section {
+.lx-curtain .lx-modal:not(.lx-modal-form) > .lx-main > .lx-form-grid > .lx-form-grid-content > .lx-main > .lx-form-section,
+.lx-modal:not(.lx-modal-form) > .lx-main > .lx-form-grid > .lx-form-grid-content > .lx-form-grid-footer-sticky,
+.lx-modal:not(.lx-modal-form) > .lx-main .lx-form-grid .lx-tab-wizard > .lx-tab-wizard-body > .lx-main > .lx-form-section {
   padding-left: var(--space-0);
   padding-right: var(--space-0);
 }
@@ -1355,7 +1354,60 @@ svg .lx-shade {
 }
 
 .lx-form-grid-content > .lx-main > .lx-expander {
-  border-top: var(--border-width-1) solid var(--color-chrome);
+  --expander-header-min-height: var(--form-expander-header-min-height);
+  --expander-icon-wrapper-width: var(--form-expander-icon-wrapper-width);
+  --expander-indent-left: var(--form-expander-indent-left);
+  --expander-indent-right: var(--form-expander-indent-right);
+  --expander-header-border-radius-inner: var(--form-expander-header-border-radius-inner);
+  --expander-icon-size: var(--form-expander-icon-size);
+  --expander-chevron-size: var(--form-expander-chevron-size);
+  --expander-chevron-wrapper-width: var(--form-expander-chevron-wrapper-width);
+  --expander-chevron-wrapper-height: var(--form-expander-chevron-wrapper-height);
+  --expander-text-primary-font-size: var(--form-expander-text-primary-font-size);
+  --expander-text-primary-font-weight: var(--form-expander-text-primary-font-weight);
+  --expander-text-primary-line-height: var(--form-expander-text-primary-line-height);
+  --color-expander-header-background: var(--color-form-expander-header-background);
+  --color-expander-header-background-hover: var(--color-form-expander-header-background-hover);
+  --color-expander-text-primary: var(--color-form-expander-text-primary);
+  --color-expander-text-primary-hover: var(--color-form-expander-text-primary-hover);
+  --color-expander-icon: var(--color-form-expander-icon);
+  --color-expander-icon-hover: var(--color-form-expander-icon-hover);
+  --color-expander-chevron: var(--color-form-expander-chevron);
+  --color-expander-chevron-hover: var(--color-form-expander-chevron-hover);
+  --color-expander-button-icon: var(--color-form-expander-button-icon);
+  --color-expander-button-icon-focus: var(--color-form-expander-button-icon-focus);
+  --color-expander-button-icon-hover: var(--color-form-expander-button-icon-hover);
+  --color-expander-button-icon-active: var(--color-form-expander-button-icon-active);
+
+  position: relative;
+}
+
+.lx-form-grid-content > .lx-main > .lx-expander::before {
+  content: '';
+  position: absolute;
+  top: var(--space-0);
+  left: var(--space-0);
+  right: var(--space-0);
+  border-top: var(--form-section-divider-border);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lx-form-grid-content > .lx-main > .lx-expander > .lx-expander-head > .lx-head:focus {
+  z-index: 2;
+}
+
+.lx-form-grid-content > .lx-main:last-child > .lx-expander:last-child:not(.lx-expanded) > .lx-expander-head > .lx-head {
+  border-bottom-left-radius: var(--form-expander-header-border-radius-outer);
+  border-bottom-right-radius: var(--form-expander-header-border-radius-outer);
+}
+
+.lx-expander > .lx-body > .lx-invalidation-message:has(+ .lx-form-grid),
+.lx-form-grid-content > .lx-main > .lx-expander > .lx-body > .lx-invalidation-message {
+  margin: var(--form-row-padding);
+  margin-top: var(--space-0125);
+  padding: var(--form-section-padding-l);
+  padding-block: var(--space-0);
 }
 
 .lx-form-grid.lx-form-grid-stripped {
@@ -1407,15 +1459,15 @@ svg .lx-shade {
   padding: var(--appendable-list-padding-expandable);
 }
 
-.lx-appendable-list-compact .lx-appendable-list-item > .lx-data-block-wrapper > .lx-data-block-content > .lx-main {
+.lx-appendable-list-compact > .lx-appendable-list-item > .lx-data-block-wrapper > .lx-data-block-content > .lx-main {
   padding: var(--appendable-list-padding-expandable-compact);
 }
 
-.lx-appendable-list-item .lx-form-grid-content > .lx-main.lx-compact-sections > .lx-form-section {
+.lx-appendable-list-item > .lx-form-grid > .lx-form-grid-content > .lx-main.lx-compact-sections > .lx-form-section {
   padding: var(--appendable-list-padding);
 }
 
-.lx-appendable-list-compact .lx-appendable-list-item .lx-form-grid-content > .lx-main.lx-compact-sections > .lx-form-section {
+.lx-appendable-list-compact > .lx-appendable-list-item > .lx-form-grid > .lx-form-grid-content > .lx-main.lx-compact-sections > .lx-form-section {
   padding: var(--appendable-list-padding-compact);
 }
 
@@ -1431,11 +1483,6 @@ svg .lx-shade {
 .lx-data-block-wrapper .lx-form-grid .lx-main .lx-form-section,
 .lx-data-block-wrapper .lx-form-grid .lx-main .lx-compact-sections .lx-form-section {
   padding: var(--space-0);
-}
-
-.lx-appendable-list .lx-data-block-wrapper .lx-form-grid .lx-main .lx-form-section,
-.lx-appendable-list .lx-data-block-wrapper .lx-form-grid .lx-main .lx-compact-sections .lx-form-section {
-  gap: var(--space-1000) var(--space-2000);
 }
 
 .lx-appendable-list.lx-region-component > .lx-appendable-list-item {
@@ -1566,11 +1613,6 @@ svg .lx-shade {
   height: 66%;
 }
 
-.lx-filter > .lx-body > .lx-filter-form .lx-form-grid-content > .lx-compact-sections > .lx-form-section {
-  padding-left: var(--space-0125);
-  padding-right: var(--space-0125);
-}
-
 .additional-index-button.lx-button.lx-invalid {
   color: var(--color-bad);
   --color-popover-item-icon-selected: var(--color-bad);
@@ -1650,24 +1692,21 @@ svg .lx-shade {
 }
 
 .lx-filter .lx-filter-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0500);
   margin-bottom: var(--space-3000);
-  padding: var(--space-0500) var(--space-1500) var(--space-2000) var(--space-1500);
-  background: var(--color-region);
-  border: var(--region-border);
 }
 
-.lx-filter .lx-filter-form > .lx-button-set {
-  display: flex;
+.lx-filter .lx-form-grid-footer > .lx-footer-slot {
+  grid-column: 1 / -1;
   flex-wrap: wrap;
-  gap: var(--space-0500);
-  margin-top: var(--space-2000);
+  justify-self: start;
 }
 
-.lx-filter .lx-filter-form > .lx-button-set .lx-button {
-  min-width: 12rem;
+.lx-filter .lx-form-grid-footer > .lx-footer-slot > .lx-context-container > .popper-wrapper {
+  align-self: stretch;
+}
+
+.lx-filter .lx-form-grid-footer > .lx-footer-slot > .lx-button {
+  flex-grow: 0;
 }
 
 .lx-filter-wrapper .shortlist-wrapper .lx-form-grid {
@@ -1685,13 +1724,12 @@ svg .lx-shade {
   display: none;
 }
 
-.lx-filter-wrapper:has(.has-shortlist) .lx-filter .lx-head,
-.lx-filter-wrapper .shortlist-wrapper {
-  background-color: var(--color-region);
+.lx-filter.has-shortlist > .lx-expander-head {
+  --color-expander-header-background: var(--color-region);
 }
 
-.lx-expander:not([data-disabled]).lx-filter .lx-head:hover {
-  background-color: var(--color-region-hover);
+.lx-filter-wrapper .shortlist-wrapper {
+  background-color: var(--color-region);
 }
 
 .lx-form-grid-content > .lx-main > .lx-form-section > header {
@@ -1976,7 +2014,7 @@ svg .lx-shade {
   .overflow-icon-container .lx-info-wrapper-content svg {
     height: var(--form-header-button-icon-size);
     width: var(--form-header-button-icon-size);
-    fill: var(--color-form-header-info-icon);
+    fill: var(--color-form-header-icon-info);
   }
 
   .lx-form-grid-header > .lx-primary,
@@ -2120,6 +2158,10 @@ svg .lx-shade {
     align-items: stretch;
   }
 
+  .lx-filter .lx-form-grid-footer > .lx-footer-slot {
+    justify-self: stretch;
+  }
+
   .lx-form-grid-content > .lx-main > .lx-form-section,
   .lx-form-grid-content > .lx-tab-wizard .lx-form-section,
   .lx-data-block-content > .lx-main > .lx-form-section,
@@ -2127,6 +2169,12 @@ svg .lx-shade {
     padding: var(--form-section-padding-s);
     row-gap: var(--form-section-row-gap-s);
     column-gap: var(--form-section-column-gap-s);
+  }
+
+  .lx-expander > .lx-body > .lx-invalidation-message:has(+ .lx-form-grid),
+  .lx-form-grid-content > .lx-main > .lx-expander > .lx-body > .lx-invalidation-message {
+    padding: var(--form-section-padding-s);
+    padding-block: var(--space-0);
   }
 
   .lx-form-grid-content > .lx-main.lx-compact-sections > .lx-form-section {

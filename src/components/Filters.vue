@@ -241,7 +241,9 @@ useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: fa
         <LxForm
           :id="`${id}-form`"
           :columnCount="columnCount"
-          kind="stripped"
+          kind="compact"
+          :showHeader="false"
+          :stickyFooter="false"
           :builderOptions="{
             schemaPath: builderOptions?.schemaPath,
             componentStack: builderOptions?.componentStack?.concat({
@@ -253,54 +255,54 @@ useBuilderRegistration('LxFilters', props, { texts: defaultTexts, addToStack: fa
           }"
         >
           <slot />
-        </LxForm>
 
-        <div class="lx-button-set">
-          <LxButton
-            :id="`${id}-search-button`"
-            :kind="filterButtonKind"
-            :label="displayTexts.search"
-            :title="displayTexts.searchTitle"
-            icon="refresh"
-            :disabled="disabled"
-            @click="filterSearch"
-          />
-          <LxDropDownMenu
-            v-if="(fastFilters && fastFilters.length > 1) || enableFilterEditing"
-            :id="`${id}-fast-filters-menu`"
-            :actionDefinitions="fastFilterDisplay"
-            :actionGroupDefinitions="fastFilterGroups"
-            :disabled="disabled"
-            @actionClick="(id) => fastFilterClick(id)"
-          >
+          <template #footer>
             <LxButton
-              :id="`${id}-fast-filter-menu`"
+              :id="`${id}-search-button`"
+              :kind="filterButtonKind"
+              :label="displayTexts.search"
+              :title="displayTexts.searchTitle"
+              icon="refresh"
+              :disabled="disabled"
+              @click="filterSearch"
+            />
+            <LxDropDownMenu
+              v-if="(fastFilters && fastFilters.length > 1) || enableFilterEditing"
+              :id="`${id}-fast-filters-menu`"
+              :actionDefinitions="fastFilterDisplay"
+              :actionGroupDefinitions="fastFilterGroups"
+              :disabled="disabled"
+              @actionClick="(id) => fastFilterClick(id)"
+            >
+              <LxButton
+                :id="`${id}-fast-filter-menu`"
+                kind="tertiary"
+                icon="flash"
+                :label="displayTexts.fastFiltersLabel"
+                :disabled="disabled"
+                :tabindex="-1"
+              />
+            </LxDropDownMenu>
+            <LxButton
+              v-if="fastFilters && fastFilters.length === 1 && !enableFilterEditing"
+              :id="`${id}-fast-filter-button`"
               kind="tertiary"
               icon="flash"
-              :label="displayTexts.fastFiltersLabel"
               :disabled="disabled"
-              :tabindex="-1"
+              :label="fastFilters[0][fastNameAttribute]"
+              @click="fastFilterClick(fastFilters[0][fastIdAttribute])"
             />
-          </LxDropDownMenu>
-          <LxButton
-            v-if="fastFilters && fastFilters.length === 1 && !enableFilterEditing"
-            :id="`${id}-fast-filter-button`"
-            kind="tertiary"
-            icon="flash"
-            :disabled="disabled"
-            :label="fastFilters[0][fastNameAttribute]"
-            @click="fastFilterClick(fastFilters[0][fastIdAttribute])"
-          />
-          <LxButton
-            :id="`${id}-clear-button`"
-            kind="tertiary"
-            :label="displayTexts.clear"
-            :title="displayTexts.clearTitle"
-            icon="filters-reset"
-            :disabled="disabled"
-            @click="filterReset"
-          />
-        </div>
+            <LxButton
+              :id="`${id}-clear-button`"
+              kind="tertiary"
+              :label="displayTexts.clear"
+              :title="displayTexts.clearTitle"
+              icon="filters-reset"
+              :disabled="disabled"
+              @click="filterReset"
+            />
+          </template>
+        </LxForm>
       </div>
     </LxExpander>
     <div class="shortlist-wrapper" v-if="$slots.shortlist && filterSize.height.value === 0">

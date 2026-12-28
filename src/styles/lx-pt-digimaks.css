@@ -23,6 +23,8 @@
   --list-item-border-width: var(--border-width-1);
   --list-item-border-style: solid;
   --list-item-inner-border-radius: var(--border-radius-default);
+  --expander-header-border-radius-inner: var(--border-radius-default);
+  --expander-header-border-radius-outer: var(--border-radius-default);
   --list-item-outer-border-radius: var(--border-radius-default);
   --list-item-header-padding: 0.35rem 1.5rem 0.25rem 0.25rem;
 
@@ -151,6 +153,9 @@
   --color-toolbar-button-ghost-icon-hover: var(--color-toolbar-button-ghost-icon);
   --color-toolbar-button-ghost-icon-active: var(--color-toolbar-button-ghost-icon);
   --color-toolbar-button-ghost-icon-focus: var(--color-toolbar-button-ghost-icon);
+  --color-expander-button-clear-icon-hover: var(--color-expander-button-clear-icon);
+  --color-expander-button-clear-icon-active: var(--color-expander-button-clear-icon);
+  --color-expander-button-clear-icon-focus: var(--color-expander-button-clear-icon);
 
   --tag-border-radius: var(--border-radius-default);
   --color-tag-background-hover: var(--color-tag-background);
@@ -288,6 +293,9 @@
   --color-toolbar-button-ghost-icon-hover: var(--color-toolbar-button-ghost-icon);
   --color-toolbar-button-ghost-icon-active: var(--color-toolbar-button-ghost-icon);
   --color-toolbar-button-ghost-icon-focus: var(--color-toolbar-button-ghost-icon);
+  --color-expander-button-clear-icon-hover: var(--color-expander-button-clear-icon);
+  --color-expander-button-clear-icon-active: var(--color-expander-button-clear-icon);
+  --color-expander-button-clear-icon-focus: var(--color-expander-button-clear-icon);
 
   --color-tag-background-hover: var(--color-tag-background);
   --color-tag-border-hover: var(--color-tag-border);

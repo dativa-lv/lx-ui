@@ -387,6 +387,10 @@ contains five digits, regardless of how the value is formatted for display.
 
 #### LxTabControl, LxForm
 
+**Token renames**
+
+- `--color-form-header-info-icon` → `--color-form-header-icon-info`
+
 **Token removals**
 
 - `--tab-border` (`--border-width-4` `solid` `transparent`; use `--form-tab-border-width` and `--color-form-tab-border` instead)

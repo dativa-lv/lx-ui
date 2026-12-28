@@ -628,14 +628,15 @@
       break-after: avoid;
     }
     .lx-expander-head-actions,
-    .lx-expander .lx-icon-wrapper,
+    .lx-expander-icons,
     .lx-expander-additional-info,
     .lx-chevron-icon {
       display: none;
     }
     .lx-expander .lx-head {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-areas: 'content badge action';
+      grid-template-columns: auto 1fr auto;
       align-items: baseline;
       height: auto;
       min-height: auto;
@@ -649,7 +650,7 @@
         display: contents;
       }
 
-      .heading-4 {
+      .lx-expander-label {
         grid-row: 1;
         grid-column: 1;
         margin: var(--space-0);
@@ -667,9 +668,14 @@
         justify-self: start;
       }
 
-      .lx-description {
+      .lx-expander-description {
         grid-row: 2;
         grid-column: 1 / -1;
+        font-size: var(--print-font-size);
+        font-weight: var(--print-font-weight);
+        white-space: normal;
+        text-overflow: clip;
+        overflow: visible;
       }
     }
     .lx-expander > .lx-body {
@@ -690,7 +696,7 @@
       border-top: var(--print-border);
 
       /* Under the form title, like section titles of the other index types */
-      > .lx-expander-head .heading-4 {
+      > .lx-expander-head .lx-expander-label {
         font-weight: var(--print-font-weight-medium);
       }
 
@@ -1863,7 +1869,7 @@
       margin: var(--space-0);
       padding: var(--space-0);
 
-      > .lx-button-set {
+      .lx-form-grid-footer {
         display: none;
       }
     }

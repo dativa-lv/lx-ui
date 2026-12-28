@@ -2,7 +2,7 @@
 
 [← Back to Design Tokens](../DesignTokens.md)
 
-> **Note:** Some LxForm tokens use [LxButton](./ButtonTokens.md), [LxDataGrid](./DataGridTokens.md), [LxToolbar](./ToolbarTokens.md), [LxInfoWrapper](./InfoWrapperTokens.md) and [input](./InputTokens.md) tokens as default values. Changes should be made with caution to avoid unintended effects.
+> **Note:** Some LxForm tokens use [LxButton](./ButtonTokens.md), [LxDataGrid](./DataGridTokens.md), [LxToolbar](./ToolbarTokens.md), [LxInfoWrapper](./InfoWrapperTokens.md), [input](./InputTokens.md) and [LxExpander](./ExpanderTokens.md) tokens as default values. Changes should be made with caution to avoid unintended effects.
 
 All tab controls, inside and outside forms, are styled with the `--form-tab-*` and `--color-form-tab-*` tokens.
 
@@ -82,6 +82,19 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 | `--form-section-button-min-width`              | `--button-ghost-icon-only-min-width`                                        |
 | `--form-section-button-icon-size`              | `--button-ghost-icon-size`                                                  |
 | `--form-section-button-border-radius`          | `--button-ghost-border-radius`                                              |
+| `--form-expander-header-min-height`            | `--expander-header-min-height`                                              |
+| `--form-expander-header-border-radius-inner`   | `--expander-header-border-radius-inner`                                     |
+| `--form-expander-header-border-radius-outer`   | `--expander-header-border-radius-outer`                                     |
+| `--form-expander-icon-size`                    | `--expander-icon-size`                                                      |
+| `--form-expander-icon-wrapper-width`           | `--expander-icon-wrapper-width`                                             |
+| `--form-expander-indent-left`                  | `--expander-indent-left`                                                    |
+| `--form-expander-indent-right`                 | `--expander-indent-right`                                                   |
+| `--form-expander-chevron-size`                 | `--expander-chevron-size`                                                   |
+| `--form-expander-chevron-wrapper-width`        | `--expander-chevron-wrapper-width`                                          |
+| `--form-expander-chevron-wrapper-height`       | `--expander-chevron-wrapper-height`                                         |
+| `--form-expander-text-primary-font-size`       | `--expander-text-primary-font-size`                                         |
+| `--form-expander-text-primary-font-weight`     | `--expander-text-primary-font-weight`                                       |
+| `--form-expander-text-primary-line-height`     | `--expander-text-primary-line-height`                                       |
 | `--form-row-padding`                           | `--space-0` `--space-0125`                                                  |
 | `--form-row-text-font-size`                    | `--font-size-label`                                                         |
 | `--form-row-text-font-weight`                  | `--font-weight`                                                             |
@@ -136,7 +149,7 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 |----------------------------------------------------------|----------------------------------------------|
 | `--color-form-header-text-primary`                       | `--color-data`                               |
 | `--color-form-header-text-secondary`                     | `--color-label`                              |
-| `--color-form-header-info-icon`                          | `--color-label`                              |
+| `--color-form-header-icon-info`                          | `--color-label`                              |
 | `--color-form-header-button-background`                  | `--color-button-ghost-background`            |
 | `--color-form-header-button-background-hover`            | `--color-button-ghost-background-hover`      |
 | `--color-form-header-button-background-active`           | `--color-button-ghost-background-active`     |
@@ -189,6 +202,18 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 | `--color-form-section-button-icon-hover`                 | `--color-button-ghost-icon-hover`            |
 | `--color-form-section-button-icon-active`                | `--color-button-ghost-icon-active`           |
 | `--color-form-section-button-icon-focus`                 | `--color-data`                               |
+| `--color-form-expander-header-background`                | `--color-expander-header-background`         |
+| `--color-form-expander-header-background-hover`          | `--color-expander-header-background-hover`   |
+| `--color-form-expander-text-primary`                     | `--color-expander-text-primary`              |
+| `--color-form-expander-text-primary-hover`               | `--color-expander-text-primary-hover`        |
+| `--color-form-expander-icon`                             | `--color-expander-icon`                      |
+| `--color-form-expander-icon-hover`                       | `--color-expander-icon-hover`                |
+| `--color-form-expander-chevron`                          | `--color-expander-chevron`                   |
+| `--color-form-expander-chevron-hover`                    | `--color-expander-chevron-hover`             |
+| `--color-form-expander-button-icon`                      | `--color-expander-button-icon`               |
+| `--color-form-expander-button-icon-focus`                | `--color-expander-button-icon-focus`         |
+| `--color-form-expander-button-icon-hover`                | `--color-expander-button-icon-hover`         |
+| `--color-form-expander-button-icon-active`               | `--color-expander-button-icon-active`        |
 | `--color-form-row-text`                                  | `--color-label`                              |
 | `--color-form-row-button-background`                     | `--color-button-ghost-background`            |
 | `--color-form-row-button-background-hover`               | `--color-button-ghost-background-hover`      |

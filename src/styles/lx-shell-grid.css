@@ -1367,7 +1367,6 @@
 
 .lx-alert-menu .lx-button > .lx-button-content-wrapper .lx-badge {
   --badge-padding-s: var(--space-0);
-  --badge-padding-icon-only-s: var(--space-0);
   border-color: var(--color-nav-background);
   inset: calc(var(--space-0125) * -1) calc(var(--space-0125) * -1) auto auto;
   overflow: visible;

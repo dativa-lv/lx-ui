@@ -995,10 +995,6 @@
   top: var(--space-1500);
 }
 
-.lx.lx-theme-contrast .lx-expander header.lx-head:hover .lx-header-data .lx-description {
-  color: var(--color-region-hover-foreground);
-}
-
 .lx .popper-wrapper > div:focus,
 .lx .popper-wrapper > div:focus-visible {
   outline: none;

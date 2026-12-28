@@ -167,6 +167,7 @@ _Core tokens for general use, not tied to any specific component_
 - [LxDataBlock](tokens/DataBlockTokens.md)
 - [LxDataGrid](tokens/DataGridTokens.md)
 - [Displayers](tokens/DisplayerTokens.md)
+- [LxExpander](tokens/ExpanderTokens.md)
 - [LxFlag](tokens/FlagTokens.md)
 - [LxForm](tokens/FormTokens.md)
 - [LxInfoBox](tokens/InfoBoxTokens.md)

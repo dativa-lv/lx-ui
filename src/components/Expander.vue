@@ -150,6 +150,7 @@ defineExpose({ focus });
       { 'lx-expander-highlighted': variant === 'highlighted' },
       { 'lx-region': region },
       { 'lx-invalid': invalid },
+      { 'lx-disabled': disabled },
       customClass,
     ]"
     :data-disabled="disabled ? '' : null"
@@ -191,29 +192,27 @@ defineExpose({ focus });
         </template>
 
         <template v-else>
-          <div class="lx-group">
-            <template v-if="icon">
-              <div class="lx-icon-wrapper">
-                <LxIcon customClass="lx-modifier-icon" :value="icon" :icon-set="iconSet" />
-                <div class="lx-indicator"></div>
-              </div>
-            </template>
-            <div class="lx-header-data">
-              <div :id="`${id}-label`" v-if="label" class="heading-4">
-                {{ label }}
-              </div>
-              <div :id="`${id}-desc`" v-if="description" class="lx-description">
-                {{ description }}
-              </div>
+          <div class="lx-expander-icons">
+            <div v-if="icon" class="lx-icon-wrapper">
+              <LxIcon customClass="lx-expander-icon" :value="icon" :icon-set="iconSet" />
+              <LxBadge value=" " class="lx-expander-indicator" />
             </div>
-            <div class="lx-expander-additional-info" v-if="$slots.additionalInfo">
-              <LxInfoWrapper :disabled="disabled">
-                <LxIcon value="info" :icon-set="iconSet" customClass="lx-info-icon" />
-                <template #panel>
-                  <slot name="additionalInfo"> </slot>
-                </template>
-              </LxInfoWrapper>
+          </div>
+          <div class="lx-header-data">
+            <div :id="`${id}-label`" v-if="label" class="lx-expander-label">
+              {{ label }}
             </div>
+            <div :id="`${id}-desc`" v-if="description" class="lx-expander-description">
+              {{ description }}
+            </div>
+          </div>
+          <div class="lx-expander-additional-info" v-if="$slots.additionalInfo">
+            <LxInfoWrapper :disabled="disabled">
+              <LxIcon value="info" :icon-set="iconSet" customClass="lx-info-icon" />
+              <template #panel>
+                <slot name="additionalInfo"> </slot>
+              </template>
+            </LxInfoWrapper>
           </div>
 
           <LxBadge
@@ -252,35 +251,33 @@ defineExpose({ focus });
         class="lx-expander-head-actions"
         v-if="actionDefinitionsResolved && actionDefinitionsResolved.length > 0"
       >
-        <div class="additional-buttons">
-          <LxActionButton
-            v-if="actionDefinitionsResolved.length === 1"
-            :action="actionDefinitionsResolved[0]"
-            :id="`${id}-action-${actionDefinitionsResolved[0]?.id}`"
-            :disabled="actionDefinitionsResolved[0]?.disabled || disabled"
-            variant="icon-only"
+        <LxActionButton
+          v-if="actionDefinitionsResolved.length === 1"
+          :action="actionDefinitionsResolved[0]"
+          :id="`${id}-action-${actionDefinitionsResolved[0]?.id}`"
+          :disabled="actionDefinitionsResolved[0]?.disabled || disabled"
+          variant="icon-only"
+          kind="ghost"
+          @click.stop="handleActionClick(actionDefinitionsResolved[0]?.id)"
+        />
+        <LxDropDownMenu
+          v-else
+          :id="`${id}-actions-menu`"
+          :actionDefinitions="actionDefinitionsResolved"
+          :actionGroupDefinitions="actionGroupDefinitions"
+          :disabled="disabled"
+          @actionClick="handleActionClick"
+        >
+          <LxButton
+            :id="`${id}-overflow-button`"
+            icon="overflow-menu"
             kind="ghost"
-            @click.stop="handleActionClick(actionDefinitionsResolved[0]?.id)"
-          />
-          <LxDropDownMenu
-            v-else
-            :id="`${id}-actions-menu`"
-            :actionDefinitions="actionDefinitionsResolved"
-            :actionGroupDefinitions="actionGroupDefinitions"
+            :label="displayTexts.overflowMenu"
+            variant="icon-only"
+            tabindex="-1"
             :disabled="disabled"
-            @actionClick="handleActionClick"
-          >
-            <LxButton
-              :id="`${id}-overflow-button`"
-              icon="overflow-menu"
-              kind="ghost"
-              :label="displayTexts.overflowMenu"
-              variant="icon-only"
-              tabindex="-1"
-              :disabled="disabled"
-            />
-          </LxDropDownMenu>
-        </div>
+          />
+        </LxDropDownMenu>
       </div>
     </div>
     <transition name="expander-transition">

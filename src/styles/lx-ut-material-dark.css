@@ -865,6 +865,27 @@
   --color-data-block-icon-hover: var(--color-list-icon-hover);
   --color-data-block-chevron: var(--color-data);
   --color-data-block-chevron-hover: var(--color-list-icon-hover);
+  --color-expander-header-background: transparent;
+  --color-expander-header-background-hover: var(--color-region-hover);
+  --color-expander-text-primary: var(--color-data);
+  --color-expander-text-primary-hover: var(--color-region-hover-foreground);
+  --color-expander-text-secondary: var(--color-label);
+  --color-expander-text-secondary-hover: var(--color-region-hover-foreground);
+  --color-expander-icon: var(--color-data);
+  --color-expander-icon-hover: var(--color-region-hover-foreground);
+  --color-expander-icon-info: var(--color-label);
+  --color-expander-icon-info-hover: var(--color-region-hover-foreground);
+  --color-expander-chevron: var(--color-data);
+  --color-expander-chevron-hover: var(--color-region-hover-foreground);
+  --color-expander-button-icon: var(--color-data);
+  --color-expander-button-icon-focus: var(--color-data);
+  --color-expander-button-icon-hover: var(--color-interactive-hover-foreground);
+  --color-expander-button-icon-active: var(--color-interactive-active-foreground);
+  --color-expander-button-clear-icon: var(--color-data);
+  --color-expander-button-clear-icon-focus: var(--color-data);
+  --color-expander-button-clear-icon-hover: var(--color-interactive-hover-foreground);
+  --color-expander-button-clear-icon-active: var(--color-interactive-active-foreground);
+  --color-expander-button-clear-icon-header-hover: var(--color-region-hover-foreground);
 
   --color-loader-active: var(--color-interactive-background);
   --color-loader-track: var(--color-chrome);
@@ -1061,7 +1082,7 @@
 
   --color-form-header-text-primary: var(--color-data);
   --color-form-header-text-secondary: var(--color-label);
-  --color-form-header-info-icon: var(--color-label);
+  --color-form-header-icon-info: var(--color-label);
   --color-form-header-button-background: var(--color-button-ghost-background);
   --color-form-header-button-background-hover: var(--color-button-ghost-background-hover);
   --color-form-header-button-background-active: var(--color-button-ghost-background-active);
@@ -1114,6 +1135,18 @@
   --color-form-section-button-icon-hover: var(--color-button-ghost-icon-hover);
   --color-form-section-button-icon-active: var(--color-button-ghost-icon-active);
   --color-form-section-button-icon-focus: var(--color-data);
+  --color-form-expander-header-background: var(--color-expander-header-background);
+  --color-form-expander-header-background-hover: var(--color-expander-header-background-hover);
+  --color-form-expander-text-primary: var(--color-expander-text-primary);
+  --color-form-expander-text-primary-hover: var(--color-expander-text-primary-hover);
+  --color-form-expander-icon: var(--color-expander-icon);
+  --color-form-expander-icon-hover: var(--color-expander-icon-hover);
+  --color-form-expander-chevron: var(--color-expander-chevron);
+  --color-form-expander-chevron-hover: var(--color-expander-chevron-hover);
+  --color-form-expander-button-icon: var(--color-expander-button-icon);
+  --color-form-expander-button-icon-focus: var(--color-expander-button-icon-focus);
+  --color-form-expander-button-icon-hover: var(--color-expander-button-icon-hover);
+  --color-form-expander-button-icon-active: var(--color-expander-button-icon-active);
   --color-form-row-text: var(--color-label);
   --color-form-row-button-background: var(--color-button-ghost-background);
   --color-form-row-button-background-hover: var(--color-button-ghost-background-hover);
