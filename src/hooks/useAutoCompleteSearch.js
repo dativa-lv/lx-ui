@@ -3,7 +3,7 @@ import useLx from '@/hooks/useLx';
 import { logError } from '@/utils/devUtils';
 
 /**
- * Async search state for LxAutoComplete in `mode="new"`.
+ * Async search state for LxAutoComplete.
  * Bind `items`, `loading` and `@search` (or all of it with `v-bind="search.bindings"`); the component
  * emits `search` and this loads the items.
  *

@@ -126,14 +126,13 @@ afterEach(() => {
 });
 
 describe('LxGlobalSearch', () => {
-  test('opens an autocomplete in new mode with details on click', async () => {
+  test('opens an autocomplete with details on click', async () => {
     await mountComponent();
     expect(isPanelOpen()).toBe(false);
 
     const autoComplete = await openPanel();
 
     expect(isPanelOpen()).toBe(true);
-    expect(autoComplete.props('mode')).toBe('new');
     expect(autoComplete.props('hasDetails')).toBe(true);
     expect(autoComplete.props('queryMinLength')).toBe(1);
     expect(autoComplete.props('texts').try).toBe('Hint');

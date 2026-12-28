@@ -531,7 +531,6 @@ const searchBindings = computed(() => {
   const isServer = props.searchSide === 'server';
   return {
     id: `${props.id}-search-input`,
-    mode: 'new',
     kind: 'search',
     searchTrigger: isServer ? 'confirm' : 'input',
     items: isServer ? props.searchItems : [],

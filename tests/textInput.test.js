@@ -15,7 +15,7 @@ config.global.stubs = {
 
 const nbsp = (text) => text.replaceAll(' ', '\u00a0');
 
-beforeAll(() => import('@/components/autoComplete/AutoCompleteNew.vue'), 30000);
+beforeAll(() => import('@/components/AutoComplete.vue'), 30000);
 
 // LxFlag resolves its country name on demand as of this change (the country database is a
 // separate chunk), so poll for the label instead of asserting straight after mount.

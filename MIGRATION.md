@@ -4,12 +4,13 @@ As LX/UI evolves, some features are refined, simplified, or replaced by better a
 
 Our goal is to make upgrading predictable, transparent, and worth the effort.
 
-## Upcoming changes
+## 2.3.18 → 2.4
 
-These changes are available now as opt-in. The old behaviour will be deprecated and later removed, so
-plan the migration ahead.
+### Breaking changes
 
-### LxAutoComplete: object-based `mode="new"`
+These changes are available as opt-in in 2.3.18. In 2.4 the old behaviour is removed.
+
+#### LxAutoComplete: object-based `mode="new"`
 
 > **Warning:** LxAutoComplete has a new implementation that works with objects instead of ids. It is
 > opt-in for now via `mode="new"`; `mode="legacy"` (the default) will be deprecated and removed in a
@@ -158,7 +159,7 @@ is missing from `items` is now shown as the id instead of an empty field.
 - Don't add new usages of `preloadedItems` or function `items`.
 - Update `customItem` templates to the `{ item, context }` slot props when switching to `mode="new"`.
 
-### Material theme: color files
+#### Material theme: color files
 
 The Material colors now live in `lx-ut-material-light.css`, `lx-ut-material-dark.css` and `lx-ut-material-contrast.css`. `lx-pt-material.css` no longer needs `lx-pt-carbon.css`.
 

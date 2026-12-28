@@ -3078,6 +3078,10 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   fill: var(--color-input-icon-interactive);
 }
 
+.lx-autocomplete-default .lx-modifier-icon.lx-autocomplete-search-icon {
+  fill: var(--color-input-icon);
+}
+
 .lx .lx-input-wrapper.lx-disabled .lx-modifier-icon,
 .lx .lx-input-wrapper.lx-disabled svg.thumb {
   fill: var(--color-input-icon-disabled);
@@ -3384,9 +3388,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 /* Safari shows a native tooltip over truncated text, so hover goes to the input below */
-/* TODO: drop .lx-autocomplete-new scoping (here and in AutoCompleteNew.vue) once AutoCompleteLegacy is removed */
-.lx-autocomplete-new .lx-input-wrapper > .lx-value,
-.lx-autocomplete-new .lx-input-wrapper > .lx-placeholder {
+.lx-autocomplete-default .lx-input-wrapper > .lx-value,
+.lx-autocomplete-default .lx-input-wrapper > .lx-placeholder {
   pointer-events: none;
 }
 

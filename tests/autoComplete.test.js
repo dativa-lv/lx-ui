@@ -37,7 +37,7 @@ afterEach(() => {
 
 function mountNew(props = {}, options = {}) {
   wrapper = mount(LxAutoComplete, {
-    props: { id: 'ac', mode: 'new', items: games, ...props },
+    props: { id: 'ac', items: games, ...props },
     attachTo: document.body,
     ...options,
   });
@@ -64,23 +64,7 @@ function lastModelValue() {
   return wrapper.emitted('update:modelValue')?.at(-1)?.[0];
 }
 
-describe('LxAutoComplete mode', () => {
-  test('uses the legacy implementation by default', () => {
-    wrapper = mount(LxAutoComplete, { props: { items: games, modelValue: 'mt' } });
-    expect(
-      wrapper.find('[data-component="lx-auto-complete"]').attributes('data-state')
-    ).not.toContain('"mode":"new"');
-  });
-
-  test('uses the new implementation with mode="new"', () => {
-    mountNew();
-    expect(wrapper.find('[data-component="lx-auto-complete"]').attributes('data-state')).toContain(
-      '"mode":"new"'
-    );
-  });
-});
-
-describe('LxAutoComplete mode="new" model', () => {
+describe('LxAutoComplete model', () => {
   test('shows the selected object without it being in items', () => {
     mountNew({ items: [], modelValue: { id: 'mt', name: 'Dishonored' } });
     expect(wrapper.find('.lx-value').text()).toBe('Dishonored');
@@ -176,7 +160,7 @@ describe('LxAutoComplete mode="new" model', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" search', () => {
+describe('LxAutoComplete search', () => {
   test('filters items locally', async () => {
     mountNew();
     await openMenu();
@@ -230,7 +214,7 @@ describe('LxAutoComplete mode="new" search', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" template', () => {
+describe('LxAutoComplete template', () => {
   test('one customItem template renders both the value and the items', async () => {
     mountNew(
       { modelValue: games[0] },
@@ -386,7 +370,7 @@ describe('useAutoCompleteSearch reactive options', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" clear and details buttons', () => {
+describe('LxAutoComplete clear and details buttons', () => {
   test('kind="default" shows both once a value is selected, clear first', () => {
     mountNew({ modelValue: games[0], hasDetails: true });
     const ids = wrapper.findAll('.lx-input-wrapper .lx-button').map((b) => b.attributes('id'));
@@ -400,7 +384,7 @@ describe('LxAutoComplete mode="new" clear and details buttons', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" kind="search"', () => {
+describe('LxAutoComplete kind="search"', () => {
   function mountSearch(props = {}, options = {}) {
     return mountNew({ kind: 'search', queryDebounce: 0, ...props }, options);
   }
@@ -440,9 +424,7 @@ describe('LxAutoComplete mode="new" kind="search"', () => {
 
   test('searchTrigger defaults to "confirm"', () => {
     mountSearch();
-    expect(wrapper.findComponent({ name: 'AutoCompleteNew' }).props('searchTrigger')).toBe(
-      'confirm'
-    );
+    expect(wrapper.props('searchTrigger')).toBe('confirm');
   });
 
   test('shows the clear and details buttons together once a value is selected', () => {
@@ -683,7 +665,7 @@ describe('useAutoCompleteSearch searchString', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" with @search before a search', () => {
+describe('LxAutoComplete with @search before a search', () => {
   test('lists the selected value when reopened without results', async () => {
     mountNew({ onSearch: () => {}, items: [], queryMinLength: 1, modelValue: games[1] });
     await openMenu();
@@ -711,7 +693,7 @@ describe('LxAutoComplete mode="new" with @search before a search', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" searchString', () => {
+describe('LxAutoComplete searchString', () => {
   test('kind="default" shows and searches an initial searchString', async () => {
     vi.useFakeTimers();
     mountNew({ onSearch: () => {}, searchString: 'dis', queryDebounce: 100 });
@@ -766,38 +748,18 @@ describe('LxAutoComplete mode="new" searchString', () => {
 });
 
 describe('LxAutoComplete builder registry', () => {
-  const builderOptions = { useRegistry: true, schemaPath: 'test', componentStack: [] };
-  // Only the wrapper declares "mode"; the legacy component is unchanged
-  const registeredWrapper = (registry) => 'mode' in (registry.get('reg')?.node.type.props || {});
-
-  test('legacy registers itself, as before', async () => {
+  test('registers itself with useRegistry and unregisters on unmount', async () => {
     const { builderRegistry } = await import('@/stores/builderRegistry');
+    const builderOptions = { useRegistry: true, schemaPath: 'test', componentStack: [] };
     wrapper = mount(LxAutoComplete, { props: { id: 'reg', items: games, builderOptions } });
     expect(builderRegistry.get('reg')).toBeDefined();
-    expect(registeredWrapper(builderRegistry)).toBe(false);
     wrapper.unmount();
     wrapper = null;
     expect(builderRegistry.get('reg')).toBeUndefined();
   });
-
-  test('mode new is not registered', async () => {
-    const { builderRegistry } = await import('@/stores/builderRegistry');
-    wrapper = mount(LxAutoComplete, {
-      props: { id: 'reg', mode: 'new', items: games, builderOptions },
-    });
-    expect(builderRegistry.get('reg')).toBeUndefined();
-
-    await wrapper.setProps({ mode: 'legacy' });
-    await flushPromises();
-    expect(builderRegistry.get('reg')).toBeDefined();
-
-    await wrapper.setProps({ mode: 'new' });
-    await flushPromises();
-    expect(builderRegistry.get('reg')).toBeUndefined();
-  });
 });
 
-describe('LxAutoComplete mode="new" while loading', () => {
+describe('LxAutoComplete while loading', () => {
   test('kind="default": Enter does not pick from the hidden list', async () => {
     mountNew({ loading: true });
     await openMenu();
@@ -861,7 +823,7 @@ describe('LxAutoComplete mode="new" while loading', () => {
   });
 });
 
-describe('LxAutoComplete mode="new" print list', () => {
+describe('LxAutoComplete print list', () => {
   const printedNames = () =>
     wrapper.findAll('ul.lx-column-read-only-data li').map((li) => li.text());
 

@@ -680,7 +680,6 @@ function countDigits(number) {
   <template v-else>
     <LxAutoComplete
       v-if="hasSearch"
-      mode="new"
       :id="id"
       v-model="autoCompleteModel"
       v-model:searchString="query"

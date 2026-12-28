@@ -132,7 +132,7 @@ export { setComponentTexts as setLxComponentTexts } from '@/utils/global';
 // URL driven language switching (/:lang prefix + localStorage + vue-i18n), see docs/LanguageSwitcher.md
 export { createLanguageSwitcher as createLxLanguageSwitcher } from '@/utils/languageUtils';
 
-// Async search state for LxAutoComplete mode="new"
+// Async search state for LxAutoComplete
 export { default as useLxAutoCompleteSearch } from '@/hooks/useAutoCompleteSearch';
 
 // See docs/Hotkeys.md

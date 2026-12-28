@@ -101,7 +101,6 @@ defineExpose({ isInSearch, getDetailsButton });
     <LxAutoComplete
       ref="autoCompleteRef"
       :id="componentProps.id"
-      mode="new"
       :tabindex="componentProps.tabindex"
       v-model="selectedModel"
       v-model:searchString="query"

@@ -944,6 +944,10 @@
   fill: var(--color-input-icon-interactive);
 }
 
+.lx-autocomplete-default .lx-modifier-icon.lx-autocomplete-search-icon {
+  fill: var(--color-input-icon);
+}
+
 .lx-input-wrapper .lx-invalidation-icon {
   position: absolute;
   height: var(--input-icon-size);
@@ -1850,9 +1854,8 @@ h2.lx-section-header + p.lx-invalidation-message,
 }
 
 /* Safari shows a native tooltip over truncated text, so hover goes to the input below */
-/* TODO: drop .lx-autocomplete-new scoping (here and in AutoCompleteNew.vue) once AutoCompleteLegacy is removed */
-.lx-autocomplete-new .lx-input-wrapper > .lx-value,
-.lx-autocomplete-new .lx-input-wrapper > .lx-placeholder {
+.lx-autocomplete-default .lx-input-wrapper > .lx-value,
+.lx-autocomplete-default .lx-input-wrapper > .lx-placeholder {
   pointer-events: none;
 }
 

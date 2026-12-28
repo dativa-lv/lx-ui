@@ -50,9 +50,7 @@ class GroupedNumber extends IMask.MaskedNumber {
 const countDigits = (value) => String(value ?? '').replace(/\D/g, '').length;
 
 const LxFlag = lxDefineAsyncComponent(() => import('@/components/Flag.vue'));
-const LxAutoCompleteNew = lxDefineAsyncComponent(
-  () => import('@/components/autoComplete/AutoCompleteNew.vue')
-);
+const LxAutoComplete = lxDefineAsyncComponent(() => import('@/components/AutoComplete.vue'));
 
 const props = defineProps({
   id: { type: String, default: () => generateUUID() },
@@ -863,7 +861,7 @@ defineExpose({ focus });
     :data-id="id"
     :data-state="dataState"
   >
-    <LxAutoCompleteNew
+    <LxAutoComplete
       v-if="kind === 'search'"
       ref="searchInput"
       :id="id"
