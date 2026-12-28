@@ -351,7 +351,7 @@ function runToolbarCommand(commandBuilder) {
   commandBuilder(editor.value.chain()).run();
 }
 
-function restoreToolbarActionFocus(actionId) {
+function restoreToolbarActionFocus(id) {
   nextTick(() => {
     const wrapper = markdownWrapper.value;
     if (!wrapper) {
@@ -359,8 +359,8 @@ function restoreToolbarActionFocus(actionId) {
     }
 
     const actionButton =
-      wrapper.querySelector(`[id="${props.id}-action-${actionId}"]`) ||
-      wrapper.querySelector(`.lx-component-toolbar [id$="-action-${actionId}"]`);
+      wrapper.querySelector(`[id="${props.id}-action-${id}"]`) ||
+      wrapper.querySelector(`.lx-component-toolbar [id$="-action-${id}"]`);
 
     if (actionButton instanceof HTMLElement) {
       actionButton.focus();
@@ -800,8 +800,8 @@ function handleEditUrlModalClose() {
   isNotLink.value = false;
 }
 
-function handleEditUrlActionClick(action) {
-  switch (action) {
+function handleEditUrlActionClick(id) {
+  switch (id) {
     case 'save':
       setLink();
       break;
@@ -814,8 +814,8 @@ function handleEditUrlActionClick(action) {
   }
 }
 
-function handleMarkdownImageActionClick(action) {
-  switch (action) {
+function handleMarkdownImageActionClick(id) {
+  switch (id) {
     case 'save':
       setImage();
       break;
@@ -988,7 +988,7 @@ const toolbarActions = computed(() => {
   return [...actionsBuiltIn, ...actionsExtra];
 });
 
-function toolbarActionClick(id, value) {
+function toolbarActionClick(id, context = {}) {
   const formatAction = formatActionsButtons.value.find((action) => action.name === id);
   const headingAction = headingDefinitions.value.find((action) => action.id === id);
   const listAction = listActionsButtons.value.find((action) => action.name === id);
@@ -1012,7 +1012,7 @@ function toolbarActionClick(id, value) {
   } else if (id === 'image') {
     openImage();
   } else {
-    emits('actionClick', id, value);
+    emits('actionClick', id, context);
   }
 
   nextTick(() => toolbarRef.value?.focusAction(id));

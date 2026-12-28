@@ -37,8 +37,8 @@ const statusLabel = computed(() => {
     : capitalizeFirstLetter(status || '');
 });
 
-function onActionClick(actionId) {
-  typingActionClick?.(actionId);
+function onActionClick(id, { value } = {}) {
+  typingActionClick?.(id, { value });
 }
 </script>
 

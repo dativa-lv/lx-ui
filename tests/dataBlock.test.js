@@ -125,4 +125,14 @@ describe('Nested actions', () => {
     expect(button.attributes('disabled')).toBeDefined();
     expect(wrapper.find('.lx-dropdown-toggler').exists()).toBe(false);
   });
+
+  test('action click emits the action id and the block id as itemId', async () => {
+    wrapper = mountComponent({
+      props: { id: 'block', actionDefinitions: [{ id: 'edit', name: 'Edit', icon: 'edit' }] },
+    });
+
+    await wrapper.find('#block-action-edit').trigger('click');
+
+    expect(wrapper.emitted('actionClick')[0]).toEqual(['edit', { itemId: 'block' }]);
+  });
 });

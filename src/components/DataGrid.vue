@@ -745,15 +745,19 @@ function getAriaLabel(col, row) {
   return '';
 }
 
-function handleActionClick(actionName, rowCode, additionalParam) {
+function handleActionClick(id, rowCode, additionalParam, context = {}) {
   if (!props.loading && !props.busy) {
-    emits('actionClick', actionName, rowCode, additionalParam);
+    emits('actionClick', id, {
+      ...context,
+      itemId: rowCode,
+      ...(additionalParam != null && { additionalParameter: additionalParam }),
+    });
   }
 }
 
-function handleSelectionActionClick(actionName, actionValue, selectedRowCodes) {
+function handleSelectionActionClick(id, { value } = {}, selectedIds = []) {
   if (!props.loading && !props.busy) {
-    emits('selectionActionClick', actionName, actionValue, selectedRowCodes);
+    emits('selectionActionClick', id, { value, selectedIds });
   }
 }
 
@@ -1656,11 +1660,11 @@ const autoSearchMode = computed(() => {
   return 'compact';
 });
 
-function toolbarClick(action, value) {
+function toolbarClick(action, context = {}) {
   if (selectedRows.value.length === 0) {
-    emits('toolbarActionClick', action, value);
+    emits('toolbarActionClick', action, context);
   } else {
-    handleSelectionActionClick(action, value, selectedRows.value);
+    handleSelectionActionClick(action, context, selectedRows.value);
   }
 }
 
@@ -1697,8 +1701,8 @@ function getRowActionDefinitionsGroup(row) {
     });
 }
 
-function emptyStateActionClicked(actionName) {
-  emits('emptyStateActionClick', actionName);
+function emptyStateActionClicked(id, context = {}) {
+  emits('emptyStateActionClick', id, context);
 }
 
 // Icon columns shown in the responsive icons row
@@ -2302,7 +2306,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               :disabled="selectAction.disabled || busy || loading"
               kind="ghost"
               :variant="isResponsiveLayout && hasSingleSelectionAction ? 'icon-only' : undefined"
-              @click="handleSelectionActionClick(selectAction.id, undefined, selectedRows)"
+              @click="handleSelectionActionClick(selectAction.id, {}, selectedRows)"
             />
           </div>
           <div
@@ -2314,9 +2318,7 @@ defineExpose({ cancelSelection, selectRows, sortBy });
               :actionDefinitions="selectionActionDefinitions"
               :actionGroupDefinitions="selectionActionGroupDefinitions"
               :disabled="isDisabled"
-              @actionClick="
-                (id, actionValue) => handleSelectionActionClick(id, actionValue, selectedRows)
-              "
+              @actionClick="(id, context) => handleSelectionActionClick(id, context, selectedRows)"
             >
               <LxButton
                 :id="`${id}-selection-actions-button`"
@@ -3077,7 +3079,8 @@ defineExpose({ cancelSelection, selectRows, sortBy });
                     :actionDefinitions="getRowActionDefinitionsGroup(row)"
                     :actionGroupDefinitions="actionGroupDefinitions"
                     @actionClick="
-                      (id) => handleActionClick(id, row[idAttribute], actionAdditionalParameter)
+                      (id, context) =>
+                        handleActionClick(id, row[idAttribute], actionAdditionalParameter, context)
                     "
                   >
                     <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
@@ -3171,7 +3174,10 @@ defineExpose({ cancelSelection, selectRows, sortBy });
         :defaultExpanded="printFallsBackFromTable"
         :idAttribute="idAttribute"
         v-model:selectedValues="selectedRowsRaw"
-        @actionClick="(val, item) => handleActionClick(val, item, actionAdditionalParameter)"
+        @actionClick="
+          (id, { itemId, value }) =>
+            handleActionClick(id, itemId, actionAdditionalParameter, { value })
+        "
         :class="[{ 'lx-data-grid-full': showAllColumns }]"
       >
         <template #customItem="{ item }">

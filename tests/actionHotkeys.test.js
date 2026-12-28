@@ -227,7 +227,7 @@ test('a hotkey on a toggle action in a toolbar switches the toggle and reports t
   );
   await settle();
 
-  expect(wrapper.emitted('actionClick')).toEqual([['dark', true]]);
+  expect(wrapper.emitted('actionClick')).toEqual([['dark', { value: true }]]);
   expect(wrapper.emitted('hotkeyToggle')).toEqual([
     [{ hotkeyId: 'actionHotkey', id: 'dark', label: 'Dark', value: true }],
   ]);

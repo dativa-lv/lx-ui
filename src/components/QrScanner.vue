@@ -343,7 +343,7 @@ const toolbarActions = computed(() => {
   return [...actionsBuiltIn, ...actionsExtra];
 });
 
-function toolbarActionClick(id, value) {
+function toolbarActionClick(id, context = {}) {
   if (id === 'scanFile') {
     openCapture();
   } else if (id === 'switchCamera') {
@@ -352,7 +352,7 @@ function toolbarActionClick(id, value) {
     const cameraId = id.replace('camera-', '');
     changeCamera(cameraId);
   } else {
-    emits('actionClick', id, value);
+    emits('actionClick', id, context);
   }
 }
 

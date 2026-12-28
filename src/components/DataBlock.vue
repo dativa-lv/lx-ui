@@ -60,8 +60,8 @@ const emits = defineEmits([
   'update:selected',
 ]);
 
-function handleActionClick(actionName, selectedItemId = 'default') {
-  emits('actionClick', actionName, selectedItemId);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, { ...context, itemId: props.id });
 }
 
 provide('rowRequired', ref(null));
@@ -268,7 +268,7 @@ const dataState = computed(() =>
           kind="ghost"
           :disabled="isDisabled || actionDefinitionsResolved[0].disabled"
           variant="icon-only"
-          @click="handleActionClick(actionDefinitionsResolved[0].id, props.id)"
+          @click="handleActionClick(actionDefinitionsResolved[0].id)"
         />
         <LxDropDownMenu
           v-else
@@ -276,7 +276,7 @@ const dataState = computed(() =>
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
           :disabled="isDisabled"
-          @actionClick="(id) => handleActionClick(id, props.id)"
+          @actionClick="handleActionClick"
         >
           <LxButton
             :id="`${id}-overflow-button`"

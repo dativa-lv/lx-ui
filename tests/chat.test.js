@@ -854,7 +854,7 @@ describe('LxChat', () => {
 
       const emitted = wrapper.emitted()['typing-action-click'];
       expect(emitted).toBeTruthy();
-      expect(emitted[0][0]).toEqual({ id: 'stop' });
+      expect(emitted[0]).toEqual(['stop', { value: undefined }]);
     });
 
     test('a real message with its own loading flag no longer shows a bubble-level status', () => {
@@ -1012,8 +1012,8 @@ describe('LxChat', () => {
 
       const emitted = wrapper.emitted()['message-action-click'];
       expect(emitted).toBeTruthy();
-      expect(emitted[0][0].id).toBe('reasoning');
-      expect(emitted[0][0].messageId).toBe('m1');
+      expect(emitted[0][0]).toBe('reasoning');
+      expect(emitted[0][1].itemId).toBe('m1');
     });
 
     test('disables an action while busy or loading when it opts in with enableByAttribute: "notBusy"', () => {

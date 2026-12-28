@@ -312,8 +312,8 @@ function getItemId(item) {
   return `${props.id}-item-${item[props.idAttribute]}`;
 }
 
-function handleActionClick(actionName, rowCode) {
-  emits('actionClick', actionName, rowCode);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 
 const filteredItems = computed(() => {
@@ -723,8 +723,8 @@ watch(
   { immediate: true }
 );
 
-function handleEmptyStateActionClick(actionName) {
-  emits('emptyStateActionClick', actionName);
+function handleEmptyStateActionClick(id, context = {}) {
+  emits('emptyStateActionClick', id, context);
 }
 
 function setGroupedListOrders() {
@@ -1172,8 +1172,8 @@ const selectedLabel = computed(() => {
   return ret;
 });
 
-function selectionActionClick(actionId, actionValue, selectedItemsIds) {
-  emits('selectionActionClick', actionId, actionValue, selectedItemsIds);
+function selectionActionClick(id, { value } = {}, selectedIds = []) {
+  emits('selectionActionClick', id, { value, selectedIds });
 }
 
 const states = computed({
@@ -1451,8 +1451,8 @@ function focusFirstFocusableElementAfter() {
 
 const insideForm = inject('insideForm', ref(false));
 
-function handleToolbarActionClick(id, value) {
-  emits('toolbarActionClick', id, value);
+function handleToolbarActionClick(id, context = {}) {
+  emits('toolbarActionClick', id, context);
 }
 
 const selectionActionsResolved = computed(() =>
@@ -1626,7 +1626,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 :disabled="selectAction.disabled || busy || loading"
                 kind="ghost"
                 :variant="isNarrow && hasSingleSelectionAction ? 'icon-only' : undefined"
-                @click="selectionActionClick(selectAction.id, undefined, selectedItems)"
+                @click="selectionActionClick(selectAction.id, {}, selectedItems)"
               />
             </div>
 
@@ -1639,9 +1639,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 :disabled="loading || busy"
                 :actionDefinitions="selectionActionsResolved"
                 :actionGroupDefinitions="selectionActionGroupDefinitions"
-                @actionClick="
-                  (id, actionValue) => selectionActionClick(id, actionValue, selectedItems)
-                "
+                @actionClick="(id, context) => selectionActionClick(id, context, selectedItems)"
               >
                 <LxButton
                   :id="`${id}-selection-overflow-button`"
@@ -1686,7 +1684,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   :disabled="selectAction.disabled || busy || loading"
                   kind="ghost"
                   :variant="isNarrow && hasSingleSelectionAction ? 'icon-only' : undefined"
-                  @click="selectionActionClick(selectAction.id, undefined, selectedItems)"
+                  @click="selectionActionClick(selectAction.id, {}, selectedItems)"
                 />
               </div>
 
@@ -1699,9 +1697,7 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   :disabled="loading || busy"
                   :actionDefinitions="selectionActionsResolved"
                   :actionGroupDefinitions="selectionActionGroupDefinitions"
-                  @actionClick="
-                    (id, actionValue) => selectionActionClick(id, actionValue, selectedItems)
-                  "
+                  @actionClick="(id, context) => selectionActionClick(id, context, selectedItems)"
                 >
                   <LxButton
                     :id="`${id}-selection-overflow-button`"
@@ -1761,8 +1757,15 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               :disabled="loading || busy"
               :selected="isItemSelected(item[idAttribute])"
               :texts="displayTexts"
-              @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-              @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
+              @click="
+                item[hrefAttribute]
+                  ? null
+                  : handleActionClick('click', { itemId: item[idAttribute] })
+              "
+              @action-click="
+                (actionId, context) =>
+                  handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+              "
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -1884,10 +1887,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                         @click="
                           element[hrefAttribute]
                             ? null
-                            : handleActionClick('click', element[idAttribute])
+                            : handleActionClick('click', { itemId: element[idAttribute] })
                         "
                         @action-click="
-                          (actionId) => handleActionClick(actionId, element[idAttribute])
+                          (actionId, context) =>
+                            handleActionClick(actionId, {
+                              ...context,
+                              itemId: element[idAttribute],
+                            })
                         "
                       >
                         <template #customItem="item" v-if="$slots.customItem">
@@ -1969,9 +1976,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                   :selected="isItemSelected(item[idAttribute])"
                   :texts="displayTexts"
                   @click="
-                    item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])
+                    item[hrefAttribute]
+                      ? null
+                      : handleActionClick('click', { itemId: item[idAttribute] })
                   "
-                  @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
+                  @action-click="
+                    (actionId, context) =>
+                      handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+                  "
                 >
                   <template #customItem="item" v-if="$slots.customItem">
                     <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2083,8 +2095,15 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                 :disabled="loading || busy"
                 :selected="isItemSelected(item[idAttribute])"
                 :texts="displayTexts"
-                @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-                @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
+                @click="
+                  item[hrefAttribute]
+                    ? null
+                    : handleActionClick('click', { itemId: item[idAttribute] })
+                "
+                @action-click="
+                  (actionId, context) =>
+                    handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+                "
               >
                 <template #customItem="item" v-if="$slots.customItem">
                   <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2226,9 +2245,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                     :selected="isItemSelected(item[idAttribute])"
                     :texts="displayTexts"
                     @click="
-                      item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])
+                      item[hrefAttribute]
+                        ? null
+                        : handleActionClick('click', { itemId: item[idAttribute] })
                     "
-                    @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
+                    @action-click="
+                      (actionId, context) =>
+                        handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+                    "
                   >
                     <template #customItem="item" v-if="$slots.customItem">
                       <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2309,9 +2333,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               :selected="isItemSelected(row.item[idAttribute])"
               :texts="displayTexts"
               @click="
-                row.item[hrefAttribute] ? null : handleActionClick('click', row.item[idAttribute])
+                row.item[hrefAttribute]
+                  ? null
+                  : handleActionClick('click', { itemId: row.item[idAttribute] })
               "
-              @action-click="(actionId) => handleActionClick(actionId, row.item[idAttribute])"
+              @action-click="
+                (actionId, context) =>
+                  handleActionClick(actionId, { ...context, itemId: row.item[idAttribute] })
+              "
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2380,8 +2409,15 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
               :disabled="loading || busy"
               :selected="isItemSelected(item[idAttribute])"
               :texts="displayTexts"
-              @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
-              @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
+              @click="
+                item[hrefAttribute]
+                  ? null
+                  : handleActionClick('click', { itemId: item[idAttribute] })
+              "
+              @action-click="
+                (actionId, context) =>
+                  handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+              "
             >
               <template #customItem="item" v-if="$slots.customItem">
                 <slot name="customItem" v-bind="item" v-if="$slots.customItem" />
@@ -2502,10 +2538,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                         @click="
                           element[hrefAttribute]
                             ? null
-                            : handleActionClick('click', element[idAttribute])
+                            : handleActionClick('click', { itemId: element[idAttribute] })
                         "
                         @action-click="
-                          (actionId) => handleActionClick(actionId, element[idAttribute])
+                          (actionId, context) =>
+                            handleActionClick(actionId, {
+                              ...context,
+                              itemId: element[idAttribute],
+                            })
                         "
                       >
                         <template #customItem="item" v-if="$slots.customItem">
@@ -2634,10 +2674,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
                           @click="
                             element[hrefAttribute]
                               ? null
-                              : handleActionClick('click', element[idAttribute])
+                              : handleActionClick('click', { itemId: element[idAttribute] })
                           "
                           @action-click="
-                            (actionId) => handleActionClick(actionId, element[idAttribute])
+                            (actionId, context) =>
+                              handleActionClick(actionId, {
+                                ...context,
+                                itemId: element[idAttribute],
+                              })
                           "
                         >
                           <template #customItem="item" v-if="$slots.customItem">
@@ -2733,9 +2777,14 @@ defineExpose({ validate, cancelSelection, selectRows, toggleSearch });
             :selected="isItemSelected(element[idAttribute])"
             :texts="displayTexts"
             @click="
-              element[hrefAttribute] ? null : handleActionClick('click', element[idAttribute])
+              element[hrefAttribute]
+                ? null
+                : handleActionClick('click', { itemId: element[idAttribute] })
             "
-            @action-click="(actionId) => handleActionClick(actionId, element[idAttribute])"
+            @action-click="
+              (actionId, context) =>
+                handleActionClick(actionId, { ...context, itemId: element[idAttribute] })
+            "
           >
             <template #customItem="item" v-if="$slots.customItem">
               <slot name="customItem" v-bind="item" />

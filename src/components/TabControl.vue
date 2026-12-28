@@ -206,7 +206,7 @@ onMounted(() => {
               :id="`${id}-tab-${t.id}-actions-menu`"
               :actionDefinitions="getSectionActions(t.id)"
               :actionGroupDefinitions="getSectionActionGroups(t.id)"
-              @actionClick="(actionId) => getSectionActionHandler(t.id)?.(actionId)"
+              @actionClick="(id, context) => getSectionActionHandler(t.id)?.(id, context)"
             >
               <LxButton
                 :id="`${id}-tab-${t.id}-overflow-button`"
@@ -264,7 +264,7 @@ onMounted(() => {
             :id="`${id}-dropdown-actions-menu`"
             :actionDefinitions="getSectionActions(model)"
             :actionGroupDefinitions="getSectionActionGroups(model)"
-            @actionClick="(actionId) => getSectionActionHandler(model)?.(actionId)"
+            @actionClick="(id, context) => getSectionActionHandler(model)?.(id, context)"
           >
             <LxButton
               :id="`${id}-dropdown-overflow-button`"

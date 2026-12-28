@@ -418,6 +418,21 @@ describe('Layout state classes', () => {
   });
 });
 
+describe('Action click payload', () => {
+  test('emits the action id and a context object', async () => {
+    wrapper = await mountComponent({
+      props: {
+        id: 'toolbar',
+        actionDefinitions: [{ id: 'save', name: 'Save', icon: 'save', nonResponsive: true }],
+      },
+    });
+
+    await wrapper.find('#toolbar-action-save').trigger('click');
+
+    expect(wrapper.emitted('actionClick')[0]).toEqual(['save', { value: undefined }]);
+  });
+});
+
 test('only defined groups split the actions', async () => {
   const actionDefinitions = [
     { id: 'one', name: 'One', icon: 'ai', groupId: 'first' },

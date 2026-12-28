@@ -187,8 +187,8 @@ const rowOrientation = computed(() => {
   return formOrientation.value;
 });
 
-function handleActionClick(id, actionId, value = undefined) {
-  emits('actionClick', id, actionId, value);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, { ...context, itemId: props.id });
 }
 
 const validatedColumnSpan = computed(() => {
@@ -292,7 +292,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
             :disabled="actionDefinitionsResolved?.[0]?.disabled"
             @update:modelValue="
               (newValue) => {
-                handleActionClick(id, actionDefinitionsResolved?.[0].id, newValue);
+                handleActionClick(actionDefinitionsResolved?.[0].id, { value: newValue });
               }
             "
           />
@@ -303,7 +303,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
             kind="ghost"
             variant="icon-only"
             :icon="actionDefinitionsResolved?.[0]?.icon || 'default'"
-            @click="handleActionClick(id, actionDefinitionsResolved?.[0].id)"
+            @click="handleActionClick(actionDefinitionsResolved?.[0].id)"
           />
         </template>
 
@@ -312,7 +312,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
           :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsDefaults"
           :actionGroupDefinitions="actionGroupDefinitions"
-          @actionClick="(actionId, value) => handleActionClick(id, actionId, value)"
+          @actionClick="handleActionClick"
         >
           <LxButton
             :id="`${id}-overflow-button`"
@@ -363,7 +363,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
             :disabled="actionDefinitionsResolved?.[0]?.disabled"
             @update:modelValue="
               (newValue) => {
-                handleActionClick(id, actionDefinitionsResolved?.[0].id, newValue);
+                handleActionClick(actionDefinitionsResolved?.[0].id, { value: newValue });
               }
             "
           />
@@ -374,7 +374,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
             kind="ghost"
             variant="icon-only"
             :icon="actionDefinitionsResolved?.[0]?.icon || 'default'"
-            @click="handleActionClick(id, actionDefinitionsResolved?.[0].id)"
+            @click="handleActionClick(actionDefinitionsResolved?.[0].id)"
           />
         </template>
 
@@ -383,7 +383,7 @@ useBuilderRegistration('LxRow', props, { addToStack: false });
           :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsDefaults"
           :actionGroupDefinitions="actionGroupDefinitions"
-          @actionClick="(actionId, value) => handleActionClick(id, actionId, value)"
+          @actionClick="handleActionClick"
         >
           <LxButton
             :id="`${id}-overflow-button`"

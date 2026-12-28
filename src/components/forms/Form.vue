@@ -72,7 +72,7 @@ const emits = defineEmits(['actionClick', 'update:index']);
  *   showPostHeaderInfo="true"
  *   :index="[{ id: 'section1', name: 'Section 1' }, { id: 'section2', name: 'Section 2' }]"
  *   indexType="default"
- *   :actionDefinitions="[{ actionName: 'save', name: 'Save', icon: 'save', kind: 'primary' }]"
+ *   :actionDefinitions="[{ id: 'save', name: 'Save', icon: 'save', kind: 'primary' }]"
  *   requiredMode="optional"
  *   kind="default"
  *   :texts="{ otherActions: 'Other Actions' }"
@@ -218,7 +218,7 @@ const props = defineProps({
    */
   actionDefinitions: {
     type: Array,
-    default: () => [], // { actionName: '', name: '', icon: '', kind: 'primary'/'secondary'/'tertiary'/'additional' }
+    default: () => [], // { id: '', name: '', icon: '', kind: 'primary'/'secondary'/'tertiary'/'additional' }
     group: 'main',
     sequence: 8,
   },
@@ -653,16 +653,25 @@ const additionalMenuButtonDisabled = computed(
 
 const visibilities = ref({});
 
-const clickHandler = (actionName) => {
+const clickHandler = (id, context = {}) => {
   if (props.indexType === 'wizard') {
-    if (actionName === '_lx_next_step') nextStep();
-    else if (actionName === '_lx_prev_step') prevStep();
+    if (id === '_lx_next_step') nextStep();
+    else if (id === '_lx_prev_step') prevStep();
   }
-  emits('actionClick', actionName);
+  emits('actionClick', id, context);
 };
 
-function headerMenuClick(menuActionId) {
-  clickHandler(menuActionId.slice(headerActionIdPrefix.value.length));
+function headerMenuClick(menuId, { value } = {}) {
+  const removeActionPrefix = (id) => id.slice(headerActionIdPrefix.value.length);
+  // Tags emit the group id, with the id of the selected action as the value
+  const tagsGroup = props.actionGroupDefinitions?.find(
+    (group) => group.kind === 'tags' && `${props.id}-${group.id}` === menuId
+  );
+  if (tagsGroup) {
+    clickHandler(tagsGroup.id, { value: value ? removeActionPrefix(value) : value });
+    return;
+  }
+  clickHandler(removeActionPrefix(menuId), { value });
 }
 
 const selectedSection = computed(() => {
@@ -1418,7 +1427,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
             v-if="notPrimaryButtonCount > 1"
             :actionDefinitions="combinedFooterActions"
             :actionGroupDefinitions="actionGroupDefinitions"
-            @actionClick="(id) => clickHandler(id)"
+            @actionClick="clickHandler"
           >
             <LxButton
               :id="`${id}-footer-overflow-button`"

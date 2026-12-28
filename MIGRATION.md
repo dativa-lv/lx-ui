@@ -184,6 +184,51 @@ import '@dativa-lv/lx-ui/dist/styles/lx-ut-material-contrast.css';
 
 ### Breaking changes
 
+#### Action click events: `(id, context)` in every component
+
+All action click events now have the same payload: the action `id` and a `context` object. Event names
+are unchanged. `context` is always an object and contains only the fields the component has:
+
+| Field                 | Meaning                                                                        |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `value`               | New value of a toggle or tags action, or the value of a selection action       |
+| `itemId`              | Id of the row, item or message the action belongs to (for `LxRow`, the row id) |
+| `selectedIds`         | Ids of the selected items (selection actions)                                  |
+| `additionalParameter` | `LxDataGrid` `actionAdditionalParameter`                                       |
+| `itemKey`             | `LxAppendableList` internal key of the item (only when bound with `v-model`)   |
+
+| Component and event                                                     | Before                               | After                                   |
+| ----------------------------------------------------------------------- | ------------------------------------ | --------------------------------------- |
+| `LxToolbar`, `LxDropDownMenu`, toolbar-based components\* `actionClick` | `(id, value)`                        | `(id, { value })`                       |
+| `LxList`, `LxTreeList` `actionClick`                                    | `(id, rowCode)`                      | `(id, { itemId })`                      |
+| `LxDataGrid` `actionClick`                                              | `(id, rowCode, additionalParameter)` | `(id, { itemId, additionalParameter })` |
+| `LxList`, `LxDataGrid` `selectionActionClick`                           | `(id, value, selectedIds)`           | `(id, { value, selectedIds })`          |
+| `LxList`, `LxDataGrid`, `LxAppendableList` `toolbarActionClick`         | `(id, value)`                        | `(id, { value })`                       |
+| `LxAppendableList` `actionClick`                                        | `(id, itemId, itemKey)`              | `(id, { itemId, itemKey })`             |
+| `LxRow` `actionClick`                                                   | `(rowId, id, value)`                 | `(id, { itemId: rowId, value })`        |
+| `LxDataBlock`, `LxInfoBox` `actionClick`                                | `(id, blockId)`                      | `(id, { itemId })`                      |
+| `LxChat` `messageActionClick`                                           | `({ id, messageId })`                | `(id, { itemId })`                      |
+| `LxChat` `typingActionClick`                                            | `({ id })`                           | `(id, {})`                              |
+| Other components\*\* and `emptyStateActionClick`                        | `(id)`                               | `(id, {})`                              |
+
+\* `LxCamera`, `LxDrawPad`, `LxMap`, `LxQrScanner`, `LxMarkdownTextArea`, `LxFileViewer`.
+
+\*\* `LxForm`, `LxSection`, `LxModal`, `LxModalForm`, `LxDialog`, `LxExpander`, `LxWidget`, `LxEmptyState`,
+`LxErrorPage`, `LxViewLayout`.
+
+Handlers that only use the `id` keep working. Update handlers that read the other arguments:
+
+```js
+// before
+function onRowAction(id, rowCode) { open(rowCode); }
+function onRowAction(rowId, id, value) { ... } // LxRow
+// after
+function onRowAction(id, { itemId }) { open(itemId); }
+function onRowAction(id, { itemId, value }) { ... } // LxRow
+```
+
+Toggles and tags inside the `⋮` menus of `LxWidget`, `LxExpander`, `LxSection`, `LxRow`, `LxDataBlock`, `LxInfoBox` and `LxEmptyState`, and tags in the `⋮` menu of the `LxForm` header, now also pass their `value` in `context`; before, it was dropped.
+
 #### Renamed props and values
 
 | Component        | Before                | After                    |

@@ -436,9 +436,9 @@ const allActions = computed(() => {
   return resolveActionGroups(props.actionDefinitions, props.actionGroupDefinitions);
 });
 
-function actionClick(val, item, itemKey) {
-  if (val === 'appendableListDelete') removeItem(itemKey);
-  emits('actionClick', val, item, itemKey);
+function actionClick(id, itemId, itemKey, context = {}) {
+  if (id === 'appendableListDelete') removeItem(itemKey);
+  emits('actionClick', id, { ...context, itemId, itemKey });
 }
 
 const selectedValuesNotDefined = ref({});
@@ -467,11 +467,11 @@ function changeSelecting(value) {
   }
 }
 
-function handleToolbarActionClick(id, value) {
+function handleToolbarActionClick(id, context = {}) {
   if (id === 'add-item') {
     addItem();
   } else {
-    emits('toolbarActionClick', id, value);
+    emits('toolbarActionClick', id, context);
   }
 }
 
@@ -683,7 +683,9 @@ const dataState = computed(() =>
                 ? displayTexts.removeItemHint
                 : null
             "
-            @actionClick="(val) => actionClick(val, item[idAttribute], item._lx_appendableKey)"
+            @actionClick="
+              (id, context) => actionClick(id, item[idAttribute], item._lx_appendableKey, context)
+            "
             @selectingClick="changeSelecting"
           >
             <LxForm

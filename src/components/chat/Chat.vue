@@ -159,11 +159,11 @@ onBeforeUnmount(() => {
   footerObserver?.disconnect();
 });
 
-// Consumer-defined actions rendered per bubble; click hands back the action id + message id (consumer looks up the message itself).
+// Consumer-defined actions rendered per bubble; click hands back the action id + message id as itemId (consumer looks up the message itself).
 provide('lxChatMessageActionDefinitions', () => props.messageActionDefinitions);
 provide('lxChatMessageActionGroupDefinitions', () => props.messageActionGroupDefinitions);
-provide('lxChatMessageActionClick', (id, message) =>
-  emits('message-action-click', { id, messageId: message.id })
+provide('lxChatMessageActionClick', (id, message, context = {}) =>
+  emits('message-action-click', id, { ...context, itemId: message.id })
 );
 
 // Expose the optional form builder (as a getter, to stay reactive) and a submit callback.
@@ -175,7 +175,7 @@ provide('lxChatSubmitClarifyingQuestions', (message, values, actionName) =>
 // Actions rendered alongside the (message-independent) typing indicator.
 provide('lxChatTypingActionDefinitions', () => props.typingActionDefinitions);
 provide('lxChatTypingActionGroupDefinitions', () => props.typingActionGroupDefinitions);
-provide('lxChatTypingActionClick', (id) => emits('typing-action-click', { id }));
+provide('lxChatTypingActionClick', (id, context = {}) => emits('typing-action-click', id, context));
 </script>
 
 <template>

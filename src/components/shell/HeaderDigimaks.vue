@@ -284,14 +284,14 @@ function triggerShowAllClick() {
 const tempSelectedAlternativeProfileModel = ref(selectedAlternativeProfileModel.value);
 const tempSelectedContextPersonModel = ref(selectedContextPersonModel.value);
 
-function switchAlternativeProfile(_, rowId) {
+function switchAlternativeProfile(_, { itemId: rowId } = {}) {
   tempSelectedAlternativeProfileModel.value = props.alternativeProfilesInfo?.find(
     (item) => item.id === rowId
   );
   emits('update:selected-alternative-profile', tempSelectedAlternativeProfileModel.value);
   alternativeProfilesModal.value.close();
 }
-function switchContextPerson(_, rowId) {
+function switchContextPerson(_, { itemId: rowId } = {}) {
   tempSelectedContextPersonModel.value = props.contextPersonsInfo?.find(
     (item) => item?.id?.toString() === rowId
   );
@@ -488,7 +488,7 @@ const themeDisplayItems = computed(() => {
   return res;
 });
 
-function themeDropdownClicked(id, value) {
+function themeDropdownClicked(id, { value } = {}) {
   if (id === 'animations') {
     animationsModel.value = value;
   } else if (id === 'touchMode') {

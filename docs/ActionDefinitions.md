@@ -98,6 +98,26 @@ Groups:
 - LxChat `messageActionDefinitions`
 
 
+### Events
+
+Every action click event (`actionClick`, `toolbarActionClick`, `selectionActionClick`, `emptyStateActionClick`, and `LxChat` `messageActionClick` / `typingActionClick`) is emitted with the same payload: `(id, context)`.
+
+`context` is always an object and contains only the fields the component has:
+
+| Field                 | Description                                                                     |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `value`               | New value of a toggle or tags action, or the value of a selection action.       |
+| `itemId`              | Id of the row, item or message the action belongs to (for `LxRow`, the row id). |
+| `selectedIds`         | Ids of the selected items (`selectionActionClick`).                             |
+| `additionalParameter` | `LxDataGrid` `actionAdditionalParameter`.                                       |
+| `itemKey`             | `LxAppendableList` internal key of the item (only when bound with `v-model`).   |
+
+```js
+function onAction(id, { itemId, value }) {
+  if (id === 'edit') openEditor(itemId);
+}
+```
+
 ### Usage Details
 
 `LxDataGrid -> columnDefinitions -> options`

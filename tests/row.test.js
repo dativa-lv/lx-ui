@@ -653,3 +653,23 @@ test('LxRow header follows the info slot appearing and disappearing at runtime',
   await wrapper.setData({ showInfo: false });
   expect(infoIcon().exists()).toBe(false);
 });
+
+test('LxRow action click emits the action id and the row id as itemId', async () => {
+  wrapper = mount(LxForm, {
+    slots: {
+      default: h(LxRow, {
+        id: 'row',
+        label: 'Label',
+        actionDefinitions: [{ id: 'edit', name: 'Edit', icon: 'edit' }],
+      }),
+    },
+    global: { components: { LxRow } },
+  });
+
+  await wrapper.find('#row-action-edit').trigger('click');
+
+  expect(wrapper.findComponent(LxRow).emitted('actionClick')[0]).toEqual([
+    'edit',
+    { itemId: 'row' },
+  ]);
+});

@@ -127,8 +127,8 @@ const ariaLabelWithBadge = computed(() => {
   return `${props.label} (${badgeTypeText})`;
 });
 
-function handleActionClick(id) {
-  emits('actionClick', id);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 const expanderHeader = ref();
 

@@ -212,7 +212,7 @@ defineExpose({ focusToolbar });
       :hasVirtualization="hasVirtualization"
       :texts="displayTexts"
       @search="handleListSearch"
-      @actionClick="(actionId, itemId) => emits('actionClick', actionId, itemId)"
+      @actionClick="(id, context) => emits('actionClick', id, context)"
       @loadMore="emits('loadMore')"
     />
   </div>

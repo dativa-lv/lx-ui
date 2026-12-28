@@ -196,9 +196,9 @@ test('LxForm button click emit 3 times', () => {
   wrapper.findAll('button')[0].trigger('click');
   const emits = wrapper.emitted('actionClick');
   expect(emits).toHaveLength(3);
-  expect(emits[0]).toEqual(['one']);
-  expect(emits[1]).toEqual(['two']);
-  expect(emits[2]).toEqual(['one']);
+  expect(emits[0]).toEqual(['one', {}]);
+  expect(emits[1]).toEqual(['two', {}]);
+  expect(emits[2]).toEqual(['one', {}]);
 });
 
 test('LxForm button destructive', () => {
@@ -476,7 +476,7 @@ test('LxForm wizard Next changes step and writes step states into index objects'
   await flushPromises();
 
   expect(wrapper.vm.getSelectedIndex()).toBe('two');
-  expect(wrapper.emitted('actionClick').at(-1)).toEqual(['_lx_next_step']);
+  expect(wrapper.emitted('actionClick').at(-1)).toEqual(['_lx_next_step', {}]);
   expect(wizardItems().map((item) => item.state)).toEqual(['complete', 'current', undefined]);
   // Backward compatible: current step and states are visible in the passed index objects
   expect(index.map((item) => item.state)).toEqual(['complete', 'current', undefined]);
@@ -633,14 +633,46 @@ test('LxForm header menu actions run their hotkeys and show key tips', async () 
   window.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'i', code: 'KeyI', altKey: true, cancelable: true })
   );
-  expect(wrapper.emitted('actionClick')).toEqual([['info']]);
+  expect(wrapper.emitted('actionClick')).toEqual([['info', {}]]);
 
   await wrapper.find('#hk-header-actions-button').trigger('click');
   await flushPromises();
   const item = document.getElementById('hk-header-actions-menu-action-hk-action-info');
   expect(item.querySelector('.lx-button-key-tip')).not.toBeNull();
   item.click();
-  expect(wrapper.emitted('actionClick')[1]).toEqual(['info']);
+  expect(wrapper.emitted('actionClick')[1]).toEqual(['info', {}]);
+  wrapper.unmount();
+  wrapper = null;
+});
+
+test('LxForm header menu emits the tags group id and the selected action id', async () => {
+  document.body.innerHTML = '<div id="poppers"></div><div id="modals"></div>';
+  wrapper = mount(LxForm, {
+    props: {
+      id: 'hv',
+      actionDefinitions: [
+        { id: 'list', name: 'List', kind: 'additional', groupId: 'view' },
+        { id: 'grid', name: 'Grid', kind: 'additional', groupId: 'view' },
+      ],
+      actionGroupDefinitions: [{ id: 'view', kind: 'tags' }],
+    },
+    attachTo: document.body,
+  });
+  await flushPromises();
+
+  await wrapper.find('#hv-header-actions-button').trigger('click');
+  await flushPromises();
+  const tags = document.querySelectorAll('.lx-dropdown-menu-tag-wrapper [tabindex="0"]');
+  tags[1].click();
+  await flushPromises();
+
+  expect(wrapper.emitted('actionClick')).toEqual([['view', { value: 'grid' }]]);
+
+  const checkedTags = () => [...tags].map((tag) => tag.getAttribute('aria-checked'));
+  expect(checkedTags()).toEqual(['false', 'true']);
+  tags[0].click();
+  await flushPromises();
+  expect(checkedTags()).toEqual(['true', 'false']);
   wrapper.unmount();
   wrapper = null;
 });

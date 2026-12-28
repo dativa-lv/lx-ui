@@ -84,14 +84,14 @@ const actionDefinitionsResolved = computed(
     ) || []
 );
 
-function handleActionClick(actionName, selectedItemId = 'default') {
-  emits('actionClick', actionName, selectedItemId);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, { ...context, itemId: props.id });
 }
 
 function handleClick(event) {
   if (props.kind === 'clickable') {
     event.preventDefault();
-    emits('actionClick', 'click', props.id);
+    emits('actionClick', 'click', { itemId: props.id });
   }
 }
 </script>
@@ -132,14 +132,14 @@ function handleClick(event) {
         :id="`${id}-action-${actionDefinitionsResolved[0].id}`"
         kind="ghost"
         variant="icon-only"
-        @click="handleActionClick(actionDefinitionsResolved[0].id, props.id)"
+        @click="handleActionClick(actionDefinitionsResolved[0].id)"
       />
       <LxDropDownMenu
         v-else
         :id="`${id}-actions-menu`"
         :actionDefinitions="actionDefinitionsResolved"
         :actionGroupDefinitions="actionGroupDefinitions"
-        @actionClick="(id) => handleActionClick(id, props.id)"
+        @actionClick="handleActionClick"
       >
         <div class="lx-toolbar">
           <LxButton

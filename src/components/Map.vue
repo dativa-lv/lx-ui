@@ -401,10 +401,10 @@ const toolbarActions = computed(() => {
 
 const insideFullscreenOverlay = computed(() => isExpanded.value);
 
-function toolbarActionClick(id, value) {
+function toolbarActionClick(id, context = {}) {
   switch (id) {
     case 'isGrayscale':
-      grayscaleToggle(value);
+      grayscaleToggle(context.value);
       break;
     case 'currentLocation':
       centerLocation();
@@ -419,7 +419,7 @@ function toolbarActionClick(id, value) {
       toggleExpand();
       break;
     default:
-      emits('actionClick', id, value);
+      emits('actionClick', id, context);
   }
 }
 
@@ -452,7 +452,7 @@ onUnmounted(() => {
 
 provide('insideFullscreenOverlay', insideFullscreenOverlay);
 
-function handleOptionClick(id, value) {
+function handleOptionClick(id, { value } = {}) {
   if (props.baseLayerDefinitions.some((layer) => layer.id === value)) {
     selectBaseLayer(value);
     return;

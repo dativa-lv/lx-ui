@@ -853,8 +853,8 @@ const dataGridItems = computed(() => {
   return rows;
 });
 
-function gridClick(a, b) {
-  emits('click', b);
+function gridClick(_id, { itemId } = {}) {
+  emits('click', itemId);
 }
 
 function imageClick(event) {

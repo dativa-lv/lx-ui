@@ -238,15 +238,15 @@ async function switchCamera(val) {
   }
 }
 
-async function changeCamera(actionId) {
-  const camera = camerasList.value.find((x) => x?.deviceId === actionId);
+async function changeCamera(deviceId) {
+  const camera = camerasList.value.find((x) => x?.deviceId === deviceId);
   if (camera) {
     await switchCamera(camera);
   }
 }
 
-function handleActionClick(actionId) {
-  if (actionId === 'refresh') {
+function handleActionClick(id) {
+  if (id === 'refresh') {
     localStorage.removeItem(`${system}-${props.preferencesId}`);
     globalThis.location.reload();
   }
@@ -360,20 +360,20 @@ const toolbarActions = computed(() => {
 
 const toolbarRef = ref(null);
 
-function switchToolbarFocus(actionId) {
-  nextTick(() => toolbarRef.value?.focusAction(actionId));
+function switchToolbarFocus(id) {
+  nextTick(() => toolbarRef.value?.focusAction(id));
 }
 
-async function toolbarActionClick(id, value) {
+async function toolbarActionClick(id, context = {}) {
   if (id === 'flashlight') {
-    flashlight.value = value;
+    flashlight.value = context.value;
   } else if (id === 'switchCamera') {
     await switchCamera();
   } else if (id.startsWith('camera-')) {
     const cameraId = id.replace('camera-', '');
     await changeCamera(cameraId);
   } else {
-    emits('actionClick', id, value);
+    emits('actionClick', id, context);
   }
   switchToolbarFocus(id);
 }

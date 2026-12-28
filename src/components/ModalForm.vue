@@ -90,11 +90,11 @@ function handleActionClick(action) {
     close();
     return;
   }
-  emits('actionClick', action?.id);
+  emits('actionClick', action?.id, {});
 }
 
-function buttonClicked(action) {
-  emits('actionClick', action);
+function buttonClicked(id, context = {}) {
+  emits('actionClick', id, context);
 }
 
 function indexUpdated(event) {

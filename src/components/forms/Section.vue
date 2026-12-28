@@ -240,8 +240,8 @@ const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, '
 
 const emits = defineEmits(['actionClick']);
 
-function handleActionClick(actionId) {
-  emits('actionClick', actionId);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 
 const formMode = inject('formMode', ref('none'));
@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
     :id="`${sectionUUID}-expander`"
     :actionDefinitions="actionDefinitionsResolved"
     :actionGroupDefinitions="actionGroupDefinitions"
-    @actionClick="(id) => handleActionClick(id)"
+    @actionClick="handleActionClick"
     @update:modelValue="
       (val) => {
         expandedValue = val;
@@ -524,7 +524,7 @@ onBeforeUnmount(() => {
           :id="`${sectionUUID}-actions-menu`"
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
-          @actionClick="(id) => handleActionClick(id)"
+          @actionClick="handleActionClick"
         >
           <LxButton
             :id="`${sectionUUID}-overflow-button`"

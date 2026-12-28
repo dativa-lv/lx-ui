@@ -55,7 +55,7 @@ useBuilderRegistration('LxViewLayout', props);
         :id="`${id}-action-${action?.id}`"
         :variant="action?.variant || 'icon-only'"
         :kind="action?.kind || 'ghost'"
-        @click="emits('actionClick', action?.id)"
+        @click="emits('actionClick', action?.id, {})"
       />
     </div>
     <div v-if="kind !== 'form' && $slots?.filters" class="filters-container">

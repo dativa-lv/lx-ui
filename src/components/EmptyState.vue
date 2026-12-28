@@ -31,8 +31,8 @@ const textsDefault = {
 
 const displayTexts = computed(() => getDisplayTexts(props.texts, textsDefault, 'LxEmptyState'));
 
-function handleActionClick(actionName) {
-  emits('actionClick', actionName);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 </script>
 
@@ -61,7 +61,7 @@ function handleActionClick(actionName) {
           :id="`${id}-actions-menu`"
           :actionDefinitions="actionDefinitionsResolved"
           :actionGroupDefinitions="actionGroupDefinitions"
-          @actionClick="(id) => handleActionClick(id)"
+          @actionClick="handleActionClick"
         >
           <LxButton
             :id="`${id}-overflow-button`"

@@ -1561,7 +1561,7 @@ async function print(printType, dpi = 300, allPages = true) {
   }
 }
 
-function toolbarActionClick(id, value) {
+function toolbarActionClick(id, context = {}) {
   switch (id) {
     case 'zoomOut':
     case 'zoomIn':
@@ -1600,7 +1600,7 @@ function toolbarActionClick(id, value) {
       }
       break;
     default:
-      emits('actionClick', id, value);
+      emits('actionClick', id, context);
       break;
   }
 }

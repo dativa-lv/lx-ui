@@ -61,8 +61,8 @@ function getItemId(item) {
   return `${props.id}-item-${item[props.idAttribute]}`;
 }
 
-function handleActionClick(actionName, rowCode) {
-  emits('actionClick', actionName, rowCode);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 
 const selected = computed({
@@ -223,8 +223,13 @@ watch(
           :value="item"
           :selected="isItemSelected(item[idAttribute])"
           :searchString="query"
-          @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
-          @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
+          @action-click="
+            (actionId, context) =>
+              handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+          "
+          @click="
+            item[hrefAttribute] ? null : handleActionClick('click', { itemId: item[idAttribute] })
+          "
         >
           <template #customItem="item" v-if="$slots.customItem">
             <slot name="customItem" v-bind="item" />

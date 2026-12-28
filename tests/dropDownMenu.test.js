@@ -1,6 +1,6 @@
 /* eslint-disable no-restricted-imports */
 import { h, nextTick } from 'vue';
-import { describe, test, expect, afterEach, beforeEach } from 'vitest';
+import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
 import { mount, RouterLinkStub } from '@vue/test-utils';
 import LxDropDownMenu from '@/components/DropDownMenu.vue';
 import LxButton from '@/components/Button.vue';
@@ -188,7 +188,7 @@ describe('Action definitions', () => {
     press('F1');
     press('F2');
 
-    expect(wrapper.emitted('actionClick')).toEqual([['help', undefined]]);
+    expect(wrapper.emitted('actionClick')).toEqual([['help', { value: undefined }]]);
   });
 
   test('a display-only action hotkey shows the key tip but is not run', async () => {
@@ -205,6 +205,38 @@ describe('Action definitions', () => {
     expect(panelElement.querySelector('[id$="-action-help"] .lx-button-key-tip').textContent).toBe(
       'F1'
     );
+  });
+
+  test('clicking a toggle text switches it without clicking another element with the same id', async () => {
+    const outside = document.createElement('button');
+    outside.id = 'favorite';
+    const outsideClick = vi.fn();
+    outside.addEventListener('click', outsideClick);
+    document.body.prepend(outside);
+
+    try {
+      wrapper = mountComponent({
+        props: { actionDefinitions: [{ id: 'favorite', name: 'Favorite', kind: 'toggle' }] },
+      });
+      const panelElement = await openMenu();
+      const text = panelElement.querySelector('.lx-dropdown-toggle-label-text');
+      const input = panelElement.querySelector('input');
+
+      text.click();
+      await nextTick();
+      expect(input.checked).toBe(true);
+      text.click();
+      await nextTick();
+      expect(input.checked).toBe(false);
+
+      expect(wrapper.emitted('actionClick')).toEqual([
+        ['favorite', { value: true }],
+        ['favorite', { value: false }],
+      ]);
+      expect(outsideClick).not.toHaveBeenCalled();
+    } finally {
+      outside.remove();
+    }
   });
 
   test('shows the key tip of a toggle and switches it by hotkey', async () => {
@@ -230,8 +262,8 @@ describe('Action definitions', () => {
     press();
 
     expect(wrapper.emitted('actionClick')).toEqual([
-      ['dark', true],
-      ['dark', false],
+      ['dark', { value: true }],
+      ['dark', { value: false }],
     ]);
     expect(wrapper.emitted('hotkeyToggle')).toEqual([
       [{ hotkeyId: 'dark', id: 'dark', label: 'Tumšais režīms', value: true }],
@@ -550,7 +582,7 @@ describe('requiresConfirmation', () => {
     document.querySelector('#menu-confirm-dialog-action-primary').click();
     await nextTick();
 
-    expect(wrapper.emitted('actionClick')).toEqual([['delete', undefined]]);
+    expect(wrapper.emitted('actionClick')).toEqual([['delete', { value: undefined }]]);
     expect(document.querySelector('#menu-confirm-dialog')).toBeNull();
   });
 

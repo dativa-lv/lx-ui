@@ -143,7 +143,7 @@ function handleActionClick(action) {
     close();
     return;
   }
-  emits('actionClick', action?.id);
+  emits('actionClick', action?.id, {});
 }
 
 const actionDefinitionsResolved = computed(

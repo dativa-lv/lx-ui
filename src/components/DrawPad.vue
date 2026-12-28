@@ -382,7 +382,7 @@ const toolbarActions = computed(() => {
   return [...actionsBuiltIn, ...actionsExtra];
 });
 
-function toolbarActionClick(id, value) {
+function toolbarActionClick(id, actionContext = {}) {
   if (id === 'brush') {
     updatedInstrument('brush');
   } else if (id === 'clear') {
@@ -392,7 +392,7 @@ function toolbarActionClick(id, value) {
     if (colorItem) {
       updateColor(colorItem.value, colorItem.label, colorItem.variable);
     } else {
-      emits('actionClick', id, value);
+      emits('actionClick', id, actionContext);
     }
   }
 }

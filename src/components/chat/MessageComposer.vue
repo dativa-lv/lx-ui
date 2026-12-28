@@ -66,8 +66,8 @@ function send() {
   rawText.value = '';
 }
 
-function onAction(actionId) {
-  if (actionId === 'send') {
+function onAction(id) {
+  if (id === 'send') {
     send();
   }
 }

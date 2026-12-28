@@ -59,8 +59,8 @@ function performClick() {
   }
 }
 
-function handleActionClick(actionId) {
-  emits('actionClick', actionId, props.id);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, { ...context, itemId: props.id });
 }
 
 const visibleActionDefinitions = computed(() => {
@@ -209,7 +209,7 @@ defineExpose({ focus });
             :disabled="loading || busy || disabled"
             :actionDefinitions="visibleActionDefinitions"
             :actionGroupDefinitions="actionGroupDefinitions"
-            @actionClick="(id) => handleActionClick(id)"
+            @actionClick="handleActionClick"
           />
         </div>
       </div>
@@ -298,7 +298,7 @@ defineExpose({ focus });
             :disabled="loading || busy || disabled"
             :actionDefinitions="visibleActionDefinitions"
             :actionGroupDefinitions="actionGroupDefinitions"
-            @actionClick="(id) => handleActionClick(id)"
+            @actionClick="handleActionClick"
           />
         </div>
       </div>
@@ -346,7 +346,7 @@ defineExpose({ focus });
         :disabled="loading || busy || disabled"
         :actionDefinitions="visibleActionDefinitions"
         :actionGroupDefinitions="actionGroupDefinitions"
-        @actionClick="(id) => handleActionClick(id)"
+        @actionClick="handleActionClick"
       />
     </div>
   </div>

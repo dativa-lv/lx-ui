@@ -4,6 +4,8 @@ import { RouterLinkStub, flushPromises, mount } from '@vue/test-utils';
 import { nextTick, ref } from 'vue';
 import draggable from 'vuedraggable/src/vuedraggable';
 import LxList from '@/components/list/List.vue';
+import LxDropDownMenu from '@/components/DropDownMenu.vue';
+import LxListItem from '@/components/list/ListItem.vue';
 import * as libLoader from '@/utils/libLoader';
 import { lxDevUtils } from '@/utils';
 import {
@@ -270,7 +272,7 @@ describe('Item and action interactions', () => {
       // Ensure that item click event is not emitted when clicked on action button
       expect(wrapper.emitted('click')?.length ?? 0).toBe(itemClickEmits);
 
-      expect(wrapper.emitted('actionClick').at(-1)).toEqual([actions[0].id, item.id]);
+      expect(wrapper.emitted('actionClick').at(-1)).toEqual([actions[0].id, { itemId: item.id }]);
 
       if (actions[0].href) {
         const link = wrapper
@@ -303,7 +305,7 @@ describe('Item and action interactions', () => {
 
       await buttons[0].click();
 
-      expect(wrapper.emitted('actionClick').at(-1)).toEqual([actions[0].id, item.id]);
+      expect(wrapper.emitted('actionClick').at(-1)).toEqual([actions[0].id, { itemId: item.id }]);
     }
   }
 
@@ -384,7 +386,7 @@ describe('Item and action interactions', () => {
             const item = wrapper.get('.lx-list-item');
             await item.trigger('click');
 
-            expect(wrapper.emitted('actionClick')[0]).toEqual(['click', testItem.id]);
+            expect(wrapper.emitted('actionClick')[0]).toEqual(['click', { itemId: testItem.id }]);
 
             await checkActions(testItem, actions);
           });
@@ -1188,7 +1190,34 @@ describe('DOM ids', () => {
     expect(getDuplicateIds()).toEqual([]);
 
     await one.find('[id="one-item-a-action-open"]').trigger('click');
-    expect(one.emitted('actionClick')).toEqual([['open', 'a']]);
+    expect(one.emitted('actionClick')).toEqual([['open', { itemId: 'a' }]]);
+  });
+
+  test.each([
+    ['default', { items }],
+    ['default with groups', { items, groupDefinitions }],
+    ['draggable', { kind: 'draggable', items }],
+    ['draggable with groups', { kind: 'draggable', items, groupDefinitions }],
+    ['treelist', { kind: 'treelist', items: treeItems }],
+    ['treelist with groups', { kind: 'treelist', items: treeItems, groupDefinitions }],
+  ])('menu actions emit the plain item id and the value: %s', async (_, props) => {
+    const [one] = mountTwoLists({
+      ...props,
+      actionDefinitions: [
+        { id: 'open', name: 'Open' },
+        { id: 'pin', name: 'Pin', kind: 'toggle', value: false },
+      ],
+    });
+    await flushPromises();
+    await flushVirtualizationSetup();
+
+    const menu = one
+      .findAllComponents(LxListItem)
+      .find((item) => item.props('id') === 'one-item-a')
+      .findComponent(LxDropDownMenu);
+    menu.vm.$emit('actionClick', 'pin', { value: true });
+
+    expect(one.emitted('actionClick')).toEqual([['pin', { itemId: 'a', value: true }]]);
   });
 
   test('draggable list places items by a custom groupAttribute', async () => {

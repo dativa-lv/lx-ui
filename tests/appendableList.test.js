@@ -95,6 +95,27 @@ describe('Action definitions', () => {
     expect(panelButtons[1].getAttribute('aria-label')).toContain(action.name);
   });
 
+  test('item action click emits the action id with the item id as itemId', async () => {
+    const action = { id: 'actionTest', name: 'Test action', icon: 'ai' };
+
+    wrapper = mountComponent({ props: { ...props, actionDefinitions: [action] } });
+
+    await wrapper.find('.additional-buttons .lx-dropdown-toggler').trigger('click');
+    document.body.querySelector(`.lx-dropdown-panel-wrapper [id$="${action.id}"]`).click();
+
+    const [id, context] = wrapper.emitted('actionClick')[0];
+    expect(id).toBe(action.id);
+    expect(context.itemId).toBe('testItem');
+  });
+
+  test('toolbar action click emits the action id and context', () => {
+    wrapper = mountComponent({ props });
+
+    wrapper.findComponent(LxToolbar).vm.$emit('actionClick', 'custom', { value: true });
+
+    expect(wrapper.emitted('toolbarActionClick')[0]).toEqual(['custom', { value: true }]);
+  });
+
   test('renders many actions: in dropdown after default delete action', async () => {
     wrapper = mountComponent({ props: { ...props, actionDefinitions: actionDefinitionsCommon } });
 

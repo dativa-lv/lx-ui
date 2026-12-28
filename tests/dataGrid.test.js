@@ -130,6 +130,40 @@ test('renders row categories in the responsive layout', async () => {
   }
 });
 
+test('passes the toggle value of a row action in the responsive layout', async () => {
+  const originalWidth = window.innerWidth;
+  window.innerWidth = 800;
+  window.dispatchEvent(new Event('resize'));
+
+  try {
+    wrapper = mountComponent({
+      props: {
+        hasVirtualization: false,
+        idAttribute: 'id',
+        columnDefinitions: [{ attributeName: 'name', kind: 'primary' }],
+        items: [{ id: 'r1', name: 'Row' }],
+        actionDefinitions: [
+          { id: 'favorite', name: 'Favorite', kind: 'toggle' },
+          { id: 'refresh', name: 'Refresh' },
+        ],
+      },
+      attachTo: document.body,
+    });
+    await nextTick();
+
+    await wrapper.find('.lx-appendable-list .lx-dropdown-toggler').trigger('click');
+    await nextTick();
+    document.querySelector('.lx-dropdown-panel input').click();
+
+    expect(wrapper.emitted('actionClick')).toStrictEqual([
+      ['favorite', { value: true, itemId: 'r1' }],
+    ]);
+  } finally {
+    window.innerWidth = originalWidth;
+    window.dispatchEvent(new Event('resize'));
+  }
+});
+
 describe('Scrollable performance', () => {
   const props = {
     idAttribute: 'id',
@@ -2243,6 +2277,16 @@ describe('Nested row actions', () => {
     expect(wrapper.find('#grid-one-action-shareLink').exists()).toBe(true);
     expect(wrapper.find('#grid-one-action-shareLink').attributes('disabled')).toBeUndefined();
     expect(wrapper.find('#grid-two-action-shareLink').attributes('disabled')).toBeDefined();
+  });
+
+  test('row action click emits the action id and the row id as itemId', async () => {
+    wrapper = mountComponent({ props, attachTo: document.body });
+
+    await flushVirtualizationSetup();
+
+    await wrapper.find('#grid-one-action-shareLink').trigger('click');
+
+    expect(wrapper.emitted('actionClick')[0]).toEqual(['shareLink', { itemId: 'one' }]);
   });
 });
 

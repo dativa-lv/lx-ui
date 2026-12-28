@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, nextTick, inject, provide, watch, onUnmounted } from 'vue';
+import { ref, reactive, computed, nextTick, inject, provide, watch, onUnmounted } from 'vue';
 import { onClickOutside, useWindowSize } from '@vueuse/core';
 import { useFocusTrap } from '@vueuse/integrations/useFocusTrap';
 import LxPopper from '@/components/Popper.vue';
@@ -203,8 +203,11 @@ function confirmationClose() {
   focusToggler();
 }
 
-const actionsResolved = computed(
-  () => resolveActionGroups(props.actionDefinitions, props.actionGroupDefinitions) || []
+// Reactive, because toggle and tag values are kept on the actions, which can be plain copies
+const actionsResolved = computed(() =>
+  (resolveActionGroups(props.actionDefinitions, props.actionGroupDefinitions) || []).map(
+    (action) => action && reactive(action)
+  )
 );
 
 const groupMap = computed(() =>
@@ -420,7 +423,7 @@ function handleActionClick(id, { value = undefined, close = false, event = undef
     closeMenu({ source: event?.detail === 0 ? 'keyboard' : 'mouse' });
   }
 
-  emits('actionClick', id, value);
+  emits('actionClick', id, { value });
 }
 
 const hotkeys = useHotkeys();
@@ -596,13 +599,9 @@ function getActionDomId(action) {
   return `${props.id}-action-${action?.id}`;
 }
 
-function toggleAction(action, event) {
-  event?.stopPropagation();
-
-  if (action?.disabled) return;
-
-  action.value = !action.value;
-  emits('actionClick', action.id, action.value);
+function toggleAction(event) {
+  event.stopPropagation();
+  event.currentTarget.querySelector('input')?.click();
 }
 
 watch(
@@ -622,7 +621,7 @@ watch(
 );
 
 function inputManual() {
-  emits('actionClick', 'inputManual');
+  emits('actionClick', 'inputManual', {});
   handleClose();
 }
 
@@ -800,7 +799,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                 <div
                   v-else-if="action?.kind === 'toggle'"
                   class="lx-dropdown-menu-toggle-wrapper"
-                  @click="toggleAction(action, $event)"
+                  @click="toggleAction"
                 >
                   <label
                     class="lx-dropdown-toggle-label"
@@ -918,7 +917,7 @@ defineExpose({ closeMenu, openMenu, preventClose, menuOpen });
                 <div
                   v-else-if="action?.kind === 'toggle'"
                   class="lx-dropdown-menu-toggle-wrapper"
-                  @click="toggleAction(action, $event)"
+                  @click="toggleAction"
                 >
                   <label
                     class="lx-dropdown-toggle-label"

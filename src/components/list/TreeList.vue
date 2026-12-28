@@ -58,8 +58,8 @@ function getItemId(item) {
   return `${props.id}-item-${item[props.idAttribute]}`;
 }
 
-function handleActionClick(actionName, rowCode) {
-  emits('actionClick', actionName, rowCode);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 
 provide('rowRequired', ref(null));
@@ -280,8 +280,15 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
             :value="parent"
             :selected="isItemSelected(parent[idAttribute])"
             :search-string="query"
-            @action-click="(actionId) => handleActionClick(actionId, parent[idAttribute])"
-            @click="parent[hrefAttribute] ? null : handleActionClick('click', parent[idAttribute])"
+            @action-click="
+              (actionId, context) =>
+                handleActionClick(actionId, { ...context, itemId: parent[idAttribute] })
+            "
+            @click="
+              parent[hrefAttribute]
+                ? null
+                : handleActionClick('click', { itemId: parent[idAttribute] })
+            "
           >
             <template #customItem="item" v-if="$slots.customItem">
               <slot name="customItem" v-bind="item" />
@@ -371,8 +378,13 @@ const isNarrow = computed(() => narrowScreen.value && !printMode.value);
             :busy="states?.[item[idAttribute]]?.busy"
             :value="item"
             :selected="isItemSelected(item[idAttribute])"
-            @action-click="(actionId) => handleActionClick(actionId, item[idAttribute])"
-            @click="item[hrefAttribute] ? null : handleActionClick('click', item[idAttribute])"
+            @action-click="
+              (actionId, context) =>
+                handleActionClick(actionId, { ...context, itemId: item[idAttribute] })
+            "
+            @click="
+              item[hrefAttribute] ? null : handleActionClick('click', { itemId: item[idAttribute] })
+            "
           >
             <template #customItem="item" v-if="$slots.customItem">
               <slot name="customItem" v-bind="item" />

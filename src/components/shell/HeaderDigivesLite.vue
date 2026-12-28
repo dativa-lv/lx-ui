@@ -526,7 +526,7 @@ const themeDisplayItems = computed(() => {
   return res;
 });
 
-function themeDropdownClicked(id, value) {
+function themeDropdownClicked(id, { value } = {}) {
   if (id === 'animations') {
     animationsModel.value = value;
   } else if (id === 'touchMode') {

@@ -333,12 +333,12 @@ const actionsByGroupId = computed(() => {
   return groupMap;
 });
 
-function getActionId(actionId) {
-  return `${props.id}-action-${actionId}`;
+function getActionId(id) {
+  return `${props.id}-action-${id}`;
 }
 
 function handleActionClick(id, { value = undefined } = {}) {
-  emits('actionClick', id, value);
+  emits('actionClick', id, { value });
 }
 
 const hotkeys = useHotkeys();
@@ -594,13 +594,13 @@ function selectAll() {
   }
 }
 
-function focusAction(actionId) {
-  const action = actionsProcessed.value.find((a) => a.id === actionId);
+function focusAction(id) {
+  const action = actionsProcessed.value.find((a) => a.id === id);
   if (!action) {
     return;
   }
 
-  const direct = document.getElementById(`${props.id}-action-${actionId}`);
+  const direct = document.getElementById(`${props.id}-action-${id}`);
   if (direct) {
     direct.focus();
     return;
@@ -792,7 +792,7 @@ const dataState = computed(() =>
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="overflowGroupDefinitions"
-              @actionClick="(id, value) => handleActionClick(id, { value })"
+              @actionClick="handleActionClick"
               @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >
               <LxButton
@@ -841,7 +841,7 @@ const dataState = computed(() =>
                 :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(getNestedGroupId(action)) ?? []"
-                @actionClick="(id, value) => handleActionClick(id, { value })"
+                @actionClick="handleActionClick"
                 @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
                 <LxActionButton
@@ -932,7 +932,7 @@ const dataState = computed(() =>
                 :id="`${getActionId(action?.id)}-menu`"
                 :disabled="action?.disabled || props.disabled || props.loading"
                 :actionDefinitions="actionsByGroupId.get(getNestedGroupId(action)) ?? []"
-                @actionClick="(id, value) => handleActionClick(id, { value })"
+                @actionClick="handleActionClick"
                 @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
               >
                 <LxActionButton
@@ -968,7 +968,7 @@ const dataState = computed(() =>
               :disabled="props.disabled || props.loading"
               :actionDefinitions="actionsOverflow"
               :actionGroupDefinitions="overflowGroupDefinitions"
-              @actionClick="(id, value) => handleActionClick(id, { value })"
+              @actionClick="handleActionClick"
               @hotkeyToggle="(detail) => emits('hotkeyToggle', detail)"
             >
               <LxButton

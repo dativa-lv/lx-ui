@@ -89,8 +89,8 @@ const actionDefinitionsResolved = computed(() =>
   ).map((action) => (BUTTON_KINDS.has(action?.kind) ? action : { ...action, kind: 'tertiary' }))
 );
 
-function handleActionClick(actionName) {
-  emits('actionClick', actionName);
+function handleActionClick(id) {
+  emits('actionClick', id, {});
 }
 
 const titleText = computed(() => {

@@ -686,8 +686,8 @@ function logOut() {
   emits('log-out');
 }
 
-function languageChange(_id, action) {
-  const language = props.languages.find((lang) => lang?.id === action);
+function languageChange(_id, { value } = {}) {
+  const language = props.languages.find((lang) => lang?.id === value);
   selectedLanguageModel.value = language;
 }
 
@@ -950,7 +950,7 @@ const accessibilityDisplayGroups = computed(() => [
   },
 ]);
 
-function themeDropdownClicked(id, value) {
+function themeDropdownClicked(id, { value } = {}) {
   if (id === 'animations') {
     animationsModel.value = value;
   } else if (id === 'touchMode') {

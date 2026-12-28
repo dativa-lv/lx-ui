@@ -696,8 +696,8 @@ function cancelPhoto() {
   cameraModal.value.close();
 }
 
-function handleCameraActionClick(action) {
-  switch (action) {
+function handleCameraActionClick(id) {
+  switch (id) {
     case 'save':
       savePhoto();
       break;

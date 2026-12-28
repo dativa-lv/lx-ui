@@ -228,12 +228,12 @@ function submitForm(actionName) {
   submitClarifyingQuestions?.(props.message, sanitizedModel, actionName);
 }
 
-function onFormAction(actionName) {
-  submitForm(actionName);
+function onFormAction(id) {
+  submitForm(id);
 }
 
-function onActionClick(actionId) {
-  messageActionClick?.(actionId, props.message);
+function onActionClick(id, { value } = {}) {
+  messageActionClick?.(id, props.message, { value });
 }
 
 const listItemRef = ref(null);
@@ -330,7 +330,7 @@ defineExpose({ focus });
           <LxDropDownMenu
             :actionDefinitions="visibleMessageActions"
             :actionGroupDefinitions="messageActionGroupDefinitions"
-            @actionClick="(actionId) => onActionClick(actionId)"
+            @actionClick="onActionClick"
           />
         </div>
       </div>

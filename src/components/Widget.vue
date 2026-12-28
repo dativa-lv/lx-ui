@@ -60,8 +60,8 @@ const actionDefinitionsResolved = computed(() =>
 
 const size = computed(() => `lx-widget-${props.width}-${props.height}`);
 
-function handleActionClick(id) {
-  emits('actionClick', id);
+function handleActionClick(id, context = {}) {
+  emits('actionClick', id, context);
 }
 </script>
 <template>
@@ -91,7 +91,7 @@ function handleActionClick(id) {
         :id="`${id}-actions-menu`"
         :actionDefinitions="actionDefinitionsResolved"
         :actionGroupDefinitions="actionGroupDefinitions"
-        @actionClick="(id) => handleActionClick(id)"
+        @actionClick="handleActionClick"
       >
         <div class="lx-widget-toolbar-button">
           <LxButton
