@@ -183,6 +183,7 @@ _Core tokens for general use, not tied to any specific component_
 - [LxPersonDisplay](tokens/PersonDisplayTokens.md)
 - [Popovers](tokens/PopoverTokens.md)
 - [LxRating](tokens/RatingTokens.md)
+- [LxSpotlight](tokens/SpotlightTokens.md)
 - [LxStateDisplay](tokens/StateDisplayTokens.md)
 - [LxSteps](tokens/StepsTokens.md)
 - [LxTile](tokens/TileTokens.md)

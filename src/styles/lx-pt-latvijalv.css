@@ -65,6 +65,16 @@
   --modal-button-secondary-text-alignment: center;
   --modal-button-primary-text-alignment: center;
 
+  --spotlight-footer-gap: var(--space-0250);
+  --spotlight-footer-padding: var(--space-0) var(--space-1000) var(--space-1000);
+  --spotlight-footer-border-width: var(--spotlight-border-width);
+  --spotlight-footer-button-primary-padding: var(--button-padding);
+  --spotlight-footer-button-primary-height: 2.5rem;
+  --spotlight-footer-button-primary-border-radius: var(--border-radius-full);
+  --spotlight-footer-button-secondary-padding: var(--button-padding);
+  --spotlight-footer-button-secondary-height: 2.5rem;
+  --spotlight-footer-button-secondary-border-radius: var(--border-radius-full);
+
   --button-primary-text-alignment: center;
   --button-secondary-text-alignment: center;
   --button-tertiary-text-alignment: center;

@@ -25,6 +25,13 @@ const basePlacement = ref('right');
 
 const fallbackPlacements = ref(['right', 'left', 'bottom', 'top']);
 
+const cornerRadius = computed(() => {
+  const panelElement = floating.value?.firstElementChild;
+  return panelElement
+    ? Number.parseFloat(getComputedStyle(panelElement).borderTopLeftRadius) || 0
+    : 0;
+});
+
 const middleware = computed(() => [
   flip({
     mainAxis: true,
@@ -48,7 +55,7 @@ const middleware = computed(() => [
   }),
   arrow({
     element: floatingArrow,
-    padding: Number(props.arrowPadding),
+    padding: Number(props.arrowPadding) + cornerRadius.value,
   }),
   offset({
     mainAxis: Number(props.offsetDistance),

@@ -11,13 +11,10 @@
 }
 
 .lx.lx-no-transparency .lx-spotlight {
-  --shadow-dropdown: 0px transparent;
+  --spotlight-shadow: none;
 }
 
-.lx.lx-no-transparency .lx-layout .popper .lx-spotlight + .popper-floating-arrow.arrow-right,
-.lx.lx-no-transparency .lx-layout .popper .lx-spotlight + .popper-floating-arrow.arrow-left,
-.lx.lx-no-transparency .lx-layout .popper .lx-spotlight + .popper-floating-arrow.arrow-top,
-.lx.lx-no-transparency .lx-layout .popper .lx-spotlight + .popper-floating-arrow.arrow-bottom {
+.lx.lx-no-transparency .lx-spotlight + .popper-floating-arrow {
   box-shadow: none;
 }
 
