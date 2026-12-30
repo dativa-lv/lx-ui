@@ -1423,6 +1423,7 @@ useBuilderRegistration('LxForm', props, { texts: textsDefault, addToStack: false
           />
 
           <LxDropDownMenu
+            :id="`${id}-footer-overflow-menu`"
             custom-class="responsive-overflow"
             v-if="notPrimaryButtonCount > 1"
             :actionDefinitions="combinedFooterActions"
