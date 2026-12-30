@@ -413,6 +413,32 @@ Events, slots and models still use the plain ids.
 
 If `LxSpotlight` items point to one of these elements, update their `elementId`.
 
+#### LxAppendableList
+
+**`hideRemoveAttribute` removed**
+
+Use `removeVisibleByAttribute` instead. Its meaning is inverted: the remove action is hidden for items
+where the attribute is `false`:
+
+```vue
+<!-- Before: item.hideRemove = true hides the remove action -->
+<LxAppendableList v-model="items" hideRemoveAttribute="hideRemove" />
+<!-- After: item.canRemove = false hides the remove action -->
+<LxAppendableList v-model="items" removeVisibleByAttribute="canRemove" />
+```
+
+With `expandable`, `hideRemoveAttribute` only turned off removing with the `Delete` key;
+`removeVisibleByAttribute` also hides the remove action.
+
+Items whose remove action is hidden by `removeVisibleByAttribute` or disabled by
+`removeEnableByAttribute` can no longer be removed with the `Delete` key.
+
+**Unset remove attributes count as `true`**
+
+`removeVisibleByAttribute` and `removeEnableByAttribute` now block removing only when the item value is
+`false`. Before, any falsy value did, so newly added items (their attributes are `null`) could not be
+removed. If you relied on a missing value, set it to `false`.
+
 #### LxFlag, LxStateDisplay
 
 The root element with `id` and `data-component` is now always rendered. Without a value,

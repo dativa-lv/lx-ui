@@ -669,3 +669,97 @@ describe('Scrolling to an added item', () => {
     expect(stoppedAt).toBeLessThan(itemAt(100).end - VIEWPORT);
   });
 });
+
+describe.each([{ expandable: false }, { expandable: true }])(
+  'Remove attributes (expandable: $expandable)',
+  ({ expandable }) => {
+    const HINT = 'Nospiediet Delete, lai noņemtu ierakstu';
+    const buttonSelector = expandable ? '.lx-data-block button' : '.appendable-list-remove button';
+
+    function mountItem(item, props) {
+      wrapper = mount(LxAppendableList, {
+        props: {
+          modelValue: [{ id: 'a', name: 'A', ...item }],
+          expandable,
+          hasVirtualization: false,
+          'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
+          ...props,
+        },
+        global: { stubs: { RouterLink: RouterLinkStub } },
+        attachTo: document.body,
+      });
+      return nextTick();
+    }
+
+    const removeButton = () => wrapper.find(buttonSelector);
+    const hintElement = () => wrapper.find(`[aria-label="${HINT}"]`);
+
+    async function pressDelete() {
+      const target = wrapper.find(expandable ? '.lx-data-block-header' : '[id$="-a-form"]');
+      // Forces the hint so that the attribute check itself is tested.
+      target.element.ariaLabel = HINT;
+      target.element.tabIndex = 0;
+      target.element.focus();
+      expect(document.activeElement).toBe(target.element);
+      await target.trigger('keydown', { key: 'Delete' });
+      await nextTick();
+    }
+
+    test.each([
+      ['no attributes', {}, {}],
+      ['visible', { flag: true }, { removeVisibleByAttribute: 'flag' }],
+      ['enabled', { flag: true }, { removeEnableByAttribute: 'flag' }],
+      ['visible unset', {}, { removeVisibleByAttribute: 'flag' }],
+      ['visible null', { flag: null }, { removeVisibleByAttribute: 'flag' }],
+      ['enabled unset', {}, { removeEnableByAttribute: 'flag' }],
+      ['enabled null', { flag: null }, { removeEnableByAttribute: 'flag' }],
+    ])('%s: removable by button and Delete key', async (_, item, props) => {
+      await mountItem(item, props);
+      expect(removeButton().exists()).toBe(true);
+      expect(removeButton().attributes('disabled')).toBeUndefined();
+      expect(hintElement().exists()).toBe(true);
+
+      await pressDelete();
+      expect(wrapper.props('modelValue')).toHaveLength(0);
+    });
+
+    test('button click removes the item', async () => {
+      await mountItem({ flag: true }, { removeVisibleByAttribute: 'flag' });
+      await removeButton().trigger('click');
+      expect(wrapper.props('modelValue')).toHaveLength(0);
+    });
+
+    test('newly added item is removable when the first item is not', async () => {
+      await mountItem(
+        { flag: false },
+        { removeVisibleByAttribute: 'flag', removeEnableByAttribute: 'flag' }
+      );
+      wrapper.findComponent(LxToolbar).vm.$emit('actionClick', 'add-item');
+      await nextTick();
+      await nextTick();
+      expect(wrapper.props('modelValue')).toHaveLength(2);
+      expect(wrapper.findAll(buttonSelector)).toHaveLength(1);
+
+      await removeButton().trigger('click');
+      expect(wrapper.props('modelValue').map((x) => x.id)).toEqual(['a']);
+    });
+
+    test('not visible: not removable', async () => {
+      await mountItem({ flag: false }, { removeVisibleByAttribute: 'flag' });
+      expect(removeButton().exists()).toBe(false);
+      expect(hintElement().exists()).toBe(false);
+
+      await pressDelete();
+      expect(wrapper.props('modelValue')).toHaveLength(1);
+    });
+
+    test('not enabled: button is disabled and Delete key does nothing', async () => {
+      await mountItem({ flag: false }, { removeEnableByAttribute: 'flag' });
+      expect(removeButton().attributes('disabled')).toBeDefined();
+      expect(hintElement().exists()).toBe(false);
+
+      await pressDelete();
+      expect(wrapper.props('modelValue')).toHaveLength(1);
+    });
+  }
+);

@@ -24,7 +24,6 @@ const props = defineProps({
   nameAttribute: { type: String, default: 'name' },
   descriptionAttribute: { type: String, default: null },
   iconAttribute: { type: String, default: null },
-  hideRemoveAttribute: { type: String, default: null },
   removeEnableByAttribute: { type: String, default: null },
   removeVisibleByAttribute: { type: String, default: null },
   columnCount: { type: Number, default: 1 },
@@ -389,11 +388,23 @@ function clearModel() {
   return res;
 }
 
+// Unset counts as true, so that newly added items can be removed.
+const isRemoveVisible = (item) => !props.readOnly && item[props.removeVisibleByAttribute] !== false;
+const isRemoveEnabled = (item) => item[props.removeEnableByAttribute] !== false;
+const isRemovable = (item) => isRemoveVisible(item) && isRemoveEnabled(item);
+
 function changeActions(actionDefinitions, item) {
   return flattenNestedActions(actionDefinitions)
-    .filter((x) => (x.visibleByAttribute ? item[x.visibleByAttribute] : true))
+    .filter((x) => {
+      if (x.id === 'appendableListDelete') return isRemoveVisible(item);
+      return x.visibleByAttribute ? item[x.visibleByAttribute] : true;
+    })
     .map((x) => {
       const updatedAction = { ...x };
+
+      if (x.id === 'appendableListDelete' && !isRemoveEnabled(item)) {
+        updatedAction.disabled = true;
+      }
 
       if (x.enableByAttribute) {
         const value = item[x.enableByAttribute];
@@ -414,8 +425,6 @@ const allActions = computed(() => {
         icon: 'remove-item',
         destructive: true,
         title: displayTexts.value.removeItem,
-        enableByAttribute: props.removeEnableByAttribute,
-        visibleByAttribute: props.removeVisibleByAttribute,
       },
     ];
   }
@@ -427,8 +436,6 @@ const allActions = computed(() => {
         icon: 'remove-item',
         destructive: true,
         title: displayTexts.value.removeItem,
-        enableByAttribute: props.removeEnableByAttribute,
-        visibleByAttribute: props.removeVisibleByAttribute,
       },
       ...resolveActionGroups(props.actionDefinitions, props.actionGroupDefinitions),
     ];
@@ -475,8 +482,8 @@ function handleToolbarActionClick(id, context = {}) {
   }
 }
 
-function onDelete(e, itemKey) {
-  if (e.key !== 'Delete') return;
+function onDelete(e, item, itemKey) {
+  if (e.key !== 'Delete' || !isRemovable(item)) return;
   const { activeElement } = document;
   if (activeElement.ariaLabel !== displayTexts.value.removeItemHint) {
     return;
@@ -655,7 +662,7 @@ const dataState = computed(() =>
         :id="item._lx_appendableKey"
         :data-id="item[idAttribute]"
         role="listitem"
-        @keydown.delete="onDelete($event, item._lx_appendableKey)"
+        @keydown.delete="onDelete($event, item, item._lx_appendableKey)"
       >
         <template v-if="expandable">
           <LxDataBlock
@@ -678,11 +685,7 @@ const dataState = computed(() =>
             :selectable="isSelectable(item)"
             :selectionKind="selectionKind"
             :invalid="item[invalidAttribute]"
-            :ariaLabel="
-              !readOnly && (!hideRemoveAttribute || !item[hideRemoveAttribute])
-                ? displayTexts.removeItemHint
-                : null
-            "
+            :ariaLabel="isRemovable(item) ? displayTexts.removeItemHint : null"
             @actionClick="
               (id, context) => actionClick(id, item[idAttribute], item._lx_appendableKey, context)
             "
@@ -712,12 +715,8 @@ const dataState = computed(() =>
             :id="`${id}-${item[idAttribute]}-form`"
             kind="stripped"
             role="group"
-            :tabindex="!readOnly && (!hideRemoveAttribute || !item[hideRemoveAttribute]) ? 0 : null"
-            :aria-label="
-              !readOnly && (!hideRemoveAttribute || !item[hideRemoveAttribute])
-                ? displayTexts.removeItemHint
-                : null
-            "
+            :tabindex="isRemovable(item) ? 0 : null"
+            :aria-label="isRemovable(item) ? displayTexts.removeItemHint : null"
             :columnCount="columnCount"
             :required-mode="props.requiredMode"
           >
@@ -727,18 +726,14 @@ const dataState = computed(() =>
           <div class="appendable-list-remove-button-wrapper">
             <div class="appendable-list-remove">
               <LxButton
-                v-if="
-                  !readOnly &&
-                  (!hideRemoveAttribute || !item[hideRemoveAttribute]) &&
-                  (!removeVisibleByAttribute || item[removeVisibleByAttribute])
-                "
+                v-if="isRemoveVisible(item)"
                 :id="`${id}-item-${item[idAttribute]}-remove-button`"
                 icon="remove-item"
                 variant="icon-only"
                 :label="displayTexts.removeItem"
                 :destructive="true"
                 kind="ghost"
-                :disabled="!!removeEnableByAttribute && !item[removeEnableByAttribute]"
+                :disabled="!isRemoveEnabled(item)"
                 @click="
                   () =>
                     actionClick('appendableListDelete', item[idAttribute], item._lx_appendableKey)
