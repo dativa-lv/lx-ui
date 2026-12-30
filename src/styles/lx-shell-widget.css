@@ -3190,7 +3190,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 
 /*** Misc input state + placeholder styles ***/
 
-::-webkit-input-placeholder {
+.lx ::-webkit-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
   font-size: 1rem;
@@ -3198,7 +3198,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   letter-spacing: var(--letter-spacing-1);
 }
 
-::-moz-placeholder {
+.lx ::-moz-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
   font-size: 1rem;
@@ -3206,7 +3206,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   letter-spacing: var(--letter-spacing-1);
 }
 
-:-ms-input-placeholder {
+.lx :-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
   font-size: 1rem;
@@ -3214,7 +3214,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   letter-spacing: var(--letter-spacing-1);
 }
 
-::-ms-input-placeholder {
+.lx ::-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
   font-size: 1rem;
@@ -3222,7 +3222,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   letter-spacing: var(--letter-spacing-1);
 }
 
-::placeholder {
+.lx ::placeholder {
   color: var(--color-placeholder);
   opacity: 1;
   font-size: 1rem;
@@ -3230,23 +3230,23 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   letter-spacing: var(--letter-spacing-1);
 }
 
-:disabled::-webkit-input-placeholder {
+.lx :disabled::-webkit-input-placeholder {
   color: var(--color-placeholder-disabled);
 }
 
-:disabled::-moz-placeholder {
+.lx :disabled::-moz-placeholder {
   color: var(--color-placeholder-disabled);
 }
 
-:disabled:-ms-input-placeholder {
+.lx :disabled:-ms-input-placeholder {
   color: var(--color-placeholder-disabled);
 }
 
-:disabled::-ms-input-placeholder {
+.lx :disabled::-ms-input-placeholder {
   color: var(--color-placeholder-disabled);
 }
 
-:disabled::placeholder {
+.lx :disabled::placeholder {
   color: var(--color-placeholder-disabled);
 }
 
