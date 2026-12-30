@@ -161,6 +161,16 @@ describe('LxAutoComplete model', () => {
 });
 
 describe('LxAutoComplete search', () => {
+  test('only kind="search" is a search landmark', async () => {
+    mountNew();
+    expect(wrapper.find('[role="search"]').exists()).toBe(false);
+    expect(wrapper.find('input').attributes('role')).toBe('combobox');
+
+    await wrapper.setProps({ kind: 'search' });
+    expect(wrapper.find('.lx-input-wrapper').attributes('role')).toBe('search');
+    expect(wrapper.find('input').attributes('role')).toBe('combobox');
+  });
+
   test('filters items locally', async () => {
     mountNew();
     await openMenu();
@@ -576,7 +586,8 @@ describe('LxAutoComplete kind="search"', () => {
       await type('cr');
       expect(wrapper.find('.lx-autocomplete-default').classes()).not.toContain('lx-opened');
       expect(listItems()).toEqual([]);
-      expect(wrapper.find('input').attributes('role')).toBe('searchbox');
+      expect(wrapper.find('input').attributes('role')).toBeUndefined();
+      expect(wrapper.find('.lx-input-wrapper').attributes('role')).toBe('search');
     });
 
     test('sets the value and searches while typing', async () => {

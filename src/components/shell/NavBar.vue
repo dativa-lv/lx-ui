@@ -435,7 +435,7 @@ provide('insideNavBar', insideNavBar);
     :tabindex="-1"
     @pointerleave="closeNestedNavsOnLeave"
   >
-    <div v-if="hasGlobalSearch && !navBarHidden" class="lx-nav-global-search">
+    <div v-if="hasGlobalSearch && !navBarHidden" class="lx-nav-global-search" role="search">
       <LxGlobalSearchInput
         :id="NAV_SEARCH_ID"
         :tabindex="getTabIndex"

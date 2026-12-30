@@ -894,7 +894,7 @@ describe('LxTextInput', () => {
         });
         const searchInput = wrapper.get('.lx-text-input.lx-search-input');
         expect(searchInput.element.value).toBe('Custom model value');
-        expect(searchInput.attributes('role')).toBe('searchbox');
+        expect(searchInput.attributes('role')).toBeUndefined();
         expect(
           wrapper
             .find('[data-component="lx-text-input"] [data-component="lx-auto-complete"]')

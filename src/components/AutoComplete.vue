@@ -1019,7 +1019,7 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                 >
                   <div
                     class="lx-text-input-wrapper lx-input-wrapper"
-                    role="search"
+                    :role="isSearchKind ? 'search' : null"
                     :class="[{ 'lx-disabled': disabled }, { 'lx-invalid': invalid }]"
                     :data-invalid="invalid ? '' : null"
                   >
@@ -1069,7 +1069,7 @@ defineExpose({ autoCompleteState, autoCompleteQuery, focus });
                         'lx-search-input': isSearchKind,
                         'lx-autocomplete-text-hidden': isSearchKind && shouldShowValue,
                       }"
-                      :role="isPlainSearch ? 'searchbox' : 'combobox'"
+                      :role="isPlainSearch ? null : 'combobox'"
                       :aria-autocomplete="isPlainSearch ? null : 'list'"
                       :aria-expanded="isPlainSearch ? null : isPanelVisible"
                       :aria-controls="isPlainSearch ? null : `${id}-listbox`"
