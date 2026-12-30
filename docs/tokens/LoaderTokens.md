@@ -4,36 +4,36 @@
 
 ## Layout
 
-| Variable name                                | Default value                                      |
-|----------------------------------------------|----------------------------------------------------|
-| `--loader-size-l`                            | 5.5rem                                             |
-| `--loader-size-s`                            | 1.25rem                                            |
-| `--loader-active-cap`                        | butt                                               |
-| `--loader-active-width-s`                    | 16                                                 |
-| `--loader-active-width-l`                    | 10                                                 |
-| `--loader-bar-height-s`                      | 0.25rem                                            |
-| `--loader-bar-height-l`                      | 0.5rem                                             |
-| `--loader-bar-border-radius-s`               | `--border-radius-0`                                |
-| `--loader-bar-border-radius-l`               | `--border-radius-0`                                |
-| `--loader-bar-min-width`                     | `--aside-size`                                     |
-| `--loader-bar-indicator-size`                | `--icon-size-s`                                    |
-| `--loader-bar-stop-indicator-margin-right-s` | `--space-0`                                        |
-| `--loader-bar-stop-indicator-margin-right-l` | `--space-0125`                                     |
-| `--loader-bar-stop-indicator-width-s`        | 0.25rem                                            |
-| `--loader-bar-stop-indicator-height-s`       | 0.25rem                                            |
-| `--loader-bar-stop-indicator-width-l`        | 0.25rem                                            |
-| `--loader-bar-stop-indicator-height-l`       | 0.25rem                                            |
-| `--loader-text-gap`                          | `--space-0250`                                     |
-| `--loader-text-primary-font-size`            | `--font-size`                                      |
-| `--loader-text-primary-font-weight`          | `--font-weight`                                    |
-| `--loader-text-primary-line-height`          | 1.5                                                |
-| `--loader-text-secondary-font-size`          | `--font-size-small`                                |
-| `--loader-text-secondary-font-weight`        | `--font-weight`                                    |
-| `--loader-text-secondary-line-height`        | 1.1em                                              |
-| `--loader-state-indicator-size-l`            | 4rem                                               |
-| `--loader-state-indicator-size-s`            | `--icon-size-s`                                    |
-| `--loader-row-gap`                           | `--space-0500`                                     |
-| `--loader-column-gap`                        | `--space-1000`                                     |
+| Variable name                                | Default value           |
+|----------------------------------------------|-------------------------|
+| `--loader-size-l`                            | 5.5rem                  |
+| `--loader-size-s`                            | 1.25rem                 |
+| `--loader-active-cap`                        | butt                    |
+| `--loader-active-width-s`                    | 16                      |
+| `--loader-active-width-l`                    | 10                      |
+| `--loader-bar-height-s`                      | 0.25rem                 |
+| `--loader-bar-height-l`                      | 0.5rem                  |
+| `--loader-bar-border-radius-s`               | `--border-radius-0`     |
+| `--loader-bar-border-radius-l`               | `--border-radius-0`     |
+| `--loader-bar-min-width`                     | `--aside-size`          |
+| `--loader-bar-indicator-size`                | `--icon-size-s`         |
+| `--loader-bar-stop-indicator-margin-right-s` | `--space-0`             |
+| `--loader-bar-stop-indicator-margin-right-l` | `--space-0125`          |
+| `--loader-bar-stop-indicator-width-s`        | 0.25rem                 |
+| `--loader-bar-stop-indicator-height-s`       | 0.25rem                 |
+| `--loader-bar-stop-indicator-width-l`        | 0.25rem                 |
+| `--loader-bar-stop-indicator-height-l`       | 0.25rem                 |
+| `--loader-text-gap`                          | `--space-0250`          |
+| `--loader-text-primary-font-size`            | `--font-size-m`         |
+| `--loader-text-primary-font-weight`          | `--font-weight-regular` |
+| `--loader-text-primary-line-height`          | `--line-height-1500`    |
+| `--loader-text-secondary-font-size`          | `--font-size-s`         |
+| `--loader-text-secondary-font-weight`        | `--font-weight-regular` |
+| `--loader-text-secondary-line-height`        | `--line-height-1000`    |
+| `--loader-state-indicator-size-l`            | 4rem                    |
+| `--loader-state-indicator-size-s`            | `--icon-size-s`         |
+| `--loader-row-gap`                           | `--space-0500`          |
+| `--loader-column-gap`                        | `--space-1000`          |
 
 ## Color
 

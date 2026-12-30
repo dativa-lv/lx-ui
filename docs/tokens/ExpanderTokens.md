@@ -28,12 +28,12 @@
 | `--expander-chevron-size`                         | `--icon-size-xs`                                              |
 | `--expander-chevron-wrapper-width`                | `--row-size`                                                  |
 | `--expander-chevron-wrapper-height`               | `--row-size`                                                  |
-| `--expander-text-primary-font-size`               | `--font-size`                                                 |
-| `--expander-text-primary-font-weight`             | `--font-weight-bold`                                          |
-| `--expander-text-primary-line-height`             | 1.25                                                          |
-| `--expander-text-secondary-font-size`             | `--font-size-small`                                           |
-| `--expander-text-secondary-font-weight`           | `--font-weight`                                               |
-| `--expander-text-secondary-line-height`           | 1.25                                                          |
+| `--expander-text-primary-font-size`               | `--font-size-data`                                            |
+| `--expander-text-primary-font-weight`             | `--font-weight-data`                                          |
+| `--expander-text-primary-line-height`             | `--line-height-data`                                          |
+| `--expander-text-secondary-font-size`             | `--font-size-label`                                           |
+| `--expander-text-secondary-font-weight`           | `--font-weight-label`                                         |
+| `--expander-text-secondary-line-height`           | `--line-height-label`                                         |
 
 ## Color
 

@@ -4,41 +4,41 @@
 
 ### Layout
 
-| Variable name                    | Default value                                               |
-|----------------------------------|-------------------------------------------------------------|
-| `--toggle-border-width-m`        | `--border-width-1`                                          |
-| `--toggle-border-width-s`        | `--border-width-1`                                          |
-| `--toggle-border-style`          | solid                                                       |
-| `--toggle-width-m`               | 3rem                                                        |
-| `--toggle-height-m`              | 1.5rem                                                      |
-| `--toggle-width-s`               | 2rem                                                        |
-| `--toggle-height-s`              | 1rem                                                        |
-| `--toggle-checkmark-size`        | 1.5rem                                                      |
-| `--toggle-thumb-width-off-m`     | 1rem                                                        |
-| `--toggle-thumb-height-off-m`    | 1rem                                                        |
-| `--toggle-thumb-width-off-s`     | 0.625rem                                                    |
-| `--toggle-thumb-height-off-s`    | 0.625rem                                                    |
-| `--toggle-thumb-width-on-m`      | 1rem                                                        |
-| `--toggle-thumb-height-on-m`     | 1rem                                                        |
-| `--toggle-thumb-width-on-s`      | 0.625rem                                                    |
-| `--toggle-thumb-height-on-s`     | 0.625rem                                                    |
-| `--toggle-thumb-border-radius-m` | `--border-radius-full`                                      |
-| `--toggle-thumb-border-radius-s` | `--border-radius-full`                                      |
-| `--toggle-border-radius-m`       | `--border-radius-0750`                                      |
-| `--toggle-border-radius-s`       | `--border-radius-0750`                                      |
-| `--toggle-padding-right-m`       | 0.1875rem                                                   |
-| `--toggle-padding-left-m`        | 0.1875rem                                                   |
-| `--toggle-padding-right-s`       | 0.1875rem                                                   |
-| `--toggle-padding-left-s`        | 0.1875rem                                                   |
-| `--toggle-text-font-weight`      | `--font-weight`                                             |
-| `--toggle-text-font-size`        | `--font-size-small`                                         |
-| `--toggle-text-line-height`      | 1.25                                                        |
-| `--toggle-gap`                   | `--space-0500`                                              |
+| Variable name                    | Default value           |
+|----------------------------------|-------------------------|
+| `--toggle-border-width-m`        | `--border-width-1`      |
+| `--toggle-border-width-s`        | `--border-width-1`      |
+| `--toggle-border-style`          | solid                   |
+| `--toggle-width-m`               | 3rem                    |
+| `--toggle-height-m`              | 1.5rem                  |
+| `--toggle-width-s`               | 2rem                    |
+| `--toggle-height-s`              | 1rem                    |
+| `--toggle-checkmark-size`        | 1.5rem                  |
+| `--toggle-thumb-width-off-m`     | 1rem                    |
+| `--toggle-thumb-height-off-m`    | 1rem                    |
+| `--toggle-thumb-width-off-s`     | 0.625rem                |
+| `--toggle-thumb-height-off-s`    | 0.625rem                |
+| `--toggle-thumb-width-on-m`      | 1rem                    |
+| `--toggle-thumb-height-on-m`     | 1rem                    |
+| `--toggle-thumb-width-on-s`      | 0.625rem                |
+| `--toggle-thumb-height-on-s`     | 0.625rem                |
+| `--toggle-thumb-border-radius-m` | `--border-radius-full`  |
+| `--toggle-thumb-border-radius-s` | `--border-radius-full`  |
+| `--toggle-border-radius-m`       | `--border-radius-0750`  |
+| `--toggle-border-radius-s`       | `--border-radius-0750`  |
+| `--toggle-padding-right-m`       | 0.1875rem               |
+| `--toggle-padding-left-m`        | 0.1875rem               |
+| `--toggle-padding-right-s`       | 0.1875rem               |
+| `--toggle-padding-left-s`        | 0.1875rem               |
+| `--toggle-text-font-weight`      | `--font-weight-regular` |
+| `--toggle-text-font-size`        | `--font-size-s`         |
+| `--toggle-text-line-height`      | `--line-height-1250`    |
+| `--toggle-gap`                   | `--space-0500`          |
 
 ### Color
 
 | Variable name                         | Default value                          |
-| ------------------------------------- | -------------------------------------- |
+|---------------------------------------|----------------------------------------|
 | `--color-toggle-background-off`       | `--color-region`                       |
 | `--color-toggle-background-on`        | `--color-interactive-background`       |
 | `--color-toggle-background-hover-off` | `--color-region`                       |
@@ -60,8 +60,8 @@ Customized values for contrast mode:
 <br />
 <br />
 
-| Variable name                   | Contrast mode value                   |
-|---------------------------------|---------------------------------------|
-| `--color-toggle-background-on`  | `--contrast-foreground`               |
-| `--color-toggle-background-off` | `--contrast-background`               |
-| `--color-toggle-border-off`     | `--contrast-foreground`               |
+| Variable name                   | Contrast mode value     |
+|---------------------------------|-------------------------|
+| `--color-toggle-background-on`  | `--contrast-foreground` |
+| `--color-toggle-background-off` | `--contrast-background` |
+| `--color-toggle-border-off`     | `--contrast-foreground` |

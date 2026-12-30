@@ -58,6 +58,71 @@
 | `--space-4000` | 4rem          |
 | `--space-5000` | 5rem          |
 
+## Typography tokens
+
+### Font size tokens
+
+| Variable name     | Default value | Responsive value |
+|-------------------|---------------|------------------|
+| `--font-size-s`   | 0.875rem      | -                |
+| `--font-size-m`   | 1rem          | -                |
+| `--font-size-l`   | 1.25rem       | -                |
+| `--font-size-xl`  | 1.5rem        | -                |
+| `--font-size-2xl` | 2rem          | -                |
+| `--font-size-h1`  | 2.5rem        | 2rem             |
+| `--font-size-h2`  | 1.75rem       | 1.5rem           |
+| `--font-size-h3`  | 1.25rem       | 1.125rem         |
+| `--font-size-h4`  | 1rem          | 1rem             |
+| `--font-size-h5`  | 0.875rem      | 0.875rem         |
+| `--font-size-h6`  | 0.75rem       | 0.75rem          |
+
+### Line height tokens
+
+| Variable name        | Default value |
+|----------------------|---------------|
+| `--line-height-1000` | 1             |
+| `--line-height-1200` | 1.2           |
+| `--line-height-1250` | 1.25          |
+| `--line-height-1500` | 1.5           |
+
+### Font weight tokens
+
+| Variable name              | Default value |
+|----------------------------|---------------|
+| `--font-weight-light`      | 300           |
+| `--font-weight-regular`    | 400           |
+| `--font-weight-medium`     | 500           |
+| `--font-weight-bold`       | 600           |
+| `--font-weight-extra-bold` | 700           |
+
+### Semantic typography tokens
+
+| Variable name           | References              | Resolves to |
+|-------------------------|-------------------------|-------------|
+| `--font-size-label`     | `--font-size-s`         | 0.875rem    |
+| `--font-size-data`      | `--font-size-m`         | 1rem        |
+| `--line-height-label`   | `--line-height-1250`    | 1.25        |
+| `--line-height-data`    | `--line-height-1250`    | 1.25        |
+| `--line-height-heading` | `--line-height-1200`    | 1.2         |
+| `--font-weight-label`   | `--font-weight-regular` | 400         |
+| `--font-weight-data`    | `--font-weight-bold`    | 600         |
+| `--font-weight-h1`      | `--font-weight-light`   | 300         |
+| `--font-weight-h2`      | `--font-weight-bold`    | 600         |
+| `--font-weight-h3`      | `--font-weight-bold`    | 600         |
+| `--font-weight-h4`      | `--font-weight-bold`    | 600         |
+| `--font-weight-h5`      | `--font-weight-bold`    | 600         |
+| `--font-weight-h6`      | `--font-weight-bold`    | 600         |
+
+### Accessibility typography tokens
+
+| Variable name                | Default value        |
+|------------------------------|----------------------|
+| `--line-height-increased`    | `--line-height-1500` |
+| `--word-spacing-default`     | 0                    |
+| `--word-spacing-increased`   | 0.16em               |
+| `--letter-spacing-default`   | 0                    |
+| `--letter-spacing-increased` | 0.12em               |
+
 ## Color tokens
 
 ### Background colors
@@ -91,7 +156,7 @@
 | `--color-ongoing`    | `--color-orange` | `--color-orange` |
 | `--color-incomplete` | `--color-blue`   | `--color-blue`   |
 | `--color-waiting`    | `--color-grey`   | `--color-grey`   |
-| `--color-disabled`   | #888           | #888           |
+| `--color-disabled`   | #888             | #888             |
 | `--color-inactive`   | `--color-grey`   | `--color-grey`   |
 | `--color-finished`   | `--color-green`  | `--color-green`  |
 | `--color-signed`     | `--color-purple` | `--color-purple` |

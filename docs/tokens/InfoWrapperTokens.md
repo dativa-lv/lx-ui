@@ -20,10 +20,10 @@
 | `--info-wrapper-shadow`                     | none                   |
 | `--info-wrapper-max-width`                  | `--aside-size`         |
 | `--info-wrapper-min-width`                  | 2.5rem                 |
-| `--info-wrapper-text-primary-font-size`     | inherit                |
+| `--info-wrapper-text-primary-font-size`     | `--font-size-m`        |
 | `--info-wrapper-text-primary-font-weight`   | `--font-weight-data`   |
 | `--info-wrapper-text-secondary-font-size`   | `--font-size-label`    |
-| `--info-wrapper-text-secondary-font-weight` | inherit                |
+| `--info-wrapper-text-secondary-font-weight` | `--font-weight-regular` |
 | `--info-wrapper-content-border-radius`      | `--border-radius-0250` |
 
 > **Note:** `--info-wrapper-gap` spaces the root elements of the `panel` slot, so it only has an
@@ -50,42 +50,42 @@ markup. That is why the sheet has its own `--sheet-*` namespace, with defaults p
 
 ### Layout
 
-| Variable name                           | Default value                                               |
-| --------------------------------------- | ----------------------------------------------------------- |
-| `--sheet-border-radius`                 | `--info-wrapper-border-radius`                              |
-| `--sheet-padding`                       | `--space-0500` `--space-1000` `--space-1000` `--space-1000` |
-| `--sheet-header-padding`                | `--space-0`                                                 |
-| `--sheet-header-border-width`           | `--border-width-1`                                          |
-| `--sheet-handle-icon-size`              | `--icon-size-l`                                             |
-| `--sheet-button-height`                 | `--button-ghost-icon-only-height`                           |
-| `--sheet-button-width`                  | `--button-ghost-icon-only-width`                            |
-| `--sheet-button-min-width`              | `--space-3000`                                              |
-| `--sheet-button-border`                 | `--button-ghost-border`                                     |
-| `--sheet-button-border-radius`          | `--button-ghost-border-radius`                              |
-| `--sheet-button-outline-offset`         | `--button-outline-offset`                                   |
-| `--sheet-button-icon-size`              | `--button-ghost-icon-size`                                  |
+| Variable name                   | Default value                                               |
+|---------------------------------|-------------------------------------------------------------|
+| `--sheet-border-radius`         | `--info-wrapper-border-radius`                              |
+| `--sheet-padding`               | `--space-0500` `--space-1000` `--space-1000` `--space-1000` |
+| `--sheet-header-padding`        | `--space-0`                                                 |
+| `--sheet-header-border-width`   | `--border-width-1`                                          |
+| `--sheet-handle-icon-size`      | `--icon-size-l`                                             |
+| `--sheet-button-height`         | `--button-ghost-icon-only-height`                           |
+| `--sheet-button-width`          | `--button-ghost-icon-only-width`                            |
+| `--sheet-button-min-width`      | `--space-3000`                                              |
+| `--sheet-button-border`         | `--button-ghost-border`                                     |
+| `--sheet-button-border-radius`  | `--button-ghost-border-radius`                              |
+| `--sheet-button-outline-offset` | `--button-outline-offset`                                   |
+| `--sheet-button-icon-size`      | `--button-ghost-icon-size`                                  |
 
 ### Color
 
-| Variable name                              | Default value                              |
-| ------------------------------------------ | ------------------------------------------ |
-| `--color-sheet-background`                 | `--color-info-wrapper-background`          |
-| `--color-sheet-scroll-shadow`              | `--color-tooltip-background`               |
-| `--color-sheet-header-background`          | `--color-info-wrapper-background`          |
-| `--color-sheet-header-border`              | `--color-chrome`                           |
-| `--color-sheet-handle-icon`                | `--color-label`                            |
-| `--color-sheet-button-icon`                | `--color-nav-foreground`                   |
-| `--color-sheet-button-icon-focus`          | `--color-nav-foreground`                   |
-| `--color-sheet-button-icon-hover`          | `--color-nav-foreground`                   |
-| `--color-sheet-button-icon-active`         | `--color-button-ghost-icon-active`         |
-| `--color-sheet-button-background`          | `--color-button-ghost-background`          |
-| `--color-sheet-button-background-focus`    | `--color-button-ghost-background-focus`    |
-| `--color-sheet-button-background-hover`    | `--color-button-ghost-background-hover`    |
-| `--color-sheet-button-background-active`   | `--color-button-ghost-background-active`   |
-| `--color-sheet-button-border-focus`        | `--color-button-ghost-border-focus`        |
-| `--color-sheet-button-border-focus-hover`  | `--color-background`                       |
-| `--color-sheet-button-border-hover`        | `--color-button-ghost-border-hover`        |
-| `--color-sheet-button-border-active`       | `--color-button-ghost-border-active`       |
+| Variable name                             | Default value                            |
+|-------------------------------------------|------------------------------------------|
+| `--color-sheet-background`                | `--color-info-wrapper-background`        |
+| `--color-sheet-scroll-shadow`             | `--color-tooltip-background`             |
+| `--color-sheet-header-background`         | `--color-info-wrapper-background`        |
+| `--color-sheet-header-border`             | `--color-chrome`                         |
+| `--color-sheet-handle-icon`               | `--color-label`                          |
+| `--color-sheet-button-icon`               | `--color-nav-foreground`                 |
+| `--color-sheet-button-icon-focus`         | `--color-nav-foreground`                 |
+| `--color-sheet-button-icon-hover`         | `--color-nav-foreground`                 |
+| `--color-sheet-button-icon-active`        | `--color-button-ghost-icon-active`       |
+| `--color-sheet-button-background`         | `--color-button-ghost-background`        |
+| `--color-sheet-button-background-focus`   | `--color-button-ghost-background-focus`  |
+| `--color-sheet-button-background-hover`   | `--color-button-ghost-background-hover`  |
+| `--color-sheet-button-background-active`  | `--color-button-ghost-background-active` |
+| `--color-sheet-button-border-focus`       | `--color-button-ghost-border-focus`      |
+| `--color-sheet-button-border-focus-hover` | `--color-background`                     |
+| `--color-sheet-button-border-hover`       | `--color-button-ghost-border-hover`      |
+| `--color-sheet-button-border-active`      | `--color-button-ghost-border-active`     |
 
 <br/>
 Customized values for contrast mode:
@@ -93,7 +93,7 @@ Customized values for contrast mode:
 <br />
 
 | Variable name               | Contrast mode value     |
-| --------------------------- | ----------------------- |
+|-----------------------------|-------------------------|
 | `--color-sheet-handle-icon` | `--contrast-background` |
 | `--color-sheet-button-icon` | `--contrast-background` |
 
@@ -102,6 +102,6 @@ Customized values for no-transparency mode:
 <br />
 <br />
 
-| Variable name                  | No-transparency mode value |
-| ------------------------------ | -------------------------- |
-| `--sheet-header-border-width`  | `--border-width-2`         |
+| Variable name                 | No-transparency mode value |
+|-------------------------------|----------------------------|
+| `--sheet-header-border-width` | `--border-width-2`         |

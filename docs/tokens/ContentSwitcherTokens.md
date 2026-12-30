@@ -27,9 +27,9 @@
 | `--content-switcher-divider-height`               | 1rem                                                                                        |
 | `--content-switcher-content-gap`                  | `--space-0500`                                                                              |
 | `--content-switcher-content-alignment`            | start                                                                                       |
-| `--content-switcher-text-font-size`               | `--font-size`                                                                               |
-| `--content-switcher-text-font-weight`             | `--font-weight`                                                                             |
-| `--content-switcher-text-line-height`             | 1.2em                                                                                       |
+| `--content-switcher-text-font-size`               | `--font-size-m`                                                                             |
+| `--content-switcher-text-font-weight`             | `--font-weight-regular`                                                                     |
+| `--content-switcher-text-line-height`             | `--line-height-1250`                                                                        |
 | `--content-switcher-icon-size`                    | `--icon-size-s`                                                                             |
 
 ## Color

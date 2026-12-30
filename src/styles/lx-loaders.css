@@ -75,7 +75,7 @@
 }
 
 .lx-loader-progress .lx-loader > svg {
-  line-height: normal;
+  line-height: var(--line-height-1200);
   transform: rotate(-90deg);
 }
 

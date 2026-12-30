@@ -1182,6 +1182,29 @@ A handful of base tokens named the modifier before the CSS property they configu
 - `--h3-font-weight` → `--font-weight-h3`
 - `--description-font-weight` → `--font-weight-description`
 
+#### Typography tokens, LxList, LxDataBlock, LxTile
+
+**Token renames**
+
+- `--font-size` → `--font-size-m`
+- `--font-size-small` → `--font-size-s`
+- `--font-weight` → `--font-weight-regular`
+- `--nav-tile-mini-text-margin` → `--nav-tile-mini-text-padding`
+
+**Token removals**
+
+- `--font-weight-interactive` (use `--font-weight-regular` instead)
+- `--font-weight-description` (use `--font-weight-regular` instead)
+- `--letter-spacing-1` (use `--letter-spacing-default` instead)
+- `--letter-spacing-2` (use `--letter-spacing-default` instead)
+- `--list-header-min-height`
+- `--list-text-primary-margin` (use `--list-text-primary-padding` for text placement instead)
+- `--list-text-secondary-margin` (use `--list-text-secondary-padding` for text placement instead)
+- `--data-block-text-primary-margin` (use `--data-block-text-primary-padding` for text placement instead)
+- `--data-block-text-secondary-margin` (use `--data-block-text-secondary-padding` for text placement instead)
+- `--nav-tile-text-primary-margin` (use `--nav-tile-text-primary-padding` for text placement instead)
+- `--nav-tile-text-secondary-margin` (use `--nav-tile-text-secondary-padding` for text placement instead)
+
 #### LxRadioButton, LxCheckbox, LxValuePicker, LxTile, LxToggle, popovers
 
 `LxRadioButton`, `LxCheckbox` and some `LxValuePicker` variant (`default`, `horizontal`, `indicator`, `tags`, `tiles` and their respective custom counterparts) styles have been moved to a separate file - `lx-value-pickers.css`. Import this file in your project to ensure correct component appearance and behavior.

@@ -12,6 +12,7 @@
 | `--data-block-border-style`                  | `--list-item-border-style`                             |
 | `--data-block-border-radius`                 | `--list-item-inner-border-radius`                      |
 | `--data-block-header-border-radius`          | `--data-block-border-radius`                           |
+| `--data-block-header-padding`                | `--space-0125` `--space-0`                             |
 | `--data-block-border-radius-expanded`        | `--data-block-border-radius`                           |
 | `--data-block-header-border-radius-expanded` | `--data-block-border-radius`                           |
 | `--data-block-button-border`                 | `--list-button-border`                                 |
@@ -47,13 +48,11 @@
 | `--data-block-text-primary-font-size`        | `--list-text-primary-font-size`                        |
 | `--data-block-text-primary-font-weight`      | `--list-text-primary-font-weight`                      |
 | `--data-block-text-primary-line-height`      | `--list-text-primary-line-height`                      |
-| `--data-block-text-primary-margin`           | `--space-0`                                            |
-| `--data-block-text-primary-padding`          | `--space-0250` `--space-0`                             |
+| `--data-block-text-primary-padding`          | `--list-text-primary-padding`                          |
 | `--data-block-text-secondary-font-size`      | `--list-text-secondary-font-size`                      |
 | `--data-block-text-secondary-font-weight`    | `--list-text-secondary-font-weight`                    |
 | `--data-block-text-secondary-line-height`    | `--list-text-secondary-line-height`                    |
-| `--data-block-text-secondary-margin`         | calc(var(--space-0125) * -1) var(--space-0)            |
-| `--data-block-text-secondary-padding`        | `--space-0` `--space-0` `--space-0250` `--space-0`     |
+| `--data-block-text-secondary-padding`        | `--list-text-secondary-padding`                        |
 | `--data-block-selecting-block-width`         | `--row-size`                                           |
 | `--data-block-selecting-block-height`        | `--row-size`                                           |
 

@@ -292,6 +292,19 @@
   column-gap: var(--toolbar-embedded-button-gap);
 }
 
+.lx-component-toolbar .left-area .lx-group > p,
+.lx-component-toolbar .right-area .lx-group > p {
+  padding-left: var(--space-1000);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: var(--line-height-1000);
+  max-height: 2.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: auto;
+}
+
 .lx-component-toolbar .lx-toolbar-search {
   min-width: 10rem;
 }

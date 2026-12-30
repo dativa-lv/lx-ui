@@ -20,7 +20,7 @@
 | `--list-icon-wrapper-width`                       | `--list-button-width`                                         |
 | `--list-item-min-height`                          | `--row-size`                                                  |
 | `--list-item-gap`                                 | `--space-0500`                                                |
-| `--list-item-header-padding`                      | 0.25rem 0.35rem 0.2rem 0.25rem                                |
+| `--list-item-header-padding`                      | `--space-0125` `--space-0250`                                 |
 | `--list-item-header-min-height`                   | 2.75rem                                                       |
 | `--list-item-border-width`                        | `--border-width-2`                                            |
 | `--list-item-border-style`                        | `solid`                                                       |
@@ -39,16 +39,14 @@
 | `--list-grid-inner-column-span`                   | 1 / span 4                                                    |
 | `--list-grid-outer-column-span`                   | 1 / span 6                                                    |
 | `--list-grid-template-columns`                    | auto 1fr auto auto auto auto auto                             |
-| `--list-text-primary-font-size`                   | `--font-size`                                                 |
-| `--list-text-primary-font-weight`                 | `--font-weight-bold`                                          |
-| `--list-text-primary-line-height`                 | 1.2em                                                         |
-| `--list-text-primary-margin`                      | -0.1rem 0 0 0                                                 |
-| `--list-text-primary-padding`                     | 0.1rem 0 0.1rem 0                                             |
-| `--list-text-secondary-font-size`                 | `--font-size-small`                                           |
-| `--list-text-secondary-font-weight`               | `--font-weight-description`                                   |
-| `--list-text-secondary-line-height`               | 1.2em                                                         |
-| `--list-text-secondary-margin`                    | -0.15rem 0 -0.05rem 0                                         |
-| `--list-text-secondary-padding`                   | 0.1rem 0 0.05rem 0                                            |
+| `--list-text-primary-font-size`                   | `--font-size-data`                                            |
+| `--list-text-primary-font-weight`                 | `--font-weight-data`                                          |
+| `--list-text-primary-line-height`                 | `--line-height-data`                                          |
+| `--list-text-primary-padding`                     | `--space-0`                                                   |
+| `--list-text-secondary-font-size`                 | `--font-size-label`                                           |
+| `--list-text-secondary-font-weight`               | `--font-weight-label`                                         |
+| `--list-text-secondary-line-height`               | `--line-height-label`                                         |
+| `--list-text-secondary-padding`                   | `--space-0`                                                   |
 | `--list-draggable-grid-areas`                     | 'handle category content icon actions'                        |
 | `--list-draggable-grid-inner-column-span`         | 1 / span 3                                                    |
 | `--list-draggable-grid-outer-column-span`         | 2 / span 4                                                    |
@@ -99,6 +97,6 @@ Customized values for contrast mode:
 <br />
 <br />
 
-| Variable name                         | Contrast mode value     |
-|---------------------------------------|-------------------------|
-| `--color-list-item-border`            | `--contrast-foreground` |
+| Variable name              | Contrast mode value     |
+|----------------------------|-------------------------|
+| `--color-list-item-border` | `--contrast-foreground` |

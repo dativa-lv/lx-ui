@@ -65,8 +65,8 @@
 
 .header-system-title > .header-system-name {
   font-weight: var(--font-weight-bold);
-  font-size: 1.5rem;
-  line-height: 1.1em;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-1000);
   padding-top: var(--space-0250);
   padding-bottom: var(--space-0125);
   max-height: 2.3em;
@@ -75,7 +75,7 @@
 
 .header-system-title > .header-system-subheader {
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   max-height: 2.3em;
   overflow: hidden;
   padding-bottom: var(--space-0125);
@@ -287,7 +287,7 @@
 }
 
 .lx .digives-footer .lx-sitemap-wrapper .lx-sitemap-label {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
   color: var(--color-label);
 }
 
@@ -309,7 +309,7 @@
 
 .lx .digives-footer .col.extra > p:nth-of-type(2) {
   color: var(--color-label);
-  font-weight: 800;
+  font-weight: var(--font-weight-extra-bold);
 }
 
 .lx .digives-footer:has(.lx-sitemap-wrapper) .col:nth-of-type(2) > p {
@@ -317,7 +317,7 @@
 }
 
 .lx .digives-footer .lx-group .col .pseudo-label {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
 }
 
 .lx .digives-footer .lx-group {
@@ -332,8 +332,8 @@
 
 .lx-layout-digives-lite .end-section .lx-dropdown-default .popper .lx-value-picker-item > .lx-description,
 .lx-layout-digives-lite nav .nav-bar-user-info .lx-dropdown-default .popper .lx-value-picker-item > .lx-description {
-  font-weight: 200;
-  font-size: 0.8em;
+  font-weight: var(--font-weight-light);
+  font-size: var(--font-size-s);
 }
 
 .lx-header-digives-lite .lx-digives-header-row .lx-field-wrapper .lx-dropdown-default-panel {
@@ -461,7 +461,7 @@
 
 .end-section .lx-user-menu .lx-user-info .lx-secondary,
 .digives-lite-nav-panel .lx-user-menu .lx-user-info .lx-secondary {
-  line-height: 1.02rem;
+  line-height: var(--line-height-1000);
 }
 
 .end-section .lx-user-menu ul.lx-group,
@@ -641,10 +641,10 @@
 }
 
 .lx-layout.lx-layout-default.lx-layout-digives-lite main.lx-main > ul.lx-digives-lite-alert-list > li .lx-description {
-  font-weight: var(--font-weight);
-  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   padding-top: var(--space-0);
 }
 
@@ -778,10 +778,10 @@
   font-family: var(--font-family-mono);
   font-feature-settings: var(--font-features-mono);
   z-index: 1;
-  --badge-text-font-size: var(--font-size-small);
+  --badge-text-font-size: var(--font-size-s);
   --color-badge-background: var(--color-warning);
   --color-badge-text: var(--color-region);
-  --badge-text-font-weight: 700;
+  --badge-text-font-weight: var(--font-weight-extra-bold);
   border-color: var(--color-region);
 }
 
@@ -944,7 +944,7 @@
 
 @media (max-width: 700px) {
   .header-system-title > .header-system-name {
-    font-size: 1.3rem;
+    font-size: var(--font-size-l);
   }
 }
 
@@ -970,7 +970,7 @@
   }
 
   .lx-header-digives-lite .header-system-title .header-system-name {
-    font-size: 1rem;
+    font-size: var(--font-size-m);
   }
 
   .lx-digives-header-row .header-system-title {

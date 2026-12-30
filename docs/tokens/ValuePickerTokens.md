@@ -21,9 +21,9 @@ Here you may find tokens for LxCheckbox and LxRadioButton as well as LxValuePick
 | Variable name                                | Default value              |
 |----------------------------------------------|----------------------------|
 | `--selecting-block-margin`                   | `--space-0500` `--space-0` |
-| `--selecting-block-text-primary-font-size`   | `--font-size`              |
-| `--selecting-block-text-primary-font-weight` | `--font-weight`            |
-| `--selecting-block-text-primary-line-height` | 1.25                       |
+| `--selecting-block-text-primary-font-size`   | `--font-size-m`            |
+| `--selecting-block-text-primary-font-weight` | `--font-weight-regular`    |
+| `--selecting-block-text-primary-line-height` | `--line-height-1250`       |
 | `--selecting-block-width`                    | 1.5rem                     |
 | `--selecting-block-height`                   | 1.5rem                     |
 | `--selecting-block-gap`                      | `--space-0500`             |
@@ -106,24 +106,24 @@ Here you may find tokens for LxCheckbox and LxRadioButton as well as LxValuePick
 
 ### Layout
 
-| Variable name                       | Default value        |
-|-------------------------------------|----------------------|
-| `--tile-min-height`                 | 12rem                |
-| `--tile-height`                     | 100%                 |
-| `--tile-width`                      | 20rem                |
-| `--tile-border-radius`              | `--space-0`          |
-| `--tile-set-gap`                    | `--space-0500`       |
-| `--tile-row-gap`                    | `--space-1000`       |
-| `--tile-column-gap`                 | `--space-1000`       |
-| `--tile-text-primary-font-weight`   | `--font-weight-bold` |
-| `--tile-text-primary-font-size`     | `--font-size`        |
-| `--tile-text-primary-line-height`   | 1.5                  |
-| `--tile-text-secondary-font-weight` | `--font-weight`      |
-| `--tile-text-secondary-font-size`   | `--font-size-small`  |
-| `--tile-text-secondary-line-height` | 1.286                |
-| `--tile-padding`                    | `--space-1000`       |
-| `--tile-border-width`               | `--border-width-2`   |
-| `--tile-border-style`               | solid                |
+| Variable name                       | Default value           |
+|-------------------------------------|-------------------------|
+| `--tile-min-height`                 | 12rem                   |
+| `--tile-height`                     | 100%                    |
+| `--tile-width`                      | 20rem                   |
+| `--tile-border-radius`              | `--space-0`             |
+| `--tile-set-gap`                    | `--space-0500`          |
+| `--tile-row-gap`                    | `--space-1000`          |
+| `--tile-column-gap`                 | `--space-1000`          |
+| `--tile-text-primary-font-weight`   | `--font-weight-data`    |
+| `--tile-text-primary-font-size`     | `--font-size-data`      |
+| `--tile-text-primary-line-height`   | `--line-height-1500`    |
+| `--tile-text-secondary-font-weight` | `--font-weight-label`   |
+| `--tile-text-secondary-font-size`   | `--font-size-label`     |
+| `--tile-text-secondary-line-height` | `--line-height-label`   |
+| `--tile-padding`                    | `--space-1000`          |
+| `--tile-border-width`               | `--border-width-2`      |
+| `--tile-border-style`               | solid                   |
 
 ### Color
 
@@ -152,9 +152,9 @@ Here you may find tokens for LxCheckbox and LxRadioButton as well as LxValuePick
 | `--tag-width`            | auto                          |
 | `--tag-border-radius`    | `--space-0`                   |
 | `--tag-set-gap`          | `--space-0250`                |
-| `--tag-text-font-weight` | `--font-weight`               |
-| `--tag-text-font-size`   | `--font-size`                 |
-| `--tag-text-line-height` | 1.5                           |
+| `--tag-text-font-weight` | `--font-weight-regular`       |
+| `--tag-text-font-size`   | `--font-size-m`               |
+| `--tag-text-line-height` | `--line-height-1500`          |
 | `--tag-padding`          | `--space-0250` `--space-1000` |
 | `--tag-border-width`     | `--border-width-2`            |
 | `--tag-border-style`     | solid                         |

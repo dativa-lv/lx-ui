@@ -121,7 +121,7 @@
   -ms-flex-align: start;
   -webkit-box-pack: center;
   -ms-flex-pack: center;
-  letter-spacing: var(--letter-spacing-1);
+  letter-spacing: var(--letter-spacing-default);
   width: fit-content;
   height: fit-content;
   margin: var(--selecting-block-margin);
@@ -182,7 +182,7 @@
 .lx-override input[type='checkbox']::before {
   content: '✔';
   color: transparent;
-  font-size: 0.75rem;
+  font-size: var(--font-size-s);
   opacity: 0;
 }
 
@@ -238,7 +238,7 @@
 .lx-override input[type='radio']::before {
   content: '●';
   color: transparent;
-  font-size: 1.6rem;
+  font-size: var(--font-size-xl);
   margin-top: calc(var(--space-0250) * -1);
   opacity: 0;
 }

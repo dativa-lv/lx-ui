@@ -16,12 +16,12 @@
 | `--person-display-avatar-size-s`              | 1.5rem                                 |
 | `--person-display-avatar-size-m`              | 2rem                                   |
 | `--person-display-avatar-size-l`              | 2.5rem                                 |
-| `--person-display-text-primary-font-size`     | inherit                                |
+| `--person-display-text-primary-font-size`     | `--font-size-m`                        |
 | `--person-display-text-primary-font-weight`   | `--font-weight-data`                   |
-| `--person-display-text-primary-line-height`   | 1.25                                   |
-| `--person-display-text-secondary-font-size`   | `--font-size-small`                    |
-| `--person-display-text-secondary-font-weight` | `--font-weight`                        |
-| `--person-display-text-secondary-line-height` | 1.25                                   |
+| `--person-display-text-primary-line-height`   | `--line-height-data`                   |
+| `--person-display-text-secondary-font-size`   | `--font-size-label`                    |
+| `--person-display-text-secondary-font-weight` | `--font-weight-label`                  |
+| `--person-display-text-secondary-line-height` | `--line-height-label`                  |
 
 ## Color
 

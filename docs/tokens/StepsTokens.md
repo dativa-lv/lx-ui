@@ -13,12 +13,12 @@
 | `--steps-bar-height`                 | `--loader-bar-height-s`        |
 | `--steps-bar-border-radius`          | `--loader-bar-border-radius-s` |
 | `--steps-bar-margin`                 | `--space-0500` `--space-0`     |
-| `--steps-text-primary-font-size`     | `--font-size`                  |
-| `--steps-text-primary-font-weight`   | `--font-weight-bold`           |
-| `--steps-text-primary-line-height`   | 1.25                           |
-| `--steps-text-secondary-font-size`   | `--font-size-small`            |
-| `--steps-text-secondary-font-weight` | `--font-weight`                |
-| `--steps-text-secondary-line-height` | 1.25                           |
+| `--steps-text-primary-font-size`     | `--font-size-data`             |
+| `--steps-text-primary-font-weight`   | `--font-weight-data`           |
+| `--steps-text-primary-line-height`   | `--line-height-data`           |
+| `--steps-text-secondary-font-size`   | `--font-size-label`            |
+| `--steps-text-secondary-font-weight` | `--font-weight-label`          |
+| `--steps-text-secondary-line-height` | `--line-height-label`          |
 
 ## Color
 

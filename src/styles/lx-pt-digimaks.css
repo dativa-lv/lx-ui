@@ -26,7 +26,7 @@
   --expander-header-border-radius-inner: var(--border-radius-default);
   --expander-header-border-radius-outer: var(--border-radius-default);
   --list-item-outer-border-radius: var(--border-radius-default);
-  --list-item-header-padding: 0.35rem 1.5rem 0.25rem 0.25rem;
+  --list-item-header-padding: var(--space-0125) var(--space-1500) var(--space-0125) var(--space-0250);
 
   --color-list-item-border: var(--color-chrome);
 

@@ -1,7 +1,7 @@
 .lx {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
   font-family: var(--font-family);
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
   -moz-osx-font-smoothing: var(--font-smoothing-moz);
   -webkit-font-smoothing: var(--font-smoothing-wk);
   text-rendering: var(--text-rendering);
@@ -38,16 +38,16 @@
 
 .lx-cover h1,
 .lx-cover .heading-1 {
-  font-size: 3.3rem;
-  line-height: 1.1em;
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-heading);
   color: var(--color-brand);
   margin-bottom: var(--space-0750);
   margin-top: var(--space-1500);
 }
 
 .lx-cover .lx-description {
-  font-size: 1.5rem;
-  line-height: 1.1em;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-1000);
   color: var(--color-label);
   font-weight: var(--font-weight-bold);
   margin-bottom: var(--space-2000);
@@ -99,7 +99,7 @@
   margin-left: var(--space-0500);
   content: '/';
   color: var(--color-label);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   font-weight: var(--font-weight-bold);
 }
 
@@ -268,19 +268,17 @@ code {
 .lx-main h1,
 .lx-main .heading-1 {
   font-size: var(--font-size-h1);
-  font-weight: var(--font-weight-h1);
   color: var(--color-data);
-  line-height: 1.1em;
+  line-height: var(--line-height-heading);
 }
 
 .lx-main h2,
 .lx-main .heading-2 {
   font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-h2);
   color: var(--color-data);
   margin-bottom: var(--space-1000);
   margin-top: var(--space-2000);
-  line-height: 1.1em;
+  line-height: var(--line-height-heading);
 }
 
 .lx-main h2.lx-invalid,
@@ -319,12 +317,12 @@ code {
 
 .lx-main .lx-description {
   font-size: var(--description-font-size);
-  font-weight: var(--font-weight-description);
+  font-weight: var(--font-weight-regular);
   color: var(--color-label);
 }
 
 .lx-header .lx-description {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   margin-top: var(--space-1000);
 }
 
@@ -419,8 +417,8 @@ code {
 
 .lx-context-container .lx-dropdown-panel .lx-region .lx-description {
   color: var(--color-label);
-  font-size: 0.9em;
-  line-height: 1em;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-1000);
 }
 
 .lx .lx-layout .popper .lx-dropdown-panel {
@@ -475,7 +473,7 @@ code {
   align-items: flex-start;
 }
 
-.lx .lx-tile header .lx-primary {
+.lx .lx-tile .lx-primary {
   color: var(--color-data);
   text-decoration: var(--button-text-decoration);
   font-weight: var(--font-weight-bold);
@@ -485,15 +483,15 @@ code {
 .lx-tile header .lx-description {
   margin-top: var(--space-0500);
   color: var(--color-label);
-  font-size: var(--font-size-small);
-  line-height: 1.1em;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-1000);
 }
 
 .lx a.lx-tile:hover .lx-description {
   color: var(--color-data);
 }
 
-.lx .lx-tile.lx-tile-green header .lx-primary {
+.lx .lx-tile.lx-tile-green .lx-primary {
   color: var(--color-green);
 }
 
@@ -501,7 +499,7 @@ code {
   fill: var(--color-green);
 }
 
-.lx .lx-tile.lx-tile-blue header .lx-primary {
+.lx .lx-tile.lx-tile-blue .lx-primary {
   color: var(--color-blue);
 }
 
@@ -509,7 +507,7 @@ code {
   fill: var(--color-blue);
 }
 
-.lx .lx-tile.lx-tile-purple header .lx-primary {
+.lx .lx-tile.lx-tile-purple .lx-primary {
   color: var(--color-purple);
 }
 
@@ -554,7 +552,7 @@ code {
   align-items: center;
   padding: var(--nav-tile-padding);
   font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-h2);
+  font-weight: var(--font-weight-regular);
   color: var(--color-data);
 }
 
@@ -636,7 +634,7 @@ code {
 
 .lx-error .lx-description {
   color: var(--color-data);
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
 }
 
 .lx-plate {
@@ -677,10 +675,10 @@ code {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 2rem;
-  font-weight: 900;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extra-bold);
   font-style: italic;
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   background-size: 100% auto;
   background-position: center bottom;
   border: var(--border-width-2) solid transparent;
@@ -781,7 +779,7 @@ code {
   display: flex;
   align-items: center;
   padding: var(--space-0500) var(--space-1000);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   height: var(--row-size);
 }
 
@@ -1013,7 +1011,7 @@ code {
 
 .lx .lx-index li {
   min-height: var(--row-size);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1079,13 +1077,14 @@ code {
 
 .lx .lx-toolbar .lx-data + .lx-secondary {
   margin-top: calc(var(--space-0500) * -1);
-  line-height: 1.2em;
+  line-height: var(--line-height-1250);
 }
 
 .lx-tag-set .lx-tag > span,
 .lx-main h1,
 .lx-main .heading-1,
-.lx-list-item > header > p,
+.lx-list-item .lx-primary,
+.lx-list-item .lx-secondary,
 .lx-master-detail .lx-master ul li > span {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1203,8 +1202,7 @@ code {
 
   .lx-main h1,
   .lx-main .heading-1 {
-    font-size: 2rem;
-    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-2xl);
   }
 
   .lx-cover {
@@ -1244,11 +1242,11 @@ code {
 
   .lx-cover h1,
   .lx-cover .heading-1 {
-    font-size: 2.5rem;
+    font-size: var(--font-size-h1);
   }
 
   .lx-cover .lx-description {
-    font-size: 1.25rem;
+    font-size: var(--font-size-l);
     width: 20rem;
   }
 
@@ -1278,7 +1276,7 @@ code {
 
 @media (max-width: 500px) {
   .lx-cover .lx-description {
-    font-size: 1rem;
+    font-size: var(--font-size-m);
   }
 
   .lx .lx-cover .lx-logo {

@@ -108,7 +108,7 @@
 }
 
 .lx-chat-wrapper .lx-chat-bubble.lx-list-item-wrapper:has(.lx-category-displayer):not(:has(.lx-invalid)):not(:has(.lx-list-item-actions:not(.lx-list-actions-hidden))) {
-  --list-item-header-padding: var(--space-0250) calc(0.35rem + var(--list-category-width) + 2 * var(--list-category-margin)) 0.2rem var(--space-0250);
+  --list-item-header-padding: var(--space-0125) calc(var(--space-0375) + var(--list-category-width) + 2 * var(--list-category-margin)) var(--space-0125) var(--space-0250);
 }
 
 .lx-chat-wrapper .lx-chat-bubble .lx-list-item:focus-visible {
@@ -176,7 +176,7 @@
 
 .lx-chat-wrapper .lx-chat-bubble-time {
   color: var(--color-label);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
 }
 
 .lx-chat-chat.lx-chat-m .lx-chat-user-me .lx-chat-bubble-time {
@@ -292,7 +292,7 @@
 
 .lx-chat-wrapper .lx-chat-invalid-message {
   color: var(--color-bad);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
 }
 
 .lx-chat-l:not(.lx-chat-mode-compact) .lx-chat-invalid-message,
@@ -354,6 +354,7 @@
 
 .lx-chat-wrapper .lx-chat-composer .lx-input-area {
   --input-text-area-min-height: var(--button-height);
+  --input-text-area-padding-y: var(--space-0750);
 }
 
 /* Grow with content up to 9rem, then scroll (only the visible textarea, not the measuring shadow) */

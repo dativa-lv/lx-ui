@@ -21,16 +21,16 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 | `--form-compact-header-padding-s`              | `--space-0`                                                                 |
 | `--form-header-leading-border-radius`          | `--info-wrapper-content-border-radius`                                      |
 | `--form-header-trailing-border-radius`         | `--info-wrapper-content-border-radius`                                      |
-| `--form-header-text-primary-font-size`         | `--font-size`                                                               |
+| `--form-header-text-primary-font-size`         | `--font-size-m`                                                             |
 | `--form-header-text-primary-font-weight`       | `--font-weight-bold`                                                        |
-| `--form-header-text-primary-line-height`       | 1.25                                                                        |
+| `--form-header-text-primary-line-height`       | `--line-height-1250`                                                        |
 | `--form-header-text-primary-padding-l`         | `--space-0` `--space-2000`                                                  |
 | `--form-header-text-primary-padding-s`         | `--space-0` `--space-1000`                                                  |
 | `--form-header-text-primary-padding-compact-l` | `--form-header-text-primary-padding-l`                                      |
 | `--form-header-text-primary-padding-compact-s` | `--form-header-text-primary-padding-s`                                      |
-| `--form-header-text-secondary-font-size`       | `--font-size`                                                               |
-| `--form-header-text-secondary-font-weight`     | `--font-weight`                                                             |
-| `--form-header-text-secondary-line-height`     | 1.25                                                                        |
+| `--form-header-text-secondary-font-size`       | `--font-size-m`                                                             |
+| `--form-header-text-secondary-font-weight`     | `--font-weight-regular`                                                     |
+| `--form-header-text-secondary-line-height`     | `--line-height-1250`                                                        |
 | `--form-header-text-secondary-padding`         | `--space-0` `--space-1000`                                                  |
 | `--form-header-button-height`                  | `--button-ghost-icon-only-height`                                           |
 | `--form-header-button-width`                   | `--button-ghost-icon-only-width`                                            |
@@ -97,8 +97,8 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 | `--form-expander-text-primary-line-height`     | `--expander-text-primary-line-height`                                       |
 | `--form-row-padding`                           | `--space-0` `--space-0125`                                                  |
 | `--form-row-text-font-size`                    | `--font-size-label`                                                         |
-| `--form-row-text-font-weight`                  | `--font-weight`                                                             |
-| `--form-row-text-line-height`                  | 1.5                                                                         |
+| `--form-row-text-font-weight`                  | `--font-weight-label`                                                       |
+| `--form-row-text-line-height`                  | `--line-height-label`                                                       |
 | `--form-row-button-height`                     | 1.5rem                                                                      |
 | `--form-row-button-width`                      | `--button-ghost-icon-only-width`                                            |
 | `--form-row-button-min-width`                  | `--button-ghost-icon-only-min-width`                                        |
@@ -127,9 +127,9 @@ All tab controls, inside and outside forms, are styled with the `--form-tab-*` a
 | `--form-tab-border-width`                      | `--border-width-0` `--border-width-0` `--border-width-4` `--border-width-0` |
 | `--form-tab-border-radius`                     | `--border-radius-0`                                                         |
 | `--form-tab-icon-size`                         | `--icon-size-s`                                                             |
-| `--form-tab-text-font-size`                    | `--font-size`                                                               |
-| `--form-tab-text-font-weight`                  | `--font-weight`                                                             |
-| `--form-tab-text-line-height`                  | 1.25                                                                        |
+| `--form-tab-text-font-size`                    | `--font-size-m`                                                             |
+| `--form-tab-text-font-weight`                  | `--font-weight-regular`                                                     |
+| `--form-tab-text-line-height`                  | `--line-height-1250`                                                        |
 | `--form-tab-navigation-height`                 | `--button-ghost-icon-only-height`                                           |
 | `--form-tab-navigation-width`                  | `--button-ghost-icon-only-min-width`                                        |
 | `--form-tab-navigation-border`                 | `--button-ghost-border`                                                     |

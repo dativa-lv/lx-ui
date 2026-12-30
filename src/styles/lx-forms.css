@@ -88,7 +88,9 @@
 
 .lx .lx-form .lx-row .lx-data:not(.lx-badge-text),
 .lx .lx-form .lx-row .lx-data .lx-tag {
+  font-size: var(--font-size-data);
   font-weight: var(--font-weight-data);
+  line-height: var(--line-height-data);
   color: var(--color-data);
   min-height: 2.5rem;
 }

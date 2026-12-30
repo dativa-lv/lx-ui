@@ -10,8 +10,8 @@
 | `--nav-item-border`                       | `--nav-item-border-width` solid transparent                  |
 | `--nav-item-border-width`                 | `--border-width-2`                                           |
 | `--nav-item-border-radius`                | `--border-radius-0`                                          |
-| `--nav-item-text-font-size`               | inherit                                                      |
-| `--nav-item-text-font-weight`             | `--font-weight-interactive`                                  |
+| `--nav-item-text-font-size`               | `--font-size-m`                                              |
+| `--nav-item-text-font-weight`             | `--font-weight-regular`                                      |
 | `--nav-item-text-alignment`               | left                                                         |
 | `--nav-item-text-decoration`              | none                                                         |
 | `--nav-item-gap`                          | `--space-0750`                                               |
@@ -28,8 +28,8 @@
 | `--nav-public-item-border`                | `--nav-public-item-border-width`                             |
 | `--nav-public-item-border-width`          | `--border-width-0`                                           |
 | `--nav-public-item-border-radius`         | `--border-radius-0`                                          |
-| `--nav-public-item-text-font-size`        | inherit                                                      |
-| `--nav-public-item-text-font-weight`      | `--font-weight-interactive`                                  |
+| `--nav-public-item-text-font-size`        | `--font-size-m`                                              |
+| `--nav-public-item-text-font-weight`      | `--font-weight-regular`                                      |
 | `--nav-public-item-text-alignment`        | center                                                       |
 | `--nav-public-item-text-decoration`       | none                                                         |
 | `--nav-public-item-gap`                   | `--space-0750`                                               |

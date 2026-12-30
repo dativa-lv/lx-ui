@@ -6,9 +6,9 @@
 
 | Variable name                                   | Default value                                 |
 |-------------------------------------------------|-----------------------------------------------|
-| `--data-grid-text-default-font-weight`          | `--font-weight`                               |
-| `--data-grid-text-primary-font-weight`          | `--font-weight-bold`                          |
-| `--data-grid-text-secondary-font-weight`        | `--font-weight`                               |
+| `--data-grid-text-default-font-weight`          | `--font-weight-regular`                       |
+| `--data-grid-text-primary-font-weight`          | `--font-weight-data`                          |
+| `--data-grid-text-secondary-font-weight`        | `--font-weight-label`                         |
 | `--data-grid-border-width`                      | `--border-width-0`                            |
 | `--data-grid-border-style`                      | solid                                         |
 | `--data-grid-border-radius`                     | `--border-radius-0`                           |
@@ -44,7 +44,7 @@
 | `--data-grid-column-header-icon-size`           | `--icon-size-s`                               |
 | `--data-grid-column-header-padding`             | `--space-0`                                   |
 | `--data-grid-column-header-cell-gap`            | `--space-0250`                                |
-| `--data-grid-column-header-text-font-weight`    | `--font-weight`                               |
+| `--data-grid-column-header-text-font-weight`    | `--font-weight-regular`                       |
 | `--data-grid-selecting-block-width`             | `--row-size`                                  |
 | `--data-grid-selecting-block-height`            | `--row-size`                                  |
 | `--data-grid-toolbar-gap-bottom`                | `--space-0`                                   |
@@ -110,7 +110,7 @@ Customized values for dark mode:
 
 | Variable name                                      | Dark mode value |
 |----------------------------------------------------|-----------------|
-| `--color-data-grid-column-header-background-hover` | #252525       |
+| `--color-data-grid-column-header-background-hover` | #252525         |
 
 <br/>
 Customized values for contrast mode:

@@ -112,8 +112,8 @@
   fill: var(--color-selected);
 }
 
-.tree-list .tree-item-small-parent .lx-list-item:not(.lx-list-item-disabled) p.lx-primary,
-.tree-list .tree-item-small-parent .lx-list-item:not(.lx-list-item-disabled) p.lx-secondary {
+.tree-list .tree-item-small-parent .lx-list-item:not(.lx-list-item-disabled) .lx-primary,
+.tree-list .tree-item-small-parent .lx-list-item:not(.lx-list-item-disabled) .lx-secondary {
   color: var(--color-selected);
 }
 

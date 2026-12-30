@@ -121,9 +121,9 @@
 
 .lx-data-visualizer .bar > p,
 .lx-data-visualizer .sub-bar > p {
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--bar-text-color);
   position: absolute;
 }
@@ -247,9 +247,9 @@
 .lx-data-visualizer .lx-target-header > .target-value {
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   text-align: center;
-  line-height: 1.2em;
+  line-height: var(--line-height-1250);
 }
 
 .lx-data-visualizer .lx-target {
@@ -497,7 +497,7 @@
 
 .lx-data-visualizer .donut-center-value {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   color: var(--color-data);
   margin: 0;
   text-align: center;
@@ -550,7 +550,7 @@
 
 .lx-data-visualizer .lx-gauge-value {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   fill: var(--color-data);
   text-anchor: middle;
   pointer-events: none;
@@ -633,8 +633,8 @@
   position: absolute;
   right: var(--space-0);
   transform: translateY(50%);
-  line-height: 1;
-  font-size: var(--font-size-small);
+  line-height: var(--line-height-1000);
+  font-size: var(--font-size-s);
   color: var(--color-label);
 }
 
@@ -695,7 +695,7 @@
   position: absolute;
   width: max-content;
   transform: translateX(-50%);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-label);
   white-space: nowrap;
 }

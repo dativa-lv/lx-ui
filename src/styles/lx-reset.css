@@ -11,6 +11,8 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 p,
 figure,
 blockquote,
@@ -44,7 +46,7 @@ html:focus-within {
 body {
   min-height: 100vh;
   text-rendering: optimizeSpeed;
-  line-height: 1.5;
+  line-height: var(--line-height-1500);
   overflow-x: hidden;
 }
 
@@ -82,31 +84,47 @@ select {
 .heading-3,
 .heading-4,
 .heading-5,
+h6,
 .heading-6 {
   display: block;
   margin-inline-start: 0px;
   margin-inline-end: 0px;
   margin: var(--space-0);
-  font-weight: var(--font-weight-bold);
   unicode-bidi: isolate;
 }
 
+h1,
 .heading-1 {
-  font-size: 2em;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-h1);
 }
 
+h2,
 .heading-2 {
-  font-size: 1.5em;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-h2);
 }
 
+h3,
 .heading-3 {
-  font-size: 1.17em;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-h3);
 }
 
+h4,
+.heading-4 {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-h4);
+}
+
+h5,
 .heading-5 {
-  font-size: 0.83em;
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-h5);
 }
 
+h6,
 .heading-6 {
-  font-size: 0.67em;
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-h6);
 }

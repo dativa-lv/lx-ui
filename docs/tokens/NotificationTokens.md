@@ -16,12 +16,12 @@
 | `--notification-border-style`               | solid                                                                       |
 | `--notification-border-radius`              | `--border-radius-0`                                                         |
 | `--notification-row-gap`                    | `--space-0250`                                                              |
-| `--notification-text-primary-font-size`     | `--font-size`                                                               |
-| `--notification-text-primary-font-weight`   | `--font-weight-bold`                                                        |
-| `--notification-text-primary-line-height`   | 1.25                                                                        |
-| `--notification-text-secondary-font-size`   | `--font-size-small`                                                         |
-| `--notification-text-secondary-font-weight` | `--font-weight`                                                             |
-| `--notification-text-secondary-line-height` | 1.25                                                                        |
+| `--notification-text-primary-font-size`     | `--font-size-data`                                                          |
+| `--notification-text-primary-font-weight`   | `--font-weight-data`                                                        |
+| `--notification-text-primary-line-height`   | `--line-height-data`                                                        |
+| `--notification-text-secondary-font-size`   | `--font-size-label`                                                         |
+| `--notification-text-secondary-font-weight` | `--font-weight-label`                                                       |
+| `--notification-text-secondary-line-height` | `--line-height-label`                                                       |
 | `--notification-icon-size`                  | `--icon-size-m`                                                             |
 | `--notification-icon-close-size`            | `--icon-size-xs`                                                            |
 

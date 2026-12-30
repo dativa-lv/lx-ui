@@ -1,15 +1,29 @@
 .lx {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
   --font-family: 'IBMPlexSansLX', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --font-family-mono: 'IBMPlexMonoLX', 'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace;
   --font-features-mono: 'ss04';
   --font-smoothing-moz: grayscale;
   --font-smoothing-wk: antialiased;
   --text-rendering: optimizeLegibility;
-  --font-size: 16px;
-  --font-weight: 400;
-  --font-weight-interactive: 400;
-  --font-weight-data: 600;
+  --font-size-s: 0.875rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-h1: 2.5rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.25rem;
+  --font-size-h4: 1rem;
+  --font-size-h5: 0.875rem;
+  --font-size-h6: 0.75rem;
+  --line-height-1000: 1;
+  --line-height-1200: 1.2;
+  --line-height-1250: 1.25;
+  --line-height-1500: 1.5;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-bold: 600;
   --font-weight-extra-bold: 700;
 
@@ -55,17 +69,26 @@
 
   --color-preview-backdrop: rgba(0, 0, 0, 0.1);
 
-  --font-weight-description: 400;
 
-  --font-size-h1: 3.3rem;
-  --font-weight-h1: 300;
-  --font-size-h2: 1.5rem;
-  --font-weight-h2: 400;
-  --font-size-small: 0.875rem;
-  --font-size-label: 0.875rem;
+  --font-size-label: var(--font-size-s);
+  --font-size-data: var(--font-size-m);
+  --line-height-label: var(--line-height-1250);
+  --line-height-data: var(--line-height-1250);
+  --line-height-heading: var(--line-height-1200);
+  --line-height-increased: var(--line-height-1500);
+  --word-spacing-default: 0;
+  --word-spacing-increased: 0.16em;
+  --letter-spacing-default: 0;
+  --letter-spacing-increased: 0.12em;
+  --font-weight-label: var(--font-weight-regular);
+  --font-weight-data: var(--font-weight-bold);
+  --font-weight-h1: var(--font-weight-light);
+  --font-weight-h2: var(--font-weight-bold);
+  --font-weight-h3: var(--font-weight-bold);
+  --font-weight-h4: var(--font-weight-bold);
+  --font-weight-h5: var(--font-weight-bold);
+  --font-weight-h6: var(--font-weight-bold);
 
-  --letter-spacing-1: 0.01rem;
-  --letter-spacing-2: 0.02rem;
 
   --gap-buttons: var(--space-0500);
 
@@ -87,9 +110,9 @@
   --indicator-icon-size: var(--icon-size-m);
   --indicator-set-gap: var(--space-0250);
 
-  --data-grid-text-default-font-weight: var(--font-weight);
-  --data-grid-text-primary-font-weight: var(--font-weight-bold);
-  --data-grid-text-secondary-font-weight: var(--font-weight);
+  --data-grid-text-default-font-weight: var(--font-weight-regular);
+  --data-grid-text-primary-font-weight: var(--font-weight-data);
+  --data-grid-text-secondary-font-weight: var(--font-weight-label);
   --data-grid-cell-padding: var(--space-0750) var(--space-1000);
   --data-grid-cell-min-height: 3rem;
   --data-grid-divider-border: var(--border-width-1) solid var(--color-chrome);
@@ -118,7 +141,7 @@
   --data-grid-column-header-icon-size: var(--icon-size-s);
   --data-grid-column-header-padding: var(--space-0);
   --data-grid-column-header-cell-gap: var(--space-0250);
-  --data-grid-column-header-text-font-weight: var(--font-weight);
+  --data-grid-column-header-text-font-weight: var(--font-weight-regular);
   --data-grid-border-width: var(--border-width-0);
   --data-grid-border-style: solid;
   --data-grid-border-radius: var(--border-radius-0);
@@ -130,12 +153,12 @@
   --data-grid-category-border-radius: var(--border-radius-0);
 
   --selecting-block-margin: var(--space-0500) var(--space-0);
-  --selecting-block-text-primary-font-size: var(--font-size);
-  --selecting-block-text-primary-font-weight: var(--font-weight);
-  --selecting-block-text-primary-line-height: 1.25;
-  --selecting-block-text-secondary-font-size: var(--font-size);
-  --selecting-block-text-secondary-font-weight: var(--font-weight);
-  --selecting-block-text-secondary-line-height: 1.25;
+  --selecting-block-text-primary-font-size: var(--font-size-m);
+  --selecting-block-text-primary-font-weight: var(--font-weight-regular);
+  --selecting-block-text-primary-line-height: var(--line-height-1250);
+  --selecting-block-text-secondary-font-size: var(--font-size-m);
+  --selecting-block-text-secondary-font-weight: var(--font-weight-regular);
+  --selecting-block-text-secondary-line-height: var(--line-height-1250);
   --selecting-block-width: 1.5rem;
   --selecting-block-height: 1.5rem;
   --selecting-block-gap: var(--space-0500);
@@ -175,9 +198,9 @@
   --form-tab-border-width: var(--border-width-0) var(--border-width-0) var(--border-width-4) var(--border-width-0);
   --form-tab-border-radius: var(--border-radius-0);
   --form-tab-icon-size: var(--icon-size-s);
-  --form-tab-text-font-size: var(--font-size);
-  --form-tab-text-font-weight: var(--font-weight);
-  --form-tab-text-line-height: 1.25;
+  --form-tab-text-font-size: var(--font-size-m);
+  --form-tab-text-font-weight: var(--font-weight-regular);
+  --form-tab-text-line-height: var(--line-height-1250);
   --form-tab-navigation-height: var(--button-ghost-icon-only-height);
   --form-tab-navigation-width: var(--button-ghost-icon-only-min-width);
   --form-tab-navigation-border: var(--button-ghost-border);
@@ -231,7 +254,7 @@
   --list-icon-wrapper-width: var(--list-button-width);
   --list-item-min-height: var(--row-size);
   --list-item-gap: var(--space-0500);
-  --list-item-header-padding: 0.25rem 0.35rem 0.2rem 0.25rem; /* TODO: use tokens instead */
+  --list-item-header-padding: var(--space-0125) var(--space-0250);
   --list-item-header-min-height: 2.75rem;
   --list-item-inner-border-radius: var(--border-radius-0);
   --list-item-outer-border-radius: var(--border-radius-0);
@@ -250,16 +273,14 @@
   --list-grid-inner-column-span: 1 / span 4;
   --list-grid-outer-column-span: 1 / span 6;
   --list-grid-template-columns: auto 1fr auto auto auto auto auto;
-  --list-text-primary-font-size: var(--font-size);
-  --list-text-primary-font-weight: var(--font-weight-bold);
-  --list-text-primary-line-height: 1.2em;
-  --list-text-primary-margin: -0.1rem 0 0 0; /* TODO: use tokens instead*/
-  --list-text-primary-padding: 0.1rem 0 0.1rem 0;
-  --list-text-secondary-font-size: var(--font-size-small);
-  --list-text-secondary-font-weight: var(--font-weight-description);
-  --list-text-secondary-line-height: 1.2em;
-  --list-text-secondary-margin: -0.15rem 0 -0.05rem 0; /* TODO: use tokens instead*/
-  --list-text-secondary-padding: 0.1rem 0 0.05rem 0;
+  --list-text-primary-font-size: var(--font-size-data);
+  --list-text-primary-font-weight: var(--font-weight-data);
+  --list-text-primary-line-height: var(--line-height-data);
+  --list-text-primary-padding: var(--space-0);
+  --list-text-secondary-font-size: var(--font-size-label);
+  --list-text-secondary-font-weight: var(--font-weight-label);
+  --list-text-secondary-line-height: var(--line-height-label);
+  --list-text-secondary-padding: var(--space-0);
   --list-draggable-grid-areas: 'handle category content icon actions';
   --list-draggable-grid-inner-column-span: 1 / span 3;
   --list-draggable-grid-outer-column-span: 2 / span 4;
@@ -304,14 +325,12 @@
   --nav-tile-text-primary-font-size: var(--list-text-primary-font-size);
   --nav-tile-text-primary-line-height: var(--list-text-primary-line-height);
   --nav-tile-text-primary-font-weight: var(--list-text-primary-font-weight);
-  --nav-tile-text-primary-padding: var(--space-0);
-  --nav-tile-text-primary-margin: var(--space-1500) var(--space-0) var(--space-0) var(--space-0);
-  --nav-tile-mini-text-margin: var(--space-0) var(--space-0) var(--space-0) var(--space-1000);
+  --nav-tile-text-primary-padding: var(--space-1500) var(--space-0) var(--space-0) var(--space-0);
+  --nav-tile-mini-text-padding: var(--space-0) var(--space-0) var(--space-0) var(--space-1000);
   --nav-tile-text-secondary-font-size: var(--list-text-secondary-font-size);
   --nav-tile-text-secondary-line-height: var(--list-text-secondary-line-height);
   --nav-tile-text-secondary-font-weight: var(--list-text-secondary-font-weight);
-  --nav-tile-text-secondary-padding: var(--space-0);
-  --nav-tile-text-secondary-margin: var(--space-1250) var(--space-0) var(--space-0) var(--space-0);
+  --nav-tile-text-secondary-padding: var(--space-1250) var(--space-0) var(--space-0) var(--space-0);
 
   --tile-height: 100%;
   --tile-min-height: 12rem;
@@ -320,12 +339,12 @@
   --tile-set-gap: var(--space-0250);
   --tile-row-gap: var(--space-1000);
   --tile-column-gap: var(--space-1000);
-  --tile-text-primary-font-weight: var(--font-weight-bold);
-  --tile-text-primary-font-size: var(--font-size);
-  --tile-text-primary-line-height: 1.5;
-  --tile-text-secondary-font-weight: var(--font-weight);
-  --tile-text-secondary-font-size: var(--font-size-small);
-  --tile-text-secondary-line-height: 1.286;
+  --tile-text-primary-font-weight: var(--font-weight-data);
+  --tile-text-primary-font-size: var(--font-size-data);
+  --tile-text-primary-line-height: var(--line-height-1500);
+  --tile-text-secondary-font-weight: var(--font-weight-label);
+  --tile-text-secondary-font-size: var(--font-size-label);
+  --tile-text-secondary-line-height: var(--line-height-label);
   --tile-padding: var(--space-1000);
   --tile-border-width: var(--border-width-2);
   --tile-border-style: solid;
@@ -334,9 +353,9 @@
   --tag-width: auto;
   --tag-border-radius: var(--space-0);
   --tag-set-gap: var(--space-0500);
-  --tag-text-font-weight: var(--font-weight);
-  --tag-text-font-size: var(--font-size);
-  --tag-text-line-height: 1.5;
+  --tag-text-font-weight: var(--font-weight-regular);
+  --tag-text-font-size: var(--font-size-m);
+  --tag-text-line-height: var(--line-height-1500);
   --tag-padding: var(--space-0250) var(--space-1000);
   --tag-border-width: var(--border-width-2);
   --tag-border-style: solid;
@@ -348,6 +367,7 @@
   --data-block-border-radius: var(--list-item-inner-border-radius);
   --data-block-border-radius-expanded: var(--data-block-border-radius);
   --data-block-header-border-radius: var(--data-block-border-radius);
+  --data-block-header-padding: var(--space-0125) var(--space-0);
   --data-block-header-border-radius-expanded: var(--data-block-border-radius);
   --data-block-button-border: var(--list-button-border);
   --data-block-button-icon-size: var(--list-button-icon-size);
@@ -382,13 +402,11 @@
   --data-block-text-primary-font-size: var(--list-text-primary-font-size);
   --data-block-text-primary-font-weight: var(--list-text-primary-font-weight);
   --data-block-text-primary-line-height: var(--list-text-primary-line-height);
-  --data-block-text-primary-margin: var(--space-0);
-  --data-block-text-primary-padding: var(--space-0250) var(--space-0);
+  --data-block-text-primary-padding: var(--list-text-primary-padding);
   --data-block-text-secondary-font-size: var(--list-text-secondary-font-size);
   --data-block-text-secondary-font-weight: var(--list-text-secondary-font-weight);
   --data-block-text-secondary-line-height: var(--list-text-secondary-line-height);
-  --data-block-text-secondary-margin: calc(var(--space-0125) * -1) var(--space-0);
-  --data-block-text-secondary-padding: var(--space-0) var(--space-0) var(--space-0250) var(--space-0);
+  --data-block-text-secondary-padding: var(--list-text-secondary-padding);
   --data-block-selecting-block-width: var(--list-selecting-block-width);
   --data-block-selecting-block-height: var(--list-selecting-block-height);
   --expander-header-min-height: var(--row-size);
@@ -411,12 +429,12 @@
   --expander-chevron-size: var(--icon-size-xs);
   --expander-chevron-wrapper-width: var(--row-size);
   --expander-chevron-wrapper-height: var(--row-size);
-  --expander-text-primary-font-size: var(--font-size);
-  --expander-text-primary-font-weight: var(--font-weight-bold);
-  --expander-text-primary-line-height: 1.25;
-  --expander-text-secondary-font-size: var(--font-size-small);
-  --expander-text-secondary-font-weight: var(--font-weight);
-  --expander-text-secondary-line-height: 1.25;
+  --expander-text-primary-font-size: var(--font-size-data);
+  --expander-text-primary-font-weight: var(--font-weight-data);
+  --expander-text-primary-line-height: var(--line-height-data);
+  --expander-text-secondary-font-size: var(--font-size-label);
+  --expander-text-secondary-font-weight: var(--font-weight-label);
+  --expander-text-secondary-line-height: var(--line-height-label);
 
   --appendable-list-toolbar-gap-bottom: var(--list-toolbar-gap-bottom);
   --appendable-list-button-padding: var(--space-0250);
@@ -451,9 +469,9 @@
   --input-icon-wrapper-width: var(--input-button-width);
   --input-icon-invalid-indent-left: var(--space-0);
   --input-icon-invalid-indent-right: var(--input-icon-wrapper-width);
-  --input-text-font-size: var(--font-size);
-  --input-text-font-weight: var(--font-weight);
-  --input-text-line-height: 1.5;
+  --input-text-font-size: var(--font-size-m);
+  --input-text-font-weight: var(--font-weight-regular);
+  --input-text-line-height: var(--line-height-1250);
   --input-text-alignment: left;
   --input-button-border: var(--button-ghost-border);
   --input-button-outline-offset: var(--button-outline-offset);
@@ -491,9 +509,9 @@
   --input-slider-track-height: 0.25rem;
   --input-slider-track-border-radius-inner: var(--border-radius-0);
   --input-slider-track-border-radius-outer: var(--border-radius-0);
-  --input-slider-text-font-size: var(--font-size);
-  --input-slider-text-font-weight: var(--font-weight);
-  --input-slider-text-line-height: 1.5;
+  --input-slider-text-font-size: var(--font-size-m);
+  --input-slider-text-font-weight: var(--font-weight-regular);
+  --input-slider-text-line-height: var(--line-height-1250);
   --input-slider-gap: var(--space-0500);
 
   --input-stepper-grid-areas: 'input button-decrease button-increase';
@@ -541,8 +559,8 @@
   --button-badge-empty-inset: calc(var(--space-0500) * -1) calc(var(--space-0500) * -1) auto auto;
   --button-border-width: var(--border-width-2);
   --button-border-radius: var(--border-radius-default);
-  --button-text-font-size: inherit;
-  --button-text-font-weight: var(--font-weight-interactive);
+  --button-text-font-size: var(--font-size-m);
+  --button-text-font-weight: var(--font-weight-regular);
   --button-text-alignment: left;
   --button-text-decoration: none;
   --button-alignment: left;
@@ -674,9 +692,9 @@
   --popover-item-border-radius-outer: var(--border-radius-default);
   --popover-item-border-radius-inner: var(--border-radius-default);
   --popover-item-border-radius-selected: var(--border-radius-default);
-  --popover-item-text-font-size: var(--font-size);
-  --popover-item-text-font-weight: var(--font-weight);
-  --popover-item-text-line-height: 1.25;
+  --popover-item-text-font-size: var(--font-size-m);
+  --popover-item-text-font-weight: var(--font-weight-regular);
+  --popover-item-text-line-height: var(--line-height-1250);
   --popover-item-text-alignment: left;
   --popover-item-text-decoration: none;
   --popover-item-alignment: left;
@@ -944,8 +962,8 @@
   --nav-item-border: var(--nav-item-border-width) solid transparent;
   --nav-item-border-width: var(--border-width-2);
   --nav-item-border-radius: var(--border-radius-0);
-  --nav-item-text-font-size: inherit;
-  --nav-item-text-font-weight: var(--font-weight-interactive);
+  --nav-item-text-font-size: var(--font-size-m);
+  --nav-item-text-font-weight: var(--font-weight-regular);
   --nav-item-text-alignment: left;
   --nav-item-text-decoration: none;
   --nav-item-alignment: left;
@@ -963,8 +981,8 @@
   --nav-public-item-border: var(--nav-public-item-border-width);
   --nav-public-item-border-width: var(--border-width-0);
   --nav-public-item-border-radius: var(--border-radius-0);
-  --nav-public-item-text-font-size: inherit;
-  --nav-public-item-text-font-weight: var(--font-weight-interactive);
+  --nav-public-item-text-font-size: var(--font-size-m);
+  --nav-public-item-text-font-weight: var(--font-weight-regular);
   --nav-public-item-text-alignment: center;
   --nav-public-item-text-decoration: none;
   --nav-public-item-alignment: center;
@@ -1040,8 +1058,8 @@
   --modal-content-padding: var(--space-1000) var(--space-1000) var(--space-2000) var(--space-1000);
   --modal-header-content-padding: var(--space-0500) var(--space-0500) var(--space-0250) var(--space-1000);
   --modal-header-content-alignment: left;
-  --modal-header-text-font-size: var(--font-size-h2);
-  --modal-header-text-font-weight: var(--font-weight-h2);
+  --modal-header-text-font-size: var(--font-size-xl);
+  --modal-header-text-font-weight: var(--font-weight-regular);
   --modal-button-header-border-radius: var(--border-radius-0);
   --modal-button-header-width: var(--button-width);
   --modal-button-header-min-width: var(--button-min-width);
@@ -1088,9 +1106,9 @@
   --stack-gap-compact: var(--space-0);
 
   --badge-border-width-s: var(--border-width-2);
-  --badge-text-line-height: 1.25;
-  --badge-text-font-size: var(--font-size);
-  --badge-text-font-weight: var(--font-weight);
+  --badge-text-line-height: var(--line-height-1250);
+  --badge-text-font-size: var(--font-size-m);
+  --badge-text-font-weight: var(--font-weight-regular);
   --badge-border-s: var(--badge-border-width-s) solid transparent;
   --badge-border-radius-s: var(--border-radius-1000);
   --badge-padding-s: var(--space-0) var(--space-0375);
@@ -1132,9 +1150,9 @@
   --flag-gap: var(--space-0500);
   --flag-grid-template-columns: auto 1fr;
   --flag-grid-areas: 'flag text';
-  --flag-text-font-size: var(--font-size);
-  --flag-text-font-weight: var(--font-weight);
-  --flag-text-line-height: 1.25;
+  --flag-text-font-size: var(--font-size-m);
+  --flag-text-font-weight: var(--font-weight-regular);
+  --flag-text-line-height: var(--line-height-1250);
 
   --rating-padding: var(--space-0500);
   --rating-border-radius: var(--info-wrapper-content-border-radius);
@@ -1151,12 +1169,12 @@
   --person-display-avatar-size-s: 1.5rem;
   --person-display-avatar-size-m: 2rem;
   --person-display-avatar-size-l: 2.5rem;
-  --person-display-text-primary-font-size: inherit;
+  --person-display-text-primary-font-size: var(--font-size-m);
   --person-display-text-primary-font-weight: var(--font-weight-data);
-  --person-display-text-primary-line-height: 1.25;
-  --person-display-text-secondary-font-size: var(--font-size-small);
-  --person-display-text-secondary-font-weight: var(--font-weight);
-  --person-display-text-secondary-line-height: 1.25;
+  --person-display-text-primary-line-height: var(--line-height-data);
+  --person-display-text-secondary-font-size: var(--font-size-label);
+  --person-display-text-secondary-font-weight: var(--font-weight-label);
+  --person-display-text-secondary-line-height: var(--line-height-label);
 
   --steps-item-set-gap: var(--space-0250);
   --steps-compact-item-set-gap: var(--space-1000);
@@ -1165,12 +1183,12 @@
   --steps-bar-height: var(--loader-bar-height-s);
   --steps-bar-border-radius: var(--loader-bar-border-radius-s);
   --steps-bar-margin: var(--space-0500) var(--space-0);
-  --steps-text-primary-font-size: var(--font-size);
-  --steps-text-primary-font-weight: var(--font-weight-bold);
-  --steps-text-primary-line-height: 1.25;
-  --steps-text-secondary-font-size: var(--font-size-small);
-  --steps-text-secondary-font-weight: var(--font-weight);
-  --steps-text-secondary-line-height: 1.25;
+  --steps-text-primary-font-size: var(--font-size-data);
+  --steps-text-primary-font-weight: var(--font-weight-data);
+  --steps-text-primary-line-height: var(--line-height-data);
+  --steps-text-secondary-font-size: var(--font-size-label);
+  --steps-text-secondary-font-weight: var(--font-weight-label);
+  --steps-text-secondary-line-height: var(--line-height-label);
 
   --info-box-grid-areas: var(--notification-grid-areas);
   --info-box-grid-template-columns: var(--notification-grid-template-columns);
@@ -1207,12 +1225,12 @@
   --notification-border-style: solid;
   --notification-border-radius: var(--border-radius-0);
   --notification-row-gap: var(--space-0250);
-  --notification-text-primary-font-size: var(--font-size);
-  --notification-text-primary-font-weight: var(--font-weight-bold);
-  --notification-text-primary-line-height: 1.25;
-  --notification-text-secondary-font-size: var(--font-size-small);
-  --notification-text-secondary-font-weight: var(--font-weight);
-  --notification-text-secondary-line-height: 1.25;
+  --notification-text-primary-font-size: var(--font-size-data);
+  --notification-text-primary-font-weight: var(--font-weight-data);
+  --notification-text-primary-line-height: var(--line-height-data);
+  --notification-text-secondary-font-size: var(--font-size-label);
+  --notification-text-secondary-font-weight: var(--font-weight-label);
+  --notification-text-secondary-line-height: var(--line-height-label);
   --notification-icon-size: var(--icon-size-m);
   --notification-icon-close-size: var(--icon-size-xs);
 
@@ -1226,10 +1244,10 @@
   --info-wrapper-shadow: none;
   --info-wrapper-max-width: var(--aside-size);
   --info-wrapper-min-width: 2.5rem;
-  --info-wrapper-text-primary-font-size: inherit;
+  --info-wrapper-text-primary-font-size: var(--font-size-m);
   --info-wrapper-text-primary-font-weight: var(--font-weight-data);
   --info-wrapper-text-secondary-font-size: var(--font-size-label);
-  --info-wrapper-text-secondary-font-weight: inherit;
+  --info-wrapper-text-secondary-font-weight: var(--font-weight-regular);
   --sheet-border-radius: var(--info-wrapper-border-radius);
   --sheet-padding: var(--space-0500) var(--space-1000) var(--space-1000) var(--space-1000);
   --sheet-header-padding: var(--space-0);
@@ -1262,12 +1280,12 @@
   --spotlight-header-content-padding: var(--space-1000) var(--space-0) var(--space-0) var(--space-1000);
   --spotlight-content-padding: var(--space-0500) var(--space-1000) var(--space-1250);
   --spotlight-content-gap: var(--space-0500);
-  --spotlight-text-primary-font-size: var(--font-size);
+  --spotlight-text-primary-font-size: var(--font-size-m);
   --spotlight-text-primary-font-weight: var(--font-weight-bold);
-  --spotlight-text-primary-line-height: 1.2;
-  --spotlight-text-secondary-font-size: var(--font-size-small);
-  --spotlight-text-secondary-font-weight: var(--font-weight);
-  --spotlight-text-secondary-line-height: 1.2;
+  --spotlight-text-primary-line-height: var(--line-height-1250);
+  --spotlight-text-secondary-font-size: var(--font-size-s);
+  --spotlight-text-secondary-font-weight: var(--font-weight-regular);
+  --spotlight-text-secondary-line-height: var(--line-height-1250);
   --spotlight-footer-padding: var(--space-0);
   --spotlight-footer-flex-direction: row;
   --spotlight-footer-gap: var(--space-0);
@@ -1322,12 +1340,12 @@
   --loader-bar-stop-indicator-width-l: 0.25rem;
   --loader-bar-stop-indicator-height-l: 0.25rem;
   --loader-text-gap: var(--space-0250);
-  --loader-text-primary-font-size: var(--font-size);
-  --loader-text-primary-font-weight: var(--font-weight);
-  --loader-text-primary-line-height: 1.5;
-  --loader-text-secondary-font-size: var(--font-size-small);
-  --loader-text-secondary-font-weight: var(--font-weight);
-  --loader-text-secondary-line-height: 1.1em;
+  --loader-text-primary-font-size: var(--font-size-m);
+  --loader-text-primary-font-weight: var(--font-weight-regular);
+  --loader-text-primary-line-height: var(--line-height-1500);
+  --loader-text-secondary-font-size: var(--font-size-s);
+  --loader-text-secondary-font-weight: var(--font-weight-regular);
+  --loader-text-secondary-line-height: var(--line-height-1000);
   --loader-state-indicator-size-l: 4rem;
   --loader-state-indicator-size-s: var(--icon-size-s);
   --loader-row-gap: var(--space-0500);
@@ -1357,9 +1375,9 @@
   --toggle-padding-left-m: 0.1875rem;
   --toggle-padding-right-s: 0.1875rem;
   --toggle-padding-left-s: 0.1875rem;
-  --toggle-text-font-weight: var(--font-weight);
-  --toggle-text-font-size: var(--font-size);
-  --toggle-text-line-height: 1.25;
+  --toggle-text-font-weight: var(--font-weight-regular);
+  --toggle-text-font-size: var(--font-size-m);
+  --toggle-text-line-height: var(--line-height-1250);
   --toggle-gap: var(--space-0500);
 
   --content-switcher-container-border-width: var(--border-width-1);
@@ -1383,9 +1401,9 @@
   --content-switcher-divider-height: 1rem;
   --content-switcher-content-gap: var(--space-0500);
   --content-switcher-content-alignment: start;
-  --content-switcher-text-font-size: var(--font-size);
-  --content-switcher-text-font-weight: var(--font-weight);
-  --content-switcher-text-line-height: 1.2em;
+  --content-switcher-text-font-size: var(--font-size-m);
+  --content-switcher-text-font-weight: var(--font-weight-regular);
+  --content-switcher-text-line-height: var(--line-height-1250);
   --content-switcher-icon-size: var(--icon-size-s);
 
   --form-border-radius: var(--border-radius-0);
@@ -1399,16 +1417,16 @@
   --form-compact-header-padding-s: var(--space-0);
   --form-header-leading-border-radius: var(--info-wrapper-content-border-radius);
   --form-header-trailing-border-radius: var(--info-wrapper-content-border-radius);
-  --form-header-text-primary-font-size: var(--font-size);
+  --form-header-text-primary-font-size: var(--font-size-m);
   --form-header-text-primary-font-weight: var(--font-weight-bold);
-  --form-header-text-primary-line-height: 1.25;
+  --form-header-text-primary-line-height: var(--line-height-1250);
   --form-header-text-primary-padding-l: var(--space-0) var(--space-2000);
   --form-header-text-primary-padding-s: var(--space-0) var(--space-1000);
   --form-header-text-primary-padding-compact-l: var(--form-header-text-primary-padding-l);
   --form-header-text-primary-padding-compact-s: var(--form-header-text-primary-padding-s);
-  --form-header-text-secondary-font-size: var(--font-size);
-  --form-header-text-secondary-font-weight: var(--font-weight);
-  --form-header-text-secondary-line-height: 1.25;
+  --form-header-text-secondary-font-size: var(--font-size-m);
+  --form-header-text-secondary-font-weight: var(--font-weight-regular);
+  --form-header-text-secondary-line-height: var(--line-height-1250);
   --form-header-text-secondary-padding: var(--space-0) var(--space-1000);
   --form-header-button-height: var(--button-ghost-icon-only-height);
   --form-header-button-width: var(--button-ghost-icon-only-width);
@@ -1475,8 +1493,8 @@
   --form-expander-text-primary-line-height: var(--expander-text-primary-line-height);
   --form-row-padding: var(--space-0) var(--space-0125);
   --form-row-text-font-size: var(--font-size-label);
-  --form-row-text-font-weight: var(--font-weight);
-  --form-row-text-line-height: 1.5;
+  --form-row-text-font-weight: var(--font-weight-label);
+  --form-row-text-line-height: var(--line-height-label);
   --form-row-button-height: 1.5rem;
   --form-row-button-width: var(--button-ghost-icon-only-width);
   --form-row-button-min-width: var(--button-ghost-icon-only-min-width);
@@ -1499,9 +1517,9 @@
   --link-standalone-text-decoration: none;
   --link-standalone-text-decoration-hover: underline;
   --link-border-radius: var(--border-radius-0);
-  --link-text-font-weight: var(--font-weight-interactive);
-  --link-text-font-size: var(--font-size);
-  --link-text-line-height: 1.5;
+  --link-text-font-weight: var(--font-weight-regular);
+  --link-text-font-size: var(--font-size-m);
+  --link-text-line-height: var(--line-height-1500);
   --link-text-decoration-offset: auto;
 }
 
@@ -1517,12 +1535,22 @@
   }
 }
 
+@media (max-width: 800px) {
+  .lx {
+    --font-size-h1: 2rem;
+    --font-size-h2: 1.5rem;
+    --font-size-h3: 1.125rem;
+    --font-size-h4: 1rem;
+    --font-size-h5: 0.875rem;
+    --font-size-h6: 0.75rem;
+  }
+}
+
 /* ---- Material overrides ---- */
 
 .lx {
   --font-family: 'RobotoLX', Arial, sans-serif;
   --font-family-mono: 'RobotoLX', monospace, sans-serif;
-  --font-weight-data: 500;
   --font-weight-bold: 500;
   --font-weight-extra-bold: 600;
   --native-sticky-shadow-display: none;
@@ -1622,7 +1650,7 @@
   --button-gap: 0.5rem;
   --button-border-width: var(--border-width-1);
   --button-badge-empty-inset: calc(var(--space-0125) * -1) calc(var(--space-0125) * -1) auto auto;
-  --button-text-font-weight: 500;
+  --button-text-font-weight: var(--font-weight-medium);
   /* Popovers */
   --popover-checkmark-display: block;
   --popover-padding: var(--space-0250);
@@ -1694,8 +1722,8 @@
   --info-wrapper-padding: var(--space-0750) var(--space-1000) var(--space-0500) var(--space-1000);
   --info-wrapper-row-gap: var(--space-0250);
   --info-wrapper-shadow: var(--shadow-dropdown);
-  --info-wrapper-text-primary-font-size: var(--font-size);
-  --info-wrapper-text-primary-font-weight: var(--font-weight);
+  --info-wrapper-text-primary-font-size: var(--font-size-m);
+  --info-wrapper-text-primary-font-weight: var(--font-weight-regular);
   --info-wrapper-text-secondary-font-weight: var(--font-weight-bold);
   /* LxDataBlock */
   --data-block-button-border-radius: var(--border-radius-0250);

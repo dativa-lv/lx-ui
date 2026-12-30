@@ -4,17 +4,17 @@
 
 ### Layout
 
-| Variable name                             | Default value               |
-|-------------------------------------------|-----------------------------|
-| `--link-border-radius`                    | `--border-radius-0`         |
-| `--link-text-font-weight`                 | `--font-weight-interactive` |
-| `--link-text-font-size`                   | `--font-size`               |
-| `--link-text-line-height`                 | 1.5                         |
-| `--link-inline-text-decoration`           | underline                   |
-| `--link-inline-text-decoration-hover`     | none                        |
-| `--link-standalone-text-decoration`       | none                        |
-| `--link-standalone-text-decoration-hover` | underline                   |
-| `--link-text-decoration-offset`           | auto                        |
+| Variable name                             | Default value           |
+|-------------------------------------------|-------------------------|
+| `--link-border-radius`                    | `--border-radius-0`     |
+| `--link-text-font-weight`                 | `--font-weight-regular` |
+| `--link-text-font-size`                   | `--font-size-m`         |
+| `--link-text-line-height`                 | `--line-height-1500`    |
+| `--link-inline-text-decoration`           | underline               |
+| `--link-inline-text-decoration-hover`     | none                    |
+| `--link-standalone-text-decoration`       | none                    |
+| `--link-standalone-text-decoration-hover` | underline               |
+| `--link-text-decoration-offset`           | auto                    |
 
 ### Color
 

@@ -15,9 +15,9 @@
 | `--flag-gap`                   | `--space-0500`             |
 | `--flag-grid-areas`            | 'flag text'                |
 | `--flag-grid-template-columns` | auto 1fr                   |
-| `--flag-text-font-size`        | `--font-size`              |
-| `--flag-text-font-weight`      | `--font-weight`            |
-| `--flag-text-line-height`      | 1.25                       |
+| `--flag-text-font-size`        | `--font-size-m`            |
+| `--flag-text-font-weight`      | `--font-weight-regular`    |
+| `--flag-text-line-height`      | `--line-height-1250`       |
 
 ## Color
 

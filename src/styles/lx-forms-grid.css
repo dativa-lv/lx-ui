@@ -807,35 +807,30 @@ svg .lx-shade {
   margin: var(--space-0);
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper .lx-list-item {
-  padding: var(--space-0250) var(--space-0500) var(--space-0250) var(--space-0250);
-  margin: var(--space-0);
-}
-
 .lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header {
   flex-direction: row;
   justify-content: left;
+  align-items: center;
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary {
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper .lx-secondary {
   display: flex;
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary .lx-flag {
-  --flag-text-font-size: var(--font-size-small);
-  --flag-text-line-height: 1.1em;
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper .lx-secondary .lx-flag {
+  --flag-text-font-size: var(--font-size-s);
   --flag-padding-s: var(--space-0);
   --color-flag-text: var(--color-label);
   --flag-gap: var(--space-0125);
   flex-shrink: 0;
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-secondary .lx-flag .lx-flag-image {
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper .lx-secondary .lx-flag .lx-flag-image {
   border-color: transparent;
 }
 
-.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper header .lx-primary .lx-edoc-description-code {
-  font-weight: var(--font-weight);
+.lx-form-grid-content > .lx-main > .lx-expander.lx-edoc-signs-list-section > .lx-body > .lx-form-section .lx-list .lx-list-item-wrapper .lx-primary .lx-edoc-description-code {
+  font-weight: var(--font-weight-regular);
   color: var(--color-label);
 }
 
@@ -843,7 +838,7 @@ svg .lx-shade {
   position: static;
   font-family: var(--font-family-mono);
   font-feature-settings: var(--font-features-mono);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   background: var(--color-blue);
   border-radius: var(--border-radius-1000);
   min-width: var(--icon-size-m);
@@ -1018,7 +1013,7 @@ svg .lx-shade {
   padding: var(--space-0250) var(--space-0);
   font-weight: var(--font-weight-data);
   color: var(--color-data);
-  line-height: 1.25em;
+  line-height: var(--line-height-1250);
 }
 
 .lx-form-grid-content > .lx-main .lx-row ul.lx-tag-set,
@@ -1546,26 +1541,26 @@ svg .lx-shade {
 
 .lx-avatar-display > .lx-avatar-initials {
   font-family: var(--font-family-mono);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   font-weight: var(--font-weight-data);
-  line-height: 1;
+  line-height: var(--line-height-1000);
   text-transform: uppercase;
 }
 
 .lx-avatar-display.lx-avatar-display-initials-s > .lx-avatar-initials {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
 }
 
 .lx-avatar-display.lx-avatar-display-initials-m > .lx-avatar-initials {
-  font-size: 1rem;
+  font-size: var(--font-size-m);
 }
 
 .lx-avatar-display.lx-avatar-display-initials-l > .lx-avatar-initials {
-  font-size: 1.25rem;
+  font-size: var(--font-size-l);
 }
 
 .lx-avatar-display.lx-avatar-display-initials-xl > .lx-avatar-initials {
-  font-size: 2.5rem;
+  font-size: var(--font-size-2xl);
 }
 
 .lx-avatar-display.lx-avatar-display-initials-m,

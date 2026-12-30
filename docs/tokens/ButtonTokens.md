@@ -27,8 +27,8 @@
 | `--button-badge-empty-inset`     | calc(`--space-0500` * -1) calc(`--space-0500` * -1) auto auto |
 | `--button-border-width`          | `--border-width-2`                                            |
 | `--button-border-radius`         | `--border-radius-default`                                     |
-| `--button-text-font-size`        | inherit                                                       |
-| `--button-text-font-weight`      | `--font-weight-interactive`                                   |
+| `--button-text-font-size`        | `--font-size-m`                                               |
+| `--button-text-font-weight`      | `--font-weight-regular`                                       |
 | `--button-text-alignment`        | left                                                          |
 | `--button-text-decoration`       | none                                                          |
 | `--button-gap`                   | `--space-0750`                                                |
@@ -245,6 +245,6 @@ Customized value for contrast mode:
 <br />
 <br />
 
-| Variable name                            | Contrast mode value      |
-|------------------------------------------|--------------------------|
-| `--color-button-active-mode-background`  | `--contrast-background`  |
+| Variable name                           | Contrast mode value     |
+|-----------------------------------------|-------------------------|
+| `--color-button-active-mode-background` | `--contrast-background` |

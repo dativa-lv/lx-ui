@@ -230,14 +230,14 @@ const dataState = computed(() =>
             </div>
           </div>
           <div class="lx-content">
-            <div
+            <p
               :class="[{ 'lx-primary-uppercase': uppercase }]"
               class="lx-primary lx-title"
               v-tooltip="name"
             >
               {{ name }}
-            </div>
-            <div
+            </p>
+            <p
               class="lx-secondary"
               :id="`data-block-${id}-desc`"
               v-tooltip="description"
@@ -245,7 +245,7 @@ const dataState = computed(() =>
               v-show="description"
             >
               {{ description }}
-            </div>
+            </p>
           </div>
           <div class="lx-indications">
             <LxIcon

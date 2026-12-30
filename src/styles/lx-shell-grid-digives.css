@@ -52,8 +52,8 @@
 
 .header-system-title > .header-system-name {
   font-weight: var(--font-weight-bold);
-  font-size: 1.5rem;
-  line-height: 1.1em;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-1000);
   margin-top: var(--space-0250);
   margin-bottom: var(--space-0125);
   max-height: 2.3em;
@@ -62,7 +62,7 @@
 
 .header-system-title > .header-system-subheader {
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   max-height: 2.3em;
   overflow: hidden;
 }
@@ -297,10 +297,10 @@
 }
 
 .lx-layout.lx-layout-default.lx-layout-digives main.lx-main > ul.lx-digives-alert-list > li .lx-description {
-  font-weight: var(--font-weight);
-  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   padding-top: var(--space-0);
 }
 
@@ -318,7 +318,7 @@
 }
 
 .lx .digives-footer .lx-sitemap-wrapper .lx-sitemap-label {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
   color: var(--color-label);
 }
 
@@ -340,7 +340,7 @@
 
 .lx .digives-footer .col.extra > p:nth-of-type(2) {
   color: var(--color-label);
-  font-weight: 800;
+  font-weight: var(--font-weight-extra-bold);
 }
 
 .lx .digives-footer:has(.lx-sitemap-wrapper) .col:nth-of-type(2) > p {
@@ -348,7 +348,7 @@
 }
 
 .lx .digives-footer .lx-group .col .pseudo-label {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
 }
 
 .lx .digives-footer .lx-group {
@@ -363,8 +363,8 @@
 
 .lx-layout-digives .person-data-section .lx-dropdown-default .popper .lx-value-picker-item > .lx-description,
 .lx-layout-digives nav .nav-bar-user-info .lx-dropdown-default .popper .lx-value-picker-item > .lx-description {
-  font-weight: 200;
-  font-size: 0.8em;
+  font-weight: var(--font-weight-light);
+  font-size: var(--font-size-s);
 }
 
 .lx-header-digives .lx-upper-row .lx-field-wrapper .lx-dropdown-default-panel {
@@ -406,11 +406,11 @@
 }
 .custom-context-menu .selected-person-display p.lx-primary {
   font-weight: var(--font-weight-bold);
-  line-height: 1rem;
+  line-height: var(--line-height-1000);
 }
 .custom-context-menu .selected-person-display p.lx-description {
-  font-size: var(--font-size-small);
-  line-height: 1rem;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-1200);
   color: var(--color-label);
 }
 .custom-context-menu .selected-person-display .placeholder {
@@ -486,7 +486,7 @@
   min-height: var(--row-size);
   padding-top: var(--space-0500);
   padding-bottom: var(--space-0500);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
 }
 
 .lx-layout-digives .lx-nav-panel .nav-bar-user-info .custom-context-menu .selected-person-display .lx-primary {
@@ -651,7 +651,7 @@
 
 @media (max-width: 700px) {
   .header-system-title > .header-system-name {
-    font-size: 1.3rem;
+    font-size: var(--font-size-l);
   }
 }
 

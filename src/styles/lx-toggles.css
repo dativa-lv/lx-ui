@@ -315,7 +315,7 @@
 }
 
 .lx-toggle-read-only {
-  font-size: var(--font-size);
+  font-size: var(--font-size-m);
   color: var(--color-data);
   margin: var(--space-0);
 }

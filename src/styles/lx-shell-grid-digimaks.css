@@ -319,14 +319,14 @@
   pointer-events: none;
   cursor: default;
   color: var(--color-label);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   opacity: 1;
   --color-button-tertiary-background: transparent;
   --color-button-tertiary-text: var(--color-label);
   --button-tertiary-border: var(--border-width-1) solid transparent;
   --button-tertiary-padding: var(--space-0);
   --button-tertiary-height: auto;
-  --button-tertiary-text-font-weight: var(--font-weight);
+  --button-tertiary-text-font-weight: var(--font-weight-regular);
 }
 
 .lx-settings-menu .lx-settings-link-list:not(:has(+ ul)) .lx-user-menu-item:nth-last-of-type(2),
@@ -614,7 +614,7 @@
   --button-tertiary-height: auto;
   --button-icon-width: var(--list-icon-size);
   --button-icon-height: var(--list-icon-size);
-  --button-tertiary-text-font-weight: var(--font-weight);
+  --button-tertiary-text-font-weight: var(--font-weight-regular);
 }
 
 .lx-layout-digimaks .lx-tag {

@@ -42,9 +42,9 @@ LxMarkdownTextArea, LxQrScanner, LxDrawPad and LxCamera are considered complex i
 | `--input-icon-wrapper-width`        | `--input-button-width`                                                      |
 | `--input-icon-invalid-indent-left`  | `--space-0`                                                                 |
 | `--input-icon-invalid-indent-right` | `--input-icon-wrapper-width`                                                |
-| `--input-text-font-size`            | `--font-size`                                                               |
-| `--input-text-font-weight`          | `--font-weight`                                                             |
-| `--input-text-line-height`          | 1.5                                                                         |
+| `--input-text-font-size`            | `--font-size-m`                                                             |
+| `--input-text-font-weight`          | `--font-weight-regular`                                                     |
+| `--input-text-line-height`          | `--line-height-1250`                                                        |
 | `--input-text-alignment`            | left                                                                        |
 | `--input-button-border`             | `--button-ghost-border`                                                     |
 | `--input-button-outline-offset`     | `--button-outline-offset`                                                   |
@@ -84,9 +84,9 @@ LxMarkdownTextArea, LxQrScanner, LxDrawPad and LxCamera are considered complex i
 | `--input-slider-track-height`                 | 0.25rem                                                                     |
 | `--input-slider-track-unfilled-border-radius` | `--border-radius-0`                                                         |
 | `--input-slider-track-filled-border-radius`   | `--border-radius-0`                                                         |
-| `--input-slider-text-font-size`               | `--font-size`                                                               |
-| `--input-slider-text-font-weight`             | `--font-weight`                                                             |
-| `--input-slider-text-line-height`             | 1.5                                                                         |
+| `--input-slider-text-font-size`               | `--font-size-m`                                                             |
+| `--input-slider-text-font-weight`             | `--font-weight-regular`                                                     |
+| `--input-slider-text-line-height`             | `--line-height-1250`                                                        |
 | `--input-slider-gap`                          | `--space-0500`                                                              |
 | `--input-stepper-grid-areas`                  | 'input button-decrease button-increase'                                     |
 | `--input-stepper-grid-template-columns`       | 1fr auto auto                                                               |

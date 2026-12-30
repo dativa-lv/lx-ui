@@ -38,10 +38,9 @@
   --color-disabled-foreground: #e6e7ee;
 
   --font-family: 'UbuntuLX', 'IBM Plex Sans', sans-serif !important;
-  --font-weight-data: 600;
   --font-weight-bold: 600;
   --font-weight-extra-bold: 700;
-  --font-size-h1: 2rem;
+  --font-size-h1: var(--font-size-2xl);
   --border-radius-default: var(--border-radius-full);
 
   --color-cover-title: var(--color-brand);

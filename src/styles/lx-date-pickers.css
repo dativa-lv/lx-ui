@@ -25,12 +25,6 @@
   width: unset;
 }
 
-.lx .lx-layout .lx-datepicker-input-container .lx-date-time-picker::placeholder {
-  font-size: var(--font-size);
-  font-weight: var(--font-weight);
-  letter-spacing: -0.04rem;
-}
-
 .lx .lx-layout .lx-datepicker-input-container.range .lx-input-wrapper:has(.lx-date-time-picker.input-active) {
   background-color: var(--color-highlight);
 }
@@ -164,7 +158,7 @@
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-months-select-button:not(.lx-active),
 .lx .lx-layout .lx-calendar-container .lx-calendar-header .lx-button.lx-calendar-years-select-button:not(.lx-active) {
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-main {
@@ -273,7 +267,7 @@
 .lx .lx-layout .lx-calendar-container .lx-calendar-regular-layout-month-label,
 .lx .lx-layout .lx-calendar-container .lx-calendar-month-layout-year-label {
   color: var(--color-label);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
@@ -303,15 +297,15 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
   height: 1.6rem;
   width: 2.2rem; /* Same as lx-calendar-day-wrapper width */
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-months-wrapper,
@@ -406,9 +400,9 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  line-height: 1em;
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-1000);
   cursor: pointer;
   -webkit-user-select: none;
   -ms-user-select: none;
@@ -608,8 +602,8 @@
   margin: var(--space-0) var(--space-0250);
   padding: var(--space-0250) var(--space-1250);
   cursor: pointer;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
   user-select: none;
   color: var(--color-data);
   z-index: 1;
@@ -648,7 +642,7 @@
   opacity: 1;
   color: var(--color-disabled-foreground);
   cursor: not-allowed;
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-calendar-weeks .lx-calendar-week .lx-calendar-day.lx-disabled-date .lx-calendar-day-content {
@@ -772,7 +766,7 @@
 }
 
 .lx .lx-layout .lx-day-layer-popper-layout .lx-day-layer-popper-header {
-  font-size: 0.8rem;
+  font-size: var(--font-size-s);
   margin-bottom: var(--space-0500);
 }
 
@@ -790,7 +784,7 @@
 }
 
 .lx .lx-layout .lx-day-layer-popper-layout .lx-day-layer-popper-main .lx-list li .lx-row .lx-data {
-  font-size: 0.8rem;
+  font-size: var(--font-size-s);
 }
 
 .lx .lx-layout .lx-calendar-container .lx-year-period-placeholder {
@@ -811,8 +805,8 @@
   width: 3rem;
   height: 2rem;
   color: var(--color-label);
-  line-height: 1em;
-  font-size: 0.75rem;
+  line-height: var(--line-height-1000);
+  font-size: var(--font-size-s);
   margin-right: var(--space-0500);
 }
 
@@ -951,7 +945,7 @@
 
 .popper.fullscreen-popper .lx-dropdown-panel-wrapper.date-picker-type .lx-row-header label {
   color: var(--color-label);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
 }
 
 .popper.fullscreen-popper .lx-dropdown-panel-wrapper.date-picker-type .lx-calendar-layouts .lx-list {

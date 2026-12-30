@@ -27,10 +27,9 @@
   --color-grey: #6c6c6c;
 
   --font-family-mono: 'RobotoLX', monospace, sans-serif;
-  --font-weight-data: 600;
   --font-weight-bold: 600;
   --font-weight-extra-bold: 700;
-  --font-size-h1: 2.25rem;
+  --font-size-h1: var(--font-size-2xl);
 
   --color-cover-title: var(--color-brand);
 

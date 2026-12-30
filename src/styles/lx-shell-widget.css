@@ -4,7 +4,7 @@ header.lx.lx-header-wrapper * {
 }
 
 .lx {
-  line-height: 1.5;
+  line-height: var(--line-height-1500);
 }
 
 .lx.lx-layout-public {
@@ -16,10 +16,10 @@ header.lx.lx-header-wrapper * {
 }
 
 .lx-secondary {
-  font-weight: var(--font-weight);
-  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   padding-top: var(--space-0);
 }
 
@@ -231,17 +231,17 @@ header.lx.lx-layout-public > .lx-header .lx-main-button .lx-primary {
   font-weight: var(--font-weight-bold);
   color: var(--color-brand);
   margin-left: var(--space-0);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   cursor: pointer;
   transition: font-size 0.2s ease-in-out;
 }
 
 header.lx.lx-layout-public > .lx-header .lx-main-button .lx-description {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   font-weight: var(--font-weight-bold);
   color: var(--color-label);
   margin-left: var(--space-0);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   cursor: pointer;
 }
 
@@ -829,7 +829,7 @@ header .lx-header .lx-global-search-opened .lx-button.lx-header-button:not(:hove
 .lx.lx-header-wrapper .lx-dropdown-panel .lx-region .lx-data {
   color: var(--color-data);
   font-weight: var(--font-weight-bold);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   margin-top: var(--space-0500);
   margin-bottom: var(--space-0500);
 }
@@ -862,7 +862,7 @@ header.lx.lx-layout-default .lx-header .lx-user-button {
 
 .lx-layout.lx-layout-default > header .lx-header .lx-user-button .lx-secondary {
   color: inherit;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   margin-top: var(--space-0);
 }
 
@@ -872,10 +872,10 @@ header.lx.lx-layout-default .lx-header .lx-user-button .lx-user-info {
 }
 
 header.lx.lx-layout-default > .lx-header .lx-user-button .lx-user-info > div {
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
   color: inherit;
   display: block;
-  line-height: 1.2em;
+  line-height: var(--line-height-1250);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -887,7 +887,7 @@ header.lx.lx-layout-default > .lx-header .lx-user-button .lx-user-info > div {
 
 header.lx.lx-layout-default > .lx-header .lx-user-button .lx-secondary {
   color: inherit;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   margin-top: var(--space-0);
 }
 
@@ -924,7 +924,7 @@ header.lx.lx-layout-public > .lx-header .lx-user-button:focus {
 
 header.lx.lx-layout-public > .lx-header .lx-user-button .lx-user-info .lx-primary {
   font-weight: var(--font-weight-bold);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -938,9 +938,9 @@ header.lx.lx-layout-public > .lx-header .lx-user-button .lx-avatar {
 }
 
 header.lx.lx-layout-public > .lx-header .lx-user-button .lx-user-info .lx-secondary {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -958,7 +958,7 @@ header.lx.lx-layout-public > .lx-header .lx-user-button.lx-disabled .lx-user-inf
 
 header.lx.lx-header-wrapper .lx-header .lx-main-button .lx-badge {
   font-weight: var(--font-weight-data);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   border: var(--border-width-2) solid transparent;
 }
 
@@ -989,7 +989,7 @@ header.lx.lx-header-wrapper .lx-header .lx-main-button .lx-badge.lx-badge-test {
 header.lx.lx-layout-public .lx-header .lx-main-button .lx-badge-text {
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-bold);
-  line-height: 1em;
+  line-height: var(--line-height-1000);
   transition: font-size 0.2s ease-in-out;
 }
 
@@ -1340,7 +1340,7 @@ header.lx-header-wrapper .lx-header .lx-additional-nav-menu.lx-active {
   --color-badge-text: var(--color-region);
   --color-badge-icon: var(--color-region);
   --badge-text-font-weight: var(--font-weight-bold);
-  --badge-text-font-size: var(--font-size-small);
+  --badge-text-font-size: var(--font-size-s);
 }
 
 .lx-button.lx-button-ghost .lx-badge {
@@ -1500,7 +1500,7 @@ header.lx-header-wrapper .lx-header .lx-additional-nav-menu.lx-active {
 
   header.lx.lx-layout-public .lx-header .lx-main-button .lx-primary,
   header.lx.lx-layout-public .lx-header .lx-main-button .lx-badge-text {
-    font-size: var(--font-size);
+    font-size: var(--font-size-m);
   }
 
   .lx.lx-layout-public .popper-wrapper:not(.lx-user-menu .popper-wrapper) .popper {
@@ -2515,7 +2515,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx-modal .lx-region .lx-data {
   color: var(--color-data);
   font-weight: var(--font-weight-bold);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   margin-top: var(--space-0500);
   margin-bottom: var(--space-0500);
 }
@@ -2523,8 +2523,8 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx .lx-header .lx-dropdown-panel .lx-region .lx-description,
 .lx-modal .lx-region .lx-description {
   color: var(--color-label);
-  font-size: var(--font-size-small);
-  line-height: 1.1em;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-1000);
   margin-bottom: var(--space-0500);
 }
 
@@ -2773,10 +2773,10 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 }
 
 .lx-label {
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-weight: var(--font-weight-label);
+  letter-spacing: var(--letter-spacing-default);
   vertical-align: baseline;
-  line-height: 1rem;
+  line-height: var(--line-height-label);
 }
 
 .lx-dropdown-panel-wrapper > .lx-dropdown-panel > .lx-dropdown-menu-group > .lx-label {
@@ -2852,9 +2852,9 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--font-size-small);
-  letter-spacing: var(--letter-spacing-1);
-  line-height: 1.2em;
+  font-size: var(--font-size-s);
+  letter-spacing: var(--letter-spacing-default);
+  line-height: var(--line-height-1250);
   height: var(--input-tag-height);
   width: var(--input-tag-width);
   margin: var(--input-tag-margin);
@@ -2978,7 +2978,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   line-height: var(--input-text-line-height);
   font-family: var(--font-family);
   font-size: var(--input-text-font-size);
-  letter-spacing: 0;
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx .lx-placeholder,
@@ -3005,7 +3005,7 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
   width: 100%;
   outline: none;
   grid-area: input;
-  letter-spacing: var(--letter-spacing-1);
+  letter-spacing: var(--letter-spacing-default);
   color: var(--color-input-text);
 }
 
@@ -3193,41 +3193,41 @@ dialog.lx-modal > header > .lx-button:focus:hover svg,
 .lx ::-webkit-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx ::-moz-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx :-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx ::-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx ::placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx :disabled::-webkit-input-placeholder {

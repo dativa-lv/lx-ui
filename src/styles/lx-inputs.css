@@ -193,9 +193,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--font-size-small);
-  letter-spacing: var(--letter-spacing-1);
-  line-height: 1.2em;
+  font-size: var(--font-size-s);
+  letter-spacing: var(--letter-spacing-default);
+  line-height: var(--line-height-1250);
   height: var(--input-tag-height);
   width: var(--input-tag-width);
   margin: var(--input-tag-margin);
@@ -328,7 +328,7 @@
   line-height: var(--input-text-line-height);
   font-family: var(--font-family);
   font-size: var(--input-text-font-size);
-  letter-spacing: 0;
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx .lx-placeholder,
@@ -371,9 +371,9 @@
   overflow: visible;
   max-height: 12.5rem;
   color: var(--color-bad);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
   margin-top: var(--space-0125);
   cursor: auto;
 }
@@ -385,9 +385,9 @@
 .lx-helper-text {
   display: block;
   color: var(--color-label);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
   margin-top: var(--space-0125);
   cursor: auto;
 }
@@ -407,9 +407,9 @@
   display: inline-flex;
   gap: var(--space-0250);
   color: var(--color-label);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx-helper-info-row .lx-info-wrapper-content span {
@@ -438,11 +438,11 @@
 }
 
 .lx-text-length {
-  font-size: var(--font-size-small);
-  letter-spacing: var(--letter-spacing-2);
+  font-size: var(--font-size-s);
+  letter-spacing: var(--letter-spacing-default);
   display: inline-block;
   color: var(--color-label);
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
   vertical-align: baseline;
   margin-top: var(--space-0250);
 }
@@ -473,16 +473,16 @@
 
 .lx .lx-input-wrapper input,
 .lx .lx-input-wrapper textarea {
-  letter-spacing: var(--letter-spacing-1);
+  letter-spacing: var(--letter-spacing-default);
   color: var(--color-input-text);
 }
 
 .lx-field-wrapper .lx-invalidation-message {
   display: block;
   color: var(--color-bad);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
   margin-top: var(--space-0125);
 }
 
@@ -520,7 +520,7 @@
   padding-bottom: var(--space-0250);
   color: var(--color-data);
   font-weight: var(--font-weight-data);
-  line-height: 1.25em;
+  line-height: var(--line-height-1250);
 }
 
 .lx-input-wrapper.lx-disabled .lx-markdown-text-area p,
@@ -658,9 +658,9 @@
   overflow: visible;
   max-height: 12.5rem;
   color: var(--color-bad);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
   margin-top: var(--space-0125);
 }
 
@@ -965,7 +965,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .heading-2.lx-section-header + p.lx-invalidation-message {
   display: block;
   max-height: inherit;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-bad);
   margin-top: calc(var(--space-1000) * -1);
 }
@@ -1134,41 +1134,41 @@ h2.lx-section-header + p.lx-invalidation-message,
 ::-webkit-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 ::-moz-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 :-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 ::-ms-input-placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 ::placeholder {
   color: var(--color-placeholder);
   opacity: 1;
-  font-size: 1rem;
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 :disabled::-webkit-input-placeholder {
@@ -1694,7 +1694,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 }
 
 .lx-markdown-tag-item > div > p.lx-data {
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
@@ -1715,7 +1715,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 
 .lx .lx-layout .lx-markdown-text-area-wrapper .lx-component-toolbar .lx-group .popper .lx-dropdown-panel .lx-markdown-tag-item p.lx-data {
   padding: var(--space-0);
-  font-weight: var(--font-weight);
+  font-weight: var(--font-weight-regular);
   color: var(--color-data);
   min-height: auto;
 }
@@ -2261,6 +2261,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 /* The file row reuses the LxList item grid: the inner .lx-list-item spans the
    category, content, invalid-icon and icon areas, followed by loader and actions */
 .lx-file-main-part {
+  --list-item-header-min-height: var(--list-item-min-height);
   display: grid;
   grid-template-columns: var(--list-grid-template-columns);
   grid-template-areas: var(--list-grid-areas);
@@ -2275,6 +2276,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx-file-main-part > .lx-list-item {
   display: grid;
   grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   min-width: 0;
 }
 
@@ -2282,7 +2284,7 @@ h2.lx-section-header + p.lx-invalidation-message,
   border-radius: var(--list-item-header-inner-border-radius);
 }
 
-.lx-file-main-part > .lx-list-item > header > p.lx-secondary {
+.lx-file-main-part > .lx-list-item .lx-secondary {
   white-space: nowrap;
 }
 
@@ -2376,10 +2378,9 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx-file-upload-wrapper .lx-invalidation-message {
   display: block;
   color: var(--color-bad);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
-  margin-top: var(--space-0125);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-default);
 }
 
 .lx-file-upload-wrapper.lx-invalid .lx-draggable-wrapper .lx-button-tertiary:not(.lx-disabled, :hover, :active, .lx-dragging) {
@@ -2394,6 +2395,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx-archive-content .tree-list header {
   flex-direction: row;
   justify-content: left;
+  align-items: center;
   max-width: 90%;
 }
 
@@ -2544,8 +2546,8 @@ h2.lx-section-header + p.lx-invalidation-message,
   display: flex;
   flex-direction: column;
   padding: var(--space-1000);
-  font-size: var(--font-size-small);
-  line-height: 1.5em;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-1250);
 }
 
 .lx-file-meta p {
@@ -2665,7 +2667,7 @@ h2.lx-section-header + p.lx-invalidation-message,
   position: absolute;
   right: var(--space-0500);
   border-color: transparent;
-  --badge-text-font-size: var(--font-size-small);
+  --badge-text-font-size: var(--font-size-s);
 }
 
 .lx-uploaded-file-preview-wrapper .lx-file-preview-wrapper .lx-badge,
@@ -2826,7 +2828,7 @@ h2.lx-section-header + p.lx-invalidation-message,
 .lx-file-viewer .pdf-page-indicator .placeholder {
   display: flex;
   align-items: center;
-  font-size: 1rem;
+  font-size: var(--font-size-m);
   padding-left: calc(var(--space-1000) - var(--space-0125));
   padding-right: var(--space-1000);
   width: 100%;
@@ -3153,12 +3155,12 @@ h2.lx-section-header + p.lx-invalidation-message,
 
 .lx-label {
   font-size: var(--font-size-label);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--letter-spacing-1);
+  font-weight: var(--font-weight-label);
+  letter-spacing: var(--letter-spacing-default);
   display: inline-block;
   margin-bottom: var(--space-0500);
   color: var(--color-label);
-  line-height: 1rem;
+  line-height: var(--line-height-label);
   vertical-align: baseline;
 }
 
@@ -3407,6 +3409,6 @@ h2.lx-section-header + p.lx-invalidation-message,
 
 .lx-autocomplete .lx-autocomplete-default-data .lx-text-input-wrapper .lx-stack,
 .lx-value-picker-wrapper .lx-dropdown-default .lx-dropdown-default-data .lx-stack {
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   overflow-y: hidden;
 }

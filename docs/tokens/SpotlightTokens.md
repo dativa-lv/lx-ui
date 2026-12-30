@@ -16,12 +16,12 @@
 | `--spotlight-header-content-padding`                   | `--space-1000` `--space-0` `--space-0` `--space-1000` |
 | `--spotlight-content-padding`                          | `--space-0500` `--space-1000` `--space-1250`          |
 | `--spotlight-content-gap`                              | `--space-0500`                                        |
-| `--spotlight-text-primary-font-size`                   | `--font-size`                                         |
+| `--spotlight-text-primary-font-size`                   | `--font-size-m`                                       |
 | `--spotlight-text-primary-font-weight`                 | `--font-weight-bold`                                  |
-| `--spotlight-text-primary-line-height`                 | 1.2                                                   |
-| `--spotlight-text-secondary-font-size`                 | `--font-size-small`                                   |
-| `--spotlight-text-secondary-font-weight`               | `--font-weight`                                       |
-| `--spotlight-text-secondary-line-height`               | 1.2                                                   |
+| `--spotlight-text-primary-line-height`                 | `--line-height-1250`                                  |
+| `--spotlight-text-secondary-font-size`                 | `--font-size-s`                                       |
+| `--spotlight-text-secondary-font-weight`               | `--font-weight-regular`                               |
+| `--spotlight-text-secondary-line-height`               | `--line-height-1250`                                  |
 | `--spotlight-footer-padding`                           | `--space-0`                                           |
 | `--spotlight-footer-flex-direction`                    | row                                                   |
 | `--spotlight-footer-gap`                               | `--space-0`                                           |

@@ -21,9 +21,9 @@
 | `--badge-icon-size-s`           | `--icon-size-xs`                           |
 | `--badge-grid-areas`            | 'icon text'                                |
 | `--badge-grid-template-columns` | auto 1fr                                   |
-| `--badge-text-font-size`        | `--font-size`                              |
-| `--badge-text-font-weight`      | `--font-weight`                            |
-| `--badge-text-line-height`      | 1.25                                       |
+| `--badge-text-font-size`        | `--font-size-m`                            |
+| `--badge-text-font-weight`      | `--font-weight-regular`                    |
+| `--badge-text-line-height`      | `--line-height-1250`                       |
 
 ## Color
 
@@ -39,6 +39,6 @@ Customized value for contrast mode:
 <br />
 <br />
 
-| Variable name      | Contrast mode value                                          |
-|--------------------|--------------------------------------------------------------|
+| Variable name      | Contrast mode value                                    |
+|--------------------|--------------------------------------------------------|
 | `--badge-border-s` | `--badge-border-width-s` solid `--contrast-foreground` |

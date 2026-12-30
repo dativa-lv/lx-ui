@@ -45,10 +45,10 @@
 }
 
 .lx-secondary {
-  font-weight: var(--font-weight);
-  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
   color: var(--color-label);
-  line-height: 1.1em;
+  line-height: var(--line-height-1000);
   padding-top: var(--space-0);
 }
 
@@ -67,7 +67,7 @@
 
 .label-item > span.lx-secondary {
   color: var(--color-data);
-  line-height: 1.1rem;
+  line-height: var(--line-height-1200);
 }
 
 .lx-master-detail .lx-master .lx-list-item:not(.lx-list-item-disabled) li.lx-selected .lx-secondary,

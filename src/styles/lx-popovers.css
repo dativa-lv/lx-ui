@@ -603,7 +603,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
-  line-height: 1.2em;
+  line-height: var(--line-height-1250);
 }
 
 .lx-dropdown-panel .lx-dropdown-menu-tag-wrapper .lx-dropdown-menu-tag-content-wrapper:not(:has(svg)) .lx-dropdown-menu-tag-label {
@@ -753,7 +753,7 @@
 
 .lx-dropdown-panel .lx-button .lx-button-content > .lx-button-key-tip {
   margin-inline-start: auto;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-popover-item-key-tip);
 }
 
@@ -779,7 +779,7 @@
 
 .lx-dropdown-menu-toggle-wrapper .lx-dropdown-toggle-key-tip {
   margin-inline-start: auto;
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-s);
   color: var(--color-popover-item-key-tip);
 }
 

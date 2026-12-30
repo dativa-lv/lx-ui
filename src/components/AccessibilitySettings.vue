@@ -393,12 +393,12 @@ const headingAttrs = computed(() => {
                   >
                     <div class="lx-icons"><LxIcon :value="block.icon" /></div>
                     <LxStack verticalAlignment="center" kind="compact">
-                      <div :id="`${id}-${block.id}-label`" class="lx-primary">
+                      <p :id="`${id}-${block.id}-label`" class="lx-primary">
                         {{ displayTexts[block.label] }}
-                      </div>
-                      <div v-if="block.id !== 'theme'" class="lx-secondary">
+                      </p>
+                      <p v-if="block.id !== 'theme'" class="lx-secondary">
                         {{ displayTexts[block.description] }}
-                      </div>
+                      </p>
                     </LxStack>
                   </LxStack>
                   <LxValuePicker
